@@ -29,6 +29,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductShowcase } from "@/components/ProductShowcase";
+import { customDetails } from "@/components/products/custom-details";
 import { categoryLabel, getProduct, products } from "@/data/products";
 import { licenseRows, productContent } from "@/data/product-content";
 import { testimonials } from "@/data/content";
@@ -71,6 +72,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
   if (!p) notFound();
 
   const c = productContent(p);
+  const CustomDetails = customDetails[p.slug];
   const extendedPrice = extendedPriceOf(p);
   const related = products.filter((x) => x.slug !== p.slug && x.type === p.type).slice(0, 3);
   const reviews = testimonials.slice(0, 3);
@@ -229,6 +231,10 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
               </nav>
 
               <div className="space-y-12 p-4 sm:p-6">
+                {CustomDetails ? (
+                  <CustomDetails />
+                ) : (
+                <>
                 {/* Overview */}
                 <section id="overview" aria-labelledby="overview-title" className="scroll-mt-24 rounded-xl border border-line bg-gray-50 p-5 sm:p-7">
                   <h2 id="overview-title" className="text-xl font-semibold text-ink">
@@ -568,6 +574,8 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
                       ))}
                     </ul>
                   </section>
+                )}
+                </>
                 )}
 
                 {/* License table */}

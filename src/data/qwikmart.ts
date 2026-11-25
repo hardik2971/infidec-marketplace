@@ -53,7 +53,7 @@ export const qwikmartProduct: Product = {
     "Google Gemini AI",
     "OpenStreetMap",
   ],
-  image: "/images/qwikmart-banner-923x470.webp",
+  image: "/images/qwikmart-banner-923x470.png",
   bannerArt: true,
 };
 
