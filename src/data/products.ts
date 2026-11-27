@@ -4,6 +4,7 @@ import { go4rideProduct } from "./go4ride.ts";
 import { classiadshubProduct } from "./classiadshub.ts";
 import { go4marketProduct } from "./go4market.ts";
 import { booqoraProduct } from "./booqora.ts";
+import { voxpilotProduct } from "./voxpilot.ts";
 
 export type ProductType = "app" | "addon";
 
@@ -38,7 +39,8 @@ export type ThumbIcon =
   | "headphones"
   | "taxi"
   | "megaphone"
-  | "calendar";
+  | "calendar"
+  | "mic";
 
 export type Product = {
   slug: string;
@@ -84,6 +86,7 @@ export const products: Product[] = [
   go4rideProduct,
   classiadshubProduct,
   booqoraProduct,
+  voxpilotProduct,
 ];
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);

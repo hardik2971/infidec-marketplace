@@ -35,6 +35,7 @@ const iconMap: Record<ThumbIcon, keyof typeof lucide> = {
   taxi: "CarTaxiFront",
   megaphone: "Megaphone",
   calendar: "CalendarCheck",
+  mic: "Mic",
 };
 
 const W = 680;

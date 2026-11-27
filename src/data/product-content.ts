@@ -6,6 +6,7 @@ import { GO4RIDE_SLUG, go4rideContent } from "./go4ride";
 import { CLASSIADSHUB_SLUG, classiadshubContent } from "./classiadshub";
 import { GO4MARKET_SLUG, go4marketContent } from "./go4market";
 import { BOOQORA_SLUG, booqoraContent } from "./booqora";
+import { VOXPILOT_SLUG, voxpilotContent } from "./voxpilot";
 
 export type Card = { title: string; text: string };
 
@@ -58,6 +59,7 @@ export function productContent(p: Product): ProductContent {
   if (p.slug === CLASSIADSHUB_SLUG) return classiadshubContent;
   if (p.slug === GO4MARKET_SLUG) return go4marketContent;
   if (p.slug === BOOQORA_SLUG) return booqoraContent;
+  if (p.slug === VOXPILOT_SLUG) return voxpilotContent;
 
   if (p.type === "addon") {
     return {
