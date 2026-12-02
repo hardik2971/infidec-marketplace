@@ -57,15 +57,16 @@ export const booqoraContent: ProductContent = {
   demos: [
     { label: "Rental Platform", sub: "Web Demo" },
     { label: "Online Store", sub: "Web Demo" },
-    { label: "Mobile App", sub: "Android (on request)" },
-    { label: "Mobile App", sub: "iOS (on request)" },
+    { label: "Android App", sub: "Google Play" },
+    { label: "Marketing Website", sub: "Web Demo" },
   ],
   demoLinks: [
+    { label: "Android App (Google Play)", href: "https://play.google.com/store/apps/details?id=io.booqora.booqora_mobile" },
+    { label: "Rental Platform Demo", href: "https://booqora-platform.web.app/" },
     { label: "Website Demo", href: "https://booqora-infidec.web.app/" },
-    { label: "Rental Platform Demo", href: "https://booqora-platform.web.app/login" },
   ],
   demoNote:
-    "Browse the live marketing website and open the Rental Platform demo. Platform demo login details and the Android demo app are shared on request.",
+    "Create a free workspace on the Rental Platform (14-day trial, no card), sign in to the Android app with the same login and book as a customer in the online store. Demo workspace logins with sample data are shared on request.",
   credentials: [],
 
   showcase: [

@@ -1,0 +1,190 @@
+/* Booqora product page description (same layout as the QwikMart page, Booqora palette).
+   Every rule is scoped to .bq-details so nothing leaks into the rest of the site. */
+
+/* ---------- 1. Design tokens + base ---------- */
+.bq-details {
+  --primary: #6431dd;
+  --primary-dark: #351db1;
+  --text: #1c0938;
+  --text-body: #4b3f66;
+  --text-muted: #6b7280;
+  --border: #e5e7eb;
+  --bg: #ffffff;
+  --bg-soft: #f7f5fc;
+  --bg-info: #efe9fd;
+  --border-info: #d9c8ff;
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --gutter: 0px; /* the product page card already pads the content */
+
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text-body);
+  -webkit-font-smoothing: antialiased;
+}
+.bq-details img { display: block; max-width: 100%; height: auto; }
+.bq-details a { color: inherit; text-decoration: none; }
+.bq-details h1, .bq-details h2, .bq-details h3 { color: var(--text); margin: 0; line-height: 1.3; }
+.bq-details p { margin: 0; }
+.bq-details figure { margin: 0; }
+.bq-details .container { max-width: 100%; margin: 0 auto; padding: 0 var(--gutter); }
+
+/* ---------- 3. Intro ---------- */
+.bq-details .intro__card { background: #fff; }
+.bq-details .intro__title { font-size: 20px; font-weight: 600; margin-bottom: 14px; }
+.bq-details .intro__card p + p { margin-top: 16px; }
+.bq-details .intro__subtitle { font-size: 17px; font-weight: 600; color: var(--text); margin: 24px 0 10px; }
+.bq-details .intro__list { margin: 0; padding-left: 20px; list-style: disc; }
+.bq-details .intro__list li { margin-top: 8px; }
+.bq-details .intro__card strong { color: var(--text); font-weight: 600; }
+
+/* ---------- Quick links ---------- */
+.bq-details .quick-links {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding-top: 16px;
+  margin-bottom: 8px;
+}
+.bq-details .quick-links__item { display: block; transition: transform .2s; }
+.bq-details .quick-links__item:hover { transform: translateY(-2px); }
+.bq-details .quick-links__item img { width: 100%; height: auto; display: block; }
+
+/* ---------- 4. Demo ---------- */
+
+/* Live demo header + "Scan to try the apps" card */
+.bq-details .live-demo { background: linear-gradient(160deg, #f3eefe, #f8f6fd); border-radius: 18px; padding: 32px 28px 28px; }
+.bq-details .live-demo__head { text-align: center; margin-bottom: 24px; }
+.bq-details .live-demo__eyebrow {
+  font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: #6431dd; margin-bottom: 6px;
+}
+.bq-details .live-demo__title {
+  font-size: 32px; font-weight: 800; letter-spacing: -.02em; color: #1c0938; line-height: 1.2;
+}
+.bq-details .live-demo__title span { color: #6431dd; }
+.bq-details .live-demo__lead { max-width: 600px; margin: 10px auto 0; font-size: 15px; line-height: 1.6; color: #4b5563; }
+.bq-details .scan-card { background: #fff; border: 1px solid #e6e1f0; border-radius: 16px; padding: 22px 22px 8px; }
+.bq-details .scan-card__title { font-size: 20px; font-weight: 700; color: #1c0938; }
+.bq-details .scan-card__lead { font-size: 14px; color: #6b7280; margin-top: 2px; }
+.bq-details .scan-layout { display: flex; align-items: stretch; gap: 22px; margin-top: 18px; }
+.bq-details .scan-grid {
+  display: grid;
+  grid-template-columns: 96px repeat(2, 150px);
+  column-gap: 18px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.bq-details .web-grid {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  column-gap: 18px;
+}
+.bq-details .web-card {
+  display: flex; flex-direction: column;
+  background: #fff; border: 1px solid #e6e1f0; border-radius: 14px; padding: 8px;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.bq-details .web-card:hover { border-color: #6431dd; box-shadow: 0 6px 18px rgba(100, 49, 221, .16); transform: translateY(-2px); }
+.bq-details .web-card__thumb {
+  position: relative; flex: 1; min-height: 70px;
+  border-radius: 9px; overflow: hidden; background: #efe9fd;
+}
+.bq-details .web-card__thumb img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: top center;
+}
+.bq-details .web-card__pill {
+  position: absolute; top: 7px; left: 7px;
+  display: inline-flex; align-items: center; gap: 5px;
+  background: #fff; border-radius: 999px; padding: 2px 9px 2px 7px;
+  font-size: 11.5px; font-weight: 700; color: #1c0938; line-height: 1.6;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+}
+.bq-details .web-card__pill::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, .18);
+}
+.bq-details .web-card__body { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 2px 2px 4px; }
+.bq-details .web-card__meta { font-size: 13px; color: #4b5563; line-height: 1.35; }
+.bq-details .web-card__go {
+  width: 30px; height: 30px; flex-shrink: 0;
+  display: grid; place-items: center; border-radius: 50%;
+  background: #351db1; color: #fff;
+}
+.bq-details .scan-grid__app {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 15px; font-weight: 700; color: #1c0938; padding-bottom: 10px;
+}
+.bq-details .scan-grid__app-icon {
+  width: 24px; height: 24px; display: grid; place-items: center;
+  background: #6431dd; color: #fff; border-radius: 6px; flex-shrink: 0;
+}
+.bq-details .scan-grid__platform {
+  display: flex; flex-direction: column; gap: 2px;
+  font-size: 14px; font-weight: 700; color: #1c0938; line-height: 1.3;
+}
+.bq-details .scan-grid__platform-name { display: flex; align-items: center; gap: 6px; }
+.bq-details .scan-grid__platform-name svg { color: #3ddc84; }
+.bq-details .scan-grid__platform-name svg.store { color: #db2777; }
+.bq-details .scan-grid__platform a { font-size: 13px; font-weight: 600; color: #6431dd; display: inline-flex; align-items: center; gap: 4px; }
+.bq-details .scan-grid__platform a:hover { text-decoration: underline; }
+.bq-details .qr {
+  display: block; position: relative; aspect-ratio: 1 / 1; overflow: hidden;
+  background: #fff; border: 1px solid #e6e1f0; border-radius: 12px; padding: 8px;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.bq-details .qr:hover { border-color: #6431dd; box-shadow: 0 6px 18px rgba(100, 49, 221, .16); transform: translateY(-2px); }
+.bq-details .qr__crop { display: block; position: relative; width: 100%; height: 100%; overflow: hidden; }
+.bq-details .qr__crop img { width: 100%; height: 100%; object-fit: contain; }
+.bq-details .qr__badge {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 22%; aspect-ratio: 1 / 1; display: grid; place-items: center;
+  background: #efe9fd; border: 3px solid #fff; border-radius: 6px; color: #6431dd;
+}
+.bq-details .qr__badge svg { width: 62%; height: auto; }
+.bq-details .scan-spacer { height: 14px; }
+
+/* Demo login credentials image */
+.bq-details .demo__credentials { margin: 16px 0 0; }
+.bq-details .demo__credentials img { width: 100%; height: auto; display: block; }
+
+/* Info note */
+.bq-details .note {
+  margin-top: 16px;
+  background: var(--bg-info); border: 1px solid var(--border-info); border-radius: var(--radius-md);
+  padding: 14px 13px; font-size: 13.5px; line-height: 1.8; color: var(--text);
+}
+
+/* ---------- 6. Feature sections ---------- */
+.bq-details .section { padding-top: 48px; }
+.bq-details .section__eyebrow {
+  font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+  color: #6431dd; margin-bottom: 4px;
+}
+.bq-details .section__title { font-size: 28px; font-weight: 700; letter-spacing: -.01em; }
+.bq-details .section__lead { font-size: 14.5px; color: var(--text-body); margin-top: 6px; }
+.bq-details .panels { display: flex; flex-direction: column; gap: 0; margin-top: 20px; }
+.bq-details .panel { margin: 0; border-radius: 0; overflow: hidden; background: var(--bg-soft); }
+.bq-details .panel img { width: 100%; display: block; }
+
+/* ---------- 8. Responsive ---------- */
+@media (max-width: 960px) {
+  .bq-details .scan-layout { flex-direction: column; gap: 18px; }
+  .bq-details .web-card__thumb { min-height: 0; flex: none; aspect-ratio: 16 / 10; }
+}
+@media (max-width: 768px) {
+  .bq-details .quick-links { grid-template-columns: repeat(2, 1fr); }
+  .bq-details .section__title { font-size: 23px; }
+}
+@media (max-width: 600px) {
+  .bq-details .live-demo { padding: 24px 14px 18px; }
+  .bq-details .live-demo__title { font-size: 24px; }
+  .bq-details .scan-card { padding: 18px 14px 6px; }
+  .bq-details .scan-grid { grid-template-columns: 72px repeat(2, minmax(0, 1fr)); column-gap: 10px; }
+  .bq-details .web-grid { column-gap: 10px; }
+  .bq-details .scan-grid__app { font-size: 13px; gap: 6px; }
+}
