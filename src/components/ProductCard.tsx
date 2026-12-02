@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BadgePercent, ShoppingCart, Star } from "lucide-react";
-import { discountOf, type Product } from "@/data/products";
+import { ShoppingCart, Star } from "lucide-react";
+import { type Product } from "@/data/products";
 import { Price } from "./Price";
 
 type Props = {
@@ -14,7 +14,6 @@ type Props = {
 };
 
 export function ProductCard({ product: p, headingLevel = "h3", eager = false, src }: Props) {
-  const off = discountOf(p);
   const Heading = headingLevel;
   const href = `/products/${p.slug}`;
 
@@ -59,17 +58,6 @@ export function ProductCard({ product: p, headingLevel = "h3", eager = false, sr
             fetchPriority={eager ? "high" : "auto"}
             decoding={eager ? "sync" : "async"}
           />
-        )}
-        {off > 0 && (
-          <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-lg bg-sale px-2.5 py-1 text-[13px] font-semibold text-white shadow-sm">
-            <BadgePercent aria-hidden="true" className="size-3.5" />
-            {off}% off
-          </span>
-        )}
-        {p.isNew && (
-          <span className="absolute bottom-0 left-0 rounded-tr-lg bg-brand-600 px-2.5 py-1 text-[13px] font-semibold text-white">
-            + New
-          </span>
         )}
       </div>
 
