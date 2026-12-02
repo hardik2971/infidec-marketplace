@@ -78,7 +78,7 @@ export const booqoraContent: ProductContent = {
       images: [
         sc("01-hero", 2110, "Booqora rental platform with the Android app: bookings, inventory, payments, invoices, online store and reports"),
         sc("03-industries", 1498, "Made for camera and AV, party and events, bikes, tools, outdoor gear and furniture rental"),
-        sc("04-ecosystem", 2142, "Rental Platform, Online Store, Android App and Marketing Website on one Firebase backend"),
+        sc("04-ecosystem", 2614, "Rental Platform, Online Store, Android App and Marketing Website on one Firebase backend"),
         sc("05-workflow", 2126, "Order workflow from booking to reserved, picked up, returned, invoiced and reported"),
       ],
     },
