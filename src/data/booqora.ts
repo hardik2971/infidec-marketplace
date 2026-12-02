@@ -104,7 +104,7 @@ export const booqoraContent: ProductContent = {
       images: [
         sc("12-platform-dashboard", 1472, "Booqora platform dashboard with revenue, rentals and activity"),
         sc("13-platform-orders", 1472, "New order with automatic pricing and the rental calendar"),
-        sc("14-platform-modules", 2174, "Inventory, customers, coupons and orders"),
+        sc("14-platform-modules", 2436, "Inventory, customers, coupons and orders"),
         sc("15-platform-documents", 1402, "Invoice and documents with payments and amount due"),
         sc("16-online-store", 1648, "Online store settings, app integrations and the customer booking page"),
         sc("17-platform-insights", 1478, "Reports, Ask Bora and the setup guide"),
