@@ -100,7 +100,10 @@ const sections: Section[] = [
     panels: [
       { src: `${IMG}/12-platform-dashboard.webp`, alt: "Booqora platform dashboard with revenue, rentals and activity" },
       { src: `${IMG}/13-platform-orders.webp`, alt: "New order with automatic pricing and the rental calendar" },
-      { src: `${IMG}/14-platform-modules.webp`, alt: "Inventory, customers, coupons and orders" },
+      { src: `${IMG}/14a-inventory.webp`, alt: "Inventory with products, bundles, collections, stock value and filters" },
+      { src: `${IMG}/14b-customers.webp`, alt: "Customers with balances, order history, discounts and import or export" },
+      { src: `${IMG}/14c-coupons.webp`, alt: "Coupons with percentage or fixed discounts, validity and usage limits" },
+      { src: `${IMG}/14d-orders.webp`, alt: "Orders with statuses, payment status, late and shortage tabs and metrics" },
       { src: `${IMG}/15-platform-documents.webp`, alt: "Invoice and documents with payments and amount due" },
       { src: `${IMG}/16-online-store.webp`, alt: "Online store settings, app integrations and the customer booking page" },
       { src: `${IMG}/17-platform-insights.webp`, alt: "Reports, Ask Bora and the setup guide" },
