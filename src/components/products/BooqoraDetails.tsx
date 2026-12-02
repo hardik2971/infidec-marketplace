@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- panels are pre-sized WebP files served as-is, like the QwikMart page */
+import { BookOpenText, CircleHelp, Handshake, MessagesSquare } from "lucide-react";
 import "./booqora-details.css";
 
 /**
@@ -35,17 +36,23 @@ const ArrowUpRight = () => (
 );
 
 const quickLinks = [
-  { href: "/contact-us?product=booqora", src: "https://i.ibb.co/ymGFNJxW/get-Supports.gif", alt: "Get Support" },
-  { href: "/docs/booqora", src: "https://i.ibb.co/0VCC02FB/Documents.gif", alt: "Documentation" },
+  { key: "support", href: "/contact-us?product=booqora", title: "Get Support", text: "Talk to the team that built Booqora.", cta: "Open a ticket", Icon: MessagesSquare },
+  { key: "docs", href: "/docs/booqora", title: "Documentation", text: "72 step-by-step pages, install to launch.", cta: "Read the docs", Icon: BookOpenText },
   {
+    key: "presales",
     href: "https://wa.me/918866993323?text=Hi%2C%20I%20have%20a%20pre-sales%20question%20about%20Booqora.",
-    src: "https://i.ibb.co/gZBcGf91/Pre-Sales.gif",
-    alt: "Pre-Sales Questions",
+    title: "Pre-Sales Questions",
+    text: "Ask anything before you buy.",
+    cta: "Chat on WhatsApp",
+    Icon: CircleHelp,
   },
   {
+    key: "hire",
     href: "https://wa.me/918866993323?text=Hi%2C%20I%20would%20like%20to%20hire%20you%20for%20Booqora%20setup%20or%20customization.",
-    src: "https://i.ibb.co/Hf9qJh2t/Hire-Us.gif",
-    alt: "Hire Us",
+    title: "Hire Us",
+    text: "Setup, branding and custom features.",
+    cta: "Get a quote",
+    Icon: Handshake,
   },
 ];
 
@@ -171,10 +178,22 @@ export function BooqoraDetails() {
           </ul>
         </div>
       </section>
-      <nav id="support" className="quick-links container scroll-mt-24" aria-label="Quick links">
-        {quickLinks.map((q) => (
-          <a key={q.alt} className="quick-links__item" href={q.href} {...external(q.href)}>
-            <img src={q.src} alt={q.alt} width={293} height={234} />
+      <nav id="support" className="qlx container scroll-mt-24" aria-label="Support and services">
+        {quickLinks.map(({ key, href, title, text, cta, Icon }) => (
+          <a key={key} className={`qlx__card qlx__card--${key}`} href={href} {...external(href)}>
+            <span className="qlx__art" aria-hidden="true">
+              <span className="qlx__ring" />
+              <span className="qlx__icon">
+                <Icon size={30} strokeWidth={2} />
+              </span>
+              <span className="qlx__spark qlx__spark--a" />
+              <span className="qlx__spark qlx__spark--b" />
+            </span>
+            <span className="qlx__title">{title}</span>
+            <span className="qlx__text">{text}</span>
+            <span className="qlx__cta">
+              {cta} <ArrowUpRight />
+            </span>
           </a>
         ))}
       </nav>

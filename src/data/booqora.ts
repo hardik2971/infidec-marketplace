@@ -89,8 +89,8 @@ export const booqoraContent: ProductContent = {
       intro: "A Flutter app with the same live workspace as the web platform.",
       images: [
         sc("06-mobile-app", 1384, "Booqora Android app home dashboard, inventory and modules"),
-        sc("07-mobile-bookings", 1324, "Web order, customer profile and invoice PDF on mobile"),
-        sc("08-mobile-payments", 1242, "Native Razorpay checkout, Stripe payment link and collect payment on mobile"),
+        sc("07-mobile-bookings", 2310, "Web order, customer profile and invoice PDF on mobile"),
+        sc("08-mobile-payments", 2240, "Native Razorpay checkout, Stripe payment link and collect payment on mobile"),
         sc("09-mobile-reports", 1670, "Company performance, product performance, availability and customer reports on mobile"),
         sc("10-mobile-more", 1742, "Product page, Ask Bora, setup guide and online store on mobile"),
         sc("11-all-mobile-screens", 2084, "All Booqora Android app screens"),
