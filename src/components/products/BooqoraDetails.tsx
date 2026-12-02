@@ -137,13 +137,6 @@ const Dashboard = () => (
   </svg>
 );
 
-const Phone = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <rect x="6" y="2" width="12" height="20" rx="2.5" />
-    <path d="M11 18h2" />
-  </svg>
-);
-
 export function BooqoraDetails() {
   return (
     <div className="bq-details">
@@ -184,122 +177,51 @@ export function BooqoraDetails() {
       </nav>
 
       {/* Try the demo */}
-      <section className="demo container" aria-labelledby="bq-demo-title">
-        <div className="live-demo">
-          <div className="live-demo__head">
-            <p className="live-demo__eyebrow">Try it before you buy</p>
-            <h2 className="live-demo__title" id="bq-demo-title">
-              See Booqora running in a <span>live demo</span>
-            </h2>
-            <p className="live-demo__lead">Install the Android app, book as a customer in the online store, or open the platform and the website in your browser.</p>
-          </div>
-
-          <div className="scan-card">
-            <h3 className="scan-card__title">Scan to try it on your phone</h3>
-            <p className="scan-card__lead">Point your phone camera at a code.</p>
-
-            <div className="scan-layout">
-              <div className="scan-grid">
-                <span />
-                <span className="scan-grid__app">
-                  <span className="scan-grid__app-icon">
-                    <Phone />
-                  </span>
-                  Android App
-                </span>
-                <span className="scan-grid__app">
-                  <span className="scan-grid__app-icon">
-                    <StoreIcon size={14} />
-                  </span>
-                  Online Store
-                </span>
-
-                <span className="scan-grid__platform">
-                  <span className="scan-grid__platform-name">
-                    <AndroidIcon size={16} />
-                    Android
-                  </span>
-                  <a href={PLAY} target="_blank" rel="noopener noreferrer">
-                    Google Play
-                  </a>
-                  <span className="scan-grid__platform-name" style={{ marginTop: 8 }}>
-                    <StoreIcon size={16} className="store" />
-                    Web
-                  </span>
-                  <a href={STORE} target="_blank" rel="noopener noreferrer">
-                    Book online
-                  </a>
-                </span>
-                <a className="qr" href={PLAY} target="_blank" rel="noopener noreferrer" aria-label="Booqora Android app on Google Play - scan QR code">
-                  <span className="qr__crop">
-                    <img src={`${IMG}/qr-android.png`} alt="Booqora Android app QR code" loading="lazy" />
-                  </span>
-                  <span className="qr__badge">
-                    <AndroidIcon />
-                  </span>
-                </a>
-                <a className="qr" href={STORE} target="_blank" rel="noopener noreferrer" aria-label="Booqora demo online store - scan QR code">
-                  <span className="qr__crop">
-                    <img src={`${IMG}/qr-store.png`} alt="Booqora online store QR code" loading="lazy" />
-                  </span>
-                  <span className="qr__badge">
-                    <StoreIcon />
-                  </span>
-                </a>
-              </div>
-
-              {/* Rental Platform + Website live demos */}
-              <div className="web-grid">
-                <span className="scan-grid__app">
-                  <span className="scan-grid__app-icon">
-                    <Dashboard />
-                  </span>
-                  Rental Platform
-                </span>
-                <span className="scan-grid__app">
-                  <span className="scan-grid__app-icon">
-                    <Globe />
-                  </span>
-                  Website
-                </span>
-
-                {[
-                  { href: PLATFORM, img: "/docs/booqora/images/platform-dashboard.webp", meta: "Create a free workspace", label: "Rental Platform" },
-                  { href: WEBSITE, img: "/docs/booqora/images/website-home.webp", meta: "See the marketing site", label: "Website" },
-                ].map((w) => (
-                  <a key={w.href} className="web-card" href={w.href} target="_blank" rel="noopener noreferrer" aria-label={`Open the ${w.label} live demo`}>
-                    <span className="web-card__thumb">
-                      <img src={w.img} alt="" loading="lazy" />
-                      <span className="web-card__pill">Live demo</span>
-                    </span>
-                    <span className="web-card__body">
-                      <span className="web-card__meta">{w.meta}</span>
-                      <span className="web-card__go">
-                        <ArrowUpRight />
-                      </span>
-                    </span>
-                  </a>
-                ))}
-              </div>
-            </div>
-            <div className="scan-spacer" />
-          </div>
+      <section className="demo2 container" aria-labelledby="bq-demo-title">
+        <div className="demo2__head">
+          <p className="demo2__eyebrow">Try it before you buy</p>
+          <h2 className="demo2__title" id="bq-demo-title">
+            See Booqora running in a <span>live demo</span>
+          </h2>
+          <p className="demo2__lead">Everything in the package is live. Scan a code with your phone or open the platform and the website in your browser.</p>
         </div>
 
-        <p className="note">
-          Open the Rental Platform and create your own workspace — it starts a 14-day trial, no card needed — then try the Android app with
-          the same login. Book as a customer in the demo online store (try coupon WELCOME10). Payments run in test mode. Demo workspace logins
-          with sample data are shared on request, and you can run the complete platform on your own Firebase project with the steps in the
-          documentation.
-        </p>
+        <div className="demo2__grid">
+          {[
+            { href: PLAY, kind: "qr", img: `${IMG}/qr-android.png`, title: "Android App", sub: "Google Play", cta: "Get it on Google Play", icon: <AndroidIcon size={18} />, badge: <AndroidIcon /> },
+            { href: STORE, kind: "qr", img: `${IMG}/qr-store.png`, title: "Online Store", sub: "Book as a customer", cta: "Open the booking page", icon: <StoreIcon size={18} />, badge: <StoreIcon /> },
+            { href: PLATFORM, kind: "shot", img: "/docs/booqora/images/platform-dashboard.webp", title: "Rental Platform", sub: "For your team", cta: "Create a free workspace", icon: <Dashboard />, badge: null },
+            { href: WEBSITE, kind: "shot", img: "/docs/booqora/images/website-home.webp", title: "Website", sub: "Next.js marketing site", cta: "Visit the website", icon: <Globe />, badge: null },
+          ].map((d) => (
+            <a key={d.title} className="dcard" href={d.href} target="_blank" rel="noopener noreferrer" aria-label={`${d.title}: ${d.cta}`}>
+              <span className="dcard__top">
+                <span className="dcard__icon">{d.icon}</span>
+                <span>
+                  <span className="dcard__title">{d.title}</span>
+                  <span className="dcard__sub">{d.sub}</span>
+                </span>
+              </span>
+              <span className={`dcard__media dcard__media--${d.kind}`}>
+                <img src={d.img} alt="" loading="lazy" />
+                {d.badge && <span className="dcard__badge">{d.badge}</span>}
+                {d.kind === "shot" && <span className="dcard__live">Live demo</span>}
+              </span>
+              <span className="dcard__cta">
+                {d.cta}
+                <span className="dcard__go">
+                  <ArrowUpRight />
+                </span>
+              </span>
+            </a>
+          ))}
+        </div>
 
-        <figure className="demo__credentials">
-          <img
-            src={`${IMG}/02-live-demo.webp`}
-            alt="Booqora live demo access: Rental Platform, customer Online Store, Marketing Website and Android app on Google Play, with QR codes"
-            loading="lazy"
-          />
-        </figure>
+        <ol className="demo2__steps">
+          <li><b>1</b><span>Create a free workspace on the Rental Platform — 14-day trial, no card.</span></li>
+          <li><b>2</b><span>Sign in to the Android app with the same login.</span></li>
+          <li><b>3</b><span>Book as a customer in the online store with coupon <strong>WELCOME10</strong>.</span></li>
+        </ol>
+        <p className="demo2__note">Payments run in test mode — no real money is charged. Demo workspace logins with sample data are shared on request.</p>
       </section>
 
       {/* Feature sections */}
