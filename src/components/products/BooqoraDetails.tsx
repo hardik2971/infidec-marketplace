@@ -70,64 +70,50 @@ const sections: Section[] = [
     id: "features",
     eyebrow: "Platform",
     title: "One platform for the whole rental business",
-    lead: "Bookings, inventory, payments, documents and an online booking store — on the web and in your pocket.",
+    lead: "Bookings, inventory, payments, documents and a customer booking store — for every kind of rental business.",
     panels: [
-      { src: `${IMG}/01-overview.webp`, alt: "Booqora rental platform dashboard on the web and the Android app with orders, inventory, payments, invoices, online store and reports" },
-      { src: `${IMG}/02-ecosystem.webp`, alt: "Four connected products — Rental Platform, Online Store, Android App and Marketing Website — on one serverless Firebase backend" },
-    ],
-  },
-  {
-    id: "tech-stack",
-    eyebrow: "Tech Stack & Workflow",
-    title: "Serverless tech stack and a clear rental workflow",
-    lead: "Flutter for the platform and the app, Next.js for marketing, Firebase behind it all — and how a booking travels from reservation to return.",
-    panels: [
-      { src: "/images/booqora/03-tech-stack.webp", alt: "Booqora tech stack: Flutter, Flutter Web, Next.js, Firebase Authentication, Firestore, Cloud Functions, Storage, Hosting, Razorpay, Stripe and PayPal" },
-      { src: "/images/booqora/04-workflow.webp", alt: "Booqora order workflow: customer books, reserved, picked up, returned, invoiced and paid, reported" },
+      { src: `${IMG}/01-hero.webp`, alt: "Booqora rental platform with the Android app: bookings, inventory, payments, invoices, online store and reports" },
+      { src: `${IMG}/03-industries.webp`, alt: "Made for camera and AV, party and events, bikes, tools, outdoor gear and furniture rental" },
+      { src: `${IMG}/04-ecosystem.webp`, alt: "Rental Platform, Online Store, Android App and Marketing Website on one Firebase backend" },
+      { src: `${IMG}/05-workflow.webp`, alt: "Order workflow from booking to reserved, picked up, returned, invoiced and reported" },
     ],
   },
   {
     id: "mobile-app",
     eyebrow: "Android App",
     title: "Your rental counter, in your pocket",
-    lead: "The Flutter app has the same live data as the platform: orders, customers, invoices, inventory, reports and Bora.",
+    lead: "A Flutter app with the same live workspace as the web platform.",
     panels: [
-      { src: `${IMG}/03-mobile-app.webp`, alt: "Booqora Android app: home dashboard, orders, inventory and all modules" },
-      { src: `${IMG}/04-mobile-orders.webp`, alt: "Web order, customer profile and invoice PDF in the Booqora Android app" },
-      { src: `${IMG}/05-mobile-reports.webp`, alt: "Company performance, product performance, availability and customer reports in the Booqora Android app" },
-      { src: `${IMG}/06-mobile-more.webp`, alt: "Product page with live stock, Ask Bora assistant, setup guide and the customer online store on mobile" },
+      { src: `${IMG}/06-mobile-app.webp`, alt: "Booqora Android app home dashboard, inventory and modules" },
+      { src: `${IMG}/07-mobile-bookings.webp`, alt: "Web order, customer profile and invoice PDF on mobile" },
+      { src: `${IMG}/08-mobile-payments.webp`, alt: "Native Razorpay checkout, Stripe payment link and collect payment on mobile" },
+      { src: `${IMG}/09-mobile-reports.webp`, alt: "Company performance, product performance, availability and customer reports on mobile" },
+      { src: `${IMG}/10-mobile-more.webp`, alt: "Product page, Ask Bora, setup guide and online store on mobile" },
+      { src: `${IMG}/11-all-mobile-screens.webp`, alt: "All Booqora Android app screens" },
     ],
   },
   {
     id: "platform",
     eyebrow: "Rental Platform",
     title: "Rental Platform for your team",
-    lead: "A realtime, role-based web platform: dashboard, orders, calendar, inventory, customers, coupons and documents.",
+    lead: "A realtime web platform: dashboard, orders, calendar, inventory, customers, documents and the online store.",
     panels: [
-      { src: `${IMG}/07-platform-dashboard.webp`, alt: "Booqora platform dashboard with revenue, active rentals, going out and coming back, plus the orders list" },
-      { src: `${IMG}/08-platform-orders-calendar.webp`, alt: "New order with automatic rental pricing and the rental calendar timeline per product" },
-      { src: `${IMG}/09-platform-catalog.webp`, alt: "Inventory with stock value, coupons and customers in the Booqora platform" },
-      { src: `${IMG}/10-platform-documents.webp`, alt: "Invoice INV-0001 with tax, payment and amount due, plus the documents list" },
-    ],
-  },
-  {
-    id: "online-store",
-    eyebrow: "Online Store & Payments",
-    title: "Online store, payments and insights",
-    lead: "Customers book and pay 24/7 on your branded store; you get reports, Bora and a guided setup.",
-    panels: [
-      { src: `${IMG}/11-platform-store.webp`, alt: "Booqora online store settings, app integrations and the customer booking page" },
-      { src: "/images/booqora/09-payments.webp", alt: "Native Razorpay checkout, Stripe and PayPal payment links and offline payment records" },
-      { src: `${IMG}/12-platform-insights.webp`, alt: "Reports, Ask Bora assistant and the setup guide in the Booqora platform" },
+      { src: `${IMG}/12-platform-dashboard.webp`, alt: "Booqora platform dashboard with revenue, rentals and activity" },
+      { src: `${IMG}/13-platform-orders.webp`, alt: "New order with automatic pricing and the rental calendar" },
+      { src: `${IMG}/14-platform-modules.webp`, alt: "Inventory, customers, coupons and orders" },
+      { src: `${IMG}/15-platform-documents.webp`, alt: "Invoice and documents with payments and amount due" },
+      { src: `${IMG}/16-online-store.webp`, alt: "Online store settings, app integrations and the customer booking page" },
+      { src: `${IMG}/17-platform-insights.webp`, alt: "Reports, Ask Bora and the setup guide" },
+      { src: `${IMG}/18-all-platform-screens.webp`, alt: "All Booqora Rental Platform screens" },
     ],
   },
   {
     id: "requirements",
-    eyebrow: "Requirements",
-    title: "What you need — and what you get",
+    eyebrow: "Tech Stack & Requirements",
+    title: "Serverless, and ready to launch",
     panels: [
-      { src: "/images/booqora/15-requirements.webp", alt: "Requirements: Firebase Blaze plan, Flutter SDK, Node.js 22 and Firebase CLI, payment gateway, SMTP mailbox, Google Play Console" },
-      { src: "/images/booqora/16-what-you-get.webp", alt: "Everything included: rental platform, online store, Android app, marketing website, Cloud Functions, security rules, docs and updates" },
+      { src: `${IMG}/19-tech-stack.webp`, alt: "Booqora tech stack: Flutter, Next.js, Firebase, Razorpay, Stripe, PayPal and GitHub Actions" },
+      { src: `${IMG}/20-what-you-get.webp`, alt: "Everything included in the package and what you need to launch" },
     ],
   },
 ];
@@ -309,7 +295,7 @@ export function BooqoraDetails() {
 
         <figure className="demo__credentials">
           <img
-            src={`${IMG}/00-demo-access.webp`}
+            src={`${IMG}/02-live-demo.webp`}
             alt="Booqora live demo access: Rental Platform, customer Online Store, Marketing Website and Android app on Google Play, with QR codes"
             loading="lazy"
           />
