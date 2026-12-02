@@ -93,7 +93,7 @@ export const booqoraContent: ProductContent = {
         sc("08-mobile-payments", 2240, "Native Razorpay checkout, Stripe payment link and collect payment on mobile"),
         sc("09-mobile-reports", 1670, "Company performance, product performance, availability and customer reports on mobile"),
         sc("10-mobile-more", 1742, "Product page, Ask Bora, setup guide and online store on mobile"),
-        sc("11-all-mobile-screens", 4176, "All Booqora Android app screens"),
+        sc("11-all-mobile-screens", 7034, "All Booqora Android app screens"),
       ],
     },
     {
