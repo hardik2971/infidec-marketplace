@@ -93,7 +93,7 @@ export const booqoraContent: ProductContent = {
         sc("08-mobile-payments", 2240, "Native Razorpay checkout, Stripe payment link and collect payment on mobile"),
         sc("09-mobile-reports", 1670, "Company performance, product performance, availability and customer reports on mobile"),
         sc("10-mobile-more", 1742, "Product page, Ask Bora, setup guide and online store on mobile"),
-        sc("11-all-mobile-screens", 2084, "All Booqora Android app screens"),
+        sc("11-all-mobile-screens", 2724, "All Booqora Android app screens"),
       ],
     },
     {
@@ -111,7 +111,7 @@ export const booqoraContent: ProductContent = {
         sc("15-platform-documents", 1254, "Invoice and documents with payments and amount due"),
         sc("16-online-store", 1500, "Online store settings, app integrations and the customer booking page"),
         sc("17-platform-insights", 1330, "Reports, Ask Bora and the setup guide"),
-        sc("18-all-platform-screens", 2044, "All Booqora Rental Platform screens"),
+        sc("18-all-platform-screens", 6536, "All Booqora Rental Platform screens"),
       ],
     },
     {
