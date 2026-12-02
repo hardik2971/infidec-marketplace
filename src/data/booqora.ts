@@ -37,7 +37,7 @@ export const booqoraProduct: Product = {
     "Barcode Scanning (Camera)",
     "PDF Generation, Share & Print",
   ],
-  image: "/images/booqora-banner-923x470.webp",
+  image: "/images/booqora-banner-v3-923x470.webp",
   bannerArt: true,
 };
 
