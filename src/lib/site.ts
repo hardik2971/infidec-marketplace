@@ -108,4 +108,6 @@ export const inr = (n: number) => {
   return `₹${rest},${last3}`;
 };
 
-export const absUrl = (path = "/") => `${site.url}${path === "/" ? "" : path}`;
+/** Absolute URL for a site path; full http(s) URLs (e.g. images hosted on i.ibb.co) pass through unchanged. */
+export const absUrl = (path = "/") =>
+  path.startsWith("http://") || path.startsWith("https://") ? path : `${site.url}${path === "/" ? "" : path}`;

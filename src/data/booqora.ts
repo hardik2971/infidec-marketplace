@@ -37,12 +37,36 @@ export const booqoraProduct: Product = {
     "Barcode Scanning (Camera)",
     "PDF Generation, Share & Print",
   ],
-  image: "/images/booqora-banner-v4-923x470.webp",
+  image: "https://i.ibb.co/sJXMwM00/banner-994x505.png",
   bannerArt: true,
 };
 
-/** Premium product-page image (public/images/booqora, 1848 px wide). */
-const sc = (name: string, height: number, alt: string) => ({ src: `/images/booqora/details/${name}.webp`, alt, width: 2000, height });
+/** Product-page images hosted on i.ibb.co (same links as BooqoraDetails). */
+const IMAGES: Record<string, string> = {
+  "01-hero": "https://i.ibb.co/x8fkX6sg/preview-1.png",
+  "03-industries": "https://i.ibb.co/WWrzbY2Q/preview-2.png",
+  "04-ecosystem": "https://i.ibb.co/wNsBWLV6/preview-3.png",
+  "05-workflow": "https://i.ibb.co/tpQZMDrR/preview-4.png",
+  "06-mobile-app": "https://i.ibb.co/V0mjNzK4/preview-5.png",
+  "07-mobile-bookings": "https://i.ibb.co/67hc6Zzk/preview-6.png",
+  "08-mobile-payments": "https://i.ibb.co/4g3tMY2f/preview-7.png",
+  "09-mobile-reports": "https://i.ibb.co/5XKzJRh3/preview-8.png",
+  "10-mobile-more": "https://i.ibb.co/V0qVMhCZ/preview-9.png",
+  "11-all-mobile-screens": "https://i.ibb.co/F4cSbMJP/preview-10.png",
+  "12-platform-dashboard": "https://i.ibb.co/KzLtHMcJ/preview-11.png",
+  "13-platform-orders": "https://i.ibb.co/tpbsBTW8/preview-12.png",
+  "14a-inventory": "https://i.ibb.co/nNqPnDM5/preview-13.png",
+  "14b-customers": "https://i.ibb.co/XfXDP8cY/preview-14.png",
+  "14c-coupons": "https://i.ibb.co/GfDkPYxh/preview-15.png",
+  "14d-orders": "https://i.ibb.co/nsGCCg9p/preview-16.png",
+  "15-platform-documents": "https://i.ibb.co/rGXHw7Px/preview-17.png",
+  "16-online-store": "https://i.ibb.co/KpSLqdpR/preview-18.png",
+  "17-platform-insights": "https://i.ibb.co/fd1H3VNs/preview-19.png",
+  "18-all-platform-screens": "https://i.ibb.co/xShCvKgv/preview-20.png",
+  "19-tech-stack": "https://i.ibb.co/q3v5FDVV/preview-21.png",
+  "20-what-you-get": "https://i.ibb.co/HfVPrw4C/preview-22.png",
+};
+const sc = (name: string, height: number, alt: string) => ({ src: IMAGES[name], alt, width: 2000, height });
 
 export const booqoraContent: ProductContent = {
   docsUrl: "/docs/booqora",
