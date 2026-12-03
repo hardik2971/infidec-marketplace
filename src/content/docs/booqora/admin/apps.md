@@ -12,7 +12,7 @@ description: The Booqora app catalogue with all 16 apps, their categories, prici
 - **Installed** and **App store** tabs. The Installed tab is empty until you install something and offers a button to browse the store.
 - **Search apps…** box, **Categories** filter (Accounting, CRM, Fulfillment, Marketing, Payment, Analytics, Communication, Website) and **Sort A-Z**.
 - Each card shows the icon, name, category, a short description, the pricing label and an **Install** button. Apps marked **BETA** carry a badge.
-- **Request an app** opens a pre-filled email to `support@booqora.app`. Change this address in `apps_page.dart` to your own support address.
+- **Request an app** opens a pre-filled email to `support@example.com`. Change this address in `apps_page.dart` to your own support address.
 
 ## Catalogue
 

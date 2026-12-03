@@ -7,21 +7,21 @@ Booqora has two web front ends, each on its own Firebase Hosting site:
 
 | Front end | Hosting target | Folder | Output |
 |---|---|---|---|
-| **Rental Platform** + **Online Store** + `/pay/return` + `/privacy` | `platform` | `booqora_platform/` | `build/web` |
-| **Marketing Website** | `website` | `booqora_website/` | `out/` |
+| **Rental Platform** + **Online Store** + `/pay/return` + `/privacy` | `platform` | `platform/` | `build/web` |
+| **Marketing Website** | `website` | `website/` | `out/` |
 
 Make sure you have mapped both targets to your own sites in [Connect the Code](doc:installation/connect-your-project#1-select-your-project-in-firebaserc).
 
 ## 1. Build the Rental Platform
 
 ```bash title="Terminal"
-cd booqora_platform
+cd platform
 flutter pub get
 flutter analyze --no-fatal-infos     # optional, the same check CI runs
 flutter build web --release
 ```
 
-The build lands in `booqora_platform/build/web`. It includes everything in `web/`, so the privacy policy (`web/privacy.html`) is published at `/privacy`. Edit that file with your company's details before going live.
+The build lands in `platform/build/web`. It includes everything in `web/`, so the privacy policy (`web/privacy.html`) is published at `/privacy`. Edit that file with your company's details before going live.
 
 :::tip Path URLs
 The platform uses clean path URLs (`/orders/12`, `/s/my-store`) through `usePathUrlStrategy()` in `main.dart`. The Hosting config rewrites every path to `index.html`, so deep links and page refreshes work.
@@ -30,10 +30,10 @@ The platform uses clean path URLs (`/orders/12`, `/s/my-store`) through `usePath
 ## 2. Deploy the Rental Platform
 
 ```bash title="Terminal"
-firebase deploy --only hosting:platform --project <your-project-id>
+firebase deploy --only hosting:platform --project your-firebase-project-id
 ```
 
-The platform is now live at `https://<your-platform-site-id>.web.app`. Your Online Store will be at `https://<your-platform-site-id>.web.app/s/<store-slug>` once a workspace exists.
+The platform is now live at `https://your-platform-site.web.app`. Your Online Store will be at `https://your-platform-site.web.app/s/<store-slug>` once a workspace exists.
 
 What `firebase.json` configures for this site:
 
@@ -53,10 +53,10 @@ The no-cache rule on the entry files means users get a new release on their next
 The website is a **Next.js static export**. Set its public URL, build and deploy from its own folder:
 
 ```bash title="Terminal"
-cd ../booqora_website
+cd ../website
 npm install
 NEXT_PUBLIC_SITE_URL=https://<your-website-domain> npm run build
-firebase deploy --only hosting:website --project <your-project-id>
+firebase deploy --only hosting:website --project your-firebase-project-id
 ```
 
 On Windows PowerShell set the variable first with `$env:NEXT_PUBLIC_SITE_URL = "https://<your-website-domain>"`.
@@ -65,9 +65,9 @@ On Windows PowerShell set the variable first with `$env:NEXT_PUBLIC_SITE_URL = "
 
 ## 4. Check the result
 
-- [ ] `https://<your-platform-site-id>.web.app/login` shows the Booqora sign-in page
-- [ ] `https://<your-platform-site-id>.web.app/signup` shows **Start your 14-day free trial**
-- [ ] `https://<your-platform-site-id>.web.app/privacy` shows the privacy policy
+- [ ] `https://your-platform-site.web.app/login` shows the Booqora sign-in page
+- [ ] `https://your-platform-site.web.app/signup` shows **Start your 14-day free trial**
+- [ ] `https://your-platform-site.web.app/privacy` shows the privacy policy
 - [ ] The Marketing Website's **Log in** and **Start free trial** buttons open your platform (they use `PLATFORM_URL` in `src/lib/site.ts`)
 
 :::warning A blank page or "permission denied" after sign-in

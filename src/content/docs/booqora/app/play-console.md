@@ -3,7 +3,7 @@ title: Google Play Listing & Review
 description: Create the Booqora Mobile App in Google Play Console, fill in the store listing, App content and Data safety forms, give reviewers access and release through testing tracks.
 ---
 
-This page follows the release guide that ships with the package, `release/play-store/PLAY_STORE_GUIDE.md`. It contains the listing texts ready to paste, the App content answers and the Data safety table. Replace the Booqora name, URLs and contact details with your own before you submit.
+This page lists the listing fields, the App content answers and the Data safety table for the app. Use your own name, texts, URLs and contact details before you submit.
 
 **Before you start:** a Google Play developer account (one-time USD 25) at [play.google.com/console](https://play.google.com/console), and the signed `.aab` from [Release Build & Keystore](doc:app/deployment).
 
@@ -21,9 +21,9 @@ Grow → Store presence → **Main store listing**:
 
 | Field | Source |
 |---|---|
-| Short description (max 80) | `PLAY_STORE_GUIDE.md` section 2, for example "Bookings, inventory, payments & your rental store — managed from your phone." |
-| Full description (max 4000) | Section 2: bookings, inventory, payments, documents, calendar, Online Store, reports and Bora |
-| App icon | 512 × 512 PNG (`release/play-store/graphics/app-icon-512.png` in the original package) |
+| Short description (max 80) | Your own text, for example "Bookings, inventory, payments & your rental store — managed from your phone." |
+| Full description (max 4000) | Your own text covering bookings, inventory, payments, documents, calendar, Online Store, reports and Bora |
+| App icon | 512 × 512 PNG, exported from your `assets/brand/app_icon.png` |
 | Feature graphic | 1024 × 500 PNG |
 | Phone screenshots | 8 screenshots, 1080 × 1920, in order |
 
@@ -88,7 +88,7 @@ Notes: card and UPI details are entered on Razorpay, Stripe or PayPal screens an
 
 :::steps
 ### Create a testing release
-Test and release → Testing → **Internal testing** (or **Closed testing**) → **Create new release**. Upload the `.aab`, name it `1.0.0 (1)`, add release notes and start the rollout. On the **Testers** tab create an e-mail list and share the opt-in link.
+Test and release → Testing → **Internal testing** (or **Closed testing**) → **Create new release**. Upload the `.aab`, name it `1.0.2 (3)`, add release notes and start the rollout. On the **Testers** tab create an e-mail list and share the opt-in link.
 
 ### Use Play App Signing
 On the first upload accept **Use Google-generated key**. Google re-signs the app for users; your `.jks` stays the **upload** key. If you lose the upload key, Google can reset it.
@@ -105,7 +105,7 @@ Production → **Create new release** → *Add from library* → select the test
 
 ## 6. Updates
 
-Raise `version` in `pubspec.yaml` (for example `1.0.0+1` → `1.0.1+2`), run `flutter build appbundle --release` and upload the new `app-release.aab` to the same track.
+Raise `version` in `pubspec.yaml` (for example `1.0.2+3` → `1.0.3+4`), run `flutter build appbundle --release` and upload the new `app-release.aab` to the same track.
 
 Before going live with real money, switch the server to **live** payment keys and redeploy the functions ([Payment Gateways](doc:admin/payment-gateways)). If you later add Google Sign-In or App Check, register the **App signing key** SHA-256 from *Setup → App integrity* in your Firebase Android app.
 
@@ -118,4 +118,4 @@ Before going live with real money, switch the server to **live** payment keys an
 - [x] Data safety and App content completed
 - [x] Closed test finished (new personal accounts)
 
-**Next:** [iOS Build & App Store →](doc:app/ios)
+**Next:** [iOS (Not Included) →](doc:app/ios)

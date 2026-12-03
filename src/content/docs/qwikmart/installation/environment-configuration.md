@@ -7,7 +7,7 @@ QwikMart keeps configuration in three places. Knowing which is which avoids most
 
 | Where | What | Who can read it |
 |---|---|---|
-| **Environment variables** (`.env.local`, `apphosting.yaml`) | Firebase web config, functions region, emulator switch | Public — compiled into the browser |
+| **Environment variables** (`admin/.env.local`, `web/.env.local`, `firebase/functions/.env.<project-id>`) | Firebase web config, functions region, emulator switch, backend parameters | Web values are public — compiled into the browser |
 | **Firestore `settings/public`** | App name, currency, COD / wallet / referral rules, enabled payment methods… | Public — every app reads it |
 | **Firestore `settings/private_*`** | Payment secrets, SMTP password, SMS keys, Gemini key | **Super Admin and Cloud Functions only** |
 
@@ -31,31 +31,23 @@ Anything starting with `NEXT_PUBLIC_` is visible to every visitor. Payment secre
 | `NEXT_PUBLIC_USE_EMULATORS` | `false` | `true` connects to the local Emulator Suite |
 | `NEXT_PUBLIC_EMULATOR_HOST` | `127.0.0.1` | Only with emulators |
 
-For local development they live in `admin/.env.local`. For **App Hosting** the same values go in `admin/apphosting.yaml`:
+They live in `admin/.env.local` — copy `admin/.env.example` and fill it in. The package ships placeholders only (`YOUR_FIREBASE_API_KEY`, `your-firebase-project-id`, `YOUR_SENDER_ID`, `YOUR_APP_ID`). `firebase deploy --only hosting` builds the panel with the values in this file, so set them **before** you deploy:
 
-```yaml title="admin/apphosting.yaml"
-runConfig:
-  minInstances: 0
-  maxInstances: 4
-  concurrency: 80
-  cpu: 1
-  memoryMiB: 512
-
-env:
-  - variable: NEXT_PUBLIC_FIREBASE_API_KEY
-    value: AIza…
-    availability: [BUILD, RUNTIME]
-  - variable: NEXT_PUBLIC_FIREBASE_PROJECT_ID
-    value: yourstore-1a2b3
-    availability: [BUILD, RUNTIME]
-  # … the other NEXT_PUBLIC_FIREBASE_* values …
-  - variable: NEXT_PUBLIC_FIREBASE_FUNCTIONS_REGION
-    value: asia-south1
-    availability: [BUILD, RUNTIME]
-  - variable: NEXT_PUBLIC_USE_EMULATORS
-    value: "false"
-    availability: [BUILD, RUNTIME]
+```env title="admin/.env.local"
+NEXT_PUBLIC_FIREBASE_API_KEY=AIza…
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=yourstore-1a2b3.firebaseapp.com
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=yourstore-1a2b3
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=yourstore-1a2b3.firebasestorage.app
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=123456789012
+NEXT_PUBLIC_FIREBASE_APP_ID=1:123456789012:web:abc123
+NEXT_PUBLIC_FIREBASE_FUNCTIONS_REGION=asia-south1
+NEXT_PUBLIC_USE_EMULATORS=false
+NEXT_PUBLIC_EMULATOR_HOST=127.0.0.1
 ```
+
+## Backend parameters
+
+`firebase/functions/.env.your-firebase-project-id` holds the Cloud Functions parameters. Rename it to `.env.<your-project-id>` (for example `.env.yourstore-1a2b3`) — see [Deploy the Backend](doc:installation/backend-deploy#3-function-parameters).
 
 ## Web Portal variables
 

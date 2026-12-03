@@ -36,7 +36,9 @@ Each profile has a **Name**, a **Rate** (%) and a **Compound tax** tick box ("Ca
 Deleting a profile shows a warning: products or customers using it will no longer be taxed by it.
 
 :::note Online Store orders
-Booking requests from the Online Store are created with zero tax. The cart shows "Taxes calculated at confirmation": tax is applied when your team opens and confirms the order.
+Online Store bookings are taxed on the server by the `onlineOrder` Cloud Function: each line gets the rate of the product's tax profile (no tax when the product is not taxable), applied after discounts, and **Product prices include tax** is respected. The checkout shows the tax before the customer books. Customer tax profiles are not applied to online bookings; adjust the order in the platform if a customer needs a different rate. See [The Booking Flow](doc:store/booking-flow).
+
+The default **pickup location** for online bookings is set in **Online store → Fulfillment**. Without one, online bookings get the default location.
 :::
 
 ## Locations

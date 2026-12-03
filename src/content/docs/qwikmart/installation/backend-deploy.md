@@ -27,22 +27,35 @@ npx firebase login
 npx firebase use yourstore-1a2b3     # your Project ID
 ```
 
-Also replace the old project ID in `firebase/package.json` scripts if you use `npm run deploy`:
+Also put your project ID in both `.firebaserc` files (main folder and `firebase/`) — the package ships the placeholder `your-firebase-project-id`:
+
+```json title=".firebaserc and firebase/.firebaserc"
+{ "projects": { "default": "yourstore-1a2b3" } }
+```
+
+If you use `npm run deploy`, replace the placeholder in `firebase/package.json` too:
 
 ```json title="firebase/package.json"
-"deploy": "firebase deploy --only functions,firestore,storage --project yourstore-1a2b3"
+"deploy": "firebase deploy --only functions,firestore,storage --project yourstore-1a2b3 --force"
 ```
 
 ## 3. Function parameters
 
-Rename `firebase/functions/.env.<old-project-id>` to `firebase/functions/.env.yourstore-1a2b3` (or create it):
+The package contains `firebase/functions/.env.your-firebase-project-id`. Rename it to `.env.<your-project-id>`, for example `firebase/functions/.env.yourstore-1a2b3`, and set:
 
 ```env title="firebase/functions/.env.yourstore-1a2b3"
-# Warm instances for detectZone / getHome / cartSummary (1 removes cold starts, costs one idle instance each)
+# Warm instances for detectZone / getHome / cartSummary.
+# 0 = no idle cost (first request after a quiet period takes 2–4 s). 1 = no cold starts, but each of the 3 functions bills 24/7.
 HOT_MIN_INSTANCES=0
 # Turn on only after every client sends App Check tokens
 ENFORCE_APP_CHECK=false
+# Your customer website, used for links in order e-mails
+WEBSITE_URL=https://yourstore-1a2b3.web.app
 ```
+
+:::tip Keep `HOT_MIN_INSTANCES=0` until you have steady traffic
+With `1`, Google bills three always-on instances (roughly ₹900 / US$11 per month in `asia-south1`) even when nobody uses the store.
+:::
 
 ## 4. Deploy
 

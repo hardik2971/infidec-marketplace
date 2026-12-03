@@ -3,7 +3,7 @@ title: Calendar
 description: The availability calendar — day, week and month views, the per-product timeline, the pickup and return agenda, the legend, availability checks and the .ics export.
 ---
 
-The **Calendar** (`/calendar`) shows bookings, pickups, returns and downtime across your inventory on a timeline. It reads products, orders and downtimes live, so changes made by any team member show up immediately. The code is in `booqora_platform/lib/features/calendar/calendar_page.dart`.
+The **Calendar** (`/calendar`) shows bookings, pickups, returns and downtime across your inventory on a timeline. It reads products, orders and downtimes live, so changes made by any team member show up immediately. The code is in `platform/lib/features/calendar/calendar_page.dart`.
 
 ![Calendar](/docs/booqora/images/platform-calendar.webp "Week view: one row per rental product, coloured bars per order and the agenda")
 
@@ -33,6 +33,8 @@ The left column lists every **active rental product** (sales items and services 
 
 - orders with status `draft`, `reserved` or `started` that contain the product;
 - downtime records that are `scheduled` or `started`.
+
+A **started** order that was picked up early starts its bar at the real pickup time (`pickedUpAt`, recorded by the `onOrderStatus` Cloud Function), not at the booked pickup. A started order without a recorded pickup time whose booked pickup is still in the future starts at now. The Mobile App calendar does the same.
 
 Hover a bar to see the order number, customer, quantity, status and period. Click an order bar to open the order; click a downtime bar to open the product's **Downtime** tab.
 

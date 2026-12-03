@@ -11,7 +11,8 @@ Every Booqora workspace comes with an **Online Store**: a public booking page wh
 
 ```text
 https://<your-platform-domain>/s/<workspace-slug>
-https://<your-platform-domain>/s/<workspace-slug>/p/<product-id>   (product page)
+https://<your-platform-domain>/s/<workspace-slug>/p/<product-slug>   (product page; the product ID also works)
+https://<your-platform-domain>/s/<workspace-slug>/account        (customer sign-in and My orders)
 ```
 
 The **slug** is made from the company name when the workspace is created (`Session.slugify`). If the slug is taken, `-1`, `-2` and so on is added. The slug cannot be changed in the panel.
@@ -85,6 +86,8 @@ Open a product under **Inventory**, switch on **Show in store** and save ([Produ
 
 ## What happens to a booking
 
-A booking from the store is created as an order with `source: online`, status `draft` and no order number, which the platform shows as a **request**. Your team reviews it in **Orders** and reserves it ([Orders](doc:admin/orders)). The `onOnlineOrder` function emails the customer and your store email. See [The Booking Flow](doc:store/booking-flow).
+The store never writes orders itself. At checkout it calls the `onlineOrder` Cloud Function, which prices the cart on the server (tax, coupon, customer discount, deposit and delivery fee), checks availability and saves the booking as an order with `source: online`, status `draft` and the next order number. The buyer is saved as a customer. Your team reviews the booking in **Orders** and reserves it ([Orders](doc:admin/orders)). The `onOnlineOrder` function emails the customer and your store email. See [The Booking Flow](doc:store/booking-flow).
+
+Customers can also create an account to book faster and see **My orders** ([Customer Accounts](doc:store/customer-accounts)).
 
 **Next:** [Website & Branding →](doc:store/website)

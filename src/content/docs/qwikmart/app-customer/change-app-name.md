@@ -6,7 +6,6 @@ description: Change the name shown under the app icon and inside the app.
 | Where | File | Value |
 |---|---|---|
 | Android launcher name | `android/app/src/main/AndroidManifest.xml` | `android:label="YourStore"` |
-| iOS home-screen name | `ios/Runner/Info.plist` | `CFBundleDisplayName` → `YourStore` (and `CFBundleName`) |
 | Name used inside the app | `lib/core/config.dart` | `static const String appName = 'YourStore';` |
 | Support contact in the app | `lib/core/config.dart` | `supportEmail`, `supportPhone` |
 | Translated texts | `assets/l10n/en.json`, `hi.json`, `ar.json` | search for "QwikMart" and replace |

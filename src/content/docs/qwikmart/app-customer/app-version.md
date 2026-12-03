@@ -28,13 +28,13 @@ Google Play rejects a bundle whose versionCode is not higher than the last one u
 | Field | Example |
 |---|---|
 | Play Store URL | `https://play.google.com/store/apps/details?id=com.yourstore.customer` |
-| App Store URL | `https://apps.apple.com/app/id…` |
+| App Store URL | leave empty (Android only) |
 | Delivery App Play Store URL | `https://play.google.com/store/apps/details?id=com.yourstore.delivery` |
 
-The website's "Get it on Google Play" / App Store badges use these links.
+The website's "Get it on Google Play" badge uses the Play Store link.
 
 :::note Minimum version and force update
-The panel also stores a minimum version and a force-update switch. In v1.0.1 the apps do not enforce them yet — encourage updates through Google Play (in-app update prompts come from Play automatically for most users).
+The panel also stores a minimum version and a force-update switch. The current apps do not enforce them yet — encourage updates through Google Play (in-app update prompts come from Play automatically for most users).
 :::
 
 **Next:** [Run the App →](doc:app-customer/run-the-app)

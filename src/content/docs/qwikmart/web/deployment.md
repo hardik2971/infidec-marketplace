@@ -1,49 +1,37 @@
 ---
 title: Deployment Guide
-description: Deploy the website on Firebase App Hosting (recommended) or on your own VPS with Node.js, PM2 and Nginx.
+description: Deploy the website on Firebase Hosting (recommended, as shipped in the package) or on your own VPS with Node.js 22, PM2 and Nginx.
 ---
 
-## Option A: Firebase App Hosting (recommended)
+## Option A: Firebase Hosting (recommended)
 
-### 1. Configure `web/apphosting.yaml`
+The package already contains the Hosting configuration (`firebase.json` in the main folder, site placeholder `your-website-site`).
 
-```yaml title="web/apphosting.yaml"
-runConfig:
-  minInstances: 0        # 1 at launch removes cold starts (small idle cost)
-  maxInstances: 10
-  concurrency: 80
-  cpu: 1
-  memoryMiB: 512
+### 1. Fill in `web/.env.local`
 
-env:
-  - variable: NEXT_PUBLIC_SITE_URL
-    value: https://yourstore.com
-    availability: [BUILD, RUNTIME]
-  - variable: NEXT_PUBLIC_USE_MOCK
-    value: "false"
-    availability: [BUILD, RUNTIME]
-  - variable: NEXT_PUBLIC_USE_EMULATORS
-    value: "false"
-    availability: [BUILD, RUNTIME]
-  - variable: NEXT_PUBLIC_FIREBASE_API_KEY
-    value: AIza…
-    availability: [BUILD, RUNTIME]
-  # … NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN, _PROJECT_ID, _STORAGE_BUCKET, _MESSAGING_SENDER_ID, _APP_ID …
+Copy `web/.env.example` to `web/.env.local` and fill in your Firebase web config (see [Installation Steps](doc:web/installation-steps#2-environment-variables)). Production values:
+
+```env title="web/.env.local"
+NEXT_PUBLIC_USE_MOCK=false
+NEXT_PUBLIC_USE_EMULATORS=false
+NEXT_PUBLIC_SITE_URL=https://yourstore.com
 ```
 
-### 2. Create the backend and deploy
+### 2. Set the site name and deploy
+
+Replace `your-website-site` in `firebase.json` with your Hosting site name, then from the main QwikMart folder:
 
 ```bash
-cd firebase
-npx firebase apphosting:backends:create --project yourstore-1a2b3
-#  app root directory: web   ·   live branch: main
+npx firebase experiments:enable webframeworks     # once per computer
+cd web && npm install && cd ..
+npx firebase deploy --only hosting:yourstore-1a2b3 --project yourstore-1a2b3
 ```
 
-Every push to `main` deploys automatically. Manual rollout or local deploy: see [Hosting, Domain & SSL](doc:installation/hosting).
+Full walkthrough (both sites, addresses, rollback): [Hosting, Domain & SSL](doc:installation/hosting).
 
 ### 3. Domain
 
-App Hosting → backend → Settings → **Domains** → add `yourstore.com` and `www.yourstore.com`, create the DNS records, wait for the SSL certificate. Add both to **Authentication → Authorized domains**.
+Hosting → the website site → **Add custom domain** → add `yourstore.com` and `www.yourstore.com`, create the DNS records and wait for the SSL certificate. Add both to **Authentication → Authorized domains**.
 
 ## Option B: Your own VPS
 

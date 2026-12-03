@@ -3,7 +3,7 @@ title: Documents
 description: Invoices, quotes, contracts and packing slips — how they are created from orders, numbered, finalized, sent, paid, signed, printed and exported.
 ---
 
-**Documents** (`/documents`) collects the paperwork generated from your orders: **invoices**, **quotes**, **contracts** and **packing slips**. Each one is a snapshot of an order stored in `workspaces/{wid}/documents`. The code is in `booqora_platform/lib/features/documents/`.
+**Documents** (`/documents`) collects the paperwork generated from your orders: **invoices**, **quotes**, **contracts** and **packing slips**. Each one is a snapshot of an order stored in `workspaces/{wid}/documents`. The code is in `platform/lib/features/documents/`.
 
 ## Creating a document
 

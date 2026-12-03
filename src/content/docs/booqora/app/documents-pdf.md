@@ -44,7 +44,7 @@ The company details, colour, numbering and footer come from the workspace settin
 
 ## Print
 
-The **Print** button calls `Printing.layoutPdf()`. Android and iOS show their print preview, where the user picks a printer or **Save as PDF**. The PDF is rebuilt for the paper size chosen in the dialog.
+The **Print** button calls `Printing.layoutPdf()`. Android shows its print preview, where the user picks a printer or **Save as PDF**. The PDF is rebuilt for the paper size chosen in the dialog.
 
 ## Other document actions
 

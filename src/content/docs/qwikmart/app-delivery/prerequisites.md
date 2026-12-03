@@ -12,7 +12,7 @@ The Delivery Boy App (`delivery_app/`) is used by your riders to register, go on
 
 ## Requirements
 
-The same tools as the Customer App — see [Customer App → Prerequisites](doc:app-customer/prerequisites): Flutter 3.41+, Java 21, Android Studio, FlutterFire CLI (Xcode on macOS for iOS).
+The same tools as the Customer App — see [Customer App → Prerequisites](doc:app-customer/prerequisites): Flutter 3.41+, Java 21, Android Studio (Android SDK 36), FlutterFire CLI. The app is provided **for Android only** (`compileSdk` / `targetSdk` 36, `minSdk` 24).
 
 ```bash
 cd delivery_app

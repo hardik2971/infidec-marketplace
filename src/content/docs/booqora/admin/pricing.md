@@ -3,7 +3,7 @@ title: Pricing
 description: How Booqora prices a rental — charge periods, flat fees, fixed prices, tiered pricing structures, bundles, discounts, taxes and security deposits, as implemented in pricing.dart.
 ---
 
-All rental pricing runs through one shared class, `Pricing`, in `booqora_platform/lib/data/pricing.dart`. The order editor, the Online Store and the product previews all call it. This page explains the rules in plain terms.
+All rental pricing runs through one shared class, `Pricing`, in `platform/lib/data/pricing.dart`. The order editor, the Online Store and the product previews all call it. This page explains the rules in plain terms.
 
 ## Charge periods
 

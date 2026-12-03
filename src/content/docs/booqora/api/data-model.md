@@ -3,14 +3,14 @@ title: Data Model (Firestore)
 description: Every Firestore collection Booqora uses, with its key fields, taken from the schema contract in lib/data/schema.dart.
 ---
 
-The single source of truth for collection names and document shapes is `booqora_platform/lib/data/schema.dart` (class `C`). The Mobile App carries a copy in `booqora_mobile/lib/data/schema.dart`. Read it before you add or rename a field.
+The single source of truth for collection names and document shapes is `platform/lib/data/schema.dart` (class `C`). The Mobile App carries a copy in `mobile_app/lib/data/schema.dart`. Read it before you add or rename a field.
 
 ## Conventions
 
 - **Tenant data** lives under `workspaces/{wid}/<collection>`. Only four collections are at the top level.
 - Every tenant document created through `Db.create` gets `createdAt` and `updatedAt` (server timestamps) and `createdBy` (the user's uid). Updates refresh `updatedAt`.
 - `tags` (list of strings) is optional on most documents.
-- Orders, customers and documents get a sequential `number` from `workspaces/{wid}.counters`, assigned in a transaction by `Db.nextNumber`.
+- Orders, customers and documents get a sequential `number` from `workspaces/{wid}.counters`, assigned in a transaction by `Db.nextNumber`. Online Store orders and customers take their numbers from the same counters, in the transaction run by the `onlineOrder` and `storeAccount` Cloud Functions.
 - **Query rule:** use a single `orderBy('createdAt')` or a single equality `where()` per query and filter the rest in the client. This is why there are no composite indexes.
 
 ## Top-level collections
@@ -36,7 +36,7 @@ The single source of truth for collection names and document shapes is `booqora_
 | `onboarding` | map of bool | Setup Guide steps done: `product`, `customer`, `order`, `tax`, `store`, `payments`, `team`, `branding` |
 | `settings` | map of maps | Sections: `general`, `pricing`, `taxes`, `rentalPeriod`, `payments`, `emails`, `documents`, `translations`, `security`, `store`, `crossSell`, `fulfillment`, `checkout`, `seo` |
 
-Settings the Cloud Functions read: `general.companyName`, `general.email`, `general.logoUrl`, `general.timezone`, `pricing.currency`, `payments.<provider>.enabled`, `checkout.paymentMode` (`none`, `full`, `down`, `deposit`), `checkout.downPaymentPercent`, `store.brandColor`, `emails.fromName`, `emails.replyTo`, `emails.ccAll`, `emails.footer`, `emails.sysOrderConfirmation`.
+Settings the Cloud Functions read: `general.companyName`, `general.email`, `general.logoUrl`, `general.timezone`, `pricing.currency`, `pricing.depositMode`, `pricing.depositValue`, `taxes.pricesIncludeTax`, `payments.<provider>.enabled`, `checkout.paymentMode` (`none`, `full`, `down`, `deposit`), `checkout.downPaymentPercent`, `store.enabled`, `store.brandColor`, `fulfillment.deliveryFee`, `fulfillment.freeDeliveryThreshold`, `fulfillment.pickupLocationId`, `emails.fromName`, `emails.replyTo`, `emails.ccAll`, `emails.footer`, `emails.sysOrderConfirmation`.
 
 ### `publicStores/{slug}`
 
@@ -63,7 +63,7 @@ Document ID is the invitee's e-mail in lower case. Fields: `workspaceId`, `works
 | Identity | `name`, `sku`, `type` (`rental`, `sale`, `service`), `trackingType` (`trackable`, `bulk`), `status` (`active`, `archived`), `description`, `excerpt`, `imageUrls` |
 | Pricing | `pricingMethod` (`flat`, `fixed`, `structure`, `none`), `price`, `pricePer` (`hour`, `day`, `week`, `month`), `pricingStructureId`, `chargeEnabled`, `discountEligible` |
 | Tax and deposit | `taxable`, `taxProfileId`, `deposit`, `purchaseCost` |
-| Availability | `quantity` (stock count, kept in sync), `allowShortage`, `bufferBefore`, `bufferAfter` (hours) |
+| Availability | `quantity` (stock count, kept in sync; for sales items it is lowered at pickup by `onOrderStatus`), `allowShortage`, `bufferBefore`, `bufferAfter` (hours) |
 | Shipping | `weight`, `weightUnit` |
 | Variations | `variationsEnabled`, `properties`, `variations` (list of `id`, `name`, `values`, `price`, `weight`, `sku`) |
 | Store and SEO | `showInStore`, `collectionIds`, `crossSellIds`, `slug`, `seoTitle`, `seoDescription`, `tags` |
@@ -91,7 +91,8 @@ Document ID is the invitee's e-mail in lower case. Fields: `workspaceId`, `works
 | Defaults | `discountPercent`, `taxProfileId`, `depositMode` (`default`, `none`, `percentage`, `product`, `fixed`), `depositValue` |
 | Addresses | `addresses` (list of `label`, `country`, `firstName`, `lastName`, `line1`, `line2`, `city`, `state`, `zip`, `isMain`) |
 | Totals | `balanceDue`, `orderCount`, `revenue`, `latestOrderAt` |
-| Other | `customFields`, `tags` |
+| Online Store | `authUid` (uid of the linked store customer account, see [Customer Accounts](doc:store/customer-accounts)), `source` (`online` for customers created by the store) |
+| Other | `customFields`, `tags` (`online`, and `account` for customers created from a store account) |
 
 ### `orders`
 
@@ -99,12 +100,12 @@ Document ID is the invitee's e-mail in lower case. Fields: `workspaceId`, `works
 |---|---|
 | Status | `number`, `status` (`draft`, `reserved`, `started`, `returned`, `archived`, `canceled`), `paymentStatus` (`payment_due`, `partially_paid`, `paid`, `overpaid`, `process_deposit`), `source` (`manual`, `online`) |
 | Customer | `customerId`, `customerName`, `customerEmail`, `customerPhone`, `billingAddress`, `deliveryAddress` |
-| Fulfilment | `fulfillment` (`pickup`, `delivery`), `locationId`, `startsAt`, `stopsAt` |
+| Fulfilment | `fulfillment` (`pickup`, `delivery`), `locationId`, `startsAt`, `stopsAt`, `pickedUpAt` and `returnedAt` (written by `onOrderStatus` when the order is picked up or returned) |
 | Lines | `lines`: list of `id`, `kind` (`product`, `bundle`, `custom`), `productId`, `name`, `qty`, `unitPrice`, `periods`, `total`, `taxRate`, `imageUrl` |
 | Money | `discountPercent`, `couponCode`, `couponDiscount`, `subtotal`, `discountTotal`, `taxTotal`, `total`, `deposit`, `paid`, `due`, `depositPaid` |
 | Other | `itemCount`, `customFields`, `tags`, `note` |
 
-Online Store orders start as `source: online`, `status: draft`, `paid: 0` and no `number`. See [Security Rules](doc:api/security-rules#orders).
+Online Store orders are written by the `onlineOrder` Cloud Function with `source: online`, `status: draft`, `paid: 0`, an order `number`, a `customerId`, the tag `online` and server-calculated taxes and totals. Online orders created by earlier versions have no `number`; the order editor gives them one when they leave draft. See [Security Rules](doc:api/security-rules#orders).
 
 ### `payments`
 

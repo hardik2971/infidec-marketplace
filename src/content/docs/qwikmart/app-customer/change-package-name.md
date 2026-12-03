@@ -3,7 +3,7 @@ title: Change Package Name
 description: Give the app your own unique application ID before publishing — it can never be changed after the first upload.
 ---
 
-The **package name** (Android `applicationId`, iOS bundle identifier) uniquely identifies your app on Google Play and the App Store. Replace the default with your own, for example `com.yourstore.customer`.
+The **package name** (Android `applicationId`) uniquely identifies your app on Google Play. The package ships with `com.qwikmartapp.customer`, which belongs to the author — Google Play rejects it, and it can never be changed after you publish. Replace the default with your own, for example `com.yourstore.customer`.
 
 :::danger Choose it once
 After the first upload to Google Play the package name can never be changed. If Play says *"This package name is already in use"*, another developer owns it — pick a different one (e.g. `com.yourstoreapp.customer`).
@@ -33,7 +33,7 @@ userAgentPackageName: 'com.yourstore.customer',
 
 ## iOS
 
-Open `ios/Runner.xcworkspace` in Xcode → Runner target → **Signing & Capabilities** → *Bundle Identifier*, or replace every `PRODUCT_BUNDLE_IDENTIFIER` in `ios/Runner.xcodeproj/project.pbxproj`.
+Not needed — the apps are provided for Android only.
 
 ## Then
 

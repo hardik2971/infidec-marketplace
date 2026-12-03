@@ -3,7 +3,7 @@ title: Editing Content
 description: Edit the Marketing Website copy in src/content — features, industries, plans, integrations, FAQs and blog posts — and add new pages, screenshots and photos.
 ---
 
-Almost all the text on the Marketing Website lives in four typed TypeScript files in `booqora_website/src/content/`. The pages read these files at build time, so adding or changing a feature, industry, plan or blog post is a **data change**, not a code change. Run `npm run dev` while you edit and the browser refreshes on save ([Build & Deploy](doc:web/deployment)).
+Almost all the text on the Marketing Website lives in four typed TypeScript files in `website/src/content/`. The pages read these files at build time, so adding or changing a feature, industry, plan or blog post is a **data change**, not a code change. Run `npm run dev` while you edit and the browser refreshes on save ([Build & Deploy](doc:web/deployment)).
 
 | File | Controls |
 |---|---|

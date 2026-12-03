@@ -6,7 +6,7 @@ description: Answers to the most common Booqora questions about Firebase, deploy
 ## General
 
 ### What exactly do I get?
-Four parts that share one Firebase project: the **Rental Platform** (Flutter Web, `booqora_platform/`), the **Online Store** booking page built into the platform at `/s/<workspace-slug>`, the **Mobile App** for Android and iOS (`booqora_mobile/`) and the **Marketing Website** (Next.js, `booqora_website/`). The backend is Firestore, Authentication, Storage and five Cloud Functions ([Introduction](doc:intro)).
+Four parts that share one Firebase project: the **Rental Platform** (Flutter Web, `platform/`), the **Online Store** booking page built into the platform at `/s/<workspace-slug>`, the **Mobile App** for Android (`mobile_app/`) and the **Marketing Website** (Next.js, `website/`). The backend is Firestore, Authentication, Storage and eight Cloud Functions ([Introduction](doc:intro)).
 
 ### Do I need a VPS or my own server?
 No. Everything runs on Firebase: Hosting serves the platform and the website, and Cloud Functions handle payments and e-mail. You need the **Blaze** (pay-as-you-go) plan because Cloud Functions, Secret Manager and outgoing calls to payment gateways and SMTP require it ([Third-Party Service Costs](doc:admin/third-party-costs)).
@@ -19,8 +19,8 @@ No. **Settings → Account and billing** shows the 14-day trial and lets a works
 
 ## Installation & Firebase
 
-### The package points at someone else's Firebase project. What do I change?
-Replace the author's project (`booqora-infidec`) with yours everywhere: `booqora_platform/.firebaserc` and the platform's Firebase options, `booqora_mobile/lib/firebase_options.dart`, `google-services.json` and `GoogleService-Info.plist`, and `booqora_website/.firebaserc` ([Connect the Code to Your Project](doc:installation/connect-your-project)).
+### Which Firebase values do I have to change?
+The package ships with placeholders (`your-firebase-project-id`, `YOUR_FIREBASE_API_KEY`, `YOUR_APP_ID`, `your-platform-site`, `your-website-site`). Replace them with your own everywhere: `platform/.firebaserc` and the platform's `lib/firebase_options.dart`, `mobile_app/lib/firebase_options.dart` and `android/app/google-services.json`, and `website/.firebaserc` ([Connect the Code to Your Project](doc:installation/connect-your-project)).
 
 ### The functions deploy fails because a secret does not exist
 Every secret the functions bind must exist in Secret Manager, even for a provider you will not use ([Secrets & Environment](doc:installation/environment-configuration)). Then turn the unused provider off in **Settings → Payment providers** so it is never offered.
@@ -29,7 +29,7 @@ Every secret the functions bind must exist in Secret Manager, even for a provide
 Deploy from a fast local disk and raise the timeout, for example `FUNCTIONS_DISCOVERY_TIMEOUT=60`, then run `firebase deploy --only functions` again ([Deploy Functions, Rules & Indexes](doc:installation/backend-deploy)).
 
 ### Can GitHub Actions deploy the functions too?
-The included workflow analyses and builds the Rental Platform, then deploys **Hosting** (security rules best-effort). Deploy the functions from your own machine with `firebase deploy --only functions` ([Auto-Deploy with GitHub Actions](doc:installation/ci-cd)).
+The sample workflow in this guide analyses and builds the Rental Platform, then deploys **Hosting** (security rules best-effort). Deploy the functions from your own machine with `firebase deploy --only functions` ([Auto-Deploy with GitHub Actions](doc:installation/ci-cd)).
 
 ### Why do the Storage rules not check workspace membership?
 They check the uploader instead: each file records `uploadedBy` in its metadata, and only that staff member can replace or delete it. Uploads are limited to images and PDFs. This avoids `firestore.exists()` calls, which need extra IAM permissions for the Storage service agent ([Security Rules](doc:api/security-rules)).
@@ -57,10 +57,23 @@ No. Bora is a rule-based assistant that recognises questions and answers with li
 At `https://<your-platform-domain>/s/<workspace-slug>`. Set it up under **Online store** in the platform ([Online Store Overview](doc:store/overview)).
 
 ### Customers cannot place a booking on the Online Store
-The store signs visitors in anonymously before it creates the order. Enable the **Anonymous** provider in Firebase Authentication, and make sure your platform domain is listed in **Authentication → Settings → Authorized domains**.
+Check three things:
+
+- The `onlineOrder` Cloud Function is deployed. Browsers cannot create orders themselves, so without it the checkout cannot price or place a booking ([Deploy Functions, Rules & Indexes](doc:installation/backend-deploy)).
+- The **Anonymous** provider is enabled in Firebase Authentication. The store starts an anonymous session when a customer books, so they can pay afterwards.
+- Your platform domain is listed in **Authentication → Settings → Authorized domains**.
 
 ### What happens when a customer books online?
-The booking arrives as an order in **Orders**. The customer gets a "We received your booking request" e-mail and the store e-mail from **Settings → General** gets a new-booking notification. Review the order and reserve it ([Customer Booking Flow](doc:store/booking-flow)).
+The booking arrives as a draft order in **Orders** with its order number, already priced with tax, discounts and deposit. The customer gets a "We received your booking request" e-mail and the store e-mail from **Settings → General** gets a new-booking notification. Review the order and reserve it ([Customer Booking Flow](doc:store/booking-flow)).
+
+### Can the Online Store overbook my stock?
+The store checks availability on the server when the customer opens the checkout and again when they book. Items already reserved or picked up, in downtime, or blocked by buffers cannot be booked, unless the product has **Allow shortage** on. Online bookings arrive as drafts, and drafts do not hold stock, so two customers can book the last unit before you reserve either booking. The **Reserve** check in the platform catches that ([Availability](doc:admin/availability)).
+
+### Do my customers need an account to book?
+No. Accounts are optional. Customers can create one at `/s/<workspace-slug>/account` to book faster and see **My orders**. This needs the **Email/Password** provider in Firebase Authentication ([Customer Accounts](doc:store/customer-accounts)).
+
+### Why does the store show a coupon field and tax at checkout?
+The checkout is priced on the server by the `onlineOrder` function: tax from each product's tax profile, the customer's discount, coupons, the deposit and any delivery fee. The **Coupons** switch in **Online store → Preferences** is not read in this version, so the coupon field is always shown ([Checkout & Fulfillment](doc:store/checkout)).
 
 ## Payments
 
@@ -74,7 +87,7 @@ The keys for that provider are missing on the server. Create the secrets (`RAZOR
 Replace the secrets with live keys and redeploy the functions. Razorpay and Stripe are detected as live from the key prefix (`rzp_live_…`, `sk_live_…`); for PayPal set `PAYPAL_ENV=live` in `functions/.env`.
 
 ### Stripe or PayPal fails with "returnUrl is not allowed"
-`createPayment` only accepts return URLs that start with an address in `ALLOWED_RETURN` in `functions/index.js`. The package lists the author's platform domains and `http://localhost`. Add your own platform domain (and custom domain) and redeploy the functions ([Payment Flow](doc:api/payment-flow)).
+`createPayment` only accepts return URLs that start with an address in `ALLOWED_RETURN` in `functions/index.js`. The package lists `your-platform-site` placeholders and `http://localhost`. Put your own platform domain in the list (a custom domain can also go in `EXTRA_RETURN_ORIGINS` in `functions/.env`) and redeploy the functions ([Payment Flow](doc:api/payment-flow)).
 
 ### Does Booqora take a commission?
 No. The code adds no fee. Razorpay, Stripe and PayPal charge their own processing fees.
@@ -96,13 +109,13 @@ That line is the fallback footer in `emailHtml()` in `functions/index.js`, used 
 No. It uses the same Firebase project, accounts and data as the Rental Platform, and the same Cloud Functions for payments ([App Prerequisites](doc:app/prerequisites)).
 
 ### Can I publish on iOS?
-The project includes the iOS app and an iOS Firebase configuration (bundle `io.booqora.booqoraMobile`). You need a Mac with Xcode and an Apple Developer account to build and submit it ([iOS Build & App Store](doc:app/ios)).
+Not with this package. The Mobile App is provided for **Android only**: there is no iOS Firebase app or `GoogleService-Info.plist`, and iOS is not supported. Configuring Flutter's iOS target is possible, but at your own effort ([iOS (Not Included)](doc:app/ios)).
 
 ### The release build crashes on launch on Android 16
 Keep the pinned `path_provider_android: 2.2.23` in `dependency_overrides` in `pubspec.yaml`. Version 2.3 crashes release builds on Android 16.
 
 ### Play rejects the bundle or says it is debug-signed
-Create `android/key.properties` pointing at your upload keystore; `build.gradle.kts` signs the release with it. Raise `version:` in `pubspec.yaml` (for example `1.0.0+1` → `1.0.1+2`) for every upload ([Release Build & Keystore](doc:app/deployment)).
+Create `android/key.properties` pointing at your upload keystore; `build.gradle.kts` signs the release with it. Raise `version:` in `pubspec.yaml` (for example `1.0.2+3` → `1.0.3+4`) for every upload ([Release Build & Keystore](doc:app/deployment)).
 
 ### Why can I not publish to production straight away?
 New **personal** Google Play developer accounts must run a closed test with at least 12 testers for 14 days first. Organisation accounts are exempt. Google also needs a working demo account under **App content → App access** ([Google Play Listing & Review](doc:app/play-console)).
@@ -115,8 +128,8 @@ Only for barcode scanning. Frames are processed on the device and not collected 
 ### Do I have to use the Marketing Website?
 No. It is optional. The Rental Platform and Online Store work without it.
 
-### The Log in and Start free trial buttons open the author's platform
-Change `PLATFORM_URL` in `booqora_website/src/lib/site.ts`, update the hard-coded links listed in [Branding, Images & SEO](doc:web/branding-seo), then rebuild and deploy.
+### The Log in and Start free trial buttons open the wrong address
+Set `NEXT_PUBLIC_PLATFORM_URL` in `website/.env.local` or change the default `PLATFORM_URL` in `website/src/lib/site.ts`, update the hard-coded links listed in [Branding, Images & SEO](doc:web/branding-seo), then rebuild and deploy.
 
 ### Does the contact form send e-mail?
 No. The site is a static export with no backend, so the form opens the visitor's e-mail app with the message addressed to `site.email` ([Website Overview](doc:web/overview)).
@@ -127,7 +140,7 @@ No. The site is a static export with no backend, so the form opens the visitor's
 Yes. Change the name, logo, colours and fonts in each part: [Change App Name](doc:app/change-app-name) and [Theme Colours & Fonts](doc:app/change-theme) for the Mobile App, [Website & Branding](doc:store/website) for the Online Store and [Branding, Images & SEO](doc:web/branding-seo) for the Marketing Website.
 
 ### Do I have to change the app's package name?
-Yes, before your first Play upload. `io.booqora.booqora_mobile` is the author's package name ([Change Package Name](doc:app/change-package-name)).
+Yes, before your first Play upload. `io.booqora.booqora_mobile` belongs to the published Booqora demo app ([Change Package Name](doc:app/change-package-name)).
 
 ### What does my licence allow?
 The licence terms are on the product page where you bought Booqora. If you are unsure whether your use is covered, ask us before you launch ([Support](doc:support)).

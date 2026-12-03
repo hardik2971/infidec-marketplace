@@ -11,7 +11,7 @@ description: What you control from the Admin Panel and what you change in code �
 | Categories, products, brands, prices, stock | Catalogue |
 | Zones shown in the location popup, delivery time & fees | Zones |
 | Footer contact details, company name, social icons | System Settings → General |
-| "Get it on Google Play / App Store" badges | System Settings → App → store URLs |
+| "Get it on Google Play" badges | System Settings → App → store URLs |
 | Payment methods at checkout | System Settings → Payment Gateways |
 | About, Privacy, Terms, Refund, Delete Account pages | Pages |
 | Blog, FAQ | Blog, FAQs |

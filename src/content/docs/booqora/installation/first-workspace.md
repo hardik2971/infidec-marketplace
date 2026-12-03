@@ -9,7 +9,7 @@ Booqora does not have a separate super-admin account or a seed script. The first
 
 :::steps
 ### Open the sign-up page
-Go to `https://<your-platform-site-id>.web.app/signup` (or click **Start free trial** on the sign-in page).
+Go to `https://your-platform-site.web.app/signup` (or click **Start free trial** on the sign-in page).
 
 ### Enter your details
 **Full name**, **Work email** and a **Password**. Tick *I agree to the Terms of Service and Privacy Policy* and continue. This creates a Firebase Authentication user and a `users/{uid}` profile document.

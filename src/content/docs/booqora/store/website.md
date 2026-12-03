@@ -34,7 +34,7 @@ This page covers the Online Store sections that shape how the store looks and wh
 | **Display prices as** | Charge period (e.g. ₹500 / day) or Base price |
 
 :::warning Which preferences the store applies today
-The public store currently applies **Enable online bookings**, **Brand colour**, **After "Add to cart"** and **Show prices**. The other preferences (availability checks and calendar, hidden quantities, lead time, customer accounts, coupons, sorting, price display, checkout background and the Powered-by switch) are saved with the workspace but not yet read by `lib/features/storefront/`. The store always sorts products by name and always shows the "Powered by Booqora" footer link.
+The public store currently applies **Enable online bookings**, **Brand colour**, **After "Add to cart"** and **Show prices**. The other preferences (availability setting and calendar, hidden quantities, lead time, customer accounts, coupons, sorting, price display, checkout background and the Powered-by switch) are saved with the workspace but not yet read by the store or the server. Whatever they say, the store always checks availability at checkout, always shows the coupon field and always offers optional [customer accounts](doc:store/customer-accounts). It sorts products by name and always shows the "Powered by Booqora" footer link.
 :::
 
 ## Website

@@ -8,15 +8,15 @@ Google Play accepts only **Android App Bundles** (`.aab`) signed with **your** u
 ## 1. Create the upload keystore (once)
 
 ```bash title="Terminal"
-keytool -genkeypair -v -keystore ~/keys/yourbrand-upload.jks \
+keytool -genkeypair -v -keystore <path-to-your-keystore>/upload-key.jks \
   -alias upload -keyalg RSA -keysize 2048 -validity 10000
 ```
 
-`keytool` asks for a store password, a key password and your name and organisation. On Windows, `keytool` is in Android Studio's JDK:
+`keytool` asks for a store password, a key password and your name and organisation. On Windows, `keytool` is in the `jbr\bin` folder of your Android Studio installation:
 
 ```powershell title="PowerShell"
-& "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -genkeypair -v `
-  -keystore C:\Users\you\keys\yourbrand-upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
+& "<android-studio-folder>\jbr\bin\keytool.exe" -genkeypair -v `
+  -keystore <path-to-your-keystore>/upload-key.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
 ```
 
 :::danger Back up the keystore and passwords
@@ -25,24 +25,24 @@ Store the `.jks` file and both passwords in a password manager and in a second s
 
 ## 2. Create `android/key.properties`
 
-```properties title="booqora_mobile/android/key.properties"
+```properties title="mobile_app/android/key.properties"
 storePassword=<store-password>
 keyPassword=<key-password>
 keyAlias=upload
-storeFile=C:/Users/you/keys/yourbrand-upload.jks
+storeFile=<path-to-your-keystore>/upload-key.jks
 ```
 
 `storeFile` is resolved from `android/app/`, so an absolute path is simplest. Use forward slashes on Windows too.
 
 :::warning Never commit it
-`key.properties`, `*.jks` and `*.keystore` are listed in `.gitignore`. Keep them out of Git and out of any ZIP you share. If the package you received contains a `key.properties`, delete it and create your own.
+`key.properties`, `*.jks` and `*.keystore` are listed in `.gitignore`. Keep them out of Git and out of any ZIP you share. The package contains no `key.properties` or keystore; create your own.
 :::
 
 ## 3. How Gradle uses it
 
 `android/app/build.gradle.kts` loads the file and creates a `release` signing config:
 
-```kts title="booqora_mobile/android/app/build.gradle.kts"
+```kts title="mobile_app/android/app/build.gradle.kts"
 val keystoreProperties = Properties().apply {
     val f = rootProject.file("key.properties")
     if (f.exists()) load(FileInputStream(f))
@@ -75,18 +75,18 @@ The project compiles for **Java 17** and uses Flutter's default `compileSdk`, `t
 
 ## 4. Set the version
 
-```yaml title="booqora_mobile/pubspec.yaml"
-version: 1.0.0+1     # versionName + versionCode
+```yaml title="mobile_app/pubspec.yaml"
+version: 1.0.2+3     # versionName + versionCode
 ```
 
-Raise the number after `+` for **every** upload, for example `1.0.1+2`. Play refuses a bundle whose version code it has seen before.
+Raise the number after `+` for **every** upload, for example `1.0.3+4`. Play refuses a bundle whose version code it has seen before.
 
 ## 5. Build
 
 App Bundle for Google Play:
 
 ```bash title="Terminal"
-cd booqora_mobile
+cd mobile_app
 flutter clean
 flutter pub get
 flutter build appbundle --release
@@ -111,7 +111,7 @@ Release builds are minified with R8 using `android/app/proguard-rules.pro`. The 
 - the Razorpay SDK classes and its `onPayment*` callbacks;
 - the Google Pay / UPI intent classes Razorpay uses.
 
-```text title="booqora_mobile/android/app/proguard-rules.pro"
+```text title="mobile_app/android/app/proguard-rules.pro"
 -keep class com.razorpay.** {*;}
 -keepclasseswithmembers class * { public void onPayment*(...); }
 -keep class com.google.android.apps.nbu.paisa.inapp.client.api.** {*;}
@@ -123,7 +123,7 @@ If you add a plugin that uses reflection and it works in debug but crashes in re
 
 `pubspec.yaml` pins one package:
 
-```yaml title="booqora_mobile/pubspec.yaml"
+```yaml title="mobile_app/pubspec.yaml"
 # path_provider_android 2.3.x uses package:jni, which fails to load android.content.Context
 # in release builds on Android 16; 2.2.x uses standard platform channels.
 dependency_overrides:
@@ -137,7 +137,7 @@ Keep the override until a newer `path_provider_android` is confirmed to work in 
 ## 7. Before you upload
 
 - [x] Package name, app name, icon and splash are yours
-- [x] `firebase_options.dart` and the platform files point to `<your-project-id>`
+- [x] `firebase_options.dart` and `google-services.json` point to your own Firebase project
 - [x] `Browser.origin` and `Payments.returnUrl` point to your platform domain
 - [x] Live payment keys configured on the server ([Payment Gateways](doc:admin/payment-gateways))
 - [x] `version` raised

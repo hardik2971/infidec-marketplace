@@ -3,7 +3,7 @@ title: Coupons
 description: Create percentage or fixed discount codes with validity dates, eligible products, minimum spend and usage limits, and apply them to orders.
 ---
 
-**Coupons** (`/coupons`) are discount codes you apply to orders. Each coupon is stored in `workspaces/{wid}/coupons` with its code in upper case. The code is in `booqora_platform/lib/features/coupons/`.
+**Coupons** (`/coupons`) are discount codes you apply to orders. Each coupon is stored in `workspaces/{wid}/coupons` with its code in upper case. The code is in `platform/lib/features/coupons/`.
 
 ## Coupon list
 
@@ -66,7 +66,7 @@ Each failure shows a clear message, for example *This coupon expired on …* or 
 The coupon's **uses** counter goes up by one when an order is saved with a newly applied code.
 
 :::note Where coupons can be redeemed
-In this version, coupons are applied to orders in the Rental Platform. The Online Store checkout does not show a coupon field, so add the code when you review an online booking. The *Limit to one redemption per customer* option is saved with the coupon and shown in the preview, but the order editor does not enforce it.
+Coupons can be applied in the order editor and by customers in the Online Store checkout (**Coupon code** field). In the store, the `onlineOrder` Cloud Function checks the code on the server and increases **uses** when the booking is placed ([Checkout & Fulfillment](doc:store/checkout)). *Limit to one redemption per customer* is enforced only in the Online Store: a known customer who already has a non-canceled order with the code gets "You have already used this coupon". The order editor does not enforce it.
 :::
 
 ## Coupon report

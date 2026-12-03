@@ -45,7 +45,7 @@ npx firebase auth:export users.json --project yourstore-1a2b3
 | Budget | Cloud Billing → **Budgets & alerts** |
 | Error-rate alerts | Cloud Monitoring → **Alerting** → policy on `cloudfunctions.googleapis.com/function/execution_count` with status ≠ ok |
 | App crashes / ANRs | Google Play Console → **Android vitals** |
-| Website / panel | App Hosting → backend → **Rollouts** and **Logs** |
+| Website / panel | Hosting → site → **Release history**; server logs in Functions → `ssr…` function |
 
 ## Recommended before launch
 

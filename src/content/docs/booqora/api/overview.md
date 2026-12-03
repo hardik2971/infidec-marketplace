@@ -1,6 +1,6 @@
 ---
 title: Backend Overview
-description: How Booqora's Firebase backend is organised: direct Firestore access under security rules, five Cloud Functions for payments and e-mail, and Cloud Storage for media.
+description: How Booqora's Firebase backend is organised: direct Firestore access under security rules, eight Cloud Functions for online orders, store accounts, stock, payments and e-mail, and Cloud Storage for media.
 ---
 
 Booqora's backend is **Firebase only**. There is no REST API server to host. The Rental Platform, the Online Store and the Mobile App talk to Firebase directly through the FlutterFire SDKs, and a small set of Cloud Functions handles the work that needs secret keys.
@@ -9,10 +9,10 @@ Booqora's backend is **Firebase only**. There is no REST API server to host. The
 
 | Service | What Booqora uses it for | Defined in |
 |---|---|---|
-| **Firebase Authentication** | Staff accounts (e-mail/password); anonymous sessions for Online Store visitors | Firebase console |
+| **Firebase Authentication** | Staff accounts and Online Store customer accounts (e-mail/password); anonymous sessions started at Online Store checkout so bookings can be paid online | Firebase console |
 | **Cloud Firestore** | All business data, one workspace per business | `lib/data/schema.dart`, `firestore.rules` |
 | **Cloud Storage** | Product, bundle and collection images, logos, avatars | `storage.rules` |
-| **Cloud Functions v2** | Payments (Razorpay, Stripe, PayPal) and SMTP e-mail | `booqora_platform/functions/index.js` |
+| **Cloud Functions v2** | Online Store orders and customer accounts, stock of sold items, payments (Razorpay, Stripe, PayPal) and SMTP e-mail | `platform/functions/index.js` |
 | **Secret Manager** | Payment keys and SMTP credentials | `defineSecret()` in `index.js` |
 | **Firebase Hosting** | Rental Platform + Online Store; Marketing Website | `firebase.json` in each project |
 
@@ -22,7 +22,9 @@ Booqora's backend is **Firebase only**. There is no REST API server to host. The
 |---|---|
 | Staff open the orders list | Client → Firestore query on `workspaces/{wid}/orders` → rules check membership |
 | Staff create an order | Client calculates prices with `lib/data/pricing.dart`, takes the next number from `workspaces/{wid}.counters` in a transaction, writes the order |
-| A customer books online | Client signs in anonymously → creates an order with `source: online`, `status: draft`, `paid: 0` → rules validate the shape → `onOnlineOrder` e-mails the customer and the store |
+| A customer books online | Store → `onlineOrder` (`mode: quote`) for the checkout summary → `onlineOrder` (`mode: place`) prices, checks availability, numbers and saves the draft order and the customer → `onOnlineOrder` e-mails the customer and the store. Browsers cannot write orders themselves |
+| A store customer opens My orders | Store → `storeAccount` → the customer's own profile and orders. See [Customer Accounts](doc:store/customer-accounts) |
+| Staff pick up or return an order | Client updates the order status → `onOrderStatus` records `pickedUpAt` / `returnedAt` and takes sold items out of stock (or puts them back on undo or cancel) |
 | Someone pays online | Client → `paymentConfig` → `createPayment` → provider checkout → `verifyPayment` → payment recorded on the order. See [Payment Flow](doc:api/payment-flow) |
 | Staff e-mail a document | Client → `sendEmail` → SMTP → `emailLog` |
 
@@ -41,17 +43,17 @@ The trade-off is that a workspace member is trusted with the workspace's data. A
 
 | Path | What |
 |---|---|
-| `booqora_platform/lib/data/schema.dart` | Collection names and the field contract for every document. See [Data Model](doc:api/data-model) |
-| `booqora_platform/lib/data/db.dart` | Firestore helpers: workspace-scoped collections, `create` / `update` with automatic `createdAt`, `updatedAt`, `createdBy`, activity logging, sequential numbers, Storage uploads |
-| `booqora_platform/lib/data/session.dart` | Auth state, current workspace and member, sign-up, workspace creation, invites |
-| `booqora_platform/lib/data/pricing.dart` | Rental pricing, totals and availability |
-| `booqora_platform/lib/data/payments.dart` | Client for the payment and e-mail functions, Razorpay Checkout loader |
-| `booqora_platform/functions/index.js` | The five Cloud Functions. See [Cloud Functions Reference](doc:api/cloud-functions) |
-| `booqora_platform/firestore.rules`, `storage.rules` | See [Security Rules](doc:api/security-rules) |
-| `booqora_mobile/lib/data/` | The same data layer copied into the Mobile App, with native Razorpay instead of the web script |
+| `platform/lib/data/schema.dart` | Collection names and the field contract for every document. See [Data Model](doc:api/data-model) |
+| `platform/lib/data/db.dart` | Firestore helpers: workspace-scoped collections, `create` / `update` with automatic `createdAt`, `updatedAt`, `createdBy`, activity logging, sequential numbers, Storage uploads |
+| `platform/lib/data/session.dart` | Auth state, current workspace and member, sign-up, workspace creation, invites |
+| `platform/lib/data/pricing.dart` | Rental pricing, totals and availability |
+| `platform/lib/data/payments.dart` | Client for the payment and e-mail functions, Razorpay Checkout loader |
+| `platform/functions/index.js` | The eight Cloud Functions. See [Cloud Functions Reference](doc:api/cloud-functions) |
+| `platform/firestore.rules`, `storage.rules` | See [Security Rules](doc:api/security-rules) |
+| `mobile_app/lib/data/` | The same data layer copied into the Mobile App, with native Razorpay instead of the web script |
 
 :::note Keep the two data layers in step
-The Mobile App has its own copy of `lib/data/`. If you add a field or change pricing in the platform, make the same change in `booqora_mobile/lib/data/` so both apps calculate the same totals.
+The Mobile App has its own copy of `lib/data/`. If you add a field or change pricing in the platform, make the same change in `mobile_app/lib/data/` so both apps calculate the same totals.
 :::
 
 ## Region

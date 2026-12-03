@@ -3,6 +3,25 @@ title: Changelog
 description: Release history of QwikMart.
 ---
 
+## v1.0.3 — 3 December 2026
+
+Envato / CodeCanyon compliance release. No database changes.
+
+- **Android only, stated everywhere:** the product page, documentation and offline guide now say clearly that the Customer and Delivery Boy apps are provided for Android only and that iOS is not set up.
+- **Android API 36:** `compileSdk` and `targetSdk` raised to **36** in both apps (`minSdk` stays 24), as Google Play requires.
+- **Node.js 22:** `engines.node = 22` added to `firebase/package.json`. The Next.js website, the Admin Panel and the Cloud Functions all target Node.js 22 LTS.
+- **Placeholders instead of live keys:** `.firebaserc`, `firebase.json`, `firebase_options.dart`, `google-services.json` and the `.env.example` files now contain placeholders (`your-firebase-project-id`, `YOUR_FIREBASE_API_KEY`, `YOUR_SENDER_ID`, `YOUR_APP_ID`, `your-website-site`, `your-admin-site`). The backend parameter file is shipped as `firebase/functions/.env.your-firebase-project-id` — rename it to `.env.<your-project-id>`.
+- **Fictitious sample data:** demo accounts use `@example.com` e-mails and `+91 90000xxxxx` phone numbers. New local logins: `admin@example.com`, `mumbai.store@example.com`, `alex@example.com`, `customer@example.com`. The emulators use the `demo-qwikmart` project ID.
+- **Keystore placeholder:** `key.properties` examples use `storeFile=<path-to-your-keystore>/upload-key.jks`; no keystore or signing file is included.
+- **Lower idle cost:** `HOT_MIN_INSTANCES` defaults to `0`, so a new installation has no always-on Cloud Functions instances.
+- **Hosting:** the website and the panel deploy with **Firebase Hosting** (Next.js web frameworks) from the `firebase.json` in the main folder.
+- **Docs:** technical requirements (Flutter 3.41+, Node.js 22 LTS, Java 21, Android SDK 36, Blaze plan), a third-party costs notice (not covered by the purchase price), live demo credentials and an AI-use disclosure.
+- **Package clean-up:** no `.git` folders, build output, local paths or personal data in the download.
+
+:::note Upgrading to v1.0.3
+Copy your own values (project ID, site names, `.env.local` files, `firebase_options.dart`, `google-services.json`, `key.properties`) over the new placeholders. Rename `.env.your-firebase-project-id` to `.env.<your-project-id>`. Then deploy the functions and hosting, and build both apps again with API 36.
+:::
+
 ## v1.0.2 — 23 November 2026
 
 Customer App `1.0.4` · Delivery Boy App `1.0.2`
@@ -44,7 +63,7 @@ First release:
 ## Updating an existing installation
 
 1. Back up Firestore (see [Backups](doc:installation/backups)) and commit your own changes in Git.
-2. Merge the new version into your repository (keep your configuration files: `.env.local`, `apphosting.yaml`, `firebase_options.dart`, `google-services.json`, `key.properties`, branding assets).
+2. Merge the new version into your repository (keep your configuration files: `.firebaserc`, `firebase.json` site names, `.env.local`, `firebase/functions/.env.<project-id>`, `firebase_options.dart`, `google-services.json`, `key.properties`, branding assets).
 3. `cd firebase && npx firebase deploy --only functions,firestore,storage`
-4. Push to deploy the panel and website.
+4. `npx firebase deploy --only hosting` from the main folder to update the panel and website.
 5. Increase the app versions in `pubspec.yaml`, build and upload to Google Play.

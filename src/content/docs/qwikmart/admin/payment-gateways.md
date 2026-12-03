@@ -13,7 +13,7 @@ description: Enable Cash on Delivery, Wallet and online gateways such as Razorpa
 |---|---|---|
 | **Cash on Delivery** | — | Rider collects cash; set the **COD maximum order amount** on this tab (0 = no limit) |
 | **Wallet** | — | Pays from the QwikMart Wallet balance |
-| **Razorpay** | Key ID, Key Secret | **Native Razorpay checkout** in the Android/iOS app (UPI apps, cards, net banking, wallets); Razorpay Checkout on the website |
+| **Razorpay** | Key ID, Key Secret | **Native Razorpay checkout** in the Android app (UPI apps, cards, net banking, wallets); Razorpay Checkout on the website |
 | **Stripe** | Publishable key, Secret key, Webhook secret | Stripe Payment Element (website), hosted page (app) |
 | **PayPal** | Client ID, Client Secret | Redirect to PayPal |
 | **Cashfree** | App ID, Secret Key | Cashfree checkout |

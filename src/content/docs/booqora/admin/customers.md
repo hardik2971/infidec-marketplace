@@ -3,7 +3,7 @@ title: Customers
 description: The customer list, filters, CSV import and export, the new customer form, deposit overrides and the customer detail page with orders and balances.
 ---
 
-**Customers** (`/customers`) holds everyone who rents from you, with their contact details, addresses, discounts and order history. Records are stored in `workspaces/{wid}/customers` and each one gets a sequential number. The code is in `booqora_platform/lib/features/customers/`.
+**Customers** (`/customers`) holds everyone who rents from you, with their contact details, addresses, discounts and order history. Records are stored in `workspaces/{wid}/customers` and each one gets a sequential number. The code is in `platform/lib/features/customers/`.
 
 ## Customer list
 
@@ -77,5 +77,14 @@ The order count, revenue, balance due and latest order date are stored on the cu
 - canceled orders are ignored;
 - draft orders count as orders, but not towards revenue or balance;
 - balance due is the sum of `due` on the remaining orders.
+
+## Customers from the Online Store
+
+The Online Store adds customers on its own:
+
+- A **guest booking** with a new e-mail address creates a customer with the tag `online` (and the delivery address, if any). A booking with a known e-mail address is added to that customer, and their **discount** and **deposit** settings apply to the online price.
+- A **store customer account** creates a customer with the tags `online` and `account`, or is linked to the existing customer with the same e-mail once the address is verified. The link is stored in `authUid`.
+
+See [Customer Accounts](doc:store/customer-accounts).
 
 **Next:** [Documents →](doc:admin/documents)

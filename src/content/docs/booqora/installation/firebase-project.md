@@ -12,7 +12,7 @@ Every part of Booqora connects to **one Firebase project that you own**. This pa
 Go to [console.firebase.google.com](https://console.firebase.google.com) and sign in with the Google account that should own the business.
 
 ### Add project
-Click **Create a project** and enter a name. Note the **Project ID** shown under the name (for example `myrentals-1a2b3`). These docs call it `<your-project-id>`.
+Click **Create a project** and enter a name. Note the **Project ID** shown under the name (for example `myrentals-1a2b3`). These docs call it `your-firebase-project-id`.
 
 ### Google Analytics
 Optional; Booqora does not need it.
@@ -37,11 +37,12 @@ Cloud Functions, Secret Manager and outgoing calls to Razorpay, Stripe, PayPal a
 4. Start in **production mode**; Booqora's rules are deployed later.
 
 :::warning The location is permanent
-If you pick another region, change the functions region too. It is set in three places:
+If you pick another region, change the functions region too. It is set in four places:
 
-- `booqora_platform/functions/index.js`: `setGlobalOptions({ region: 'asia-south1', … })`
-- `booqora_platform/lib/data/payments.dart`: `FirebaseFunctions.instanceFor(region: 'asia-south1')`
-- `booqora_mobile/lib/data/payments.dart`: the same line in the Mobile App
+- `platform/functions/index.js`: `setGlobalOptions({ region: 'asia-south1', … })`
+- `platform/lib/data/payments.dart`: `FirebaseFunctions.instanceFor(region: 'asia-south1')`
+- `platform/lib/features/storefront/storefront_account.dart`: `FirebaseFunctions.instanceFor(app: …, region: 'asia-south1')`, used by the Online Store for `onlineOrder` and `storeAccount`
+- `mobile_app/lib/data/payments.dart`: the same line in the Mobile App
 :::
 
 ## 4. Enable Authentication
@@ -50,18 +51,18 @@ If you pick another region, change the functions region too. It is set in three 
 
 | Provider | Used by |
 |---|---|
-| **Email/Password** | Staff sign-in and sign-up on the Rental Platform and the Mobile App |
-| **Anonymous** | The Online Store: a visitor gets an anonymous session when they send a booking request or pay |
+| **Email/Password** | Staff sign-in and sign-up on the Rental Platform and the Mobile App, and Online Store customer accounts ([Customer Accounts](doc:store/customer-accounts)) |
+| **Anonymous** | The Online Store: the store starts an anonymous session when a customer sends a booking request, so they can pay for it. Without it, the checkout fails |
 
-Then, on the **Settings** tab → **Authorized domains**: `localhost`, `<your-project-id>.web.app` and `<your-project-id>.firebaseapp.com` are listed by default. Add your platform Hosting site (for example `<your-site-id>.web.app`, see step 6) and every custom domain you use later.
+Then, on the **Settings** tab → **Authorized domains**: `localhost`, `your-firebase-project-id.web.app` and `your-firebase-project-id.firebaseapp.com` are listed by default. Add your platform Hosting site (for example `your-platform-site.web.app`, see step 6) and every custom domain you use later.
 
 :::note Password reset e-mails
-The **Forgot password?** link on `/forgot` uses Firebase's own reset e-mail. Customise its sender name and text under **Authentication → Templates**.
+The **Forgot password?** link on `/forgot` uses Firebase's own reset e-mail. So do the Online Store's **Forgot password?** link and the e-mail verification sent to new store customers. Customise their sender name and text under **Authentication → Templates**.
 :::
 
 ## 5. Enable Cloud Storage
 
-**Build → Storage → Get started**, same location as Firestore, **production mode**. The bucket is `<your-project-id>.firebasestorage.app`. Booqora stores product, bundle and collection images and the logo under `workspaces/{workspaceId}/…` and avatars under `users/{uid}/…`.
+**Build → Storage → Get started**, same location as Firestore, **production mode**. The bucket is `your-firebase-project-id.firebasestorage.app`. Booqora stores product, bundle and collection images and the logo under `workspaces/{workspaceId}/…` and avatars under `users/{uid}/…`.
 
 :::tip If images do not show on the web
 Flutter Web may load images with a cross-origin request. If product photos show a broken-image icon in the platform while the image URL opens fine in a new tab, give the bucket a CORS policy that allows `GET` from your domains:
@@ -71,36 +72,35 @@ Flutter Web may load images with a cross-origin request. If product photos show 
 ```
 
 ```bash title="Terminal"
-gcloud storage buckets update gs://<your-project-id>.firebasestorage.app --cors-file=cors.json
+gcloud storage buckets update gs://your-firebase-project-id.firebasestorage.app --cors-file=cors.json
 ```
 :::
 
 ## 6. Create the Hosting sites
 
-Booqora uses two Hosting sites. Site IDs are **globally unique**, so you cannot reuse `booqora-platform` or `booqora-infidec`.
+Booqora uses two Hosting sites. Site IDs are **globally unique**, so choose your own. This guide calls them `your-platform-site` and `your-website-site`.
 
 | Site | Serves | Example site ID |
 |---|---|---|
-| Default site | Marketing Website (target `website`) | `<your-project-id>` (created automatically) |
-| Second site | Rental Platform and Online Store (target `platform`) | `<your-project-id>-platform` |
+| Default site | Marketing Website (target `website`) | `your-firebase-project-id` (created automatically) or `your-website-site` |
+| Second site | Rental Platform and Online Store (target `platform`) | `your-platform-site` |
 
 Create the second site in **Build → Hosting → Add another site**, or with the CLI:
 
 ```bash title="Terminal"
-firebase hosting:sites:create <your-project-id>-platform --project <your-project-id>
+firebase hosting:sites:create your-platform-site --project your-firebase-project-id
 ```
 
 You can swap them round (platform on the default site, website on a second one); only the target mapping in `.firebaserc` changes.
 
 ## 7. Register the apps
 
-You need a **Web** app for the Rental Platform and, if you publish the Mobile App, an **Android** and an **iOS** app. The easiest way is to let the FlutterFire CLI create them in [Connect the Code](doc:installation/connect-your-project). If you prefer the console, use **Project settings → Your apps → Add app**:
+You need a **Web** app for the Rental Platform and, if you publish the Mobile App, an **Android** app. The easiest way is to let the FlutterFire CLI create them in [Connect the Code](doc:installation/connect-your-project). If you prefer the console, use **Project settings → Your apps → Add app**:
 
 | Platform | Identifier in the source | Change it? |
 |---|---|---|
 | Web | `Booqora` (nickname only) | Any name |
 | Android | `io.booqora.booqora_mobile` | Use your own, see [Change Package Name](doc:app/change-package-name) |
-| iOS | `io.booqora.booqoraMobile` | Use your own bundle ID |
 
 ## 8. Final check
 

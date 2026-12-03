@@ -1,6 +1,6 @@
 ---
 title: Barcode Scanning
-description: How the Booqora Mobile App scans barcodes and QR codes with mobile_scanner, what a code can match, the typed-code fallback and the camera permission on Android and iOS.
+description: How the Booqora Mobile App scans barcodes and QR codes with mobile_scanner, what a code can match, the typed-code fallback and the camera permission on Android.
 ---
 
 The scanner (`/scan`) finds a stock item, product or order by pointing the phone camera at a barcode or QR code. It is built on the `mobile_scanner` package and lives in `lib/features/inventory/scan_page.dart`.
@@ -57,15 +57,6 @@ Use it when:
 ```
 
 `required="false"` keeps the app installable on devices without a camera. Android asks for the permission the first time the scanner opens.
-
-### iOS
-
-```xml title="ios/Runner/Info.plist"
-<key>NSCameraUsageDescription</key>
-<string>Booqora uses the camera to scan barcodes and take product photos.</string>
-```
-
-iOS shows this sentence in the permission prompt. Apple rejects apps whose usage description is missing or vague, so keep it specific and replace "Booqora" with your app name.
 
 ### When the permission is denied
 

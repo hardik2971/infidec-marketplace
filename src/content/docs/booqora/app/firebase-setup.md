@@ -5,8 +5,8 @@ description: Connect the Booqora Mobile App to your own Firebase project with fl
 
 The Mobile App uses the **same Firebase project as the Rental Platform**. It signs in with Firebase Authentication (email and password), reads and writes Firestore, uploads images to Storage and calls the Cloud Functions in region `asia-south1`.
 
-:::warning Replace the author's project
-The package ships configured for the author's project (`booqora-infidec`). You must point it at **your** project, `<your-project-id>`, before you run or publish the app. Otherwise your build talks to someone else's backend and every sign-in fails.
+:::warning Connect your own project
+The package ships with placeholder values (`your-firebase-project-id`, `YOUR_FIREBASE_API_KEY`, `YOUR_APP_ID`) and does not connect to any existing backend. You must point it at **your** project before you run or publish the app, otherwise Firebase cannot start and every sign-in fails.
 :::
 
 ## Files that hold the Firebase config
@@ -15,9 +15,8 @@ The package ships configured for the author's project (`booqora-infidec`). You m
 |---|---|---|
 | `lib/firebase_options.dart` | All | `flutterfire configure` |
 | `android/app/google-services.json` | Android | Firebase console or `flutterfire configure` |
-| `ios/Runner/GoogleService-Info.plist` | iOS | Firebase console or `flutterfire configure` |
 
-`lib/main.dart` initialises Firebase with `DefaultFirebaseOptions.currentPlatform`, so **`firebase_options.dart` is the file that really matters**. Replace the other two as well so they all describe the same project.
+`lib/main.dart` initialises Firebase with `DefaultFirebaseOptions.currentPlatform`, so **`firebase_options.dart` is the file that really matters**. Replace `google-services.json` as well so both describe the same project.
 
 :::steps
 ### Register the apps in Firebase
@@ -25,27 +24,26 @@ The package ships configured for the author's project (`booqora-infidec`). You m
 Firebase console → your project → **Project settings → General → Add app**:
 
 - **Android**: package name `io.booqora.booqora_mobile` (or your own, see [Change Package Name](doc:app/change-package-name)).
-- **iOS**: bundle ID `io.booqora.booqoraMobile` (or your own).
 
-Download `google-services.json` and `GoogleService-Info.plist` when asked.
+Download `google-services.json` when asked.
 
 If you plan to change the package name, do that **first** and register the new IDs. It saves registering the apps twice.
 
 ### Run flutterfire configure
 
 ```bash title="Terminal"
-cd booqora_mobile
+cd mobile_app
 firebase login
-flutterfire configure --project=<your-project-id> --platforms=android,ios
+flutterfire configure --project=your-firebase-project-id --platforms=android
 ```
 
-Choose the Android and iOS apps you registered. The CLI rewrites `lib/firebase_options.dart` and writes the platform files into `android/app/` and `ios/Runner/`.
+Choose the Android app you registered. The CLI rewrites `lib/firebase_options.dart` and writes `android/app/google-services.json`.
 
-The shipped `firebase_options.dart` also has a `web` entry. It is only used when the mobile UI is previewed in a browser for QA. Add `web` to `--platforms` if you want to keep that, or leave the old entry out.
+The shipped `firebase_options.dart` also has a `web` entry. It is only used if you preview the mobile UI in a browser. Add `web` to `--platforms` if you want to keep that.
 
 ### Check the platform files
 
-Make sure `android/app/google-services.json` and `ios/Runner/GoogleService-Info.plist` now contain `<your-project-id>`. In Xcode, `GoogleService-Info.plist` must be a member of the **Runner** target.
+Make sure `android/app/google-services.json` and `lib/firebase_options.dart` now contain your real project ID and that no `YOUR_…` placeholder is left.
 
 ### Point the app at your platform URL
 

@@ -75,7 +75,7 @@ To sell your own plans:
 1. Edit the `_plans` list in `lib/features/settings/billing_settings.dart` (names, prices, seats, feature lines).
 2. Keep the seat numbers in `_seats` in `team_settings.dart` in line (it also holds the trial's 5 seats).
 3. Change the 14-day trial length in `createWorkspace` in `lib/data/session.dart`.
-4. Update the public pricing page of the Marketing Website, whose plans live in `booqora_website/src/content/catalog.ts`.
+4. Update the public pricing page of the Marketing Website, whose plans live in `website/src/content/catalog.ts`.
 
 Rebuild and redeploy the Rental Platform after the change.
 

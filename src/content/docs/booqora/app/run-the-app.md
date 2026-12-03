@@ -9,7 +9,7 @@ With Flutter installed and Firebase connected, you can run the app in debug mode
 ### Get the packages
 
 ```bash title="Terminal"
-cd booqora_mobile
+cd mobile_app
 flutter pub get
 ```
 
@@ -19,7 +19,6 @@ This also applies the `dependency_overrides` in `pubspec.yaml` (see [Release Bui
 
 - **Android emulator**: Android Studio → Device Manager → create a recent Pixel image (API 34 or newer) and start it.
 - **Android phone**: enable Developer options and USB debugging, connect the cable and accept the prompt on the phone.
-- **iOS simulator** (Mac only): `open -a Simulator`.
 
 List what Flutter can see:
 
@@ -82,10 +81,9 @@ flutter run --release    # release-mode run on a connected phone
 
 | Symptom | Fix |
 |---|---|
-| `flutter.sdk not set in local.properties` | Run any `flutter` command in `booqora_mobile/` once; Flutter writes `android/local.properties` |
-| Sign-in says the user is not found or the app shows nothing | `firebase_options.dart` still points at the author's project. See [Firebase Setup](doc:app/firebase-setup) |
+| `flutter.sdk not set in local.properties` | Run any `flutter` command in `mobile_app/` once; Flutter writes `android/local.properties` |
+| Sign-in says the user is not found or the app shows nothing | `firebase_options.dart` still contains the placeholder values or points at another project. See [Firebase Setup](doc:app/firebase-setup) |
 | "No payment provider is available" in Collect online | Payment keys are not configured on the server, or the provider is off in Settings → Payments ([Payment Gateways](doc:admin/payment-gateways)) |
 | Gradle out of memory | Close other apps or lower `-Xmx8G` in `android/gradle.properties` |
-| iOS build fails on pods | Run `cd ios && pod install --repo-update` on the Mac |
 
 **Next:** [Change Package Name →](doc:app/change-package-name)

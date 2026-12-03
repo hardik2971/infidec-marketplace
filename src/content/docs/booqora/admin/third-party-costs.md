@@ -3,7 +3,7 @@ title: Third-Party Service Costs
 description: Booqora is a one-time purchase. The external services it connects to (Firebase, payment gateways, SMTP, app stores, a domain) are billed by their providers, directly to you.
 ---
 
-Booqora is a one-time purchase. The **external services it connects to are not included**. Their providers bill you directly. Nothing on this page is charged by Infidec: you open every account in your own name, with your own billing details, so you keep full control.
+Booqora is a one-time purchase. The **external services it connects to are not included** and their costs are **not covered by the purchase price**. Their providers bill you directly. Nothing on this page is charged by Infidec: you open every account in your own name, with your own billing details, so you keep full control.
 
 :::note Prices change
 The figures below are typical list prices at the time of writing and are only a guide. Always check the provider's current pricing page for your country and currency before you launch.
@@ -18,7 +18,7 @@ The figures below are typical list prices at the time of writing and are only a 
 | **SMTP e-mail** (e.g. Gmail / Google Workspace) | Booking confirmations, payment receipts, sending documents | Technically yes, but no e-mails are sent |
 | **Domain name** | Your own platform, store and website addresses | Yes, the free `*.web.app` addresses work, but a domain is recommended |
 | **Google Play developer account** | Publishing the Android app | Only if you skip Android |
-| **Apple Developer Program** | Publishing the iOS app | Only if you skip iOS |
+| **Google Maps, SMS gateway or other add-ons** | Only if you add such an integration yourself | Yes, Booqora does not need them |
 
 ## Firebase
 
@@ -61,9 +61,9 @@ Booqora sends e-mail through any SMTP server (`MAIL_HOST`, default `smtp.gmail.c
 
 A one-time **US$25** registration fee per developer account. New personal accounts must run a closed test with a minimum number of testers for a set period before production access; check the current rule in the Play Console. See [Google Play Listing & Review](doc:app/play-console).
 
-## Apple App Store
+## iOS
 
-The **Apple Developer Program** costs **US$99 per year** (fee waivers exist for some non-profits and institutions). You also need a Mac with Xcode to build and upload the iOS app. See [iOS Build & App Store](doc:app/ios).
+The package does not include an iOS app ([iOS (Not Included)](doc:app/ios)). If you decide to configure iOS yourself, the Apple Developer Program membership (yearly fee) and a Mac are additional costs.
 
 ## Domain name
 

@@ -31,7 +31,7 @@ The Online Store is part of a Flutter Web single-page app. The tab title is set 
 - the store's meta description is not inserted into the page in the current code;
 - search engines that render JavaScript may pick up the store title, but rankings for the store are limited.
 
-For better results, put the store on your own website with the [embed code](doc:store/website#website-integration) and handle SEO there, or edit the tags in `booqora_platform/web/index.html` before you build (they apply to the whole platform).
+For better results, put the store on your own website with the [embed code](doc:store/website#website-integration) and handle SEO there, or edit the tags in `platform/web/index.html` before you build (they apply to the whole platform).
 :::
 
 ## Sharing the store
@@ -48,7 +48,7 @@ Ways to get and share it:
 - **Online store → Booking page**: the **Share your booking page** card has **Copy link** and **Open**, with the tip "Add it to your Instagram bio, WhatsApp status, Google Business profile or email signature."
 - **View online store** in the header of every Online store section opens the live store.
 - **Website integration**: an iframe embed and a styled **Book now** button for WordPress, Shopify, Squarespace or any site ([Website & Branding](doc:store/website#website-integration)).
-- **Product links**: each product has its own URL, `/s/<workspace-slug>/p/<product-id>`, which you can copy from the browser and share directly.
+- **Product links**: each product has its own URL, `/s/<workspace-slug>/p/<product-slug>`, which you can copy from the browser and share directly. The slug is the one set on the product's **Online store** tab; a product without a slug uses its ID, and links with the ID keep working.
 
 :::tip Use your own domain
 Connect a custom domain to the platform's Hosting site in the Firebase console so your store link reads, for example, `https://book.yourcompany.com/s/<slug>`. Then add that domain to `ALLOWED_RETURN` in `functions/index.js` so Stripe and PayPal can return to it ([Online Store Payments](doc:store/payments)).

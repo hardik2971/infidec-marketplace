@@ -6,14 +6,14 @@ description: Sign, build and publish the Delivery Boy App — including the extr
 The signing and build steps are the same as for the customer app ([Release & Play Store](doc:app-customer/deployment)) — with **its own keystore**:
 
 ```bash
-keytool -genkey -v -keystore /secure/yourstore-delivery-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+keytool -genkey -v -keystore delivery-upload-key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
 ```
 
 ```properties title="delivery_app/android/key.properties"
 storePassword=<store password>
 keyPassword=<key password>
 keyAlias=upload
-storeFile=C:/secure/yourstore-delivery-upload.jks
+storeFile=<path-to-your-keystore>/delivery-upload-key.jks
 ```
 
 ```bash

@@ -5,21 +5,53 @@ description: Booqora is a ready-to-launch rental management platform with an onl
 
 Welcome to the **Booqora** documentation. Booqora is rental management software for businesses that rent things out: cameras and AV kit, bikes and scooters, party and event gear, tools, boats, sports equipment and more. Staff manage orders, live availability, inventory, customers, documents and payments in the **Rental Platform**. Customers book online in the **Online Store**. Owners and staff carry the business in their pocket with the **Mobile App**.
 
-This guide takes you from the downloaded package to a live business. You create your own Firebase project, deploy the backend, publish the Rental Platform and the Marketing Website, then re-brand the Mobile App and publish it on Google Play (and the App Store if you want iOS).
+This guide takes you from the downloaded package to a live business. You create your own Firebase project, deploy the backend, publish the Rental Platform and the Marketing Website, then re-brand the Mobile App and publish it on Google Play. The Mobile App is provided for **Android only**; iOS is not included ([iOS (Not Included)](doc:app/ios)).
+
+:::warning Mobile app: Android only
+The Flutter mobile app is provided and configured **for Android only**. iOS is not set up and not supported. The package also includes the Rental Platform and Online Store (Flutter Web), the Firebase backend and the Marketing Website (Next.js).
+:::
 
 :::note Version
-These docs cover **Booqora v1.0.0** (platform, Mobile App build `1.0.0+1`). See the [Changelog](doc:changelog).
+This guide covers **Booqora v1.0.2** (Mobile App build `1.0.2+3`). See the [Changelog](doc:changelog).
 :::
 
 ## What is included
 
 | Part | Technology | Folder | What it does |
 |---|---|---|---|
-| **Backend** | Firebase: Cloud Functions v2 (JavaScript, Node 22, region `asia-south1`), Firestore, Storage, Authentication | `booqora_platform/functions/`, `firestore.rules`, `storage.rules`, `firestore.indexes.json` | Online payments (Razorpay, Stripe, PayPal), SMTP e-mail, booking notifications, multi-tenant security rules |
-| **Rental Platform** | Flutter Web (Flutter 3.41, Dart 3.11) on Firebase Hosting | `booqora_platform/` | The back office: dashboard, orders, calendar, customers, inventory, coupons, documents, reports, settings, team and the Bora assistant |
-| **Online Store** | Part of the Rental Platform build | `booqora_platform/lib/features/storefront/` (route `/s/:slug`) | Each workspace's public booking page: browse products, pick dates, check availability, book and pay online |
-| **Mobile App** | Flutter (Android and iOS) | `booqora_mobile/` (`io.booqora.booqora_mobile`) | The platform on a phone: orders, inventory, calendar, native Razorpay checkout, payment links, barcode scanning, PDF share and print |
-| **Marketing Website** | Next.js 16, TypeScript, Tailwind CSS 4, static export on Firebase Hosting | `booqora_website/` | Your public product site: features, industries, pricing, blog and links to sign up and log in |
+| **Backend** | Firebase: Cloud Functions v2 (JavaScript, Node 22, region `asia-south1`), Firestore, Storage, Authentication | `platform/functions/`, `firestore.rules`, `storage.rules`, `firestore.indexes.json` | Online payments (Razorpay, Stripe, PayPal), SMTP e-mail, booking notifications, multi-tenant security rules |
+| **Rental Platform** | Flutter Web (Flutter 3.41, Dart 3.11) on Firebase Hosting | `platform/` | The back office: dashboard, orders, calendar, customers, inventory, coupons, documents, reports, settings, team and the Bora assistant |
+| **Online Store** | Part of the Rental Platform build | `platform/lib/features/storefront/` (route `/s/:slug`) | Each workspace's public booking page: browse products, pick dates, check availability, book and pay online |
+| **Mobile App** | Flutter (Android only) | `mobile_app/` (`io.booqora.booqora_mobile`) | The platform on a phone: orders, inventory, calendar, native Razorpay checkout, payment links, barcode scanning, PDF share and print |
+| **Marketing Website** | Next.js 16, TypeScript, Tailwind CSS 4, static export on Firebase Hosting | `website/` | Your public product site: features, industries, pricing, blog and links to sign up and log in |
+
+## Technical requirements
+
+| Requirement | Version |
+|---|---|
+| **Flutter SDK** | Flutter 3.41+ (Dart `>=3.11.1 <4.0.0`) |
+| **Node.js** | Node.js 22 LTS for the Next.js website and Cloud Functions (`"engines": { "node": "22" }`) |
+| **Firebase** | **Blaze (pay-as-you-go) plan**, required for Cloud Functions |
+| **Firebase CLI** | 15.x |
+| **Android** | compileSdk 36, targetSdk 36, minSdk 24, Java 17 |
+
+Full list: [Requirements](doc:installation/requirements).
+
+## Your own Firebase project
+
+The package does **not** connect to our servers. Every configuration file ships with placeholders (`your-firebase-project-id`, `YOUR_FIREBASE_API_KEY`, `YOUR_APP_ID`, `your-platform-site`, `your-website-site`) that you replace with your own project. See [Connect the Code to Your Project](doc:installation/connect-your-project).
+
+## Third-party services and costs
+
+Firebase (Blaze plan usage), payment gateways (Razorpay, Stripe, PayPal) and their transaction fees, an SMTP e-mail provider, a Google Play developer account and domain names need accounts in your own name and are billed by their providers. Any Google Maps or SMS gateway you add is billed the same way.
+
+:::warning Not included in the purchase price
+External services such as Google Maps, SMS gateways and payment gateways involve **additional costs that are not covered by the purchase price**. See [Third-Party Service Costs](doc:admin/third-party-costs).
+:::
+
+## Use of AI tools
+
+AI coding assistants were used to help write and refactor parts of the source code and this documentation. All code was reviewed, tested and integrated by the author. The in-app assistant **Bora** is rule-based: it calls no AI API and needs no AI API key.
 
 ## How Booqora is put together
 
@@ -27,8 +59,8 @@ Booqora has **no server for you to maintain**. Everything runs in one Firebase p
 
 - Every business is a **workspace**. All of its data lives under `workspaces/{workspaceId}/…` in **Cloud Firestore**, and only members of that workspace can read or write it. See [Data Model](doc:api/data-model).
 - The Rental Platform and the Mobile App read and write Firestore **directly**, protected by [security rules](doc:api/security-rules). Prices, totals and availability are calculated in the shared Dart file `lib/data/pricing.dart`.
-- Anything that needs a secret key runs in **five Cloud Functions** in `asia-south1`: `paymentConfig`, `createPayment`, `verifyPayment`, `sendEmail` and the `onOnlineOrder` trigger. Payment and SMTP keys stay in **Secret Manager** and never reach the browser. See [Cloud Functions Reference](doc:api/cloud-functions).
-- Staff sign in with **e-mail and password** (Firebase Authentication). Online Store visitors get an anonymous session so they can place a booking request without an account.
+- Anything that needs a secret key or must not be trusted to the browser runs in **eight Cloud Functions** in `asia-south1`: `paymentConfig`, `createPayment`, `verifyPayment`, `sendEmail`, `onlineOrder` (prices, checks and places Online Store bookings), `storeAccount` (store customer accounts) and the `onOrderStatus` and `onOnlineOrder` triggers. Payment and SMTP keys stay in **Secret Manager** and never reach the browser. See [Cloud Functions Reference](doc:api/cloud-functions).
+- Staff sign in with **e-mail and password** (Firebase Authentication). Online Store visitors can book as guests (the store starts an anonymous session at checkout so the booking can be paid for), or create a store customer account to sign in and see **My orders** ([Customer Accounts](doc:store/customer-accounts)).
 - Product images, logos and avatars are stored in **Cloud Storage**.
 - The Rental Platform (with the Online Store inside it) and the Marketing Website are **two Firebase Hosting sites**.
 

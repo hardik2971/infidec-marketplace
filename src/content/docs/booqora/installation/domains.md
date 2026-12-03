@@ -16,7 +16,7 @@ You can of course point the bare domain at the platform instead if you do not us
 
 :::steps
 ### Open the right site
-**Build → Hosting**, find the site (for example `<your-project-id>-platform`) and click **Add custom domain**.
+**Build → Hosting**, find the site (for example `your-platform-site`) and click **Add custom domain**.
 
 ### Enter the domain
 For example `app.yourrentals.com`. Leave *Redirect* off unless this domain should forward to another one.
@@ -40,22 +40,22 @@ In **Authentication → Settings → Authorized domains**, click **Add domain** 
 
 ## 3. Allow the domain as a payment return URL
 
-Stripe and PayPal send the customer back to `https://<platform-domain>/pay/return`. `createPayment` only accepts return URLs that start with an origin in `ALLOWED_RETURN`, at the top of `booqora_platform/functions/index.js`:
+Stripe and PayPal send the customer back to `https://<platform-domain>/pay/return`. `createPayment` only accepts return URLs that start with an origin in `ALLOWED_RETURN`, at the top of `platform/functions/index.js`:
 
-```js title="booqora_platform/functions/index.js"
+```js title="platform/functions/index.js"
 const ALLOWED_RETURN = [
   'https://app.yourrentals.com',
-  'https://<your-platform-site-id>.web.app',
-  'https://<your-platform-site-id>.firebaseapp.com',
+  'https://your-platform-site.web.app',
+  'https://your-platform-site.firebaseapp.com',
   'http://localhost',
 ];
 ```
 
-Then redeploy the functions:
+Instead of editing the list you can set `EXTRA_RETURN_ORIGINS=https://app.yourrentals.com` in `functions/.env`. Then redeploy the functions:
 
 ```bash title="Terminal"
-cd booqora_platform
-firebase deploy --only functions --project <your-project-id>
+cd platform
+firebase deploy --only functions --project your-firebase-project-id
 ```
 
 The Rental Platform builds the return URL from the address in the browser, so staff and customers using either the `web.app` address or your domain are both covered as long as both are in the list.
@@ -66,14 +66,14 @@ The Mobile App cannot read a browser address, so it has two constants. Set them 
 
 | File | Constant | Value |
 |---|---|---|
-| `booqora_mobile/lib/core/browser.dart` | `Browser.origin` | `https://app.yourrentals.com` |
-| `booqora_mobile/lib/data/payments.dart` | `Payments.returnUrl` | `https://app.yourrentals.com/pay/return` |
+| `mobile_app/lib/core/browser.dart` | `Browser.origin` | `https://app.yourrentals.com` |
+| `mobile_app/lib/data/payments.dart` | `Payments.returnUrl` | `https://app.yourrentals.com/pay/return` |
 
 `Browser.origin` is used for the *Share store link* action, product share links and links inside calendar files.
 
 ## 5. Update the Marketing Website
 
-In `booqora_website/src/lib/site.ts` set `PLATFORM_URL` to `https://app.yourrentals.com` (the **Log in**, **Start free trial** and privacy links use it). Build with `NEXT_PUBLIC_SITE_URL=https://www.yourrentals.com` so canonical URLs, `sitemap.xml` and `robots.txt` use your domain. Then build and deploy as in [Build & Deploy](doc:web/deployment).
+In `website/src/lib/site.ts` set `PLATFORM_URL` (or `NEXT_PUBLIC_PLATFORM_URL` in `.env.local`) to `https://app.yourrentals.com` (the **Log in**, **Start free trial** and privacy links use it). Build with `NEXT_PUBLIC_SITE_URL=https://www.yourrentals.com` so canonical URLs, `sitemap.xml` and `robots.txt` use your domain. Then build and deploy as in [Build & Deploy](doc:web/deployment).
 
 ## 6. Payment provider dashboards
 

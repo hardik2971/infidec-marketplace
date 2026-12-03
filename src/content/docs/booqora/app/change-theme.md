@@ -3,7 +3,7 @@ title: Theme Colours & Fonts
 description: Change the Booqora Mobile App's brand colours in lib/core/theme.dart and swap the Inter and Plus Jakarta Sans fonts loaded through google_fonts.
 ---
 
-All colours and fonts of the Mobile App come from one file: `booqora_mobile/lib/core/theme.dart`. It has two classes:
+All colours and fonts of the Mobile App come from one file: `mobile_app/lib/core/theme.dart`. It has two classes:
 
 - `AppColors`: named colour constants used everywhere in the UI.
 - `AppTheme`: builds the Material 3 `ThemeData` (buttons, inputs, cards, chips, tabs, dialogs, snack bars) from those colours.
@@ -12,7 +12,7 @@ All colours and fonts of the Mobile App come from one file: `booqora_mobile/lib/
 
 ## Brand colours
 
-```dart title="booqora_mobile/lib/core/theme.dart"
+```dart title="mobile_app/lib/core/theme.dart"
 class AppColors {
   static const primary = Color(0xFF6431DD);     // logo violet
   static const primaryDeep = Color(0xFF351DB1); // logo indigo
@@ -40,7 +40,7 @@ class AppColors {
 
 There are also two gradients:
 
-```dart title="booqora_mobile/lib/core/theme.dart"
+```dart title="mobile_app/lib/core/theme.dart"
 static const brandGradient = LinearGradient(
   colors: [Color(0xFF7B3FF2), primary, primaryDeep], // …
 );
@@ -85,7 +85,7 @@ The app uses two Google Fonts through the `google_fonts` package:
 
 Swap them in `AppTheme._text()`:
 
-```dart title="booqora_mobile/lib/core/theme.dart"
+```dart title="mobile_app/lib/core/theme.dart"
 static TextTheme _text() {
   final body = GoogleFonts.poppinsTextTheme();
   TextStyle? head(TextStyle? s) =>

@@ -26,7 +26,7 @@ Each app registers its device token at login (`users/{uid}.fcm_tokens`) and remo
 ## Mobile apps
 
 - **Android**: works out of the box once `google-services.json` is in the app. Android 13+ asks the user for notification permission on first launch.
-- **iOS**: upload an **APNs authentication key** in Firebase console → Project settings → Cloud Messaging → Apple app configuration, and enable *Push Notifications* + *Background Modes → Remote notifications* in Xcode.
+- **iOS**: the apps are provided for Android only, so no APNs setup is needed.
 
 ## Web push (website, optional)
 

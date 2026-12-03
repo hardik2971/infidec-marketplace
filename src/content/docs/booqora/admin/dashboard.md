@@ -3,7 +3,7 @@ title: Dashboard
 description: The Rental Platform home screen — monthly KPIs, items going out and coming back, late rentals, the revenue chart, top products and the setup guide.
 ---
 
-The **Dashboard** (`/`) is the first page after sign-in. It is built live from your orders, products and notes, so every number updates the moment a team member saves a change. The code lives in `booqora_platform/lib/features/dashboard/`.
+The **Dashboard** (`/`) is the first page after sign-in. It is built live from your orders, products and notes, so every number updates the moment a team member saves a change. The code lives in `platform/lib/features/dashboard/`.
 
 The header greets you by first name with today's date and has four shortcuts: **New order**, **Add product**, **Add customer** and **View store**. **View store** opens your Online Store at `/s/<workspace-slug>` in a new tab.
 

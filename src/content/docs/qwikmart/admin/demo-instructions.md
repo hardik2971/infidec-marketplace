@@ -3,18 +3,44 @@ title: Demo Instructions
 description: Explore QwikMart with sample data before you install it for real — on the live demo or on your own computer with the Firebase Emulator Suite.
 ---
 
-Use the demo to explore QwikMart before installing it, or to check how a feature is meant to behave. You can try the hosted demo (link on the product page) or run the **complete platform on your own computer** with the sample data that ships in the package.
+Use the demo to explore QwikMart before installing it, or to check how a feature is meant to behave. You can try the **live demo** below, or run the **complete platform on your own computer** with the fictitious sample data that ships in the package.
 
-## Demo accounts
+## Live demo
 
-The sample data (`firebase/tools/emulator-data`) contains these accounts:
+| What | Address |
+|---|---|
+| Customer website | [qwikmart-infidec.web.app](https://qwikmart-infidec.web.app) |
+| Admin / Store / Delivery panels | [qwikmart-admin.web.app](https://qwikmart-admin.web.app) |
+| Customer App (Android) | [Google Play](https://play.google.com/store/apps/details?id=com.qwikmartapp.customer) |
+| Delivery Boy App (Android) | [Google Play](https://play.google.com/store/apps/details?id=com.qwikmartapp.delivery) |
+
+### Live demo logins
 
 | Panel / app | Login URL | Email | Password |
 |---|---|---|---|
-| **Super Admin** | `/admin/login` | `admin@gmail.com` | `123456` |
-| **Store panel** (Mumbai store) | `/store/login` | `mumbai@store.com` | `Mumbai@1` |
-| **Delivery boy** (panel + app) | `/delivery/login` | `alex@gmail.com` | `Alex@1234` |
+| **Super Admin** | [/admin/login](https://qwikmart-admin.web.app/admin/login) | `admin@gmail.com` | `123456` |
+| **Store panel** (Mumbai store) | [/store/login](https://qwikmart-admin.web.app/store/login) | `mumbai@store.com` | `Mumbai@1` |
+| **Delivery boy** (panel + app) | [/delivery/login](https://qwikmart-admin.web.app/delivery/login) | `alex@gmail.com` | `Alex@1234` |
 | **Customer** (app + website) | Login screen | `customer@gmail.com` | `123456` |
+
+Customers can also sign in with the test phone number **+91 9876543210** and OTP **123456**.
+
+:::note The live demo is shared
+Everyone uses the same demo accounts. Some destructive actions may be disabled, and other visitors' changes may be visible.
+:::
+
+## Local demo accounts (package sample data)
+
+The fictitious sample data in the package (`firebase/tools/emulator-data`) uses `@example.com` addresses:
+
+| Panel / app | Login URL | Email | Password |
+|---|---|---|---|
+| **Super Admin** | `/admin/login` | `admin@example.com` | `123456` |
+| **Store panel** (Mumbai store) | `/store/login` | `mumbai.store@example.com` | `Mumbai@1` |
+| **Delivery boy** (panel + app) | `/delivery/login` | `alex@example.com` | `Alex@1234` |
+| **Customer** (app + website) | Login screen | `customer@example.com` or phone `+91 9876543210` | `123456` (OTP `123456`) |
+
+All names, e-mail addresses (`@example.com`), phone numbers (`+91 90000xxxxx`), addresses and documents in the sample data are fictitious.
 
 When the setting **Demo Mode** is on, the panel login form is pre-filled with the demo credentials and the website/apps show a "Use demo account" shortcut.
 
@@ -30,7 +56,7 @@ You need Node.js 22, Java 21 and the Firebase CLI — see [Localhost Setup](doc:
 # 1. Backend: Firebase Emulator Suite with the sample data
 cd firebase
 npm install && npm --prefix functions install && npm --prefix functions run build
-npx firebase emulators:start --project your-project-id --import tools/emulator-data
+npx firebase emulators:start --project demo-qwikmart --import tools/emulator-data
 
 # 2. Admin Panel (new terminal)
 cd admin && npm install
@@ -74,9 +100,9 @@ cd customer_app && flutter run --dart-define=USE_EMULATORS=true
 cd delivery_app && flutter run --dart-define=USE_EMULATORS=true
 ```
 
-The Android emulator reaches your computer at `10.0.2.2` (the default). For a real phone on Wi-Fi add `--dart-define=EMULATOR_HOST=<your PC's LAN IP>`.
+The Android emulator reaches your computer at `10.0.2.2` (the default). For a real phone on Wi-Fi add `--dart-define=EMULATOR_HOST=<your PC's LAN IP>`. The apps are Android only.
 
 ## Questions
 
-- Email: [contact@infidec.com](mailto:contact@infidec.com)
+- Email: [infidec5@gmail.com](mailto:infidec5@gmail.com) or [contact@infidec.com](mailto:contact@infidec.com)
 - [Support](doc:support) · [FAQs](doc:faqs)

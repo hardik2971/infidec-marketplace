@@ -1,5 +1,5 @@
 /**
- * QwikMart — All-in-One quick-commerce & eCommerce platform (Firebase backend).
+ * QwikMart — Quick Commerce and Grocery Delivery App (Flutter Android apps, Next.js, Firebase).
  * Product card data + product-page content. Documentation: /docs/qwikmart
  */
 import type { Product } from "./products";
@@ -11,7 +11,7 @@ export const qwikmartProduct: Product = {
   slug: QWIKMART_SLUG,
   name: "QwikMart",
   title:
-    "QwikMart - All-in-One Quick Commerce & eCommerce Platform with Multi-Store & Multi-Country",
+    "QwikMart | Quick Commerce and Grocery Delivery App With Flutter, Next.js, Firebase and Admin Panel",
   type: "app",
   category: "ecommerce-marketplace",
   featured: true,
@@ -22,7 +22,7 @@ export const qwikmartProduct: Product = {
   sales: 1248,
   theme: { from: "#0B7A1C", to: "#22B03A", ink: "light" },
   icon: "cart",
-  tagline: "All-in-One Quick Commerce & eCommerce Platform",
+  tagline: "Quick Commerce and Grocery Delivery App With Flutter, Next.js, Firebase and Admin Panel",
   chips: [
     "Customer App",
     "Delivery Boy App",
@@ -32,17 +32,18 @@ export const qwikmartProduct: Product = {
     "Delivery Boy Panel",
   ],
   summary:
-    "Launch 10-minute grocery delivery and a full online store from one platform — Flutter customer & rider apps, Next.js website and Admin, Store & Rider panels on a serverless Firebase backend.",
-  version: "1.0.1",
+    "Launch 10-minute grocery delivery and a full online store from one platform — Flutter Android customer & rider apps, Next.js website and Admin, Store & Rider panels on a serverless Firebase backend.",
+  version: "1.0.3",
   releaseDate: "14-10-2026",
-  lastUpdate: "20-10-2026",
-  platform: "Flutter 3.x",
+  lastUpdate: "03-12-2026",
+  platform: "Flutter 3.41+ (Android)",
   techStack: [
     "Flutter",
     "Next.js",
     "Firebase",
     "Cloud Functions",
     "Cloud Firestore",
+    "Node.js 22",
   ],
   integrations: [
     "Firebase Cloud Messaging",
@@ -67,23 +68,30 @@ export const qwikmartContent: ProductContent = {
 
   overview: [
     "QwikMart is a multi-store Quick Commerce and eCommerce solution for launching, managing and scaling All-in-One grocery, retail, pharmacy and marketplace businesses from one system. Customers order daily essentials for delivery in minutes from the nearest store, or shop a wider catalogue delivered in 1–4 days — in the same app, with one toggle.",
-    "The platform includes a Flutter Customer App and Delivery Boy App (Android & iOS), a Next.js customer website and three web panels — Super Admin, Store and Delivery Boy — all running on Google Firebase. There is no PHP, MySQL, cron job or VPS to maintain: Cloud Functions, Firestore and App Hosting scale automatically and you pay only for what you use.",
+    "The platform includes a Flutter Customer App and Delivery Boy App for Android, a Next.js customer website and three web panels — Super Admin, Store and Delivery Boy — all running on Google Firebase. There is no PHP, SQL database, cron job or VPS to maintain: Cloud Functions, Firestore and Firebase Hosting scale automatically and you pay only for what you use.",
     "Draw delivery zones on a map, assign stores, design the home screen per zone, take payments with native Razorpay checkout, track riders live on the map and verify every hand-over with a delivery OTP. Wallet, refunds, Refer & Earn, coupons, returns, support chat and AI-generated product content are built in.",
+    "Please note: the mobile apps are provided for Android only — iOS is not set up in this package. Technical requirements: Flutter 3.41+, Node.js 22 LTS (Next.js website, Admin Panel and Cloud Functions), Java 21, Android SDK 36 and a Firebase project on the Blaze plan. Third-party services (Google Maps, SMS and payment gateways, etc.) involve additional costs not covered by the purchase price.",
+    "AI disclosure: AI coding assistants were used to help write and refactor parts of the source code and documentation. All code was reviewed, tested and integrated by the author.",
   ],
 
   demos: [
     { label: "Customer", sub: "Android Demo" },
     { label: "Delivery Boy", sub: "Android Demo" },
-    { label: "Customer", sub: "iOS (on request)" },
-    { label: "Delivery Boy", sub: "iOS (on request)" },
+    { label: "Website", sub: "Any browser" },
+    { label: "Admin Panel", sub: "Admin · Store · Rider" },
   ],
   demoLinks: [
-    { label: "Website Demo", href: "https://qwikmart-web--qwikmart-37299.asia-southeast1.hosted.app/" },
-    { label: "Admin Panel Demo", href: "https://qwikmart-admin--qwikmart-37299.asia-southeast1.hosted.app/" },
+    { label: "Website Demo", href: "https://qwikmart-infidec.web.app" },
+    { label: "Admin Panel Demo", href: "https://qwikmart-admin.web.app/admin/login" },
   ],
   demoNote:
-    "Browse the live website demo and open the Admin Panel demo above. Admin Panel login details and the Android demo apps are shared on request. You can also run the complete platform on your own computer in about 10 minutes with the sample data included in the package — see Demo Instructions in the documentation.",
-  credentials: [],
+    "Live demo: website https://qwikmart-infidec.web.app and panels https://qwikmart-admin.web.app (Super Admin /admin/login, Store /store/login, Delivery Boy /delivery/login). Customers can also log in with phone +91 9876543210 and OTP 123456. The demo is shared, so some actions may be limited. The Android apps are on Google Play. You can also run the whole platform on your own computer with the fictitious sample data in the package — see Demo Instructions in the documentation.",
+  credentials: [
+    { panel: "Super Admin (/admin/login)", email: "admin@gmail.com", password: "123456" },
+    { panel: "Store Panel (/store/login)", email: "mumbai@store.com", password: "Mumbai@1" },
+    { panel: "Delivery Boy (/delivery/login + app)", email: "alex@gmail.com", password: "Alex@1234" },
+    { panel: "Customer (website + app)", email: "customer@gmail.com", password: "123456" },
+  ],
 
   showcase: [
     {
@@ -102,7 +110,7 @@ export const qwikmartContent: ProductContent = {
       title: "Serverless tech stack and realtime order workflow",
       intro: "Flutter apps, Next.js web and a Firebase backend — and how an order flows from tap to doorstep.",
       images: [
-        sc("03-tech-stack", 2020, "QwikMart tech stack: Flutter, Next.js 15, Firebase Cloud Functions, Firestore, Authentication, Storage, Cloud Messaging, App Hosting, Razorpay and 8 payment gateways"),
+        sc("03-tech-stack", 2020, "QwikMart tech stack: Flutter, Next.js 15, Firebase Cloud Functions, Firestore, Authentication, Storage, Cloud Messaging, Firebase Hosting, Razorpay and 8 payment gateways"),
         sc("04-workflow", 1440, "QwikMart order workflow: customer orders, store packs, rider assigned, live tracking, OTP delivery"),
       ],
     },
@@ -110,7 +118,7 @@ export const qwikmartContent: ProductContent = {
       id: "customer-app",
       label: "Customer App & Website",
       title: "Customer App & Website",
-      intro: "A fast shopping experience on Android, iOS and the web — sharing one cart, wallet and order history.",
+      intro: "A fast shopping experience on Android and the web — sharing one cart, wallet and order history.",
       images: [
         sc("05-shopping", 1404, "Quick commerce and eCommerce shopping on the QwikMart website and app"),
         sc("06-search", 1200, "Smart search, category rails, filters and product detail pages in the QwikMart app"),
@@ -192,7 +200,7 @@ export const qwikmartContent: ProductContent = {
     },
     {
       title: "No Server to Maintain",
-      text: "Built on Firebase: Cloud Functions, Firestore, Authentication and App Hosting scale automatically. No VPS, PHP, MySQL or cron jobs.",
+      text: "Built on Firebase: Cloud Functions, Firestore, Authentication and Firebase Hosting scale automatically. No VPS, PHP, SQL database or cron jobs.",
     },
     {
       title: "Built to Scale",
@@ -212,7 +220,7 @@ export const qwikmartContent: ProductContent = {
     {
       title: "Customer App & Website",
       subtitle:
-        "Flutter app for Android & iOS and a Next.js website that share the same cart, orders and wallet.",
+        "Flutter app for Android and a Next.js website that share the same cart, orders and wallet.",
       items: [
         {
           title: "Quick & eCommerce Shopping",
@@ -436,26 +444,38 @@ export const qwikmartContent: ProductContent = {
   requirements: [
     {
       title: "Built In:",
-      text: "Flutter, Next.js, Firebase (Cloud Functions, Firestore)",
+      text: "Flutter, Next.js 15, Firebase (Cloud Functions, Firestore, Authentication, Storage, Hosting)",
+    },
+    {
+      title: "Platforms:",
+      text: "Android only for the Customer and Delivery Boy apps (iOS is not set up). Website and web panels run in any modern browser.",
+    },
+    {
+      title: "Technical Requirements:",
+      text: "Flutter 3.41+ (Dart >=3.11.1 <4.0.0), Node.js 22 LTS for the Next.js website, Admin Panel and Cloud Functions, Java 21, Android SDK 36 (compileSdk / targetSdk 36, minSdk 24).",
     },
     {
       title: "Server Required:",
-      text: "No VPS needed — Firebase Blaze plan (pay as you go) with App Hosting",
+      text: "No VPS needed — Firebase Blaze plan (pay as you go) with Firebase Hosting",
     },
     {
       title: "Third-Party Accounts Required:",
-      text: "Firebase / Google Cloud, Google Play Console (Apple Developer for iOS), payment gateway (e.g. Razorpay), SMTP mail service; optional SMS gateway and Gemini API key. Maps use OpenStreetMap — no Google Maps key needed.",
+      text: "Firebase / Google Cloud, Google Play Console, payment gateway (e.g. Razorpay), SMTP mail service; optional SMS gateway and Gemini API key. Maps use OpenStreetMap — no Google Maps key needed.",
+    },
+    {
+      title: "Costs Not Covered:",
+      text: "Third-party services (Google Maps, SMS and payment gateways, Firebase usage, e-mail, domains, store accounts) involve additional costs not covered by the purchase price.",
     },
   ],
 
   youGet: [
-    "Flutter Customer App (Android & iOS)",
-    "Flutter Delivery Boy App (Android & iOS)",
+    "Flutter Customer App (Android)",
+    "Flutter Delivery Boy App (Android)",
     "Next.js Customer Website",
     "Next.js Admin, Store & Delivery Boy Panels",
     "Firebase Backend: Cloud Functions, Rules & Indexes",
-    "Sample Data for Local Demo",
-    "Complete Online Documentation",
+    "Fictitious Sample Data for Local Demo",
+    "Complete Online & Offline Documentation (HTML + PDF)",
     "Lifetime Product Updates",
   ],
 
@@ -493,7 +513,23 @@ export const qwikmartContent: ProductContent = {
     },
     {
       q: "Do I need a VPS or hosting server?",
-      a: "No. QwikMart runs on Google Firebase (Blaze pay-as-you-go plan). The website and panels are hosted on Firebase App Hosting; a VPS is optional if you prefer self-hosting.",
+      a: "No. QwikMart runs on Google Firebase (Blaze pay-as-you-go plan). The website and panels are hosted on Firebase Hosting; a VPS with Node.js 22 is optional if you prefer self-hosting.",
+    },
+    {
+      q: "Are the apps available for iOS?",
+      a: "No. The Customer App and Delivery Boy App are provided for Android only — iOS is not set up, configured or tested in this package. The website and web panels work in any browser, including Safari on iPhone and iPad.",
+    },
+    {
+      q: "What are the technical requirements?",
+      a: "Flutter 3.41+ (stable), Node.js 22 LTS for the Next.js website, Admin Panel and Cloud Functions, Java 21, Android SDK 36 and a Firebase project on the Blaze (pay-as-you-go) plan.",
+    },
+    {
+      q: "Are third-party service costs included?",
+      a: "No. Third-party services (Google Maps, SMS and payment gateways, Firebase usage above the free tier, e-mail providers, domains and app store accounts) involve additional costs not covered by the purchase price.",
+    },
+    {
+      q: "Was AI used to build QwikMart?",
+      a: "AI coding assistants were used to help write and refactor parts of the source code and documentation. All code was reviewed, tested and integrated by the author.",
     },
     {
       q: "Which payment gateways are supported?",

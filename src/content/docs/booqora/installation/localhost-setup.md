@@ -8,7 +8,7 @@ You can run every part of Booqora locally while you customise it. By default the
 ## Run the Rental Platform
 
 ```bash title="Terminal"
-cd booqora_platform
+cd platform
 flutter pub get
 flutter run -d chrome
 ```
@@ -26,7 +26,7 @@ Useful URLs on your local run:
 | `http://localhost:5000/login` | Sign in |
 | `http://localhost:5000/signup` | Create an account and workspace |
 | `http://localhost:5000/s/<store-slug>` | Your Online Store |
-| `http://localhost:5000/?a11y` | Any page with the accessibility tree switched on (used for automated QA) |
+| `http://localhost:5000/?a11y` | Any page with the accessibility tree switched on (useful for accessibility testing) |
 
 :::note Payments on localhost
 `http://localhost` is in the functions' `ALLOWED_RETURN` list, so Stripe and PayPal test payments return to your local `/pay/return` page. Razorpay Checkout opens in the page and works locally too. Use **test keys** while developing.
@@ -48,7 +48,7 @@ firebase serve --only hosting:platform --port 5000
 ## Run the Marketing Website
 
 ```bash title="Terminal"
-cd booqora_website
+cd website
 npm install
 npm run dev
 ```
@@ -60,7 +60,7 @@ Next.js serves the site at `http://localhost:3000` with fast refresh. See [Marke
 Connect a phone or start an emulator, then:
 
 ```bash title="Terminal"
-cd booqora_mobile
+cd mobile_app
 flutter pub get
 flutter run
 ```
@@ -73,11 +73,11 @@ You only need the emulator if you change `functions/index.js` and want to test b
 
 :::steps
 ### Add local secrets
-Create `booqora_platform/functions/.secret.local` with your **test** values, one `NAME=value` per line, for the eight secrets in [Secrets & Environment](doc:installation/environment-configuration). It is git-ignored and never deployed.
+Create `platform/functions/.secret.local` with your **test** values, one `NAME=value` per line, for the eight secrets in [Secrets & Environment](doc:installation/environment-configuration). It is git-ignored and never deployed.
 
 ### Start the emulator
 ```bash title="Terminal"
-cd booqora_platform
+cd platform
 firebase emulators:start --only functions
 ```
 The functions are served on port `5001`.
@@ -94,7 +94,7 @@ Remove it before you build for production.
 :::
 
 :::warning The emulator still writes to your real Firestore
-With only the Functions emulator running, `verifyPayment`, `sendEmail` and `onOnlineOrder` use the Admin SDK against your **live** Firestore project. Use a test workspace, or also start the Firestore emulator and connect the platform to it with `FirebaseFirestore.instance.useFirestoreEmulator('localhost', 8080)`.
+With only the Functions emulator running, the functions (for example `verifyPayment`, `sendEmail`, `onlineOrder` and `storeAccount`) use the Admin SDK against your **live** Firestore project. The Online Store calls `onlineOrder` and `storeAccount` through its own `functions()` method in `lib/features/storefront/storefront_account.dart`; add `..useFunctionsEmulator('localhost', 5001)` there as well to test them locally. Use a test workspace, or also start the Firestore emulator and connect the platform to it with `FirebaseFirestore.instance.useFirestoreEmulator('localhost', 8080)`.
 :::
 
 ## Troubleshooting

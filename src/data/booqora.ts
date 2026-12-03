@@ -10,7 +10,7 @@ export const BOOQORA_SLUG = "booqora-rental-management-booking-platform";
 export const booqoraProduct: Product = {
   slug: BOOQORA_SLUG,
   name: "Booqora",
-  title: "Booqora - Rental Management, Online Booking & Invoicing Platform with Web, Android & iOS Apps",
+  title: "Booqora | Rental Management and Online Booking Platform With Flutter, Next.js, Firebase and Android App",
   type: "app",
   category: "business-service",
   featured: true,
@@ -22,10 +22,10 @@ export const booqoraProduct: Product = {
   tagline: "Rental Management & Online Booking Platform",
   chips: ["Rental Platform", "Mobile App", "Online Store", "Website", "Payments", "Invoices"],
   summary:
-    "Run any rental business — cameras, events, bikes, tools, outdoor gear or furniture — with live availability, orders, payments, quotes, contracts and invoices, a customer booking store and a Flutter app for Android and iOS, on a serverless Firebase backend.",
-  version: "1.0.0",
+    "Run any rental business — cameras, events, bikes, tools, outdoor gear or furniture — with live availability, orders, payments, quotes, contracts and invoices, a customer booking store with customer accounts and a Flutter app for Android, on a serverless Firebase backend.",
+  version: "1.0.2",
   releaseDate: "20-11-2026",
-  lastUpdate: "23-11-2026",
+  lastUpdate: "03-12-2026",
   platform: "Flutter 3.x",
   techStack: ["Flutter", "Flutter Web", "Next.js", "Firebase", "Cloud Functions", "Cloud Firestore"],
   integrations: [
@@ -74,7 +74,7 @@ export const booqoraContent: ProductContent = {
 
   overview: [
     "Booqora is a complete rental management platform for businesses that rent things out: camera and AV houses, party and event rentals, bike and scooter hire, tool and equipment rental, outdoor gear and furniture. It connects bookings, inventory, payments, documents and an online booking store, so stock is never rented twice and every rupee is accounted for.",
-    "The package includes a Flutter Web Rental Platform for the business team, a customer-facing Online Store (booking page) with rental dates, cart, checkout and online payment, a Flutter mobile app for Android and iOS with the same data, and a Next.js marketing website with SEO-ready feature, industry, pricing and guide pages. Everything runs on Google Firebase: Authentication, Cloud Firestore, Cloud Functions, Storage and Hosting. There is no PHP, MySQL or VPS to maintain.",
+    "The package includes a Flutter Web Rental Platform for the business team, a customer-facing Online Store (booking page) with rental dates, cart, server-side pricing, checkout, online payment and customer accounts, a Flutter mobile app for Android (Android only — iOS is not included) with the same data, and a Next.js marketing website with SEO-ready feature, industry, pricing and guide pages. Everything runs on Google Firebase: Authentication, Cloud Firestore, Cloud Functions, Storage and Hosting. There is no PHP, MySQL or VPS to maintain.",
     "Availability is calculated from real stock and every reserved and started order — late returns keep holding stock and maintenance downtime is excluded. Payments with Razorpay, Stripe and PayPal are created and verified in Cloud Functions, where the secret keys stay. Orders produce branded quotes, contracts, invoices and packing slips, and the app adds native Razorpay checkout, barcode scanning and PDF sharing.",
   ],
 
@@ -86,12 +86,16 @@ export const booqoraContent: ProductContent = {
   ],
   demoLinks: [
     { label: "Android App (Google Play)", href: "https://play.google.com/store/apps/details?id=io.booqora.booqora_mobile" },
-    { label: "Rental Platform Demo", href: "https://booqora-platform.web.app/" },
+    { label: "Rental Platform Demo", href: "https://booqora-platform.web.app/login" },
+    { label: "Online Store Demo", href: "https://booqora-platform.web.app/s/booqora-demo" },
     { label: "Website Demo", href: "https://booqora-infidec.web.app/" },
   ],
   demoNote:
-    "Create a free workspace on the Rental Platform (14-day trial, no card), sign in to the Android app with the same login and book as a customer in the online store. Demo workspace logins with sample data are shared on request.",
-  credentials: [],
+    "Sign in to the Rental Platform with the demo login (or click Use on the Demo account card), use the same login in the Android app, and sign in to the Online Store at /s/booqora-demo/account as the demo customer. The demo is shared by all visitors and payments run in test mode, so please do not enter real personal data.",
+  credentials: [
+    { panel: "Rental Platform & Android App (staff)", email: "demo@booqora.io", password: "Demo@12345" },
+    { panel: "Online Store customer account", email: "customer@booqora.io", password: "Demo@12345" },
+  ],
 
   showcase: [
     {
@@ -153,9 +157,9 @@ export const booqoraContent: ProductContent = {
     { title: "Built for Rentals", text: "Pickup and return times, deposits, late returns, shortages and maintenance are first-class — not retail workarounds." },
     { title: "No Double Bookings", text: "Availability is calculated per period from real stock and every reserved and started order." },
     { title: "No Server to Maintain", text: "Firebase Authentication, Firestore, Cloud Functions, Storage and Hosting scale automatically. No VPS, PHP or MySQL." },
-    { title: "Web + Mobile in Sync", text: "The Flutter Web platform and the Android/iOS app share one workspace and update in real time." },
+    { title: "Web + Mobile in Sync", text: "The Flutter Web platform and the Android app share one workspace and update in real time." },
     { title: "Secure Payments", text: "Razorpay, Stripe and PayPal payments are created and verified in Cloud Functions; secret keys never reach the browser or app." },
-    { title: "Sell From Day One", text: "A customer booking store, a marketing website and a Play Store listing kit are included." },
+    { title: "Sell From Day One", text: "A customer booking store with customer accounts and an SEO-ready marketing website are included." },
   ],
 
   features: [
@@ -182,15 +186,17 @@ export const booqoraContent: ProductContent = {
       subtitle: "A branded customer booking page for every workspace at /s/your-store.",
       items: [
         { title: "Rental Dates & Cart", text: "Customers choose pickup and return times, browse products and add them to a cart." },
+        { title: "Server-Priced Checkout", text: "Tax, coupons, customer discounts, deposits and delivery fees are calculated in Cloud Functions, with a stock check before every booking." },
+        { title: "Customer Accounts", text: "Customers sign up, verify their e-mail, edit their profile and follow their bookings under My orders." },
         { title: "Checkout & Terms", text: "Contact details, optional terms acceptance and an automatic confirmation email." },
         { title: "Pickup or Delivery", text: "Set the default fulfilment method for online bookings." },
         { title: "Online Payments", text: "Pay at checkout with Razorpay, Stripe or PayPal, verified on the server." },
         { title: "Your Branding", text: "Store name, logo and brand colour, plus show-prices and add-to-cart preferences." },
-        { title: "Requests Become Orders", text: "Bookings land in the platform as draft orders with the customer and items filled in — reserve them to hold stock." },
+        { title: "Bookings Become Orders", text: "Bookings land in the platform as numbered orders with the customer, items and totals filled in — review and reserve them." },
       ],
     },
     {
-      title: "Mobile App (Android & iOS)",
+      title: "Mobile App (Android only)",
       subtitle: "The same workspace on your phone, built with Flutter.",
       items: [
         { title: "Animated Onboarding", text: "Splash, onboarding illustrations and an intro screen before sign-in." },
@@ -224,30 +230,29 @@ export const booqoraContent: ProductContent = {
 
   ecosystem: [
     { title: "Rental Platform (Flutter Web)", text: "Orders, calendar, inventory, customers, documents, reports and settings" },
-    { title: "Online Store (Flutter Web)", text: "Customer booking page with cart, checkout and payments" },
-    { title: "Mobile App (Flutter)", text: "Android & iOS with Razorpay checkout, barcode scanning and PDFs" },
+    { title: "Online Store (Flutter Web)", text: "Customer booking page with cart, server-priced checkout, payments and customer accounts" },
+    { title: "Mobile App (Flutter)", text: "Android app with Razorpay checkout, barcode scanning and PDFs" },
     { title: "Marketing Website (Next.js)", text: "SEO-ready pages with login and free-trial links to the platform" },
     { title: "Serverless Backend (Firebase)", text: "Auth, Firestore rules, Cloud Functions for payments and email, Storage" },
     { title: "Real-Time Sync", text: "Changes appear instantly across web and mobile" },
   ],
 
   requirements: [
-    { title: "Built In:", text: "Flutter, Flutter Web, Next.js, Firebase (Cloud Functions on Node 22, Cloud Firestore)" },
+    { title: "Built In:", text: "Flutter 3.41+ (Dart >=3.11.1 <4.0.0), Flutter Web, Next.js 16, Firebase (Cloud Functions on Node.js 22 LTS, Cloud Firestore). Android: compileSdk 36, targetSdk 36, minSdk 24." },
     { title: "Server Required:", text: "No VPS needed — Firebase Blaze plan (pay as you go) with Firebase Hosting" },
     {
       title: "Third-Party Accounts Required:",
-      text: "Firebase / Google Cloud, Google Play Console (and Apple Developer for iOS), a payment gateway (Razorpay, Stripe or PayPal) and an SMTP mailbox for emails.",
+      text: "Firebase / Google Cloud, Google Play Console, a payment gateway (Razorpay, Stripe or PayPal) and an SMTP mailbox for emails. External services such as Google Maps, SMS gateways and payment gateways involve additional costs that are not covered by the purchase price.",
     },
   ],
 
   youGet: [
     "Flutter Web Rental Platform",
     "Customer Online Store (booking page)",
-    "Flutter Mobile App (Android & iOS)",
+    "Flutter Mobile App (Android only)",
     "Next.js Marketing Website",
     "Firebase Backend: Cloud Functions, Rules & Indexes",
-    "GitHub Actions Auto-Deploy Workflow",
-    "Play Store Listing Kit & Screenshots",
+    "Sample GitHub Actions Auto-Deploy Workflow",
     "Complete Online Documentation",
     "Lifetime Product Updates",
   ],
@@ -264,7 +269,7 @@ export const booqoraContent: ProductContent = {
   faqs: [
     {
       q: "What do I get when I buy Booqora?",
-      a: "The complete source code of the Flutter Web Rental Platform (including the customer Online Store), the Flutter mobile app for Android and iOS, the Next.js marketing website and the Firebase backend (Cloud Functions, Firestore and Storage rules), plus a GitHub Actions workflow, a Play Store listing kit, online documentation and lifetime updates.",
+      a: "The complete source code of the Flutter Web Rental Platform (including the customer Online Store), the Flutter mobile app for Android, the Next.js marketing website and the Firebase backend (Cloud Functions, Firestore and Storage rules), plus offline and online documentation with a sample GitHub Actions workflow, and lifetime updates.",
     },
     {
       q: "Do I need a VPS or hosting server?",
@@ -276,15 +281,23 @@ export const booqoraContent: ProductContent = {
     },
     {
       q: "Can my customers book online?",
-      a: "Yes. Every workspace has an Online Store booking page where customers choose rental dates, add items to a cart and pay online. Each booking arrives in the platform as a draft order that your team reserves, which is when availability is checked.",
+      a: "Yes. Every workspace has an Online Store booking page where customers choose rental dates, add items to a cart, apply a coupon and pay online. Prices, tax and availability are checked on the server before the booking is accepted, and customers can follow their bookings in their own account.",
     },
     {
       q: "Does it prevent double bookings?",
       a: "Yes. Availability is calculated for the exact rental period from your stock and every reserved and started order. Late returns keep holding stock and maintenance downtime is excluded.",
     },
     {
-      q: "Is the mobile app included for both Android and iOS?",
-      a: "Yes. The Flutter app builds for Android and iOS. Publishing to the App Store needs a Mac and an Apple Developer account.",
+      q: "Is the mobile app available for iOS?",
+      a: "No. The mobile app is provided and configured for Android only; iOS is not set up or supported. iPhone and iPad users can use the Rental Platform and the Online Store in the browser.",
+    },
+    {
+      q: "Are third-party services included in the price?",
+      a: "No. Firebase (Blaze plan), payment gateways and their fees, SMTP e-mail, a Google Play developer account, domains and any Google Maps or SMS gateway you add are billed by their providers. These additional costs are not covered by the purchase price.",
+    },
+    {
+      q: "Were AI tools used to build Booqora?",
+      a: "AI coding assistants helped write and refactor parts of the source code and the documentation. All code was reviewed, tested and integrated by the author.",
     },
     {
       q: "Which types of rental business is it for?",

@@ -3,7 +3,7 @@ title: Third-Party Service Costs
 description: QwikMart is a one-time purchase. The external services it connects to are billed by their providers, directly to you.
 ---
 
-QwikMart is a one-time purchase. The **external services it connects to are not included** and are billed directly to you by their providers. Nothing on this page is charged by Infidec — every account is opened in your own name, with your own billing details, so you keep full control of it.
+QwikMart is a one-time purchase. Third-party services (Google Maps / location services, SMS gateways, payment gateways, Firebase usage and others) involve **additional costs that are not covered by the purchase price**. They are billed directly to you by their providers. Nothing on this page is charged by Infidec — every account is opened in your own name, with your own billing details, so you keep full control of it.
 
 :::tip Read this before you launch
 Most services have a free allowance that comfortably covers development and a small store. Costs begin when order volume grows. Knowing which meter is running — and where the free tier ends — avoids an unexpected bill in month two.
@@ -14,14 +14,13 @@ Most services have a free allowance that comfortably covers development and a sm
 | Service | Needed for | Can you launch without it? |
 |---|---|---|
 | **Firebase (Blaze plan)** | Backend, database, logins, storage, push, hosting | **No** — QwikMart runs on Firebase |
-| **Domain name** | Website and panel address | Yes (App Hosting gives you a free `*.hosted.app` address), but a domain is recommended |
+| **Domain name** | Website and panel address | Yes (Firebase Hosting gives you a free `*.web.app` address), but a domain is recommended |
 | **Google Play developer account** | Publishing the Android apps | Only if you skip Android |
-| **Apple Developer Program** | Publishing on the App Store | Yes — Android works without it |
 | **Payment gateway** (e.g. Razorpay) | Online payments | Yes — Cash on Delivery and Wallet work without one |
 | **SMTP e-mail** | Order and contact e-mails, password reset | Yes, but customers get no e-mails |
 | **SMS gateway** | OTP / transactional SMS through your own provider | Yes — Firebase Phone Auth sends the OTP |
 | **Google Gemini API key** | AI product descriptions and translations | Yes — fully optional |
-| **Maps** | Location picker and live tracking | **Nothing to buy** — QwikMart uses OpenStreetMap |
+| **Maps** | Location picker and live tracking | Nothing to buy out of the box — QwikMart uses OpenStreetMap. If you switch to Google Maps or another paid provider, its fees are yours |
 
 ## Firebase
 
@@ -34,7 +33,7 @@ QwikMart needs the **Blaze (pay-as-you-go)** plan because it uses Cloud Function
 | **Authentication** | Email/password and anonymous are free; phone sign-in has a small daily free allowance | **Phone OTP SMS** — charged per SMS, price depends on the country |
 | **Cloud Storage** | 5 GB stored (US regions) | Product images, documents |
 | **Cloud Messaging (push)** | Free and unlimited | — |
-| **App Hosting** | Small free allowance (Cloud Run + Cloud Build) | Website & panel traffic, builds |
+| **Hosting** | 10 GB stored, 360 MB/day transfer; the Next.js server part counts as Cloud Functions | Website & panel traffic |
 
 :::warning Set a budget alert on day one
 In Google Cloud Console → **Billing → Budgets & alerts**, create a monthly budget (for example ₹5,000) with alerts at 50 %, 90 % and 100 %. Alerts do not stop spending, but they tell you within hours if something is wrong.
@@ -61,7 +60,6 @@ Used by the "Generate with AI" buttons for product descriptions and translations
 | Store | Cost |
 |---|---|
 | Google Play Console | One-time US$25 registration |
-| Apple Developer Program | US$99 per year |
 
 ## Summary
 

@@ -6,12 +6,12 @@ description: Sign the release build, create the Android App Bundle and publish t
 ## 1. Create the upload keystore (once)
 
 ```bash
-keytool -genkey -v -keystore /secure/yourstore-customer-upload.jks \
+keytool -genkey -v -keystore upload-key.jks \
   -keyalg RSA -keysize 2048 -validity 10000 -alias upload
 ```
 
 :::danger Back up the keystore
-Store the `.jks` file and its passwords in two safe places (password manager + offline copy). Never commit it to Git. With Play App Signing a lost upload key can be reset, but it takes days.
+Store the `.jks` file and its passwords in two safe places (password manager + offline copy). Never commit it to Git and never put it inside a folder you share or upload. With Play App Signing a lost upload key can be reset, but it takes days.
 :::
 
 ## 2. Point Gradle at it
@@ -20,10 +20,10 @@ Store the `.jks` file and its passwords in two safe places (password manager + o
 storePassword=<store password>
 keyPassword=<key password>
 keyAlias=upload
-storeFile=C:/secure/yourstore-customer-upload.jks
+storeFile=<path-to-your-keystore>/upload-key.jks
 ```
 
-`android/app/build.gradle.kts` signs release builds with this file automatically. Without it the build falls back to the **debug** key, which Google Play rejects.
+Replace `<path-to-your-keystore>` with the folder where you saved the keystore (use forward slashes, also on Windows). The package does **not** contain a `key.properties` or a keystore. `android/app/build.gradle.kts` signs release builds with this file automatically. Without it the build falls back to the **debug** key, which Google Play rejects.
 
 ## 3. Build
 

@@ -8,15 +8,15 @@ The Marketing Website ships with the Booqora purple brand, which is shared with 
 ## Site settings — `src/lib/site.ts`
 
 ```ts title="src/lib/site.ts"
-export const PLATFORM_URL = "https://<your-platform-site>.web.app";
+export const PLATFORM_URL = (process.env.NEXT_PUBLIC_PLATFORM_URL ?? "https://your-platform-site.web.app").replace(/\/$/, "");
 
 export const site = {
   name: "Booqora",
   legalName: "Booqora",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://<your-project-id>.web.app").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://your-website-site.web.app").replace(/\/$/, ""),
   tagline: "Rental software, beautifully simple",
   description: "Booqora is rental management software for rental businesses. …",
-  email: "support@yourdomain.com",
+  email: "support@example.com",
   loginUrl: `${PLATFORM_URL}/login`,
   signupUrl: `${PLATFORM_URL}/signup`,
   privacyUrl: `${PLATFORM_URL}/privacy`,
@@ -34,7 +34,7 @@ export const site = {
 | `trialDays` | Shown on the contact page ("Start a 14-day free trial") |
 | `currency` | `priceCurrency` of the plan offers in JSON-LD |
 
-The package ships with the author's URLs (`booqora-platform.web.app` and `booqora-infidec.web.app`). Replace both with yours.
+The package ships with placeholder URLs (`https://your-platform-site.web.app` and `https://your-website-site.web.app`). Replace both with yours, or set `NEXT_PUBLIC_PLATFORM_URL` in `.env.local` and `NEXT_PUBLIC_SITE_URL` when you build.
 
 ### NEXT_PUBLIC_SITE_URL
 

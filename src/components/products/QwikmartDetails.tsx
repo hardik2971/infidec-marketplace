@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- images are hosted on i.ibb.co and served as-is, like the source HTML */
+import Link from "next/link";
 import "./qwikmart-details.css";
 
 /**
@@ -42,7 +43,7 @@ const whyChoose: [string, string][] = [
   ["Automatic rider assignment:", "new orders can be assigned to the nearest online rider automatically, or assigned by hand from the order screen."],
   ["Live tracking with a secure hand-over:", "customers watch the rider on the map, and every delivery is confirmed with a one-time delivery code."],
   ["Design without code:", "a drag-and-drop Home Builder for each zone, mode and category tab, with a live phone preview and draft/publish workflow."],
-  ["Pay your way:", "Cash on Delivery, an in-app Wallet and 2 online gateways (Razorpay, CasOnDelivery)."],
+  ["Pay your way:", "Cash on Delivery, an in-app Wallet and 8 online gateways (Razorpay, Stripe, PayPal, Cashfree, PhonePe, Paystack, PayTabs and Midtrans)."],
   ["Server-side and secure:", "prices, coupons, wallet, refunds, stock and order status are calculated in Cloud Functions behind strict Firestore security rules. Payment keys never ship inside the apps."],
   ["Serverless scaling:", "you pay Google only for what you use, and there's no server to maintain."],
   ["Clear documentation:", "a step-by-step User Guide (PDF + HTML) written for non-technical owners, plus a helper that creates your first Super Admin account."],
@@ -76,7 +77,7 @@ const sections: Section[] = [
     id: "customer-app",
     eyebrow: "Customer App & Website",
     title: "Customer App & Website",
-    lead: "A fast shopping experience on Android, iOS and the web — sharing one cart, wallet and order history.",
+    lead: "A fast shopping experience on Android and the web — sharing one cart, wallet and order history.",
     panels: [
       { src: "https://i.ibb.co/SwtnfXZ4/preview-6.png", alt: "Quick commerce and eCommerce in one tap on the website and app" },
       { src: "https://i.ibb.co/JRxryZnd/preview-7.png", alt: "Product search in the customer app" },
@@ -122,6 +123,23 @@ const sections: Section[] = [
   },
 ];
 
+/** Live demo logins (same values as the credentials image below them). */
+const demoLogins = [
+  { panel: "Super Admin", url: "https://qwikmart-admin.web.app/admin/login", path: "/admin/login", email: "admin@gmail.com", password: "123456" },
+  { panel: "Store Panel", url: "https://qwikmart-admin.web.app/store/login", path: "/store/login", email: "mumbai@store.com", password: "Mumbai@1" },
+  { panel: "Delivery Boy Panel & App", url: "https://qwikmart-admin.web.app/delivery/login", path: "/delivery/login", email: "alex@gmail.com", password: "Alex@1234" },
+  { panel: "Customer Website & App", url: "https://qwikmart-infidec.web.app", path: "Login screen", email: "customer@gmail.com", password: "123456" },
+];
+
+/** Technical requirements (Envato: stated in the item description). */
+const techRequirements: [string, string][] = [
+  ["Flutter:", "3.41 or newer, stable channel (Dart >=3.11.1 <4.0.0)."],
+  ["Node.js:", "22 LTS — for the Next.js website, the Next.js Admin Panel and the Cloud Functions."],
+  ["Android:", "compileSdk / targetSdk 36, minSdk 24 (Android 7.0+); Java 21 and Android Studio to build."],
+  ["Firebase:", "a project on the Blaze (pay-as-you-go) plan — Cloud Functions, Firestore, Authentication, Storage, Hosting and Cloud Messaging."],
+  ["Accounts:", "Google Play Console to publish the apps; optional payment gateway, SMTP, SMS gateway and Gemini API key."],
+];
+
 const external = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
 export function QwikmartDetails() {
@@ -137,19 +155,31 @@ export function QwikmartDetails() {
       >
         <div className="intro__card">
           <h2 id="qm-intro-title" className="intro__title">
-            QwikMart – Quick Commerce &amp; Grocery Delivery App with Flutter,
-            Next.js, Firebase &amp; Admin Panel
+            QwikMart | Quick Commerce and Grocery Delivery App With Flutter,
+            Next.js, Firebase and Admin Panel
           </h2>
+          <div className="platform-notice" role="note">
+            <p>
+              <strong>Please note:</strong> the Customer App and the Delivery
+              Partner App are provided for <strong>Android only</strong>. iOS is
+              not set up in this package. The website and the web panels work in
+              any modern browser.
+            </p>
+            <p>
+              Third-party services (Google Maps, SMS and payment gateways, etc.)
+              involve additional costs not covered by the purchase price.
+            </p>
+          </div>
           <p>
             <strong>QwikMart</strong> is a ready-to-launch platform for grocery
             and everyday-essentials delivery, with full source code. One
             purchase includes a <strong>customer app</strong> and a{" "}
-            <strong>delivery partner app</strong> built in Flutter, a{" "}
+            <strong>delivery partner app</strong> built in Flutter for Android, a{" "}
             <strong>customer website</strong> built in Next.js, and one web
             dashboard with three panels: <strong>Super Admin</strong>,{" "}
             <strong>Store</strong> and <strong>Delivery Partner</strong>.
             Everything runs on <strong>Google Firebase</strong>, so there is no
-            PHP, no MySQL, no cron job and no VPS to rent, patch or scale.
+            PHP, no SQL database, no cron job and no VPS to rent, patch or scale.
           </p>
           <p>
             Customers choose between <strong>Quick</strong> delivery, in minutes
@@ -168,6 +198,22 @@ export function QwikmartDetails() {
               </li>
             ))}
           </ul>
+
+          <h3 className="intro__subtitle">Technical requirements</h3>
+          <ul className="intro__list">
+            {techRequirements.map(([title, text]) => (
+              <li key={title}>
+                <strong>{title}</strong> {text}
+              </li>
+            ))}
+          </ul>
+
+          <h3 className="intro__subtitle">AI disclosure</h3>
+          <p>
+            AI coding assistants were used to help write and refactor parts of
+            the source code and documentation. All code was reviewed, tested and
+            integrated by the author.
+          </p>
         </div>
       </section>
       <nav
@@ -388,12 +434,49 @@ export function QwikmartDetails() {
         </div>
 
         <p className="note">
-          Browse the live website demo and open the Admin Panel demo above.
-          Admin Panel login details and the Android demo apps are shared on
-          request. You can also run the complete platform on your own computer
-          in about 10 minutes with the sample data included in the package — see
-          Demo Instructions in the documentation.
+          Open the live website and the panels above with the logins below.
+          Customers can also sign in with phone <strong>+91 9876543210</strong>{" "}
+          and OTP <strong>123456</strong>. The demo is shared by everyone, so
+          some actions may be limited. You can also run the complete platform on
+          your own computer with the fictitious sample data included in the
+          package — see{" "}
+          <Link href="/docs/qwikmart/docs/admin/demo-instructions" className="note__link">
+            Demo Instructions
+          </Link>
+          .
         </p>
+
+        <h3 className="demo__heading">Demo credentials</h3>
+        <div className="credentials">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Panel / app</th>
+                <th scope="col">Login</th>
+                <th scope="col">Email</th>
+                <th scope="col">Password</th>
+              </tr>
+            </thead>
+            <tbody>
+              {demoLogins.map((d) => (
+                <tr key={d.panel}>
+                  <th scope="row">{d.panel}</th>
+                  <td>
+                    <a href={d.url} target="_blank" rel="noopener noreferrer" className="note__link">
+                      {d.path}
+                    </a>
+                  </td>
+                  <td>
+                    <code>{d.email}</code>
+                  </td>
+                  <td>
+                    <code>{d.password}</code>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
         <figure className="demo__credentials">
           <img

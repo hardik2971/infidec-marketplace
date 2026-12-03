@@ -17,7 +17,7 @@ The **Web Portal** (`web/`) is the customer website: the same catalogue, cart, w
 | Auth | Firebase Authentication — anonymous guest, phone OTP (invisible reCAPTCHA), e-mail/password |
 | Maps | Leaflet + OpenStreetMap (no API key) |
 | Payments | Razorpay Checkout, Stripe Payment Element, Cashfree SDK, redirect gateways, Wallet, COD |
-| Hosting | Firebase App Hosting (recommended) or any Node.js 22 server |
+| Hosting | Firebase Hosting with Next.js web frameworks support (recommended) or any Node.js 22 server |
 
 ## Pages
 

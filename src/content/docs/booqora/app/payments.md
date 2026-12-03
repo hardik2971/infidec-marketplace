@@ -47,7 +47,7 @@ Razorpay uses the native SDK (`razorpay_flutter`). Tap **Charge now** and hand t
 The app calls `createPayment` with the order, the amount and `purpose: 'custom'`. The function creates a Razorpay order and a payment session and returns the public key ID, amount, currency and customer prefill.
 
 ### Pay in the Razorpay sheet
-The app opens the native checkout with that data and the brand colour. UPI apps installed on the phone (Google Pay, PhonePe, Paytm) can be used directly; the Android manifest and the iOS `LSApplicationQueriesSchemes` already allow it.
+The app opens the native checkout with that data and the brand colour. UPI apps installed on the phone (Google Pay, PhonePe, Paytm) can be used directly; the Android manifest already allows it.
 
 ### Verify on the server
 On success the app sends the Razorpay payment ID and signature to `verifyPayment`. The function checks the HMAC signature with the secret key, records the payment on the order and e-mails the customer a receipt. Only then does the app show *Payment of … received via Razorpay*.
@@ -63,7 +63,7 @@ If the customer cancels, nothing is recorded and the sheet stays open so you can
 Stripe and PayPal use **hosted checkout pages**. Tap **Create link** and the app calls `createPayment`, which returns a Stripe Checkout or PayPal URL. The link card offers:
 
 - **Share**: a ready-written message with the link through the system share sheet (WhatsApp, SMS, e-mail …).
-- **Open**: opens the page in a **secure in-app browser** (Chrome Custom Tabs on Android, Safari View Controller on iOS), so the customer can pay on your phone. If no in-app browser is available, the system browser is used.
+- **Open**: opens the page in a **secure in-app browser** (Chrome Custom Tabs on Android), so the customer can pay on your phone. If no in-app browser is available, the system browser is used.
 - **Copy link**.
 - **Email to customer**: sends the link from your workspace SMTP through the `sendEmail` function.
 

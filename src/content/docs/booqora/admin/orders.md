@@ -3,7 +3,7 @@ title: Orders
 description: The order list and order editor — statuses, rental period, products and availability, deposits, discounts, coupons, taxes, payments, documents and emails.
 ---
 
-Orders are the heart of Booqora. Every booking, whether you create it in the Rental Platform or a customer places it in the Online Store, is one document in `workspaces/{wid}/orders`. The screens live in `booqora_platform/lib/features/orders/`.
+Orders are the heart of Booqora. Every booking, whether you create it in the Rental Platform or a customer places it in the Online Store, is one document in `workspaces/{wid}/orders`. The screens live in `platform/lib/features/orders/`.
 
 ## Order list
 
@@ -18,7 +18,7 @@ Orders are the heart of Booqora. Every booking, whether you create it in the Ren
 - **Columns**: #, Customer, Status (plus **late** and **shortage** pills), From → Until, Total, Payment and Tags.
 - **Bulk actions**: Archive, Cancel, Delete. **Export CSV** downloads the filtered rows.
 
-Online orders without a number are labelled **Web order**.
+Online Store bookings get an order number as soon as they are placed (assigned by the `onlineOrder` Cloud Function), carry the tag `online` and are linked to a customer. Online orders from earlier versions that have no number are labelled **Web order**; the editor gives them the next number when you save them with any status other than draft.
 
 ## Statuses
 
@@ -29,7 +29,7 @@ draft → reserved → started → returned → archived
 
 | Status | Meaning | Holds stock? |
 |---|---|---|
-| `draft` | Quote or work in progress. Online Store bookings arrive here | No |
+| `draft` | Quote or work in progress. Online Store bookings arrive here, already priced with tax, discounts and deposit | No |
 | `reserved` | Confirmed booking; units are blocked for the period | Yes |
 | `started` | Items picked up and out with the customer | Yes, until returned |
 | `returned` | Items are back | No |
@@ -37,6 +37,16 @@ draft → reserved → started → returned → archived
 | `canceled` | Called off; reserved items are released | No |
 
 The editor header shows the primary next step for the current status: **Reserve** (draft), **Pick up** (reserved), **Return** (started) and **Archive** (returned). The **More actions** menu offers **Revert to draft**, **Undo pick up**, **Undo return**, **Restore to draft**, **Cancel order**, **Duplicate** and **Delete**. Any status other than draft or canceled needs at least one product line.
+
+### What happens at pickup and return
+
+Every status change, from the Rental Platform, the Mobile App or a bulk action, runs the `onOrderStatus` Cloud Function:
+
+- **Pick up** records the pickup time (`pickedUpAt`). An order picked up early holds its units, and starts its calendar bar, from that time instead of the booked start. **Undo pick up** clears it.
+- **Return** records the return time (`returnedAt`).
+- **Sales items** leave stock at pickup: the product's stock quantity is lowered by the quantity sold. **Undo pick up** puts them back, and so does cancelling a picked-up order with the bulk **Cancel** action. Returning or archiving the order keeps the sale, so sold items never come back into stock.
+
+See [Availability](doc:admin/availability) for how this affects free units.
 
 ## Creating an order
 
@@ -95,6 +105,10 @@ Payment status is `payment_due`, `partially_paid`, `paid` or `overpaid`, recalcu
 - **Email** card: **Send confirmation** sends an order confirmation to the customer's email through the `sendEmail` Cloud Function. If sending fails you can open it in your own mail app. See [Email & SMTP](doc:admin/email-smtp).
 - After the first save, **Tags**, **Notes** and the **Activity** log appear in the side panel.
 
-Web orders that are not linked to a customer show **Create customer from order**.
+Web orders that are not linked to a customer (from earlier versions) show **Create customer from order**. New Online Store bookings are always linked to a customer.
+
+## Online Store bookings
+
+A booking from the Online Store arrives as a **draft** with source *Online store*. The server has already worked out the lines, tax per product tax profile, customer discount and coupon, deposit and any delivery fee, and has checked that the items were available for reserved and picked-up orders at the time of booking ([The Booking Flow](doc:store/booking-flow)). The customer's note is on the order and in its **Notes**. Review it and click **Reserve**: the availability check runs again, because drafts, including other online bookings, do not hold stock.
 
 **Next:** [Calendar →](doc:admin/calendar)

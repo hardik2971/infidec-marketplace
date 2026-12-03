@@ -5,14 +5,14 @@ description: Run the Marketing Website locally, build the static export to out/ 
 
 ## Requirements
 
-- **Node.js 20 or newer** and npm.
+- **Node.js 22 LTS** and npm.
 - **Firebase CLI** (`npm install -g firebase-tools`), signed in with `firebase login` to the account that owns your Firebase project.
 - The Firebase project you created for the Rental Platform ([Create the Firebase Project](doc:installation/firebase-project)). The website can live in the same project.
 
 ## Run locally
 
 ```bash title="Terminal"
-cd booqora_website
+cd website
 npm install
 npm run dev
 # → http://localhost:3000
@@ -23,9 +23,9 @@ Edits to pages, components and `src/content/*.ts` reload instantly. `npm run lin
 ## Build
 
 ```bash title="Terminal"
-cd booqora_website
+cd website
 npm run build
-# → booqora_website/out
+# → website/out
 ```
 
 `npm run build` runs two things:
@@ -52,28 +52,28 @@ The second half of `postbuild-seo.mjs` fixes this: it finds every `__next.*` fol
 
 ## Connect it to your Firebase project
 
-The website has its own `firebase.json` and `.firebaserc` in `booqora_website/`. The package points at the author's project, so change it to yours.
+The website has its own `firebase.json` and `.firebaserc` in `website/`. The package ships with the placeholders `your-firebase-project-id` and `your-website-site`; change them to yours.
 
 :::steps
 ### Choose the Hosting site
-Use your project's default site (its ID is your project ID, `<your-project-id>.web.app`) or create a new one:
+Use your project's default site (its ID is your project ID, `your-firebase-project-id.web.app`) or create a new one:
 
 ```bash title="Terminal"
-firebase hosting:sites:create <your-website-site-id> --project <your-project-id>
+firebase hosting:sites:create your-website-site --project your-firebase-project-id
 ```
 
 ### Update .firebaserc
-```json title="booqora_website/.firebaserc"
+```json title="website/.firebaserc"
 {
-  "projects": { "default": "<your-project-id>" },
+  "projects": { "default": "your-firebase-project-id" },
   "targets": {
-    "<your-project-id>": {
-      "hosting": { "website": ["<your-website-site-id>"] }
+    "your-firebase-project-id": {
+      "hosting": { "website": ["your-website-site"] }
     }
   }
 }
 ```
-You can also let the CLI write the mapping: `firebase target:apply hosting website <your-website-site-id>`.
+You can also let the CLI write the mapping: `firebase target:apply hosting website your-website-site`.
 
 ### Make sure the platform uses a different site
 The Rental Platform's own `.firebaserc` maps the `platform` target to its site. The two must be **different** sites, or one deploy will replace the other ([Build & Deploy to Hosting](doc:installation/hosting)).
@@ -81,11 +81,11 @@ The Rental Platform's own `.firebaserc` maps the `platform` target to its site. 
 
 ## Deploy
 
-From `booqora_website/`:
+From `website/`:
 
 ```bash title="Terminal"
 npm run build
-firebase deploy --only hosting:website --project <your-project-id>
+firebase deploy --only hosting:website --project your-firebase-project-id
 ```
 
 The CLI prints the Hosting URL when it finishes. The repository's GitHub Actions workflow builds and deploys only the Rental Platform ([Auto-Deploy with GitHub Actions](doc:installation/ci-cd)), so deploy the website with this command whenever you change it.
@@ -106,7 +106,7 @@ There is no catch-all rewrite: unknown URLs get the exported 404 page.
 Test a build at a temporary URL before going live:
 
 ```bash title="Terminal"
-firebase hosting:channel:deploy preview --only website --expires 7d --project <your-project-id>
+firebase hosting:channel:deploy preview --only website --expires 7d --project your-firebase-project-id
 ```
 
 ## Custom domain

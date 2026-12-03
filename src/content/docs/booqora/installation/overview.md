@@ -5,28 +5,28 @@ description: The complete Booqora installation on one page, from an empty Google
 
 This section installs Booqora **from scratch** in your own Firebase project. Follow the pages in order; each one ends with a link to the next. Plan for two to three hours for the backend, the Rental Platform and the Marketing Website, and another half day for the Mobile App.
 
-:::warning The package is configured for the author's project
-The source ships pointing at the author's Firebase project `booqora-infidec` and the Hosting sites `booqora-platform` and `booqora-infidec`. You **must** replace these with your own project and sites. The pages below show every file to change; [Connect the Code to Your Project](doc:installation/connect-your-project) has the full list.
+:::warning Use your own Firebase project
+The download ships with **placeholders** instead of a real backend: the project ID `your-firebase-project-id`, the Hosting sites `your-platform-site` and `your-website-site`, and `YOUR_FIREBASE_API_KEY` / `YOUR_APP_ID` in the Firebase options files. It does not connect to the author's servers. You **must** replace these with your own project and sites. The pages below show every file to change; [Connect the Code to Your Project](doc:installation/connect-your-project) has the full list.
 :::
 
 ## The pieces you will deploy
 
 | Piece | Deployed to | Built from |
 |---|---|---|
-| Cloud Functions (`paymentConfig`, `createPayment`, `verifyPayment`, `sendEmail`, `onOnlineOrder`) | Cloud Functions v2, Node 22, `asia-south1` | `booqora_platform/functions/` |
-| Firestore rules and indexes | Cloud Firestore | `booqora_platform/firestore.rules`, `firestore.indexes.json` |
-| Storage rules | Cloud Storage | `booqora_platform/storage.rules` |
-| Rental Platform and Online Store | Hosting target `platform` | `booqora_platform/` → `build/web` |
-| Marketing Website | Hosting target `website` | `booqora_website/` → `out/` |
-| Mobile App | Google Play and the App Store | `booqora_mobile/` |
+| Cloud Functions (`paymentConfig`, `createPayment`, `verifyPayment`, `sendEmail`, `onlineOrder`, `storeAccount`, `onOrderStatus`, `onOnlineOrder`) | Cloud Functions v2, Node 22, `asia-south1` | `platform/functions/` |
+| Firestore rules and indexes | Cloud Firestore | `platform/firestore.rules`, `firestore.indexes.json` |
+| Storage rules | Cloud Storage | `platform/storage.rules` |
+| Rental Platform and Online Store | Hosting target `platform` | `platform/` → `build/web` |
+| Marketing Website | Hosting target `website` | `website/` → `out/` |
+| Mobile App (Android) | Google Play | `mobile_app/` |
 
-The platform's `firebase.json` declares the functions, Firestore, Storage and the `platform` Hosting target. The website has its **own** `firebase.json` and `.firebaserc` inside `booqora_website/`.
+The platform's `firebase.json` declares the functions, Firestore, Storage and the `platform` Hosting target. The website has its **own** `firebase.json` and `.firebaserc` inside `website/`.
 
 ## Step by step
 
 :::steps
 ### Requirements
-Install Node.js 22, the Firebase CLI and Flutter 3.41. See [Requirements](doc:installation/requirements).
+Install Node.js 22 LTS, Firebase CLI 15.x, Java 17 and Flutter 3.41 or newer. See [Requirements](doc:installation/requirements).
 
 ### Create the Firebase project
 Blaze plan, Firestore in `asia-south1`, Authentication (e-mail/password and anonymous) and Storage. See [Create the Firebase Project](doc:installation/firebase-project).
@@ -56,9 +56,9 @@ Re-brand, build and publish. Start at [App Prerequisites](doc:app/prerequisites)
 ## Commands at a glance
 
 ```bash title="Terminal"
-# Backend (from booqora_platform/)
-cd booqora_platform
-firebase use <your-project-id>
+# Backend (from platform/)
+cd platform
+firebase use your-firebase-project-id
 (cd functions && npm install)
 firebase deploy --only functions,firestore:rules,firestore:indexes,storage
 
@@ -67,8 +67,8 @@ flutter pub get
 flutter build web --release
 firebase deploy --only hosting:platform
 
-# Marketing Website (from booqora_website/)
-cd ../booqora_website
+# Marketing Website (from website/)
+cd ../website
 npm install
 npm run build
 firebase deploy --only hosting:website

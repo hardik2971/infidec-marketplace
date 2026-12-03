@@ -33,7 +33,7 @@ The panel is a **Next.js** web application that talks **only** to your Firebase 
 - **Cloud Functions** — every sensitive action (changing order status, assigning riders, refunds, wallet adjustments, payouts, publishing the home layout, sending notifications, AI) goes through a callable function, so it is validated on the server.
 - **Cloud Storage** — product images, banners, rider documents, withdrawal receipts and imports.
 
-There is **no PHP, no MySQL and no cron job** to maintain — Firebase scales automatically.
+There is **no PHP, no SQL database and no cron job** to maintain — Firebase scales automatically.
 
 ## Three panels in one installation
 

@@ -9,7 +9,7 @@ Replace the files in `customer_app/assets/icon/` (keep the names and sizes):
 
 | File | Size | Use |
 |---|---|---|
-| `app_icon.png` | 1024 × 1024 | Launcher icon (Android legacy, iOS, web) — no transparency for iOS |
+| `app_icon.png` | 1024 × 1024 | Launcher icon (Android legacy and web) — no transparency |
 | `app_icon_foreground.png` | 1024 × 1024, transparent, logo inside the central 66 % | Android adaptive icon foreground |
 | `app_icon_monochrome.png` | 1024 × 1024, single colour | Android 13 themed icon |
 | `app_icon_round.png` | 1024 × 1024 | Legacy round icon |

@@ -15,11 +15,11 @@ gcloud firestore backups schedules create \
   --database="(default)" \
   --recurrence=daily \
   --retention=14d \
-  --project=<your-project-id>
+  --project=your-firebase-project-id
 
 # List schedules and existing backups
-gcloud firestore backups schedules list --database="(default)" --project=<your-project-id>
-gcloud firestore backups list --project=<your-project-id>
+gcloud firestore backups schedules list --database="(default)" --project=your-firebase-project-id
+gcloud firestore backups list --project=your-firebase-project-id
 ```
 
 To recover, restore a backup into a **new** database ID with `gcloud firestore databases restore`, check it, then copy what you need back. You can also manage schedules in the Google Cloud Console under **Firestore → Disaster recovery**. Backups are billed by storage size; check the current pricing.
@@ -30,17 +30,17 @@ An export is a snapshot you can keep as long as you like, download, or import in
 
 ```bash title="Terminal"
 # Export everything
-gcloud firestore export gs://<your-project-id>.firebasestorage.app/backups/$(date +%F) \
-  --project=<your-project-id>
+gcloud firestore export gs://your-firebase-project-id.firebasestorage.app/backups/$(date +%F) \
+  --project=your-firebase-project-id
 
 # Export only some collections (collection IDs, at any level)
-gcloud firestore export gs://<your-project-id>.firebasestorage.app/backups/orders-$(date +%F) \
+gcloud firestore export gs://your-firebase-project-id.firebasestorage.app/backups/orders-$(date +%F) \
   --collection-ids=orders,payments,documents \
-  --project=<your-project-id>
+  --project=your-firebase-project-id
 
 # Import an export (overwrites documents with the same IDs)
-gcloud firestore import gs://<your-project-id>.firebasestorage.app/backups/2026-11-01 \
-  --project=<your-project-id>
+gcloud firestore import gs://your-firebase-project-id.firebasestorage.app/backups/2026-11-01 \
+  --project=your-firebase-project-id
 ```
 
 Exports need the Blaze plan, which Booqora already uses. Add an **Object Lifecycle** rule on the `backups/` prefix to delete old exports automatically.
@@ -67,7 +67,7 @@ Turn on **Point-in-time recovery (PITR)** in **Firestore → Disaster recovery**
 ### Cloud Functions
 
 ```bash title="Terminal"
-firebase functions:log --project <your-project-id>
+firebase functions:log --project your-firebase-project-id
 ```
 
 Or open **Functions → Logs** in the console. Every failure in `sendMail` is logged as `sendMail failed`; a failed receipt or booking e-mail is logged as a warning (`receipt email failed`, `customer confirmation failed`, `store notification failed`) without stopping the payment or booking. In Google Cloud Console → **Logging → Log-based alerts**, create an alert on `severity>=ERROR` for the functions so you hear about problems by e-mail.

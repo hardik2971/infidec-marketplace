@@ -3,6 +3,24 @@ title: Changelog
 description: Release history of Booqora.
 ---
 
+## v1.0.2 — 3 December 2026
+
+Mobile App build `1.0.2+3`.
+
+- **Demo login card** on the sign-in screens of the Rental Platform and the Mobile App and on the Online Store customer sign-in. Switched off in the package ([Run your own public demo](doc:admin/demo-instructions#run-your-own-public-demo)).
+- **Mobile calendar** shows early pickups from the actual pickup time.
+- **Bulk products** show their quantity.
+- **Rental-only fields** are hidden for sales items and services.
+- **Product store links** use slugs.
+- **Server-priced online orders**: the new `onlineOrder` Cloud Function quotes and places Online Store bookings, with tax per product tax profile, coupons (including one per customer), the customer's discount, deposits, the delivery fee, an availability check, the pickup location, the customer's note and an order number. The checkout shows the full summary and a coupon field before booking ([The Booking Flow](doc:store/booking-flow)).
+- **Online Store customer accounts**: customers can sign up, sign in, reset their password, verify their e-mail and see **My orders**, through the new `storeAccount` Cloud Function ([Customer Accounts](doc:store/customer-accounts)).
+- **Sold items leave stock at pickup**: the new `onOrderStatus` trigger lowers the stock of sales items at pickup, restocks them on undo or cancel, and records `pickedUpAt` and `returnedAt` ([Availability](doc:admin/availability)).
+- **Firestore rules**: browsers can no longer create orders directly ([Security Rules](doc:api/security-rules#orders)).
+
+:::warning Updating from v1.0.0
+Deploy the functions and the Firestore rules together (`firebase deploy --only firestore,functions --project your-firebase-project-id`), then deploy the platform. The Online Store of v1.0.2 cannot take bookings until `onlineOrder` is deployed. Keep the **Email/Password** and **Anonymous** sign-in providers enabled.
+:::
+
 ## v1.0.0 — 23 November 2026
 
 First release of Booqora: the Rental Platform, the Online Store, the Mobile App, the Marketing Website and the Firebase backend.
@@ -31,12 +49,12 @@ First release of Booqora: the Rental Platform, the Online Store, the Mobile App,
 - Online payments with Razorpay, Stripe and PayPal and a payment return page (`/pay/return`).
 - Booking confirmation e-mails to the customer and the store.
 
-**Mobile App (Flutter, Android & iOS)**
+**Mobile App (Flutter, Android)**
 
-- Package `io.booqora.booqora_mobile` (iOS bundle `io.booqora.booqoraMobile`), version `1.0.0+1`, same Firebase project and data as the platform.
+- Package `io.booqora.booqora_mobile`, version `1.0.0+1`, same Firebase project and data as the platform.
 - Native splash, four-page onboarding, intro and sign-in; Home, Orders, Inventory and More tabs with a centre quick-create button.
 - Native Razorpay checkout, Stripe payment links, camera barcode scanning, PDF invoices with share and print, calendar agenda and documents.
-- Release signing, Play Store listing text, graphics and screenshots in `release/play-store/` ([Google Play Listing & Review](doc:app/play-console)).
+- Release signing and Google Play listing guidance ([Google Play Listing & Review](doc:app/play-console)).
 
 **Marketing Website (Next.js)**
 
@@ -45,7 +63,7 @@ First release of Booqora: the Rental Platform, the Online Store, the Mobile App,
 
 **Tooling**
 
-- GitHub Actions workflow that analyses, builds and deploys the Rental Platform to Firebase Hosting on every push to `main` ([Auto-Deploy with GitHub Actions](doc:installation/ci-cd)).
+- A sample GitHub Actions workflow that analyses, builds and deploys the Rental Platform to Firebase Hosting on every push to `main` ([Auto-Deploy with GitHub Actions](doc:installation/ci-cd)).
 
 ### Milestones
 
@@ -53,14 +71,14 @@ First release of Booqora: the Rental Platform, the Online Store, the Mobile App,
 |---|---|
 | 17 November 2026 | Rental Platform (Flutter Web + Firebase) and the CI deploy workflow |
 | 18 November 2026 | Payments (Razorpay, Stripe, PayPal) and e-mail via Cloud Functions |
-| 19 November 2026 | Mobile App for Android and iOS, device QA fixes and the privacy policy page |
+| 19 November 2026 | Mobile App for Android and the privacy policy page |
 | 20 November 2026 | Marketing Website |
-| 23 November 2026 | v1.0.0 released with this documentation |
+| 23 November 2026 | v1.0.0 released |
 
 ## Updating an existing installation
 
 1. Back up Firestore ([Backups & Monitoring](doc:installation/backups)) and commit your own changes in Git.
-2. Merge the new release into your copy, keeping your `firebase_options.dart`, `google-services.json`, `GoogleService-Info.plist`, `.firebaserc` files, `functions/.env`, `android/key.properties` and brand assets.
-3. Deploy rules, indexes and functions from `booqora_platform/`: `firebase deploy --only firestore,storage,functions --project <your-project-id>` ([Deploy Functions, Rules & Indexes](doc:installation/backend-deploy)).
+2. Merge the new release into your copy, keeping your `firebase_options.dart`, `google-services.json`, `.firebaserc` files, `functions/.env`, `android/key.properties` and brand assets.
+3. Deploy rules, indexes and functions from `platform/`: `firebase deploy --only firestore,storage,functions --project your-firebase-project-id` ([Deploy Functions, Rules & Indexes](doc:installation/backend-deploy)).
 4. Rebuild and deploy the Rental Platform ([Build & Deploy to Hosting](doc:installation/hosting)) and the Marketing Website ([Build & Deploy](doc:web/deployment)).
 5. Raise the Mobile App version in `pubspec.yaml`, build a new bundle and upload it to Play ([Release Build & Keystore](doc:app/deployment)).

@@ -6,7 +6,6 @@ description: Re-brand the Delivery Boy App — launcher name, icon, splash, colo
 | What | Where |
 |---|---|
 | Launcher name (Android) | `android/app/src/main/AndroidManifest.xml` → `android:label="YourStore Delivery"` |
-| Name on iOS | `ios/Runner/Info.plist` → `CFBundleDisplayName` |
 | Name inside the app | `lib/core/config.dart` → `appName` |
 | Support contact | `lib/core/config.dart` → `supportPhone`, `supportEmail` |
 | Brand colours | `lib/core/theme.dart` → `AppColors.primary`, `primaryDark`, … |

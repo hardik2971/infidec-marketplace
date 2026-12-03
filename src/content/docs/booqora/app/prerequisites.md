@@ -1,9 +1,9 @@
 ---
 title: App Prerequisites
-description: The tools, accounts and backend you need before you build and publish the Booqora Mobile App for Android and iOS.
+description: The tools, accounts and backend you need before you build and publish the Booqora Mobile App for Android.
 ---
 
-The **Mobile App** (`booqora_mobile/`) is a Flutter app for Android and iOS. It is the pocket version of the Rental Platform: same Firebase project, same Firestore data, same Cloud Functions. A business signs in with the same account on the web and on the phone and sees the same orders, products and customers.
+The **Mobile App** (`mobile_app/`) is a Flutter app for **Android** (iOS is not included, see [iOS (Not Included)](doc:app/ios)). It is the pocket version of the Rental Platform: same Firebase project, same Firestore data, same Cloud Functions. A business signs in with the same account on the web and on the phone and sees the same orders, products and customers.
 
 :::note Set up the platform first
 The app has no backend of its own. Create the Firebase project and deploy the Rental Platform, Cloud Functions and security rules **before** you build the app. Follow [Installation Overview](doc:installation/overview) up to [Build & Deploy to Hosting](doc:installation/hosting).
@@ -13,13 +13,12 @@ The app has no backend of its own. Create the Firebase project and deploy the Re
 
 | Tool | Version | Used for |
 |---|---|---|
-| Flutter SDK | **3.41** (stable channel), Dart 3.11 | Everything. `pubspec.yaml` requires `sdk: ^3.11.1` |
+| Flutter SDK | **3.41 or newer** within Flutter 3.x (stable channel) | Everything. `pubspec.yaml` requires Dart `sdk: ^3.11.1` (`>=3.11.1 <4.0.0`) |
 | JDK | **17** | Android builds. `build.gradle.kts` compiles for Java 17. Android Studio's bundled JDK (`jbr`) is fine |
 | Android Studio | Current stable | Android SDK, emulator, Gradle (Android Gradle Plugin 8.11, Kotlin 2.3) |
-| Android SDK | Platform and build tools installed by Android Studio | Builds use Flutter's default `compileSdk`, `targetSdk` and `minSdk` |
-| Xcode + CocoaPods | Current stable, **on a Mac** | iOS builds only (deployment target iOS 13.0) |
+| Android SDK | Android 16 (API 36) platform and build tools | Builds use Flutter's defaults: `compileSdk` 36, `targetSdk` 36, `minSdk` 24 |
 | FlutterFire CLI | Latest | Generating `firebase_options.dart` for your project |
-| Firebase CLI | Latest | Logging in for `flutterfire configure` |
+| Firebase CLI | 15.x | Logging in for `flutterfire configure` |
 | Git | Any | Optional, for your own version control |
 
 Check the installation:
@@ -30,7 +29,7 @@ flutter doctor -v
 java -version
 ```
 
-`flutter doctor` should show green ticks for **Flutter**, **Android toolchain** and **Android Studio**. The **Xcode** line only matters if you build for iOS.
+`flutter doctor` should show green ticks for **Flutter**, **Android toolchain** and **Android Studio**. You can ignore the **Xcode** line.
 
 Install the FlutterFire CLI once:
 
@@ -45,14 +44,12 @@ firebase login
 - [x] The **Cloud Functions** deployed (`paymentConfig`, `createPayment`, `verifyPayment`, `sendEmail`). The app calls them for online payments and emails. See [Deploy Functions, Rules & Indexes](doc:installation/backend-deploy).
 - [x] The **Rental Platform** hosted on your domain. The app opens payment return pages and store links on it.
 - [ ] A **Google Play developer account** (one-time USD 25) for publishing on Android.
-- [ ] An **Apple Developer Program** membership (USD 99 per year) if you publish on the App Store.
 - [ ] A payment provider account (Razorpay, Stripe or PayPal) if you want to collect online payments from the app. Keys live on the server, not in the app ([Payment Gateways](doc:admin/payment-gateways)).
 
 ## What is in the folder
 
-```text title="booqora_mobile/"
+```text title="mobile_app/"
 android/              Gradle project (applicationId, signing, R8 rules)
-ios/                  Xcode project (bundle id, Info.plist)
 assets/brand/         Logo, app icon and splash images
 lib/
   main.dart           Firebase init, theme, router
@@ -70,6 +67,5 @@ The `lib/data/` folder (schema, database helpers, rental pricing, session, payme
 
 - A Windows, macOS or Linux machine with at least 8 GB RAM (16 GB recommended). `android/gradle.properties` gives Gradle up to 8 GB of heap.
 - A **real Android phone** for camera testing. The barcode scanner needs a physical camera; most emulators cannot provide one.
-- A Mac only if you ship to iOS.
 
 **Next:** [Firebase Setup →](doc:app/firebase-setup)

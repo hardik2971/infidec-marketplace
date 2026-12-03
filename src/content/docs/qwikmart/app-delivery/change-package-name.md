@@ -18,7 +18,7 @@ Also update the map tile user agent:
 userAgentPackageName: 'com.yourstore.delivery',
 ```
 
-iOS: change the bundle identifier in Xcode (Runner → Signing & Capabilities) or in `ios/Runner.xcodeproj/project.pbxproj`.
+iOS is not set up in this package (Android only), so there is no bundle identifier to change.
 
 ```bash
 flutter clean && flutter pub get

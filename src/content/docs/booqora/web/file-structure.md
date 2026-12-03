@@ -1,9 +1,9 @@
 ---
 title: File Structure
-description: Where everything lives in booqora_website, covering the App Router pages, shared components, content files, site config, the post-build SEO script and public assets.
+description: Where everything lives in website, covering the App Router pages, shared components, content files, site config, the post-build SEO script and public assets.
 ---
 
-```text title="booqora_website/"
+```text title="website/"
 src/
   app/                          Next.js App Router — one folder per route
     layout.tsx                  <html>, fonts, default metadata, Organization/WebSite/SoftwareApplication JSON-LD,
@@ -61,7 +61,7 @@ eslint.config.mjs, tsconfig.json
 `out/` (the build) and `node_modules/` are created locally and are not part of the source.
 
 :::note Separate Firebase config
-The website has its **own** `firebase.json` and `.firebaserc` inside `booqora_website/`. Run its Firebase commands from that folder, not from `booqora_platform/`.
+The website has its **own** `firebase.json` and `.firebaserc` inside `website/`. Run its Firebase commands from that folder, not from `platform/`.
 :::
 
 ## Where to change common things
@@ -82,6 +82,6 @@ The website has its **own** `firebase.json` and `.firebaserc` inside `booqora_we
 | Contact form topics | `topics` in `src/components/contact-form.tsx` |
 | Screenshots | `public/shots/*.webp` |
 | Sitemap priorities | `priority()` in `scripts/postbuild-seo.mjs` |
-| Cache and security headers | `booqora_website/firebase.json` |
+| Cache and security headers | `website/firebase.json` |
 
 **Next:** [Editing Content →](doc:web/content)

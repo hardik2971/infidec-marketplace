@@ -50,9 +50,9 @@ const qwikmart: DocsProduct = {
   tagline:
     "Complete guide for the QwikMart quick-commerce & grocery delivery platform",
   description:
-    "Install, configure, brand and publish QwikMart: Firebase backend, Admin & Store panels, Next.js website, Flutter customer app and Flutter delivery partner app.",
-  version: "1.0.2",
-  updated: "23 November 2026",
+    "Install, configure, brand and publish QwikMart: Firebase backend, Admin & Store panels, Next.js website and the Flutter customer and delivery partner apps for Android.",
+  version: "1.0.3",
+  updated: "3 December 2026",
   colors: { accent: "#0E9623", ink: "#0B6B1B", soft: "#E6F4E9" },
   logo: "/docs/qwikmart/logo.png",
   productUrl: "/products/qwikmart-all-in-one-quick-commerce-ecommerce-platform",
@@ -1184,8 +1184,8 @@ const booqora: DocsProduct = {
   tagline: "Complete guide for the Booqora rental management & online booking platform",
   description:
     "Install, configure, brand and publish Booqora: Firebase backend with Cloud Functions, the Flutter Web rental platform, the customer online store, the Flutter mobile app and the Next.js marketing website.",
-  version: "1.0.0",
-  updated: "23 November 2026",
+  version: "1.0.2",
+  updated: "3 December 2026",
   colors: { accent: "#6431DD", ink: "#351DB1", soft: "#EFE9FD" },
   logo: "/docs/booqora/logo.png",
   productUrl: "/products/booqora-rental-management-booking-platform",
@@ -1289,7 +1289,7 @@ const booqora: DocsProduct = {
     {
       key: "store",
       title: "Online Store",
-      description: "The customer-facing booking page: setup, branding, rental dates and cart, checkout, online payments and SEO.",
+      description: "The customer-facing booking page: setup, branding, rental dates and cart, checkout, customer accounts, online payments and SEO.",
       icon: "Globe",
       badge: "Booking page",
       tab: true,
@@ -1298,6 +1298,7 @@ const booqora: DocsProduct = {
         { title: "Website & Branding", slug: "store/website" },
         { title: "Checkout & Fulfilment", slug: "store/checkout" },
         { title: "Customer Booking Flow", slug: "store/booking-flow" },
+        { title: "Customer Accounts", slug: "store/customer-accounts" },
         { title: "Online Payments & Return Page", slug: "store/payments" },
         { title: "SEO & Sharing", slug: "store/seo" },
       ],
@@ -1305,9 +1306,9 @@ const booqora: DocsProduct = {
     {
       key: "app",
       title: "Mobile App",
-      description: "Configure, re-brand and publish the Flutter rental management app for Android and iOS (io.booqora.booqora_mobile).",
+      description: "Configure, re-brand and publish the Flutter rental management app for Android (io.booqora.booqora_mobile). iOS is not included.",
       icon: "Smartphone",
-      badge: "Android & iOS",
+      badge: "Android",
       tab: true,
       items: [
         { title: "App Prerequisites", slug: "app/prerequisites" },
@@ -1324,7 +1325,7 @@ const booqora: DocsProduct = {
         { title: "PDF Documents, Share & Print", slug: "app/documents-pdf" },
         { title: "Release Build & Keystore", slug: "app/deployment" },
         { title: "Google Play Listing & Review", slug: "app/play-console" },
-        { title: "iOS Build & App Store", slug: "app/ios" },
+        { title: "iOS (Not Included)", slug: "app/ios" },
       ],
     },
     {

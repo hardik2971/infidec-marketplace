@@ -63,6 +63,10 @@ Each row shows the identifier, the kind (with *until …* for temporary stock), 
 Availability is calculated from the product's **stock count** (`quantity`), which includes expected and temporary items as soon as they are added. If you add items that arrive next month, consider scheduling [downtime](doc:admin/availability) until they arrive, so they cannot be booked early.
 :::
 
+:::note Sales items and stock
+For **sales items**, the `onOrderStatus` Cloud Function lowers the product's stock count (`quantity`) when an order is picked up, and raises it again on **Undo pick up** or when a picked-up order is canceled ([Availability](doc:admin/availability#sales-items-leave-stock-at-pickup)). It changes only the count: stock items of a trackable sales item stay in the list with their status. Bulk products show the current count as the badge on their **Inventory** tab.
+:::
+
 ## Statuses
 
 | Status | Meaning |

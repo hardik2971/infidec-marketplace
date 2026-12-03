@@ -29,7 +29,6 @@ src/
     i18n-remote.ts        Loads languages and texts managed in Admin → Languages
   store/                  zustand stores: location, auth profile, cart, UI
 public/                   Static images, firebase-messaging-sw.js
-apphosting.yaml           App Hosting runtime + build environment
 .env.example              Environment template
 ```
 

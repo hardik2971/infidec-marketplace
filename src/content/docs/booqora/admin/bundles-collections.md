@@ -3,7 +3,7 @@ title: Bundles & Collections
 description: Group products into discounted bundles for orders, and organise products into collections for the inventory and the Online Store.
 ---
 
-**Bundles** and **collections** both group products, but for different reasons. A bundle is something you *sell* as one line on an order, such as a wedding photo kit. A collection is a way to *organise* products, such as "Cameras" or "Party tents", in your inventory filters and your Online Store. Both are managed under **Inventory** (`booqora_platform/lib/features/inventory/`).
+**Bundles** and **collections** both group products, but for different reasons. A bundle is something you *sell* as one line on an order, such as a wedding photo kit. A collection is a way to *organise* products, such as "Cameras" or "Party tents", in your inventory filters and your Online Store. Both are managed under **Inventory** (`platform/lib/features/inventory/`).
 
 ## Bundles
 

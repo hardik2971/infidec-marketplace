@@ -3,7 +3,7 @@ title: Platform Overview
 description: What the Booqora Rental Platform manages, who can sign in, how workspaces work and the full list of routes.
 ---
 
-The **Rental Platform** is the back office of Booqora. It is a Flutter Web app (`booqora_platform/`) hosted on its own Firebase Hosting site, by default `https://<your-site-id>.web.app` (the author's demo runs at `https://booqora-platform.web.app`).
+The **Rental Platform** is the back office of Booqora. It is a Flutter Web app (`platform/`) hosted on its own Firebase Hosting site, by default `https://your-platform-site.web.app` (the live demo runs at `https://booqora-platform.web.app`, see [Demo Instructions](doc:admin/demo-instructions)).
 
 The same build also serves the public **Online Store** (`/s/<store-slug>`) and the **payment return page** (`/pay/return`). Those two routes are open to everyone; every other page needs a signed-in staff member.
 
@@ -16,7 +16,7 @@ The same build also serves the public **Online Store** (`/s/<store-slug>`) and t
 | **Owner** | Signs up at `/signup` and creates a workspace at `/welcome` | E-mail and password |
 | **Admin** | Invited by an owner or admin from **Settings → Team**, then signs up with the invited e-mail | E-mail and password |
 | **Member** | Invited the same way with the *member* role | E-mail and password |
-| **Store customer** | Does not sign in; the Online Store starts an anonymous session in the background | None |
+| **Store customer** | Books as a guest (the Online Store starts an anonymous session in the background), or creates an optional store account at `/s/<slug>/account` to see **My orders**. Never gets access to the platform's workspace data ([Customer Accounts](doc:store/customer-accounts)) | None, or e-mail and password |
 
 There is **no separate super-admin**. Every new sign-up without a pending invite becomes the **owner** of a brand-new workspace. Owners and admins can invite people, change roles and remove members; members work with orders, customers, inventory and the rest of the data. See [Team, Roles & Security](doc:admin/team-security).
 
@@ -76,11 +76,11 @@ The router (`lib/core/router.dart`) redirects automatically: signed-out users go
 
 | What | Where |
 |---|---|
-| Routes and redirects | `booqora_platform/lib/core/router.dart` |
-| Sidebar menu, search and barcode lookup | `booqora_platform/lib/widgets/shell.dart` |
-| Screens | `booqora_platform/lib/features/<module>/` |
-| Session, workspace creation and invites | `booqora_platform/lib/data/session.dart` |
-| Firestore field contract | `booqora_platform/lib/data/schema.dart` |
-| Backend | `booqora_platform/functions/index.js`, see [Cloud Functions Reference](doc:api/cloud-functions) |
+| Routes and redirects | `platform/lib/core/router.dart` |
+| Sidebar menu, search and barcode lookup | `platform/lib/widgets/shell.dart` |
+| Screens | `platform/lib/features/<module>/` |
+| Session, workspace creation and invites | `platform/lib/data/session.dart` |
+| Firestore field contract | `platform/lib/data/schema.dart` |
+| Backend | `platform/functions/index.js`, see [Cloud Functions Reference](doc:api/cloud-functions) |
 
 **Next:** [Demo Instructions →](doc:admin/demo-instructions)

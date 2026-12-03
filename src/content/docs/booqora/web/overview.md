@@ -3,9 +3,9 @@ title: Website Overview
 description: The Booqora Marketing Website, a statically exported Next.js 16 site on Firebase Hosting with feature, industry, pricing and blog pages and login links to the Rental Platform.
 ---
 
-The Marketing Website (`booqora_website/`) is the public face of Booqora. It explains the product, shows real screenshots, lists the plans and sends visitors to the [Rental Platform](doc:admin/overview) to sign up or log in. It is a **Next.js 16** app written in TypeScript and styled with **Tailwind CSS 4**, but it is **exported as plain static files** (`output: "export"`), so there is no Node.js server to run. The files are served by **Firebase Hosting**.
+The Marketing Website (`website/`) is the public face of Booqora. It explains the product, shows real screenshots, lists the plans and sends visitors to the [Rental Platform](doc:admin/overview) to sign up or log in. It is a **Next.js 16** app written in TypeScript and styled with **Tailwind CSS 4**, but it is **exported as plain static files** (`output: "export"`), so there is no Node.js server to run. The files are served by **Firebase Hosting**.
 
-The live copy runs at `https://booqora-infidec.web.app`, the default Hosting site of the author's Firebase project. When you install it, it is deployed to a site in **your own** project (`<your-project-id>`) and, later, your own domain.
+A live copy is linked from [Demo Instructions](doc:admin/demo-instructions). When you install it, it is deployed to a site in **your own** project (`your-firebase-project-id`) and, later, your own domain.
 
 ![Marketing website home](/docs/booqora/images/website-home.webp "The home page with the hero, product screenshots and the Start free trial button")
 
@@ -13,8 +13,8 @@ The live copy runs at `https://booqora-infidec.web.app`, the default Hosting sit
 
 | Part | Where it lives | Hosting site |
 |---|---|---|
-| Marketing Website | `booqora_website/` (Next.js) | `website` target (e.g. `<your-project-id>.web.app`) |
-| Rental Platform | `booqora_platform/` (Flutter Web) | `platform` target (e.g. `<your-platform-site>.web.app`) |
+| Marketing Website | `website/` (Next.js) | `website` target (e.g. `your-firebase-project-id.web.app`) |
+| Rental Platform | `platform/` (Flutter Web) | `platform` target (e.g. `your-platform-site.web.app`) |
 | Online Store | Inside the platform at `/s/<workspace-slug>` | Same as the platform |
 
 The website does **not** read Firestore and does not use Firebase Authentication. It only links to the platform:

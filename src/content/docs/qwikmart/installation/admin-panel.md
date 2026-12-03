@@ -63,7 +63,7 @@ npm run start        # serves the build on port 3001
 Other scripts: `npm run lint`, `npm run typecheck`.
 
 :::tip You rarely run the production build by hand
-On Firebase App Hosting the build runs automatically on every push. See [Hosting, Domain & SSL](doc:installation/hosting).
+`npx firebase deploy --only hosting` builds the panel for you. See [Hosting, Domain & SSL](doc:installation/hosting).
 :::
 
 ## Folder overview
@@ -76,7 +76,6 @@ src/
   modules/**               Screens: orders, products, settings, home builder, reports…
   components/**            Shared UI: tables, forms, shell, charts
   lib/                     firebase.ts, auth.tsx (roles & permissions), callables.ts, menu.ts
-apphosting.yaml            App Hosting runtime + build environment
 .env.example               Environment template
 ```
 

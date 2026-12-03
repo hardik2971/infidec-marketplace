@@ -148,6 +148,26 @@
 .qm-details .qr__badge svg { width: 62%; height: auto; }
 .qm-details .scan-spacer { height: 14px; }
 
+/* Android-only / third-party costs notice (Envato requirement) */
+.qm-details .platform-notice {
+  margin: 0 0 18px;
+  background: #fff7ed; border: 1px solid #fed7aa; border-left: 4px solid #f97316;
+  border-radius: var(--radius-md); padding: 12px 14px; font-size: 14px; line-height: 1.7; color: #7c2d12;
+}
+.qm-details .platform-notice p + p { margin-top: 6px; }
+.qm-details .platform-notice strong { color: #7c2d12; }
+
+/* Demo credentials as text */
+.qm-details .demo__heading { font-size: 17px; font-weight: 600; margin: 24px 0 10px; }
+.qm-details .credentials { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); }
+.qm-details .credentials table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.qm-details .credentials th, .qm-details .credentials td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.qm-details .credentials thead th { background: var(--bg-soft); font-weight: 600; color: var(--text); }
+.qm-details .credentials tbody tr:last-child th, .qm-details .credentials tbody tr:last-child td { border-bottom: 0; }
+.qm-details .credentials tbody th { font-weight: 600; color: var(--text); }
+.qm-details .credentials code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+.qm-details .note__link { color: var(--primary); text-decoration: underline; }
+
 /* Demo login credentials image */
 .qm-details .demo__credentials { margin: 16px 0 0; }
 .qm-details .demo__credentials img { width: 100%; height: auto; display: block; }

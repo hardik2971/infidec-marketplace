@@ -15,7 +15,7 @@ The **Firebase Emulator Suite** runs Authentication, Firestore, Cloud Functions 
 ```bash
 cd firebase
 npm --prefix functions run build
-npx firebase emulators:start --project yourstore-1a2b3 --import tools/emulator-data
+npx firebase emulators:start --project demo-qwikmart --import tools/emulator-data
 ```
 
 | Emulator | Port |
@@ -28,6 +28,10 @@ npx firebase emulators:start --project yourstore-1a2b3 --import tools/emulator-d
 
 Keep `npm --prefix functions run build:watch` running in a second terminal while you change backend code — the Functions emulator reloads on every build.
 
+:::tip Use a `demo-` project ID locally
+A project ID that starts with `demo-` (such as `demo-qwikmart`, used by `npm run emulators` in `firebase/`) never touches a real Firebase project — the emulators refuse to call production services. Use the same ID in the `.env.local` files below.
+:::
+
 :::note Starting empty
 Leave out `--import tools/emulator-data` to start with an empty database. Add `--export-on-exit=./my-data` to keep your local changes between runs (do not overwrite `tools/emulator-data`).
 :::
@@ -35,19 +39,19 @@ Leave out `--import tools/emulator-data` to start with an empty database. Add `-
 ## 2. Admin Panel against the emulators
 
 ```env title="admin/.env.local"
-NEXT_PUBLIC_FIREBASE_PROJECT_ID=yourstore-1a2b3
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=demo-qwikmart
 NEXT_PUBLIC_USE_EMULATORS=true
 NEXT_PUBLIC_EMULATOR_HOST=127.0.0.1
 ```
 
 ```bash
-cd admin && npm run dev       # http://localhost:3001/admin/login  (admin@gmail.com / 123456 with the sample data)
+cd admin && npm run dev       # http://localhost:3001/admin/login  (admin@example.com / 123456 with the sample data)
 ```
 
 ## 3. Website against the emulators
 
 ```env title="web/.env.local"
-NEXT_PUBLIC_FIREBASE_PROJECT_ID=yourstore-1a2b3
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=demo-qwikmart
 NEXT_PUBLIC_USE_MOCK=false
 NEXT_PUBLIC_USE_EMULATORS=true
 ```

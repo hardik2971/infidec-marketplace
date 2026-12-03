@@ -7,7 +7,7 @@ Booqora's Cloud Functions read their configuration from two places:
 
 | Where | What | Who can see it |
 |---|---|---|
-| `booqora_platform/functions/.env` | **Non-secret** values: currencies, PayPal mode, SMTP host and port | Deployed with the functions; included in the package |
+| `platform/functions/.env` | **Non-secret** values: currencies, PayPal mode, SMTP host and port | Deployed with the functions; create it from `functions/.env.example` |
 | **Secret Manager** | **Secrets**: payment keys and SMTP credentials | Only the functions that bind them |
 
 :::danger Never put secrets in the apps or Firestore
@@ -31,10 +31,10 @@ These names are declared with `defineSecret()` at the top of `functions/index.js
 
 ## 2. Create the secrets
 
-Run each command from `booqora_platform/`. The CLI prompts for the value and enables the Secret Manager API on first use.
+Run each command from `platform/`. The CLI prompts for the value and enables the Secret Manager API on first use.
 
 ```bash title="Terminal"
-cd booqora_platform
+cd platform
 firebase functions:secrets:set RAZORPAY_KEY_ID
 firebase functions:secrets:set RAZORPAY_KEY_SECRET
 firebase functions:secrets:set STRIPE_SECRET_KEY
@@ -51,7 +51,7 @@ Still create its secrets, with any placeholder such as `unset`, so the deploy su
 
 ### Keeping the values in one local file
 
-It is convenient to keep every value in one **git-ignored** file and set the secrets from it. The package's `.gitignore` already ignores a `secret/` folder at the repository root:
+It is convenient to keep every value in one **git-ignored** file and set the secrets from it. Add a `secret/` folder at the repository root to your `.gitignore` for this:
 
 ```bash title="secret/.env (never commit this file)"
 # Payments
@@ -77,15 +77,16 @@ After changing a secret, **redeploy the functions** so they pick up the new vers
 
 ## 3. Check `functions/.env`
 
-`functions/.env` holds settings that are not secret. It ships with the package; adjust it to your business:
+`functions/.env` holds settings that are not secret. The package ships `functions/.env.example`; copy it to `functions/.env` (same folder) and adjust it to your business:
 
-```bash title="booqora_platform/functions/.env"
+```bash title="platform/functions/.env"
 RAZORPAY_CURRENCY=INR        # currency your Razorpay account charges in
 STRIPE_CURRENCY=INR          # informational; Stripe Checkout uses the store's currency
 PAYPAL_ENV=sandbox           # sandbox | live
 PAYPAL_CURRENCY=USD          # PayPal is offered only to stores in this currency
 MAIL_HOST=smtp.gmail.com
 MAIL_PORT=587                # 465 = SSL, 587 = STARTTLS
+EXTRA_RETURN_ORIGINS=        # optional, comma separated, e.g. https://app.yourrentals.com
 ```
 
 How the functions use them:
@@ -97,12 +98,13 @@ How the functions use them:
 | `PAYPAL_CURRENCY` | `USD` | PayPal is unavailable for stores in another currency (so an INR store cannot use PayPal by default) |
 | `MAIL_HOST` | `smtp.gmail.com` | SMTP server |
 | `MAIL_PORT` | `587` | Port 465 turns on implicit TLS (`secure: true`) |
+| `EXTRA_RETURN_ORIGINS` | empty | Extra origins accepted as Stripe / PayPal return URLs, for example a custom domain |
 
 The **store currency** itself is chosen when the workspace is created and lives in *Settings → Pricing*, not in this file.
 
 ## 4. Local testing with the emulator (optional)
 
-If you run the Functions emulator, put local secret values in `functions/.secret.local` (same `NAME=value` format). `firebase.json` excludes this file from deploys and `.gitignore` excludes it from git. See [Localhost Setup](doc:installation/localhost-setup).
+If you run the Functions emulator, put local secret values in `functions/.secret.local` (same `NAME=value` format). `firebase.json` excludes this file from deploys; add it to your `.gitignore` as well. See [Localhost Setup](doc:installation/localhost-setup).
 
 ## 5. Where providers are switched on and off
 

@@ -6,16 +6,28 @@ description: Quick answers to common setup, Firebase, payment and Play Store que
 ## General
 
 ### Do I need a server or VPS?
-No. QwikMart runs on Firebase (Cloud Functions, Firestore, App Hosting). You only need a Google account with billing enabled (Blaze plan). A VPS is optional if you prefer to host the website and panel yourself.
+No. QwikMart runs on Firebase (Cloud Functions, Firestore, Hosting). You only need a Google account with billing enabled (Blaze plan). A VPS is optional if you prefer to host the website and panel yourself.
 
-### Do I need PHP, MySQL or cron jobs?
-No. There is no PHP, no MySQL and no cron — everything is serverless.
+### Do I need PHP, a SQL database or cron jobs?
+No. There is no PHP, no SQL database and no cron — everything is serverless on Firebase.
 
 ### Can I use QwikMart outside India?
 Yes. Add your countries, currencies and zones; enable a gateway that works in your region (Stripe, PayPal, Paystack, PayTabs, Midtrans…). Choose the Firestore and functions region closest to your customers ([Requirements](doc:installation/requirements#choose-a-region)).
 
 ### Is iOS supported?
-The Flutter apps are iOS-ready. Register the iOS apps in Firebase (`flutterfire configure`), add `GoogleService-Info.plist`, an APNs key, then build and publish from a Mac with Xcode.
+No. The Customer App and the Delivery Boy App are provided **for Android only**. iOS is not set up, configured or tested in this package, and iOS setup is not covered by item support. The website and the web panels work in Safari on iPhone and iPad.
+
+### Which versions do I need?
+Flutter 3.41+ (stable), Node.js 22 LTS (Next.js website, Admin Panel and Cloud Functions), Java 21, Android SDK 36 and a Firebase project on the Blaze plan. See [Requirements](doc:installation/requirements).
+
+### Are third-party services included in the price?
+No. Google Maps / location services, SMS gateways, payment gateways, Firebase usage above the free tier, e-mail providers, domains and app store accounts involve additional costs that are **not covered by the purchase price**. See [Third-Party Service Costs](doc:admin/third-party-costs).
+
+### Does the package contain real customer data or keys?
+No. All sample data is fictitious (`@example.com` e-mails, `+91 90000xxxxx` phone numbers) and every Firebase value is a placeholder such as `your-firebase-project-id`. You connect your own Firebase project during installation.
+
+### Was AI used to build QwikMart?
+AI coding assistants were used to help write and refactor parts of the source code and documentation. All code was reviewed, tested and integrated by the author.
 
 ## Firebase
 

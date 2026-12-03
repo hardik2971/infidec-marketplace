@@ -3,7 +3,7 @@ title: Reports
 description: The seven built-in reports — company performance, product performance, availability, product fulfillment, customers, coupons and activity logs — with period filters and CSV export.
 ---
 
-**Reports** (`/reports`) turns your orders, products, customers and coupons into ready-made reports. Every report is calculated live in the browser from your workspace data; there is nothing to schedule or sync. The code is in `booqora_platform/lib/features/reports/`.
+**Reports** (`/reports`) turns your orders, products, customers and coupons into ready-made reports. Every report is calculated live in the browser from your workspace data; there is nothing to schedule or sync. The code is in `platform/lib/features/reports/`.
 
 ![Reports](/docs/booqora/images/platform-reports.webp "The reports overview grouped by business, inventory, customers, coupons and activity")
 

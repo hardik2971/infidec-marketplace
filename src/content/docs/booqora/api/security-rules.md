@@ -1,12 +1,12 @@
 ---
 title: Security Rules
-description: How Booqora's Firestore and Storage security rules isolate each workspace, let the Online Store read the catalogue and create booking requests, and protect uploads.
+description: How Booqora's Firestore and Storage security rules isolate each workspace, let the Online Store read the catalogue, keep order creation on the server and protect uploads.
 ---
 
-Because the Rental Platform, the Online Store and the Mobile App read and write Firestore directly, the security rules **are** the access control. They live in `booqora_platform/firestore.rules` and `storage.rules` and are deployed with:
+Because the Rental Platform, the Online Store and the Mobile App read and write Firestore directly, the security rules **are** the access control. They live in `platform/firestore.rules` and `storage.rules` and are deployed with:
 
 ```bash title="Terminal"
-firebase deploy --only firestore:rules,storage --project <your-project-id>
+firebase deploy --only firestore:rules,storage --project your-firebase-project-id
 ```
 
 ## Firestore: the membership model
@@ -20,7 +20,7 @@ Every tenant document is under `workspaces/{wid}/…`. Access depends on one doc
 | `canWrite(wid)` | Like `isMember`, but checked with `existsAfter`, so it is also true inside the batch that creates the workspace and its first member |
 | `isAdmin(wid)` | Member with `role` `owner` or `admin` |
 
-Anonymous Online Store visitors are signed in but are never members, so they get only the public access described below.
+Anonymous Online Store visitors and signed-in store customers ([Customer Accounts](doc:store/customer-accounts)) are never members, so they get only the public access described below. Store customers see their own data only through the `storeAccount` Cloud Function.
 
 ## Top-level collections
 
@@ -59,15 +59,19 @@ Items marked **show in store** are readable by anyone; everything else is privat
 
 ### Orders
 
-Members have full access. Anyone signed in (including an anonymous store visitor) may **create** an order only if all of these hold:
+```text
+match /orders/{id} {
+  allow read, create, update, delete: if isMember(wid);
+}
+```
 
-- the workspace's store is not disabled (`settings.store.enabled` is not `false`);
-- `source == 'online'`, `status == 'draft'`, `paid == 0` and `number == null`;
-- `customerName` is a string of 1–199 characters and `customerEmail` looks like an e-mail address;
-- `lines` is a list of 1–100 items and `total` is a number;
-- only these fields are present: `source`, `status`, `paymentStatus`, `number`, `customerName`, `customerEmail`, `customerPhone`, `deliveryAddress`, `fulfillment`, `startsAt`, `stopsAt`, `lines`, `subtotal`, `discountTotal`, `taxTotal`, `total`, `deposit`, `paid`, `due`, `itemCount`, `note`, `tags`, `createdAt`, `updatedAt`.
+Orders are **staff only**. Browsers can no longer create orders directly: Online Store bookings are created by the `onlineOrder` Cloud Function, which prices, taxes, stock-checks and numbers them on the server with Admin SDK rights (which bypass the rules). See [Cloud Functions Reference](doc:api/cloud-functions).
 
-Visitors cannot read, update or delete orders, not even their own. The booking arrives in the platform as a **draft** for staff to review and reserve, and online payments are recorded on it by `verifyPayment` with Admin SDK rights.
+Visitors and store customers cannot read, create, update or delete orders, not even their own. A signed-in store customer sees their orders through `storeAccount`. The booking arrives in the platform as a **draft** for staff to review and reserve, and online payments are recorded on it by `verifyPayment`.
+
+:::warning Deploy rules and functions together
+If you update from an earlier version, deploy the functions and the rules in the same step. Old store code that writes orders from the browser fails with the new rules, and the new store code needs `onlineOrder`.
+:::
 
 ### Everything else
 
@@ -78,7 +82,7 @@ match /{sub}/{id} {
 }
 ```
 
-Customers, stock items, documents, payments, coupons, settings collections, logs and so on are readable and writable by members only. `paymentSessions` and `emailLog` are written by Cloud Functions, which bypass the rules.
+Customers, stock items, documents, payments, coupons, settings collections, logs and so on are readable and writable by members only. `paymentSessions` and `emailLog` are written by Cloud Functions, which bypass the rules, as are the customers, notes and activity entries that `onlineOrder` and `storeAccount` create and the stock changes made by `onOrderStatus`.
 
 ## Storage rules
 
@@ -89,6 +93,8 @@ Customers, stock items, documents, payments, coupons, settings collections, logs
 | Anything else | Denied | Denied |
 
 The platform's `Db.upload()` sets `uploadedBy` automatically and stores files as `workspaces/{wid}/{folder}/{timestamp}_{name}`.
+
+"Non-anonymous" means any e-mail/password account in your project, which includes Online Store customer accounts. The uploader rules stop anyone from replacing or deleting files they did not upload; tighten the rule with a membership check (see the note below) if you need uploads limited to staff.
 
 :::note Why Storage does not check membership
 Storage rules can read Firestore with `firestore.exists()`, but that needs the Storage service agent to be granted Firestore access in your project. Booqora uses the **uploader-uid** model instead so it works with no IAM changes. If you grant that access, you can tighten `workspaces/{wid}/**` writes to `firestore.exists(/databases/(default)/documents/workspaces/$(wid)/members/$(request.auth.uid))`.

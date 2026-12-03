@@ -44,7 +44,7 @@ The amount is always recalculated in `createPayment` from the order in Firestore
 
 ## Razorpay on the web
 
-`Payments.pay()` in `booqora_platform/lib/data/payments.dart`:
+`Payments.pay()` in `platform/lib/data/payments.dart`:
 
 1. Loads `https://checkout.razorpay.com/v1/checkout.js` once.
 2. Opens Razorpay Checkout with the `keyId`, `amountMinor`, `currency`, the Razorpay `order_id`, the customer prefill and the store's brand colour.
@@ -55,7 +55,7 @@ The page never leaves Booqora, so Razorpay does not use `/pay/return`.
 
 ## Razorpay in the Mobile App
 
-`booqora_mobile/lib/data/payments.dart` uses the **`razorpay_flutter`** plugin instead of the web script. It listens for `EVENT_PAYMENT_SUCCESS` (then calls `verifyPayment`), `EVENT_PAYMENT_ERROR` (cancelled or failed) and `EVENT_EXTERNAL_WALLET`. UPI apps, cards, net banking and wallets open natively. See [Payments in the App](doc:app/payments).
+`mobile_app/lib/data/payments.dart` uses the **`razorpay_flutter`** plugin instead of the web script. It listens for `EVENT_PAYMENT_SUCCESS` (then calls `verifyPayment`), `EVENT_PAYMENT_ERROR` (cancelled or failed) and `EVENT_EXTERNAL_WALLET`. UPI apps, cards, net banking and wallets open natively. See [Payments in the App](doc:app/payments).
 
 ## Stripe and PayPal
 

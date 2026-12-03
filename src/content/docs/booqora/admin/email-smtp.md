@@ -16,9 +16,9 @@ Booqora sends every email from the server. The Rental Platform calls a Cloud Fun
 | `MAIL_PORT` | `functions/.env` | SMTP port. `465` uses TLS from the start, anything else uses STARTTLS | `587` |
 
 ```bash title="Terminal"
-firebase functions:secrets:set MAIL_USERNAME --project <your-project-id>
-firebase functions:secrets:set MAIL_PASSWORD --project <your-project-id>
-firebase functions:secrets:set MAIL_FROM_ADDRESS --project <your-project-id>
+firebase functions:secrets:set MAIL_USERNAME --project your-firebase-project-id
+firebase functions:secrets:set MAIL_PASSWORD --project your-firebase-project-id
+firebase functions:secrets:set MAIL_FROM_ADDRESS --project your-firebase-project-id
 ```
 
 ```bash title="functions/.env"
@@ -84,6 +84,8 @@ When a team member clicks **Email** on an order or document, the dialog loads th
 | `onOnlineOrder` | Firestore trigger on `workspaces/{wid}/orders/{oid}` | Runs only for orders with `source: 'online'`. Emails the customer "We received your booking request — <store>" (unless the system email is off) and emails the store's General email "New online booking from <customer>" |
 | `verifyPayment` | Callable | After a verified online payment, emails the customer "Payment received — <store>" with the amount and transaction reference |
 
-Both booking emails list the items, the rental period (formatted in the workspace time zone) and the total. Email failures are logged and never block the booking or payment.
+Both booking emails show the order number, the items, the rental period (formatted in the workspace time zone), the discount and coupon code, the tax, the total, the security deposit and the customer's note, when there are any. Email failures are logged and never block the booking or payment.
+
+Store customer accounts send two more emails, the **e-mail verification** and the **password reset**. Firebase Authentication sends those, not your SMTP server; edit them under **Authentication → Templates** in the Firebase console ([Customer Accounts](doc:store/customer-accounts)).
 
 **Next:** [Taxes, Locations & Custom Fields →](doc:admin/taxes-locations)

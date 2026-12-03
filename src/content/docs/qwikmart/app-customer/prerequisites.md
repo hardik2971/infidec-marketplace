@@ -3,7 +3,7 @@ title: App Prerequisites
 description: Tools to install before configuring and building the QwikMart Customer App (Flutter).
 ---
 
-The Customer App (`customer_app/`) is a Flutter application for Android and iOS. Install these tools first.
+The Customer App (`customer_app/`) is a Flutter application provided **for Android only** (iOS is not set up in this package). Install these tools first.
 
 ![Customer app screens](/docs/qwikmart/images/app-customer-home.webp "Home")
 ![Product](/docs/qwikmart/images/app-customer-product.webp "Product")
@@ -14,14 +14,12 @@ The Customer App (`customer_app/`) is a Flutter application for Android and iOS.
 
 | Tool | Tested version | Notes |
 |---|---|---|
-| Flutter SDK | 3.41+ (stable channel) | [flutter.dev/get-started](https://docs.flutter.dev/get-started/install) |
+| Flutter SDK | 3.41+ (stable channel), Dart `>=3.11.1 <4.0.0` | [flutter.dev/get-started](https://docs.flutter.dev/get-started/install) |
 | Dart | bundled with Flutter | |
 | Java JDK | 21 | Android Studio ships one (`jbr`) |
-| Android Studio | latest stable | Android SDK, emulator, SDK command-line tools |
-| Xcode | 26+ | macOS only, for iOS |
-| CocoaPods | latest | macOS only |
+| Android Studio | latest stable | Android SDK Platform 36, emulator, SDK command-line tools |
 | FlutterFire CLI | latest | `dart pub global activate flutterfire_cli` |
-| Firebase CLI | 14+ | `npm install -g firebase-tools` (or `npx firebase`) |
+| Firebase CLI | 14+ | `npm install -g firebase-tools` (or `npx firebase`), needs Node.js 22 |
 
 ## Android settings
 
@@ -37,7 +35,7 @@ Already configured in `android/app/build.gradle.kts`:
 flutter doctor -v
 ```
 
-All Android checks (and Xcode on a Mac) must be green. Then:
+All Android checks must be green (the Xcode / iOS lines can be ignored). Then:
 
 ```bash
 cd customer_app

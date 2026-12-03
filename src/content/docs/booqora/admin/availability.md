@@ -3,7 +3,7 @@ title: Availability
 description: How Booqora works out how many units are free — reserved and started orders, buffers, late rentals, downtime for maintenance or repair, and shortage warnings.
 ---
 
-Booqora prevents double bookings by checking, for every product and period, how many units are still free. The calculation is `Pricing.available()` in `booqora_platform/lib/data/pricing.dart`, and it is used everywhere: the order editor badges, the **Reserve** check, the order list's **With shortage** tab, **Check availability** on the calendar, **Available now** in the inventory and the Availability report.
+Booqora prevents double bookings by checking, for every product and period, how many units are still free. The calculation is `Pricing.available()` in `platform/lib/data/pricing.dart`, and it is used everywhere: the order editor badges, the **Reserve** check, the order list's **With shortage** tab, **Check availability** on the calendar, **Available now** in the inventory and the Availability report. The Mobile App has the same code in `mobile_app/lib/data/pricing.dart`, and the `onlineOrder` Cloud Function applies the same rules when a customer books in the Online Store ([The Booking Flow](doc:store/booking-flow)).
 
 ## The formula
 
@@ -44,9 +44,26 @@ Order B picks up Tue 14:30  → unit free
 
 A **started** order whose return time has passed is late. Booqora assumes the items are still out, so the order keeps holding its units through the end of any period you check. Mark it **Returned** to release the stock. Late orders appear on the dashboard (**View late**), in the **Late** tab on Orders and as amber bars on the [Calendar](doc:admin/calendar).
 
+### Early pickups count from the real pickup
+
+When an order is picked up, the `onOrderStatus` Cloud Function records the time in `pickedUpAt`. If the items went out **before** the booked pickup time, the order holds its units from the real pickup time, not from the booked start. A started order without `pickedUpAt` (for example one picked up before this version) whose booked start is still in the future holds its units from now. **Undo pick up** removes `pickedUpAt` again.
+
+### Sales items leave stock at pickup
+
+Sales items (`type: sale`) are sold, not rented, so they never come back:
+
+| Order status | Effect on a sales item |
+|---|---|
+| reserved | Holds the units from the pickup date onwards, with no end date |
+| started (picked up) | The `onOrderStatus` function lowers the product's **stock quantity** by the line quantity. The order itself no longer counts, so the units are not subtracted twice |
+| returned / archived | The sale stands: the stock stays lower |
+| Undo pick up, or a picked-up order canceled (bulk **Cancel**) | The quantity is added back to stock |
+
+Rental products and services never change their stock quantity through orders.
+
 ## Downtime
 
-Downtime takes units out of circulation for **Maintenance**, **Repair** or **Missing** items. Records with status `scheduled` or `started` reduce availability by their quantity while they overlap the period. A downtime without an end date is open-ended and blocks the units until you end it.
+Downtime takes units out of circulation for **Maintenance**, **Repair** or **Missing** items. Records with status `scheduled` or `started` reduce availability by their quantity while they overlap the period. A downtime without an end date is open-ended and blocks the units until you end it. Downtime is meant for rental products: the product page hides its **Downtime** tab for sales items and services, and the Mobile App hides **Schedule downtime** for them.
 
 ![Downtime](/docs/booqora/images/platform-downtime.webp "Inventory → Downtime with status, reason and actions")
 

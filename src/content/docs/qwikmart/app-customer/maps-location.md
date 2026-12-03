@@ -10,12 +10,12 @@ Maps are drawn with **`flutter_map` and OpenStreetMap tiles**, so there is **no 
 | Detect zone | GPS position (`geolocator`) → `detectZone` function → zone + serving store |
 | Choose city manually | Location screen → pick a zone from the list |
 | Address pin | Map picker when adding an address |
-| Reverse geocoding (address text from the pin) | `geocoding` package (Android/iOS system geocoder) |
+| Reverse geocoding (address text from the pin) | `geocoding` package (Android system geocoder) |
 | Live tracking | Rider position from the order, updated every few seconds |
 
 ## Permissions
 
-The app asks for location **while in use** only (no background location). The Android permissions `ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION` and the iOS `NSLocationWhenInUseUsageDescription` text are already set — edit the iOS text in `ios/Runner/Info.plist` to match your brand.
+The app asks for location **while in use** only (no background location). The Android permissions `ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION` are already set in `android/app/src/main/AndroidManifest.xml`.
 
 ## Tile usage policy
 

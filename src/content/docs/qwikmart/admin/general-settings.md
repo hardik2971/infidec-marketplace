@@ -28,13 +28,13 @@ description: Branding, contact details, currency, tax behaviour, app versions, s
 
 | Field | Notes |
 |---|---|
-| Min Version (Android / iOS) — Customer and Delivery | Lowest app version you still support |
+| Min Version — Customer and Delivery (the iOS field is unused: the apps are Android only) | Lowest app version you still support |
 | Force Update | Saved for the apps' update check |
-| Play Store URL / App Store URL (customer and delivery apps) | "Get it on Google Play" badges on the website, share links |
+| Play Store URL (customer and delivery apps; leave the App Store URL empty) | "Get it on Google Play" badges on the website, share links |
 | App Maintenance + Maintenance Message | Saved for the apps' maintenance screen |
 
-:::note Version check in v1.0.1
-The store links are used by the website today. The **force update** and **app maintenance** switches are stored for the apps, but QwikMart v1.0.1 apps do not block old versions or show a maintenance screen yet — publish an update through Google Play when you need users to upgrade.
+:::note Version check
+The store links are used by the website today. The **force update** and **app maintenance** switches are stored for the apps, but the current QwikMart apps do not block old versions or show a maintenance screen yet — publish an update through Google Play when you need users to upgrade.
 :::
 
 ## Maintenance tab

@@ -1,6 +1,6 @@
 ---
 title: Change Logo & App Icon
-description: Replace the brand images in assets/brand, regenerate the Android adaptive icon and the iOS app icon, and keep the logo inside the safe zone.
+description: Replace the brand images in assets/brand, regenerate the Android adaptive icon, and keep the logo inside the safe zone.
 ---
 
 The Booqora logo appears in two places: **inside the app** (splash, onboarding, sign-in, headers) and as the **launcher icon** on the home screen. They come from different files.
@@ -9,14 +9,14 @@ The Booqora logo appears in two places: **inside the app** (splash, onboarding, 
 
 ## 1. In-app brand images
 
-All in-app images live in `booqora_mobile/assets/brand/` (declared in `pubspec.yaml` under `flutter: assets:`). Replace each file with your own, **keeping the file name and a similar size**:
+All in-app images live in `mobile_app/assets/brand/` (declared in `pubspec.yaml` under `flutter: assets:`). Replace each file with your own, **keeping the file name and a similar size**:
 
 | File | Size | Used for |
 |---|---|---|
 | `logo_mark.png` | 673 × 673, transparent | Symbol only. Animated splash, onboarding header, sign-in screen, `AppLogo(mark: true)` |
 | `logo_full.png` | 2144 × 621, transparent | Symbol plus wordmark. `AppLogo()` in headers |
 | `app_icon.png` | 1024 × 1024 | Master app icon. Source for the launcher icons and the 512 × 512 Play Store icon |
-| `splash_mark.png` | 768 × 768, transparent | Native splash (Android 11 and lower, iOS) |
+| `splash_mark.png` | 768 × 768, transparent | Native splash (Android 11 and lower) |
 | `splash_android12.png` | 1152 × 1152, transparent | Native splash on Android 12+ |
 
 The splash images are covered in [Splash, Onboarding & Intro](doc:app/splash-onboarding).
@@ -33,34 +33,31 @@ The generated icons are already in the project:
 |---|---|
 | Android (legacy) | `android/app/src/main/res/mipmap-*/ic_launcher.png` |
 | Android (adaptive, API 26+) | `mipmap-anydpi-v26/ic_launcher.xml` → foreground `mipmap-*/ic_launcher_foreground.png` (432 × 432 at xxxhdpi) on background colour `ic_launcher_background` (`#FFFFFF`) in `res/values/` |
-| iOS | `ios/Runner/Assets.xcassets/AppIcon.appiconset/` (all sizes up to `Icon-App-1024x1024@1x.png`) |
 
 The package does **not** list `flutter_launcher_icons` in `pubspec.yaml`, so to regenerate the icons from your own image, add it as a dev dependency with this configuration:
 
-```yaml title="booqora_mobile/pubspec.yaml"
+```yaml title="mobile_app/pubspec.yaml"
 dev_dependencies:
   flutter_launcher_icons: ^0.14.4
 
 flutter_launcher_icons:
   android: "ic_launcher"
-  ios: true
+  ios: false
   image_path: "assets/brand/app_icon.png"
   adaptive_icon_background: "#FFFFFF"
   adaptive_icon_foreground: "assets/brand/app_icon_foreground.png"
-  remove_alpha_ios: true
 ```
 
 `app_icon_foreground.png` is a file you create: a 1024 × 1024 transparent PNG with only your logo, inside the safe zone described below. Then run:
 
 ```bash title="Terminal"
-cd booqora_mobile
+cd mobile_app
 flutter pub get
 dart run flutter_launcher_icons
 ```
 
-The tool overwrites the `mipmap-*` folders, `ic_launcher.xml`, the background colour and the iOS `AppIcon.appiconset`. Alternatively, use Android Studio → right-click `res` → **New → Image Asset** for Android and drop a 1024 × 1024 PNG into the `AppIcon` set in Xcode for iOS.
+The tool overwrites the `mipmap-*` folders, `ic_launcher.xml` and the background colour. Alternatively, use Android Studio → right-click `res` → **New → Image Asset**.
 
-`remove_alpha_ios: true` matters: App Store Connect rejects an app icon with transparency.
 
 ## 3. The adaptive icon safe zone
 

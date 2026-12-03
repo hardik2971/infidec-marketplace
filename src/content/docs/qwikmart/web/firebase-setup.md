@@ -10,7 +10,7 @@ The website uses the **web app** you registered in [Create the Firebase Project]
 | Setting | Value |
 |---|---|
 | Sign-in providers | **Anonymous** (guest cart), **Email/Password**, **Phone** |
-| Authorized domains | `localhost`, `yourstore.com`, `www.yourstore.com`, the App Hosting `*.hosted.app` domain |
+| Authorized domains | `localhost`, `yourstore.com`, `www.yourstore.com`, your Hosting `*.web.app` address |
 | SMS region policy | Only the countries you sell in |
 
 ### How sign-in works
@@ -31,7 +31,7 @@ The website relies on the rules and composite indexes deployed from `firebase/` 
 ## Web push (optional)
 
 1. Firebase console → Project settings → **Cloud Messaging → Web Push certificates → Generate key pair**.
-2. Put the public key in `NEXT_PUBLIC_FIREBASE_VAPID_KEY` (local `.env.local` and `web/apphosting.yaml`) and in Admin → System Settings → Firebase.
+2. Put the public key in `NEXT_PUBLIC_FIREBASE_VAPID_KEY` (`web/.env.local`) and in Admin → System Settings → Firebase.
 3. Redeploy. The service worker `public/firebase-messaging-sw.js` receives notifications; the token is saved in the user's profile and removed at logout.
 
 **Next:** [File Structure →](doc:web/file-structure)
