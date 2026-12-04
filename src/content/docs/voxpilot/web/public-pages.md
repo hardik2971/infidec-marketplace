@@ -32,13 +32,13 @@ All headlines and texts are written directly in the components. Edit them in `La
 ### The mockups
 
 - **`DashboardMockup.tsx`**: a laptop-style dashboard with KPIs and a call chart, drawn in HTML and CSS.
-- **`PhoneMockup.tsx`**: the mobile app's Home screen (KPIs, a live call and the Home, Calls, Leads, Campaigns, More tab bar), rebuilt in HTML/CSS so the site and the app look alike. `HeroPhone` places it over the dashboard with a *Now on iOS & Android* badge.
+- **`PhoneMockup.tsx`**: the mobile app's Home screen (KPIs, a live call and the Home, Calls, Leads, Campaigns, More tab bar), rebuilt in HTML/CSS so the site and the app look alike. `HeroPhone` places it over the dashboard.
 - **`LiveCallCard.tsx`**: a looping conversation between the agent "Ava" and a caller, followed by sentiment, lead score and outcome. The transcript is the `TURNS` array; timings are constants at the top of the file. It animates only while visible and shows the final state for visitors who prefer reduced motion.
 
-The figures and names in the mockups are sample data. Change them if they do not fit your market, and remove the *Now on iOS & Android* badge if you do not publish the [mobile app](doc:app/prerequisites).
+The figures and names in the mockups are sample data. Change them if they do not fit your market, and remove the phone mockup (`<HeroPhone />` in `DashboardMockup.tsx`) if you do not publish the [mobile app](doc:app/prerequisites).
 
 :::warning Remove the demo login before launch
-The hero's *Try the live demo* link shows the demo credentials `demo@voxpilot.test / Demo@1234`, and the final call to action has **Open live demo**. On a production server without the demo workspace these mislead visitors. Delete the link in `Hero()` and change the button in `FinalCta()` before you go live.
+The hero's *Try the live demo* link shows the demo credentials `demo@voxpilot.test / Demo@1234`, and the final call to action has **Open live demo**. On a production server without the demo workspace these mislead visitors. Delete the link in `Hero()` and change the button in `FinalCta()` before you go live. These are written into the page and are **not** controlled by `DEMO_MODE`.
 :::
 
 ## Pricing (`/pricing`)
@@ -82,7 +82,7 @@ On submit, the form posts to `POST /api/v1/public/contact`. The API e-mails the 
 ![Sign in](/docs/voxpilot/images/public-login.webp "Sign in")
 ![Register](/docs/voxpilot/images/public-register.webp "Start your free trial")
 
-- **`/login`** shows *Sign in to <app name>*. In development it also shows **Demo accounts** buttons for the demo owner and Super Admin; these are hidden automatically when the server runs with `NODE_ENV=production`.
+- **`/login`** shows *Sign in to <app name>*. When demo mode is on it also shows **Demo accounts** buttons that fill in a demo login. They come from the server setting `DEMO_MODE`: on by default in development (demo owner and Super Admin), off by default with `NODE_ENV=production`, and with `DEMO_MODE=true` in production only the demo owner is shown. See [Demo Mode & Demo Logins](doc:installation/demo-mode).
 - **`/register`** asks for **Full name**, **Work email**, **Password**, **Company name**, **Country** and **Timezone**, and shows the trial credits from platform settings. When sign-ups are disabled in Super Admin, it shows *Registrations are closed*.
 
 The purple side panel (`pages/auth/AuthShell.tsx`) uses the `auth.shell.*` translation keys for its headline, bullet points and quote.

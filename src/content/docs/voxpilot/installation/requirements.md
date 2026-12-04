@@ -30,7 +30,7 @@ The package folder name contains `&`. All npm scripts run their tools through `s
 | **Access** | SSH as a **normal user with sudo rights** (for example `ubuntu`). The script refuses to run as `root`. |
 | **Memory** | PM2 restarts each process at 1 GB, and the API and worker are separate processes next to PostgreSQL. Plan for at least **4 GB RAM** and **2 vCPU**; more for many concurrent calls. |
 | **Disk** | Room for the database, the build and call recordings (`STORAGE_DIR`), unless you use an S3-compatible bucket. |
-| **Ports** | **80** and **443** reachable from the internet. The API listens on `127.0.0.1` port 4000, or the next free port. |
+| **Ports** | **80** and **443** reachable from the internet. The API listens on port 4000 (the script picks the next free port if 4000 is taken) and Nginx forwards to it on `127.0.0.1`. Do not open the API port in your firewall. |
 | **PostgreSQL** | **14 or newer** with the `vector` (pgvector) extension. The script reuses an existing PostgreSQL 13+ cluster or installs PostgreSQL 16. |
 | **Outbound internet** | To reach Twilio, Plivo, OpenAI, ElevenLabs, payment gateways and SMTP. |
 

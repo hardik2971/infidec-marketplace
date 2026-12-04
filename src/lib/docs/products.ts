@@ -1388,17 +1388,17 @@ const voxpilot: DocsProduct = {
   tagline: "Complete guide for the VoxPilot AI voice calling agents, lead generation & CRM SaaS platform",
   description:
     "Install, configure, brand and publish VoxPilot: the Node.js API and job worker on PostgreSQL, the React workspace platform and Super Admin console, the marketing website, telephony and AI providers, and the Flutter mobile app for Android and iOS.",
-  version: "1.3.0",
-  updated: "27 November 2026",
+  version: "1.4.0",
+  updated: "4 December 2026",
   colors: { accent: "#7C3AED", ink: "#5B21B6", soft: "#F3EEFF" },
   logo: "/docs/voxpilot/logo.png",
   productUrl: "/products/voxpilot-ai-voice-calling-agents-crm-saas",
-  installSlug: "installation/requirements",
+  installSlug: "installation/easy-setup",
   quickStart: [
     {
-      title: "Run it locally in 5 minutes",
-      text: "Install Node.js, run setup, migrate and seed the demo workspace, then open the platform with the call simulator. No database or API keys are needed.",
-      slug: "installation/localhost-setup",
+      title: "Run it locally in 10 minutes",
+      text: "Follow the numbered easy setup: install Node.js, run setup, migrate and seed the demo workspace, then sign in with the demo logins. No database or API keys are needed.",
+      slug: "installation/easy-setup",
     },
     {
       title: "Deploy the API, worker & web app",
@@ -1435,6 +1435,7 @@ const voxpilot: DocsProduct = {
           title: "Installation",
           children: [
             { title: "Installation Overview", slug: "installation/overview" },
+            { title: "Easy Setup (Step by Step)", slug: "installation/easy-setup" },
             { title: "Requirements", slug: "installation/requirements" },
             { title: "Localhost Setup", slug: "installation/localhost-setup" },
             { title: "Environment Configuration", slug: "installation/environment-configuration" },
@@ -1444,8 +1445,10 @@ const voxpilot: DocsProduct = {
             { title: "Domain, Nginx & SSL", slug: "installation/domains-ssl" },
             { title: "Provider Webhooks", slug: "installation/provider-webhooks" },
             { title: "Super Admin & First Workspace", slug: "installation/first-workspace" },
+            { title: "Demo Mode & Demo Logins", slug: "installation/demo-mode" },
             { title: "Setup Guide (First 10 Steps)", slug: "installation/setup-guide" },
             { title: "Updates, Backups & Monitoring", slug: "installation/backups" },
+            { title: "Troubleshooting", slug: "installation/troubleshooting" },
           ],
         },
         {
@@ -1537,7 +1540,7 @@ const voxpilot: DocsProduct = {
     {
       key: "app",
       title: "Mobile App",
-      description: "Configure, re-brand and publish the Flutter workspace app for Android and iOS (io.voxpilot.voxpilot_mobile).",
+      description: "Configure, re-brand and publish the Flutter workspace app for Android and iOS (com.infidec.voxpilot, version 1.0.2).",
       icon: "Smartphone",
       badge: "Android & iOS",
       tab: true,

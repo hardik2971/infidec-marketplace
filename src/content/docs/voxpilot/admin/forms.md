@@ -80,6 +80,10 @@ Click a row to open it: the answers, the source and time, the linked **Contact**
 Webhook payloads, CSV exports and Google Sheet columns use field keys. Renaming a key later breaks anything that reads the old one, so settle keys before you connect integrations.
 :::
 
+## On the mobile app
+
+In the mobile app, **More → Forms** lists your forms and their submissions (**All**, **New**, **Reviewed**, **Archived**); users with `forms.manage` can **Mark reviewed**, **Archive** or **Restore** a submission. See [App Features Tour](doc:app/features-tour#forms).
+
 ## Related
 
 - [Agent Voice & Call Settings](doc:admin/agent-call-settings#forms)

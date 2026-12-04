@@ -7,7 +7,7 @@ Your platform is live and you have a workspace. These ten steps take an empty wo
 
 The workspace has its own checklist too: the **Get your AI calling live** card on the [Dashboard](doc:admin/dashboard) tracks eight of these steps (compliance, agent, knowledge, publish, number, contacts, campaign and first call) and ticks each one off automatically from the workspace's real data. The card disappears when all eight are done.
 
-![Onboarding checklist on the dashboard](/docs/voxpilot/images/platform-dashboard.webp "The Get your AI calling live checklist at the top of the dashboard")
+![The workspace dashboard](/docs/voxpilot/images/platform-dashboard.webp "The dashboard of a set-up workspace. In a new workspace the Get your AI calling live checklist appears at the top")
 
 :::steps
 ### 1. Workspace profile

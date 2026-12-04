@@ -5,7 +5,7 @@ description: Buy and release local numbers, route inbound calls to an AI agent w
 
 **Phone Numbers** (`/app/numbers`, under **Configure**) holds the caller IDs your campaigns dial from and the lines your inbound agents answer. The page has three tabs: **Numbers**, **SIP trunks** and **Voice engines**. Viewing needs `numbers.view`; buying, configuring and releasing needs `numbers.manage` (Owner and Admin by default).
 
-![Phone Numbers](/docs/voxpilot/images/platform-numbers.webp "Phone Numbers: plan usage, numbers answered by AI agents and monthly rental credits")
+![Phone Numbers](/docs/voxpilot/images/platform-numbers.webp "Phone Numbers: Numbers, SIP trunks and Voice engines tabs, plan usage, AI-answered numbers, rental credits and number cards")
 
 ## How numbers are provided
 
@@ -80,7 +80,17 @@ Outbound calls use a trunk when an agent's telephony route is set to SIP or when
 
 ## Voice engines tab
 
-A read-only overview of which engines your agents can use and whether each credential is a **Platform key** or **Your key**: Twilio and Plivo (calls and media streams), OpenAI (realtime voice and SIP trunking) and ElevenLabs. Each engine shows **Connected**, **Not connected**, **Needs setup** or **Disabled by the platform**. See [Voice Engines Compared](doc:providers/voice-engines).
+![Voice engines](/docs/voxpilot/images/platform-voice-engines.webp "Voice engines: the three engines with availability, the provider key list and the OpenAI Realtime SIP webhook URL")
+
+A read-only overview of the voice engines your agents can use. You choose the engine per agent in the agent builder (**Call settings → Voice engine**). When an engine's requirements are missing at call time, the call automatically runs on the standard pipeline and the reason is shown on the call timeline.
+
+| Section | What it shows |
+|---|---|
+| **Engine cards** | **Standard pipeline** (speech-to-text → LLM → ElevenLabs text-to-speech, turn by turn; works with Twilio, Plivo and SIP), **OpenAI Realtime (speech-to-speech)** (lowest latency, natural interruptions over Twilio/Plivo media streams) and **ElevenLabs Conversational AI** (the ElevenLabs agent handles turn-taking end to end; the ElevenLabs agent must use μ-law 8000 Hz audio and allow prompt, first-message and language overrides). Each is **Available** or **Needs setup** with the reason. |
+| **Providers** | Twilio (calls, media streams, SIP), Plivo, OpenAI (Realtime + SIP) and ElevenLabs (voices + Conversational AI). Each credential is a **Platform key**, **Your key** or **Not connected**; providers the Super Admin switched off read **Disabled by the platform**. Below: the **Active telephony** (provider or **Simulator**) and **Media streams ready** / **No media streams**. |
+| **OpenAI Realtime SIP** | The **Webhook URL** to configure in your OpenAI project (with **Copy**), the **SIP destination for your trunk** when known, and badges for **Webhook secret set**, **SIP trunking enabled** and **Realtime voice enabled**. |
+
+In **Simulator mode** a callout explains that simulated calls always use the standard pipeline; realtime engines become available once Twilio or Plivo is connected. See [Voice Engines Compared](doc:providers/voice-engines) and [SIP Trunks & OpenAI SIP](doc:providers/sip-trunks).
 
 ## Related
 

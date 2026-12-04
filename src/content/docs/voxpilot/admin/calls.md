@@ -14,7 +14,7 @@ description: Every inbound, outbound and widget conversation: call statuses and 
 
 Owners, Admins and Campaign Managers have all four. Agent Builders and Analysts can read transcripts but not play recordings.
 
-![Calls](/docs/voxpilot/images/platform-calls.webp "The call list with status, insights, summary and recording icons")
+![Calls](/docs/voxpilot/images/platform-calls.webp "Calls & Conversations: All calls, With recordings, Transcribed and Live now tabs, filters, status, insights and summary")
 
 ## The call list
 

@@ -58,27 +58,31 @@ lib/
   main.dart           App start, theme mode, splash → onboarding → sign-in → tabs
   core/               api.dart (HTTP client), session.dart (sign-in, roles),
                       theme.dart (colours, fonts), format.dart
+  core/web_links.dart "Open on website" links and explainer screens
   features/           One folder per area: auth, onboarding, shell, dashboard,
-                      calls, leads, campaigns, agents, analytics, contacts,
-                      messaging, more (knowledge, widgets, numbers, billing,
-                      team, notifications, profile)
-  widgets/            Shared UI (cards, KPI tiles, skeleton loaders, waveform)
+                      calls, leads, campaigns (incl. campaign_create), agents,
+                      voices, forms, knowledge (add_knowledge), verification,
+                      analytics, contacts, messaging, more (knowledge list,
+                      widgets, numbers, billing, team, notifications, profile)
+  widgets/            Shared UI (cards, KPI tiles, skeleton loaders, waveform,
+                      pick_file.dart for camera / photos / files)
 pubspec.yaml          Packages, launcher icon and native splash config
 README.md             Run, build and sign-in notes
 ```
 
-The main packages are `http`, `flutter_secure_storage`, `shared_preferences`, `provider`, `fl_chart`, `google_fonts`, `just_audio` (call recordings), `url_launcher` and `flutter_native_splash`. `flutter_launcher_icons` is a dev dependency.
+The main packages are `http`, `flutter_secure_storage`, `shared_preferences`, `provider`, `fl_chart`, `google_fonts`, `just_audio` (call recordings and voice previews), `url_launcher` ("Open on website", checkout), `file_picker` and `image_picker` (verification documents and knowledge files) and `flutter_native_splash`. `flutter_launcher_icons` is a dev dependency.
 
 ## Windows: the `&` in the folder name
 
-The VoxPilot folder name contains `&`, which breaks Flutter and Gradle on Windows. Either rename the folder you unpacked, or map a drive letter to it before you run any Flutter command:
+The VoxPilot folder name contains `&` (and spaces), which breaks Gradle's `gradlew.bat` and some Flutter tooling on Windows. Either rename the folder you unpacked, or map a drive letter straight to the app folder before you run any Flutter command:
 
 ```powershell title="PowerShell"
-subst V: "C:\path\to\VoxPilot - AI Voice Calling Agents, Lead Generation & CRM SaaS Platform"
-cd V:\apps\mobile
+subst X: "C:\path\to\VoxPilot - AI Voice Calling Agents, Lead Generation & CRM SaaS Platform\apps\mobile"
+X:
+flutter pub get
 ```
 
-`subst` lasts until you sign out of Windows; run it again after a restart.
+Work from `X:\` for `flutter run` and `flutter build`. When you are done, switch to another drive and remove the mapping with `subst X: /D`. A mapping also disappears when you sign out of Windows, so run `subst` again after a restart. Any free drive letter works.
 
 ## Hardware
 

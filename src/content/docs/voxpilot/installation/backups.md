@@ -33,15 +33,28 @@ The update script:
 
 It leaves `.env` and your data untouched. If you use [Firebase Hosting](doc:installation/firebase-hosting), also rebuild and redeploy the web app from your computer.
 
-For a manual or Docker install, the equivalent is:
+To do the same by hand (manual PM2 install, or a server installed with the script), run as the **same user that runs PM2**, never with `sudo`:
 
 ```bash title="Server"
+cd ~/voxpilot
+source ~/.voxpilot/env   # only on servers installed with the script
 git pull
 npm ci
-npm run build
-npm run db:migrate   # back up first
-pm2 reload ecosystem.config.cjs
+npm run build            # rebuilds the web app AND the API (apps/api/dist)
+npm run db:migrate       # back up first
+pm2 restart all
 ```
+
+For Docker, run `docker compose -f infrastructure/docker/docker-compose.yml up -d --build`; the API container migrates on start.
+
+:::warning Common update mistakes
+- Building as `root` (or with `sudo`): PM2 cannot read the files and the site shows *VoxPilot web app is not built on this server*.
+- Rebuilding only the web app: the old `apps/api/dist` keeps running.
+- Forgetting `npm run db:migrate`: new features fail with database errors.
+- Forgetting the restart: the old code stays in memory.
+
+See [Troubleshooting](doc:installation/troubleshooting).
+:::
 
 ## What to back up
 

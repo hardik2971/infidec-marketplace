@@ -50,7 +50,11 @@ The runner (`apps/api/src/db/migrate.ts`):
 2. applies every SQL file in `apps/api/drizzle/` that has not run yet, in order;
 3. prints `✔ Migrations applied` with the database type.
 
-Migrations are tracked by Drizzle, so running the command again is safe: it reports nothing to do.
+Migrations are tracked by Drizzle, so running the command again is safe: it applies nothing new and prints the same `✔ Migrations applied` line.
+
+:::warning Run it after every update
+With PostgreSQL, the API does **not** apply migrations when it starts. After new code arrives (`git pull` or a new package), run `npm run db:migrate` and then `pm2 restart all`, or use `update-ubuntu.sh`, which does both. Skipping it causes errors such as *relation "..." does not exist*. See [Troubleshooting](doc:installation/troubleshooting#database-errors-after-an-update).
+:::
 
 | Setup | Who runs migrations |
 |---|---|
@@ -75,11 +79,16 @@ In production, a Super Admin is **not** created while the password is empty or s
 ## Demo data
 
 ```bash title="Terminal"
-npm run db:seed            # load the demo workspaces (skipped if already present)
-npm run db:seed -- --force # rebuild the demo data
+npm run db:seed                     # load the demo workspaces (skipped if already present)
+npm run db:seed -- --force          # rebuild the demo data
+npm run db:seed -- --workspace-only # add only the demo workspace (for a public demo site)
 ```
 
-The seed adds the Brightline Solar workspace, its team accounts, five more tenants, about 400 calls and a full CRM pipeline. Use it **only** on local or demo installs.
+The full seed adds the Brightline Solar workspace, its team accounts, five more tenants, about 400 calls, a full CRM pipeline, an announcement and sample jobs. Use it **only** on local or test installs.
+
+`--workspace-only` adds just the demo workspace and its owner login (`SEED_DEMO_EMAIL` / `SEED_DEMO_PASSWORD`). It never deletes anything and does nothing if the workspace or the e-mail already exists. Use it together with `DEMO_MODE=true` on a public demo server. See [Demo Mode & Demo Logins](doc:installation/demo-mode).
+
+On a server installed with the script, run `source ~/.voxpilot/env` first so the commands use VoxPilot's own Node.js. In Docker, use `docker compose -f infrastructure/docker/docker-compose.yml exec api node dist/seed.js` (add `--workspace-only` if needed).
 
 :::danger Never seed production
 `db:seed` creates accounts with publicly documented passwords. On a live server, rely on the automatic base data described above.

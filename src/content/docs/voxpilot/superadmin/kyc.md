@@ -13,7 +13,7 @@ KYC Review is for **Super Admins only**. The menu item is visible to Support sta
 
 :::steps
 ### The workspace submits
-In the workspace app, **Business Verification** (`/app/verification`) collects the business name, registration number, address, contact and up to 10 documents (PDF, PNG or JPG, 10 MB each). See [Business Verification (KYC)](doc:admin/verification-kyc).
+In the workspace app, **Business Verification** (`/app/verification`) collects the business name, registration number, address, contact and up to 10 documents (PDF, PNG or JPG, 10 MB each). See [Business Verification (KYC)](doc:admin/verification-kyc). Owners and admins can also submit from the mobile app (**More → Verification**), where documents are often phone photos (JPG) taken with **Take a photo**; check that they are legible before approving ([App Features Tour](doc:app/features-tour#business-verification-kyc)).
 
 ### You are notified
 Every Super Admin gets a bell notification "Business verification submitted: <workspace>" linking to the submission.

@@ -1,6 +1,6 @@
 ---
 title: Sign-in & Sessions
-description: How the VoxPilot mobile app signs users in, keeps the refresh token in secure storage, refreshes access tokens, switches workspaces and applies role permissions.
+description: How the VoxPilot mobile app signs users in (including one-tap demo logins in demo mode), keeps the refresh token in secure storage, refreshes access tokens, switches workspaces and applies role permissions.
 ---
 
 The mobile app uses the same sign-in API as the web app. No extra server setting is needed: any workspace user who can sign in on the website can sign in on the phone.
@@ -16,6 +16,10 @@ The mobile app uses the same sign-in API as the web app. No extra server setting
 | **Forgot password?** | Opens a sheet that sends a reset link (`/auth/forgot-password`). The user completes the reset on the website |
 | **Create a free account** | Opens `<server>/register` in the phone browser. Sign-up happens on the website, not in the app |
 | Long-press on the logo | Changes the server address ([Connect to Your Server](doc:app/server-address)) |
+
+### One-tap demo login
+
+When the server runs in demo mode (`DEMO_MODE=true`, or unset outside production), the screen loads `/api/v1/public/config` and shows a **DEMO ACCOUNT** card for the **Workspace owner** with the e-mail and *Tap to fill*. Tapping it fills in the e-mail and password; the user then taps **Sign in**. Only the workspace-owner demo is offered in the app (the Super Admin cannot use the app). With demo mode off, or when the server can't be reached, the card is not shown. Turn demo mode off on a production server ([Demo Instructions](doc:admin/demo-instructions)).
 
 The screen always uses the light theme, whatever the device setting. Too many failed attempts return *"Too many attempts. Please wait a few minutes and try again."*, which comes from the server's rate limit.
 
@@ -70,14 +74,18 @@ The session includes the user's workspace role and permission list. The app hide
 | Permission | Shows |
 |---|---|
 | `calls.view` | Recent and live calls on Home |
-| `campaigns.manage` | Start, pause, resume and cancel a campaign; end a live call |
-| `agents.manage` | **Publish** on an agent |
+| `campaigns.manage` | **New campaign**; start, pause, resume and cancel a campaign; end a live call |
+| `agents.manage` | **Publish** on an agent; **Use for an agent** in the Voice library |
+| `knowledge.manage` | **Add knowledge** |
+| `forms.manage` | **Mark reviewed**, **Archive** and **Restore** on a form submission |
+| `compliance.manage` | Editing business verification details, uploading documents and submitting (owners and admins) |
+| `billing.manage` | **Buy credits or change plan** |
 | `contacts.manage` | **Add contact**, edit, notes and Do-Not-Call |
 | `leads.manage` | **Move stage** on a lead and ticking off tasks |
 | `messaging.send` | The WhatsApp reply box |
 | `members.manage` | **Invite** on the Team screen |
 
-**More** tiles are hidden when the role lacks the matching `*.view` permission. Workspace owners see everything. The server enforces the same permissions, so hiding a button is a convenience, not the security boundary. Roles are managed on the web ([Team, Roles & Permissions](doc:admin/team-roles)).
+**More** tiles are hidden when the role lacks the matching `*.view` permission (for example `forms.view`, `knowledge.view`, `numbers.view` for Phone numbers and Verification, `integrations.view`, and `tenant.manage` for Workspace settings). Workspace owners see everything. The server enforces the same permissions, so hiding a button is a convenience, not the security boundary. Roles are managed on the web ([Team, Roles & Permissions](doc:admin/team-roles)).
 
 ## Profile & settings
 

@@ -13,7 +13,7 @@ description: Connect VoxPilot to your CRM and tools with signed webhooks, scoped
 
 Owners and Admins have all three by default ([Team, Roles & Permissions](doc:admin/team-roles)).
 
-![Integrations](/docs/voxpilot/images/platform-integrations.webp "Integrations overview: apps, provider status and counters")
+![Integrations](/docs/voxpilot/images/platform-integrations.webp "Integrations: Overview, Google Workspace, Webhooks, API keys, Workflows and API docs tabs; app cards and provider status")
 
 ## Overview tab
 

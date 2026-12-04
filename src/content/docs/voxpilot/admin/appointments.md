@@ -5,7 +5,7 @@ description: Appointments your AI agents book live on calls and the follow-up ta
 
 Appointments and tasks live on two tabs of **Leads & CRM** (`/app/leads`): **Appointments** and **Tasks**. Agents create most of them during calls; your team can add, move and close them by hand. Viewing needs `leads.view`; creating and updating needs `leads.manage`. The Dashboard's **Upcoming appointments** card links to the same tab (`/app/leads?tab=appointments`).
 
-![Leads & CRM](/docs/voxpilot/images/platform-appointments.webp "Leads & CRM: the Appointments and Tasks tabs sit next to Pipeline")
+![Leads & CRM](/docs/voxpilot/images/platform-appointments.webp "The Appointments tab: Upcoming, Past and Cancelled, Booked by AI badges, History, Call and the status menu")
 
 ## How appointments are booked
 
@@ -72,6 +72,8 @@ With [Google Calendar & Sheets](doc:admin/google) connected, appointments are wr
 :::
 
 ## Tasks
+
+![Tasks](/docs/voxpilot/images/platform-tasks.webp "The Tasks tab: Open, Done and All filters, overdue highlighting, source and type badges")
 
 The **Tasks** tab lists follow-ups. Filter **Open**, **Done** or **All**. Tick a task to complete it (or untick to reopen). Overdue open tasks are highlighted in red.
 

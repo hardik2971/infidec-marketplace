@@ -13,7 +13,7 @@ There are two ways to see VoxPilot in action: the **live demo website** that Inf
 | **Sign in** (Workspace Platform and Super Admin) | [voxpilot-infidec.web.app/login](https://voxpilot-infidec.web.app/login) |
 | **Product page** | [VoxPilot on the Infidec Marketplace](/products/voxpilot-ai-voice-calling-agents-crm-saas) |
 
-Demo logins for the live site are **shared on request**, so the workspace stays usable for everyone. E-mail [contact@infidec.com](mailto:contact@infidec.com) or message us on WhatsApp at **+91 81289 74378** and we will send a workspace login and, if you want, a Super Admin login.
+If the live sign-in page shows a **Demo accounts** card, click it to fill in the workspace login. Otherwise demo logins are **shared on request**, so the workspace stays usable for everyone. E-mail [contact@infidec.com](mailto:contact@infidec.com) or message us on WhatsApp at **+91 81289 74378** and we will send a workspace login and, if you want, a Super Admin login.
 
 :::warning The live demo is shared
 Do not enter real customer data or real phone numbers. Payments on the demo run in test mode and no real money moves. Your own installation uses **your** server, **your** provider accounts and **your** payment keys.
@@ -31,9 +31,21 @@ The quickest way to explore everything, including the Super Admin console, is a 
 | Team member, **Analyst** | `lena.fischer@voxpilot.test` | `Demo@1234` | The same workspace with the Analyst role |
 | **Super Admin** | `superadmin@voxpilot.test` | `SuperAdmin@123` | The Super Admin console at `/admin` |
 
-Outside production, the sign-in page shows one-click **Demo accounts** buttons for the workspace owner and the Super Admin. They are hidden when `NODE_ENV=production`.
+When the server runs in **demo mode**, the sign-in page shows a **Demo accounts** section: **Workspace owner** (*Brightline Solar · click to fill*) and, outside production only, **Super Admin** (*Platform console · click to fill*). Clicking a card fills in the e-mail and password; then click **Sign in**. The Mobile App shows the same **Workspace owner** card (*Tap to fill*) on its sign-in screen.
 
-![Sign-in page with demo accounts](/docs/voxpilot/images/public-login.webp "The local sign-in page with the one-click Workspace owner and Super Admin buttons")
+| Setting | Effect |
+|---|---|
+| `DEMO_MODE` not set | Demo mode is **on** in development and **off** when `NODE_ENV=production` |
+| `DEMO_MODE=true` | Shows the Workspace owner card even in production (use it only on a public demo site). The Super Admin login is never published in production. |
+| `DEMO_MODE=false` | No demo cards anywhere |
+
+The cards use `SEED_DEMO_EMAIL` / `SEED_DEMO_PASSWORD` (and `SEED_SUPERADMIN_EMAIL` / `SEED_SUPERADMIN_PASSWORD`) when you seeded with your own values.
+
+:::danger Turn demo mode off on a real installation
+With `DEMO_MODE=true` anyone who opens your sign-in page can sign in to the demo workspace. Leave it unset (or `false`) in production unless the server is a throwaway demo.
+:::
+
+![Sign-in page with demo accounts](/docs/voxpilot/images/public-login.webp "The sign-in page in demo mode with the click-to-fill Workspace owner and Super Admin cards")
 
 The seed creates the **Brightline Solar** workspace with agents, knowledge sources, contacts, campaigns, hundreds of calls with transcripts and insights, a CRM pipeline and billing history. Five extra tenants fill the Super Admin views. All demo phone numbers use the fictional `555-01XX` range, so no real person can ever be dialled.
 
@@ -80,7 +92,7 @@ Sign out and sign in as the **Super Admin**. Look at **Overview**, **Tenants** a
 
 ## The Mobile App demo
 
-The Mobile App connects to the live demo server by default. Sign in with the same workspace login you received to see the same workspace on your phone. Build and run it as described in [Run the App](doc:app/run-the-app). See [App Features Tour](doc:app/features-tour).
+The Mobile App connects to the live demo server by default. Tap the **Workspace owner** demo card (when the server is in demo mode) or sign in with the workspace login you received to see the same workspace on your phone. Build and run it as described in [Run the App](doc:app/run-the-app). See [App Features Tour](doc:app/features-tour).
 
 ## Questions
 

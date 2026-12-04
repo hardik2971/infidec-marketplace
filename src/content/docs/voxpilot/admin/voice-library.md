@@ -14,7 +14,7 @@ The header badge tells you which catalogue you are seeing:
 
 To unlock the live catalogue, a platform admin adds a key in **Super Admin → Providers & Keys**, or sets `ELEVENLABS_API_KEY` on the server. See [ElevenLabs](doc:providers/elevenlabs).
 
-![Voice Library](/docs/voxpilot/images/platform-voices.webp "The Voice Library with search, filters, Preview and Use")
+![Voice Library](/docs/voxpilot/images/platform-voices.webp "The Voice Library: ElevenLabs connected badge, Clone a voice (0/10), search, gender/accent/language filters, Preview and Use")
 
 ## Finding a voice
 
@@ -61,6 +61,8 @@ Add clean recordings of one speaker. 1–3 minutes in total works best. Limits: 
 Tick the consent statement ("I confirm that I have the explicit, informed consent of the person whose voice is in these recordings … or that the voice is my own.") and enter the **Name of the person who consented**. Your name, the statement and the time are recorded with the voice and in the audit log.
 :::
 
+![Clone a voice](/docs/voxpilot/images/platform-voice-clone.webp "Clone a voice: name, audio samples, noise removal and the required consent attestation")
+
 Cloned voices show a **Cloned** badge and can be renamed or deleted from the card menu.
 
 | Situation | What happens |
@@ -71,6 +73,10 @@ Cloned voices show a **Cloned** badge and can be renamed or deleted from the car
 :::warning Only clone voices you have permission to use
 Cloning someone's voice without their explicit consent may be unlawful. The consent record exists for your protection; keep evidence outside VoxPilot too.
 :::
+
+## On the mobile app
+
+The mobile app has a **Voice library** under **More**: search, filter by gender, play previews and **Use for an agent** (saved to the agent's draft). Cloning stays on the website. See [App Features Tour](doc:app/features-tour#voice-library).
 
 ## Related
 

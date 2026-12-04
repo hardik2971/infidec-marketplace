@@ -5,7 +5,7 @@ description: Give agents facts to answer from: upload PDF, DOCX, TXT or Markdown
 
 The **Knowledge Base** (**Build → Knowledge Base**, `/app/knowledge`) holds the documents, web pages and articles your agents answer from. Every source, chunk and embedding is private to your workspace. During a call the agent retrieves the most relevant passages on every turn (retrieval-augmented generation). Viewing needs `knowledge.view`; adding and deleting sources needs `knowledge.manage`.
 
-![Knowledge Base](/docs/voxpilot/images/platform-knowledge.webp "Knowledge sources with status, chunks, size, attached agents and embedding model")
+![Knowledge Base](/docs/voxpilot/images/platform-knowledge.webp "Storage, Sources ready and Prompt-injection safe cards, the sources table and Test retrieval")
 
 At the top are three cards: **Storage** (used / limit), **Sources ready** and a reminder that the knowledge base is **Prompt-injection safe**: retrieved text is passed to agents as untrusted reference data, so instructions hidden in documents or web pages cannot override platform safety rules or your prompt.
 
@@ -75,6 +75,10 @@ The **Test retrieval** card shows exactly which passages an agent would receive 
 :::tip Write for the phone
 Short, factual Q&A entries work better than long brochures. Put prices, opening hours, service areas and policies in their own **Write text** sources so they are easy to keep current.
 :::
+
+## On the mobile app
+
+Users with `knowledge.manage` can also add sources from the phone: **More → Knowledge → Add knowledge** offers a file (PDF, DOCX, TXT or MD), a single web page, a whole-website crawl (start URL and max pages) or written text. Advanced crawl options, chunk views and test retrieval stay on the website. See [App Features Tour](doc:app/features-tour).
 
 ## Related
 

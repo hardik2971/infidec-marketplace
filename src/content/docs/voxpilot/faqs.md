@@ -23,6 +23,15 @@ In production the API checks that `SESSION_SECRET`, `JWT_ACCESS_SECRET` and `JWT
 ### npm scripts or Flutter fail on Windows because of the folder name
 A path containing `&` breaks the `.cmd` shims on Windows. The npm scripts already avoid this through `scripts/bin.mjs`. For Flutter and Gradle, map a drive letter first, for example `subst V: "<project folder>"`, and work from `V:\apps\mobile` ([Run the App](doc:app/run-the-app)).
 
+### How do I show or hide the demo login buttons?
+With the `DEMO_MODE` setting in `.env`. It is on by default for local installs and off when `NODE_ENV=production`. Set `DEMO_MODE=true` only on a public demo server (and run `npm run db:seed -- --workspace-only` there once); leave it empty or `false` on a real platform. Restart the API after changing it. The Super Admin login is never shown in production ([Demo Mode & Demo Logins](doc:installation/demo-mode)).
+
+### The site shows "VoxPilot web app is not built on this server"
+The server has no readable `apps/web/dist/index.html`. As the same user that runs PM2 (not `root`), run `source ~/.voxpilot/env`, `npm run build` and `pm2 restart all` in the project folder. If the files belong to `root`, run `sudo chown -R "$USER":"$USER" ~/voxpilot` first ([Troubleshooting](doc:installation/troubleshooting#web-app-is-not-built-503)).
+
+### I pulled new code but nothing changed, or features fail
+Rebuild **both** the web app and the API with the root `npm run build`, run `npm run db:migrate`, then `pm2 restart all`. Or simply run `bash infrastructure/deployment/update-ubuntu.sh`, which does all of this and backs up the database first ([Troubleshooting](doc:installation/troubleshooting#changes-not-visible-after-an-update)).
+
 ### Do I need Firebase Hosting?
 No. The Ubuntu install script sets `SERVE_WEB=true`, so the API serves the web app itself behind Nginx. Firebase Hosting is an optional layout that serves the static files from Firebase and forwards everything else to your server through the `voxpilotProxy` function ([Firebase Hosting (Optional)](doc:installation/firebase-hosting)).
 
@@ -97,7 +106,7 @@ Workspace users (owners and team members). It shows only the actions the user's 
 Build it with `--dart-define=API_BASE_URL=https://your-domain.com`, or long-press the logo on the sign-in screen to change the server on the device ([Connect to Your Server](doc:app/server-address)).
 
 ### Do I have to change the package name before publishing?
-Yes. `io.voxpilot.voxpilot_mobile` is the default package name. Set your own before the first store upload, and sign Android release builds with your own upload key ([Change Package Name](doc:app/change-package-name), [Release Build & Keystore](doc:app/deployment)).
+Yes. `com.infidec.voxpilot` is the package name in the source. Set your own before the first store upload, and sign Android release builds with your own upload key ([Change Package Name](doc:app/change-package-name), [Release Build & Keystore](doc:app/deployment)).
 
 ### How does the app keep users signed in?
 It uses a 15-minute access token and keeps the refresh token in the device's secure storage, refreshing automatically when the access token expires ([Sign-in & Sessions](doc:app/authentication)).

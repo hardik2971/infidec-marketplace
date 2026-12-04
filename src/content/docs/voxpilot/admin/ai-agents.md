@@ -54,13 +54,16 @@ Conversational templates: **Lead Qualification**, **Appointment Setter**, **AI R
 The name is internal ("Callers won't hear this"). **Create agent** opens the editor.
 :::
 
+![Create an AI agent: Conversational](/docs/voxpilot/images/platform-agent-create.webp "Create an AI agent: the Conversational type with Blank agent and the five templates")
+![Create an AI agent: Flow](/docs/voxpilot/images/platform-agent-create-flow.webp "The Flow type lists Blank flow and the flow templates")
+
 Each card's menu offers **Edit agent**, **Duplicate** and **Archive**. **Export** in the editor downloads the agent as `<name>.voxpilot-agent.json`; **Import** (top right of the list) loads such a JSON file (up to 2 MB) as a new draft. Exports strip workspace IDs and list linked knowledge sources, forms and the SIP trunk by name, so you can move an agent between workspaces or installations.
 
 ## The agent editor
 
 The editor (`/app/agents/:id`) has tabs on the left and the **Test console** plus an **Estimated cost per minute** panel on the right.
 
-![Agent editor](/docs/voxpilot/images/platform-agent-editor.webp "The Overview tab with identity, objective and the test console")
+![Agent editor](/docs/voxpilot/images/platform-agent-editor.webp "The agent editor: Overview tab, Export, Save draft, Publish and the Test console with suggested questions")
 
 | Tab | Shown for | Contents |
 |---|---|---|

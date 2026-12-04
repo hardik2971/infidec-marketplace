@@ -25,7 +25,9 @@ The script is also **safe to re-run**: it keeps the existing `.env`, database pa
 - [ ] An Ubuntu **22.04** or **24.04** server (x86-64 or ARM64). See [Requirements](doc:installation/requirements).
 - [ ] A **normal user with sudo rights**, for example `ubuntu`. Do **not** run the script as `root`: it stops with *"Run as a normal sudo user, not root"*, because PM2 runs under this user.
 - [ ] Your domain's **A record** points at the server, and ports **80** and **443** are open in any cloud firewall.
-- [ ] The VoxPilot package is on the server, for example in `~/voxpilot`, uploaded with `scp`/SFTP or cloned with Git.
+- [ ] The VoxPilot package is on the server, for example in `~/voxpilot`, uploaded with `scp`/SFTP or cloned with Git, and **owned by that user** (not `root`). Upload a clean package: never copy your local `node_modules`, `data/` or `.env` to the server.
+
+New to servers? [Easy Setup (Step by Step)](doc:installation/easy-setup) walks through every command, including creating a sudo user and uploading the package.
 
 ## Run the install script
 
@@ -49,7 +51,7 @@ bash infrastructure/deployment/deploy-ubuntu.sh your-domain.com you@your-domain.
 | `superadmin@your-domain.com` | Optional. Super Admin login e-mail; defaults to the Let's Encrypt e-mail |
 
 ### Note the Super Admin password
-At the end the script prints the Super Admin e-mail and a **random password, shown once**. It is also stored in `.env` as `SEED_SUPERADMIN_PASSWORD`. Sign in at `https://your-domain.com/login`, change the password, then delete that line from `.env`.
+At the end the script prints `✔ API is healthy`, `✔ VoxPilot server is live at https://your-domain.com`, the Super Admin e-mail and a **random password, shown once**. It is also stored in `.env` as `SEED_SUPERADMIN_PASSWORD`. Sign in at `https://your-domain.com/login`, change the password, then delete that line from `.env`.
 
 ### Open a new shell
 The script adds a `vpm2` alias to `~/.bashrc`. Open a new SSH session (or run `source ~/.bashrc`) to use it.
@@ -109,6 +111,29 @@ bash infrastructure/deployment/update-ubuntu.sh
 
 It backs up the database to `~/voxpilot-backups/`, runs `npm ci`, `npm run build` and `npm run db:migrate`, reloads PM2 and checks `/health/ready`. See [Updates, Backups & Monitoring](doc:installation/backups).
 
+## Rebuilding by hand
+
+If you prefer to run the update steps yourself, or you fixed something and need a fresh build, run them **as the same user that runs PM2** (the user that ran the install script), after loading VoxPilot's Node.js and PM2:
+
+```bash title="Server"
+cd ~/voxpilot
+source ~/.voxpilot/env   # VoxPilot's own Node.js 22 and PM2
+npm ci
+npm run build            # rebuilds BOTH apps/web/dist and apps/api/dist
+npm run db:migrate       # applies new migrations (PostgreSQL does not do this on start)
+pm2 restart all
+```
+
+- Never use `sudo` for these commands. Files built by `root` cannot be read by PM2, and the site then answers *VoxPilot web app is not built on this server* (HTTP 503).
+- Always run the root `npm run build`, which builds the web app and then the API. After a `git pull`, an old `apps/api/dist` keeps running the old code until it is rebuilt and restarted.
+- Always run `npm run db:migrate` after new code, or new features fail with database errors.
+
+See [Troubleshooting](doc:installation/troubleshooting) if something goes wrong.
+
+## Demo logins on a server
+
+Production servers hide the **Demo accounts** buttons by default, because the script sets `NODE_ENV=production` and does not set `DEMO_MODE`. Keep it that way for a real platform. For a public demo server, see [Demo Mode & Demo Logins](doc:installation/demo-mode).
+
 ## Manual install
 
 Use this on another distribution, or if you prefer to control each step.
@@ -141,8 +166,11 @@ docker compose -f infrastructure/docker/docker-compose.yml logs -f api worker
 - The database port is not published to the host.
 - If you do not set `POSTGRES_PASSWORD`, the Compose file falls back to a placeholder password. Always set your own.
 
+- To apply a new release, run the same `up -d --build` command again; the API container runs `node dist/migrate.js` before it starts.
+- To check the API: `curl http://127.0.0.1:4000/health/ready`.
+
 :::warning Do not seed a production stack
-The Compose file mentions `node dist/seed.js` for optional demo data. Use it only for demos, never on a live platform.
+The Compose file mentions `docker compose -f infrastructure/docker/docker-compose.yml exec api node dist/seed.js` for optional demo data. Use it only for demos, never on a live platform. For a public demo with only the demo workspace, add `--workspace-only` at the end and set `DEMO_MODE=true` in `.env`.
 :::
 
 ## Troubleshooting
@@ -155,5 +183,13 @@ The Compose file mentions `node dist/seed.js` for optional demo data. Use it onl
 | Certbot fails | Check that the domain's A record points at this server and that port 80 is reachable from the internet. |
 | *API health check failed* | Run `vpm2 logs voxpilot-api`. A common cause is a missing or weak secret in `.env`. |
 | No Super Admin can sign in | The demo password is refused in production. Set a strong `SEED_SUPERADMIN_PASSWORD` in `.env` and run `vpm2 restart all`. |
+| *VoxPilot web app is not built on this server* (HTTP 503) | `apps/web/dist/index.html` is missing or owned by `root`. Run `sudo chown -R "$USER":"$USER" ~/voxpilot`, then `source ~/.voxpilot/env`, `npm run build` and `pm2 restart all` as your normal user. |
+| `EACCES: permission denied` | Something was run with `sudo` or as `root`. Fix the owner as above and rebuild. |
+| Old behaviour after `git pull` | The build was not refreshed. Run `npm run build` (web **and** API), `npm run db:migrate` and `pm2 restart all`, or the update script. |
+| *relation/column ... does not exist* | Migrations are missing. Run `npm run db:migrate` and `pm2 restart all`. |
+| `pm2 status` shows no VoxPilot processes | Use `vpm2 status`, or run `source ~/.voxpilot/env` first. VoxPilot has its own PM2. |
+| Demo login buttons are visible | Remove `DEMO_MODE=true` from `.env` and restart. See [Demo Mode & Demo Logins](doc:installation/demo-mode). |
+
+More fixes: [Troubleshooting](doc:installation/troubleshooting).
 
 **Next:** [Firebase Hosting (Optional) →](doc:installation/firebase-hosting)

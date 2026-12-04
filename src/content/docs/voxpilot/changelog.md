@@ -1,7 +1,37 @@
 ---
 title: Changelog
-description: Release history of VoxPilot, from the first multi-tenant release to the flow builder, the Flutter mobile app and the optional Firebase Hosting layout, with upgrade steps.
+description: Release history of VoxPilot, from the first multi-tenant release to the flow builder, the Flutter mobile app, the optional Firebase Hosting layout and demo mode, with upgrade steps.
 ---
+
+## v1.4.0 — 04 Dec 2026
+
+Demo logins, better popups, a clearer error when the web app is missing, and Mobile App 1.0.2.
+
+**Platform**
+
+- **Demo logins controlled by `DEMO_MODE`**: the web sign-in page and the mobile app sign-in screen show **Demo accounts** buttons that fill in a demo login with one tap. On by default outside production, off in production. The Super Admin login is never shown in production. `npm run db:seed -- --workspace-only` adds only the demo workspace to a live demo server ([Demo Mode & Demo Logins](doc:installation/demo-mode)).
+- **Popups fit the screen**: every popup keeps its header (and footer) visible, has a fixed maximum height (85% of the window height, 90% on phones) and scrolls its body with a visible scrollbar. Dropdown menus and the notifications list are also capped to the window.
+- **Clear error when the web app is not built**: if `apps/web/dist/index.html` is missing or unreadable, the server now answers **503** *VoxPilot web app is not built on this server* instead of a generic 500 error. Fix: run `npm run build` as the PM2 user and restart ([Troubleshooting](doc:installation/troubleshooting#web-app-is-not-built-503)).
+- The home page phone mockup no longer shows the *Now on iOS & Android* badge.
+
+**Mobile App 1.0.2 (build `1.0.2+3`)**
+
+- New Android package name **`com.infidec.voxpilot`** (was `io.voxpilot.voxpilot_mobile`).
+- **Business verification (KYC)**: enter the business details and upload documents from the camera, the photo library or files, then submit for review.
+- **Voice library**: search voices, play previews and assign a voice to an agent.
+- **Forms**: see form submissions with their answers, mark them reviewed or archive them.
+- **Add knowledge**: upload a file, add a web page, crawl a website or paste text.
+- **Create campaigns from the phone**: choose the agent, caller ID, recipients and calling hours, then start the campaign.
+- **Buy credits** and **Change plan** open checkout on the website billing page.
+- **Flow builder**, **Integrations** and **Workspace settings** are explained in the app, with an **Open on website** button.
+- New splash and onboarding artwork.
+- A Google Play **store listing pack** ships in `VoxPilot-PlayStore/`: the listing guide `PLAY-STORE-LISTING.md`, a 512×512 app icon, a 1024×500 feature graphic and eight phone screenshots. Your upload key, reviewer login and release builds stay out of version control ([Google Play Listing & Review](doc:app/play-console)).
+
+**Upgrade notes**
+
+- No new required `.env` values. `DEMO_MODE` is optional; leave it empty (or `false`) on a real platform.
+- Run the usual update: `bash infrastructure/deployment/update-ubuntu.sh`, or `npm ci`, `npm run build`, `npm run db:migrate` and `pm2 restart all` as the PM2 user.
+- Mobile App: because the package name changed, a build with `com.infidec.voxpilot` is a **new app** on the stores. If you already published under your own package name, keep yours ([Change Package Name](doc:app/change-package-name)).
 
 ## v1.3.0 — 25–27 November 2026
 
@@ -76,11 +106,12 @@ First release of VoxPilot.
 | 25 November 2026 | v1.3.0: Flow Builder |
 | 26 November 2026 | Optional Firebase Hosting layout; Ubuntu install safe on shared servers |
 | 27 November 2026 | Flutter mobile app for Android and iOS; widget page; home page hero; this documentation |
+| 04 December 2026 | v1.4.0: `DEMO_MODE` demo logins, scrolling popups, 503 for a missing web build, Mobile App 1.0.2 (`com.infidec.voxpilot`), Play Store listing pack |
 
 ## Updating an existing installation
 
 1. Back up the database (`pg_dump`) and the `STORAGE_DIR` folder, and keep your `.env` (especially `ENCRYPTION_KEY`) safe ([Updates, Backups & Monitoring](doc:installation/backups)).
 2. Get the new release (`git pull` or extract the new package), keeping your `.env` and any changes you made.
-3. On an Ubuntu server installed with the script, run `infrastructure/deployment/update-ubuntu.sh`. Otherwise run `npm ci`, `npm run build`, `npm run db:migrate` and `pm2 reload ecosystem.config.cjs`.
+3. On an Ubuntu server installed with the script, run `bash infrastructure/deployment/update-ubuntu.sh`. Otherwise, as the user that runs PM2 (never with `sudo`), run `npm ci`, `npm run build` (web app **and** API), `npm run db:migrate` and `pm2 restart all` ([Troubleshooting](doc:installation/troubleshooting)).
 4. If you use the Firebase Hosting layout, deploy the new web build to Hosting after the server is updated ([Firebase Hosting (Optional)](doc:installation/firebase-hosting)).
 5. For the mobile app, raise `version:` in `apps/mobile/pubspec.yaml`, build a new release and upload it to the stores ([Release Build & Keystore](doc:app/deployment)).

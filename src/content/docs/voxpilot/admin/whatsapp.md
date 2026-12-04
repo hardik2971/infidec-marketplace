@@ -7,7 +7,7 @@ description: Two-way WhatsApp for your workspace: connect Meta Cloud API, Twilio
 
 The page has three tabs: **Inbox**, **Templates** and **Settings**. The header badge shows the connection: **Sandbox — simulated**, the provider and number (for example **Meta Cloud API · +1 …**), or **Not connected**.
 
-![WhatsApp inbox](/docs/voxpilot/images/platform-messaging.webp "The WhatsApp inbox in sandbox mode with the 24-hour window indicator and template composer")
+![WhatsApp inbox](/docs/voxpilot/images/platform-messaging.webp "The WhatsApp inbox in sandbox mode: conversations, Template required indicator, Free text / Template composer and Simulate a reply")
 
 ## Connecting a provider
 
@@ -63,6 +63,8 @@ Messaging is blocked for contacts on the do-not-call (suppression) list and for 
 :::
 
 ## Templates
+
+![WhatsApp templates](/docs/voxpilot/images/platform-whatsapp-templates.webp "Templates tab: Sync, New template and each template with status, category, language and variable count")
 
 **Templates** lists your message templates with their status. **New template** opens the editor:
 

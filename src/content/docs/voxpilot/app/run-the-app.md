@@ -22,7 +22,7 @@ cd apps/mobile
 flutter pub get
 ```
 
-On Windows, run this from a drive letter mapped with `subst` ([App Prerequisites](doc:app/prerequisites#windows-the-in-the-folder-name)).
+On Windows, run this from a drive letter mapped with `subst` to `appsmobile`, for example `X:` ([App Prerequisites](doc:app/prerequisites#windows-the-in-the-folder-name)).
 
 ## 3. Choose the server and run
 

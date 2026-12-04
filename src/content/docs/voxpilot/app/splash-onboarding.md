@@ -48,7 +48,7 @@ Keep `color` the same as the start of the animated splash gradient (`#120A2E`), 
 
 ## Animated splash
 
-`SplashScreen` draws the night gradient (`VpColors.nightGradient` in `lib/core/theme.dart`), two glow orbs, a ripple of radial voice bars, the `LogoMark`, the wordmark and a tagline, with a thin progress bar at the bottom.
+`SplashScreen` draws the night gradient (`VpColors.nightGradient` in `lib/core/theme.dart`), two glow orbs, a ring of 36 moving radial voice bars around the round logo (`LogoMark(size: 104, round: true)`), the wordmark and a tagline, with a thin progress bar at the bottom.
 
 | What | Where in `splash_screen.dart` |
 |---|---|

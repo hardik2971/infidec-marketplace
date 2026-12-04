@@ -1,160 +1,198 @@
 ---
 title: Release Build & Keystore
-description: Create your own upload keystore, add release signing to build.gradle.kts, set the version and server address, and build the signed Android App Bundle and APKs.
+description: Create your upload keystore, add android/key.properties, bump the version, build the signed Android App Bundle and APK, and verify the signature with apksigner.
 ---
 
-Google Play accepts only **Android App Bundles** (`.aab`) signed with **your** upload key.
+Google Play accepts only **Android App Bundles** (`.aab`) signed with **your** upload key. The app ships as package `com.infidec.voxpilot`, version `1.0.2+3`. Change the package name to your own before the first upload ([Change Package Name](doc:app/change-package-name)).
 
-:::warning Release builds are debug-signed out of the box
-The project ships without a release signing configuration. `android/app/build.gradle.kts` signs release builds with the **debug** key so that `flutter run --release` works:
+## How release signing works
 
-```kts
-buildTypes {
-    release {
-        // TODO: Add your own signing config for the release build.
-        // Signing with the debug keys for now, so `flutter run --release` works.
-        signingConfig = signingConfigs.getByName("debug")
-    }
-}
-```
+Release signing is already wired into `android/app/build.gradle.kts`. Gradle looks for `android/key.properties`:
 
-Debug-signed builds install fine for testing, but Google Play rejects them. Follow steps 1 to 3 to create your own keystore and sign with it.
-:::
-
-## 1. Create the upload keystore (once)
-
-```bash title="Terminal"
-keytool -genkeypair -v -keystore ~/keys/yourbrand-upload.jks \
-  -alias upload -keyalg RSA -keysize 2048 -validity 10000
-```
-
-`keytool` asks for a store password, a key password and your name and organisation. On Windows, `keytool` is in Android Studio's JDK:
-
-```powershell title="PowerShell"
-& "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -genkeypair -v `
-  -keystore C:\Users\you\keys\yourbrand-upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
-```
-
-:::danger Back up the keystore and passwords
-Store the `.jks` file and both passwords in a password manager and in a second safe place. If you lose them you must ask Google to reset the upload key before you can publish updates, which takes days.
-:::
-
-## 2. Create `android/key.properties`
-
-```properties title="apps/mobile/android/key.properties"
-storePassword=<store-password>
-keyPassword=<key-password>
-keyAlias=upload
-storeFile=C:/Users/you/keys/yourbrand-upload.jks
-```
-
-`storeFile` is resolved from `android/app/`, so an absolute path is simplest. Use forward slashes on Windows too.
-
-`android/.gitignore` already lists `key.properties`, `**/*.jks` and `**/*.keystore`. Keep them out of Git and out of any ZIP you share.
-
-## 3. Add release signing to Gradle
-
-Edit `android/app/build.gradle.kts`. Add the imports at the very top, load the file, create a `release` signing config and use it:
-
-```kts title="apps/mobile/android/app/build.gradle.kts"
-import java.io.FileInputStream
+```kts title="apps/mobile/android/app/build.gradle.kts (excerpt)"
 import java.util.Properties
 
-plugins {
-    // … unchanged
-}
-
-val keystoreProperties = Properties().apply {
-    val f = rootProject.file("key.properties")
-    if (f.exists()) load(FileInputStream(f))
+// Release signing (Google Play upload key). android/key.properties is gitignored.
+// Without it, release builds fall back to the debug key (fine for testing, rejected by Play).
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
 
 android {
-    // … namespace, compileSdk, defaultConfig unchanged
+    namespace = "com.infidec.voxpilot"
+    defaultConfig {
+        applicationId = "com.infidec.voxpilot"
+        minSdk = 24
+        versionCode = flutter.versionCode   // the number after + in pubspec.yaml
+        versionName = flutter.versionName   // the part before +
+    }
 
     signingConfigs {
-        create("release") {
-            if (keystoreProperties.isNotEmpty()) {
-                keyAlias = keystoreProperties["keyAlias"] as String
-                keyPassword = keystoreProperties["keyPassword"] as String
-                storeFile = file(keystoreProperties["storeFile"] as String)
-                storePassword = keystoreProperties["storePassword"] as String
+        if (keystorePropertiesFile.exists()) {
+            create("release") {
+                storeFile = file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
             }
         }
     }
 
     buildTypes {
         release {
-            signingConfig = if (keystoreProperties.isNotEmpty())
+            signingConfig = if (keystorePropertiesFile.exists())
                 signingConfigs.getByName("release") else signingConfigs.getByName("debug")
         }
     }
 }
 ```
 
-With this, a machine that has `key.properties` produces properly signed builds, and a machine without it still falls back to the debug key for local testing.
+| Situation | Result |
+|---|---|
+| `android/key.properties` exists | Release builds are signed with your upload key, ready for Google Play |
+| No `key.properties` | Release builds are signed with the **debug** key. They install for testing, but Google Play rejects them. |
 
-The project compiles for **Java 17**, with `minSdk = 24` and Flutter's default `compileSdk` and `targetSdk`.
+You don't need to edit Gradle. Create the keystore and `key.properties` as below. The project compiles for **Java 17**, with `minSdk = 24` and Flutter's default `compileSdk` and `targetSdk`.
+
+## 1. Create the upload keystore (once)
+
+```bash title="Terminal (macOS / Linux)"
+keytool -genkeypair -v -keystore ~/keys/upload-keystore.jks \
+  -alias upload -keyalg RSA -keysize 2048 -validity 10000
+```
+
+On Windows, `keytool` ships with Android Studio's bundled JDK (`jbr`):
+
+```powershell title="PowerShell"
+& "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -genkeypair -v `
+  -keystore "C:\Users\<you>\keys\upload-keystore.jks" `
+  -alias upload -keyalg RSA -keysize 2048 -validity 10000
+```
+
+`keytool` asks for a store password, a key password, and your name and organisation. These become the certificate owner that Google Play shows.
+
+:::danger Back up the keystore and passwords
+Store the `.jks` file and both passwords in a password manager and in a second safe place. If you lose them, you must ask Google Play support to reset the upload key before you can publish updates. Never commit the keystore, e-mail it or include it in a ZIP you share.
+:::
+
+## 2. Create `android/key.properties`
+
+Create the file next to `android/build.gradle.kts` (not inside `android/app/`):
+
+```properties title="apps/mobile/android/key.properties"
+storePassword=<your-store-password>
+keyPassword=<your-key-password>
+keyAlias=upload
+storeFile=<absolute-path-to>/upload-keystore.jks
+```
+
+- `storeFile` is resolved from `android/app/`, so an **absolute path** is simplest. Use forward slashes on Windows too, for example `C:/Users/<you>/keys/upload-keystore.jks`.
+- `keyAlias` must match the `-alias` you used with `keytool`.
+- `android/.gitignore` already ignores `key.properties`, `**/*.jks` and `**/*.keystore`. Keep it that way.
+
+## 3. Set the version
+
+`version:` in `pubspec.yaml` holds both numbers:
+
+```yaml title="apps/mobile/pubspec.yaml"
+version: 1.0.2+3     # versionName 1.0.2, versionCode 3
+```
+
+| Part | Becomes | Rule |
+|---|---|---|
+| Before `+` (`1.0.2`) | Android `versionName`, iOS `CFBundleShortVersionString` | What users see. Raise it as you like. |
+| After `+` (`3`) | Android `versionCode`, iOS `CFBundleVersion` | Must **increase for every upload** to Google Play, even to a testing track. Play refuses a version code it has already seen. |
+
+For the next release use, for example, `1.0.3+4`. You can also override both at build time with `--build-name=1.0.3 --build-number=4`.
+
+The app shows its version as text in two places that do **not** read `pubspec.yaml`. Update them together:
+
+| Where | File | Shipped value |
+|---|---|---|
+| More tab footer | `lib/features/more/more_screen.dart` | `'VoxPilot for mobile · v1.0.2'` |
+| **Profile & settings → About → Version** | `lib/features/more/profile_screen.dart` | `'1.0.0'` (not updated in the shipped code; set it to your version) |
 
 ## 4. Before every release
 
 | Item | Where |
 |---|---|
 | Server address points to **your** domain | `defaultValue` in `lib/core/api.dart`, or `--dart-define=API_BASE_URL=…` ([Connect to Your Server](doc:app/server-address)) |
-| Version raised | `version:` in `pubspec.yaml` |
-| Version text in the app | `'VoxPilot for mobile · v1.0.0'` in `more_screen.dart` and `'1.0.0'` in `profile_screen.dart` |
+| Version raised | `version:` in `pubspec.yaml` and the two version texts above |
 | Your package name, app name, icon and splash | [Change Package Name](doc:app/change-package-name) and the pages after it |
-
-```yaml title="apps/mobile/pubspec.yaml"
-version: 1.0.0+1     # versionName + versionCode
-```
-
-Raise the number after `+` for **every** upload, for example `1.0.1+2`. Play refuses a bundle whose version code it has seen before.
+| Demo mode off on the production server | Otherwise the sign-in screen offers a one-tap demo login ([Sign-in & Sessions](doc:app/authentication)) |
 
 ## 5. Build
-
-App Bundle for Google Play:
 
 ```bash title="Terminal"
 cd apps/mobile
 flutter clean
 flutter pub get
+
+# App Bundle for Google Play
 flutter build appbundle --release --dart-define=API_BASE_URL=https://your-domain.com
-# → build/app/outputs/bundle/release/app-release.aab
+
+# Universal APK for direct installs (testers, your team)
+flutter build apk --release --dart-define=API_BASE_URL=https://your-domain.com
 ```
 
-APKs for direct installs (testers, your team):
+| Output | Path (inside `apps/mobile`) |
+|---|---|
+| App Bundle | `build/app/outputs/bundle/release/app-release.aab` |
+| APK | `build/app/outputs/flutter-apk/app-release.apk` |
 
-```bash title="Terminal"
-flutter build apk --release --split-per-abi --dart-define=API_BASE_URL=https://your-domain.com
-# → build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
-#   build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
-#   build/app/outputs/flutter-apk/app-x86_64-release.apk
+Leave out `--dart-define` if you changed the default in `api.dart`. Add `--split-per-abi` to the APK command for smaller per-architecture APKs (`app-arm64-v8a-release.apk`, `app-armeabi-v7a-release.apk`, `app-x86_64-release.apk`).
+
+### Windows: paths with `&` or spaces
+
+Gradle's `gradlew.bat` fails when the project path contains `&` (the VoxPilot folder name does) and can also trip over spaces. Map a drive letter straight to the app folder, build from it, then remove the mapping:
+
+```powershell title="PowerShell"
+subst X: "C:\path\to\VoxPilot - AI Voice Calling Agents, Lead Generation & CRM SaaS Platform\apps\mobile"
+X:
+flutter pub get
+flutter build appbundle --release
+flutter build apk --release
+C:
+subst X: /D
 ```
 
-Leave out `--dart-define` if you changed the default in `api.dart`. Split APKs are much smaller than one universal APK; run `flutter build apk --release` without `--split-per-abi` for a single APK that runs everywhere.
-
-On Windows, build from the `subst` drive ([App Prerequisites](doc:app/prerequisites#windows-the-in-the-folder-name)).
+`X:\build\app\outputs\…` is the same folder as `apps\mobile\build\app\outputs\…`, so the files are still there after `subst X: /D`. Renaming the unpacked folder to a path without `&` works too ([App Prerequisites](doc:app/prerequisites#windows-the-in-the-folder-name)).
 
 ## 6. Verify the signature
 
-```bash title="Terminal"
-keytool -printcert -jarfile build/app/outputs/bundle/release/app-release.aab
+Check that the APK carries **your** certificate, not the debug one. `apksigner` is in the Android SDK build tools and needs Java; point `JAVA_HOME` at Android Studio's bundled JDK (`jbr`) if Java is not installed separately.
+
+```powershell title="PowerShell"
+$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
+& "$env:LOCALAPPDATA\Android\Sdk\build-tools\<version>\apksigner.bat" verify --print-certs `
+  build\app\outputs\flutter-apk\app-release.apk
 ```
 
-The owner must be **your** name and organisation, not `CN=Android Debug`. If you see the debug certificate, `key.properties` was not found.
+```bash title="Terminal (macOS / Linux)"
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"   # macOS example
+"$ANDROID_HOME/build-tools/<version>/apksigner" verify --print-certs \
+  build/app/outputs/flutter-apk/app-release.apk
+```
+
+The output lists `Signer #1 certificate DN:` with **your** name and organisation, followed by the certificate's SHA-256 digest. If it shows `CN=Android Debug`, `key.properties` was not found or `storeFile` is wrong.
+
+`apksigner` checks APKs only. For the `.aab`, run `keytool -printcert -jarfile build/app/outputs/bundle/release/app-release.aab` (`keytool` is in the same `jbr` `bin` folder). After the first upload, Play Console shows the upload certificate fingerprint under **App integrity**; it must match.
 
 ## 7. Test the release build
 
-Install the APK on a real phone and check: sign-in, the Home tab, a call detail with the recording, the Leads pipeline, starting and pausing a campaign, dark mode and the workspace switcher. Release builds are minified; if a plugin you added works in debug but crashes in release, create `android/app/proguard-rules.pro` with a `-keep` rule for its classes and reference it in the `release` block with `proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")`. The project ships without one because none of its plugins need it.
+Install the APK on a real phone (`adb install -r build/app/outputs/flutter-apk/app-release.apk`) and check: sign-in, Home, a call detail with the recording, the Leads pipeline, creating, starting and pausing a campaign, uploading a verification document with the camera, dark mode and the workspace switcher.
+
+Release builds are minified. If a plugin you add works in debug but crashes in release, create `android/app/proguard-rules.pro` with a `-keep` rule for its classes and reference it in the `release` block with `proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")`. The project ships without one because none of its plugins need it.
 
 ## Checklist
 
-- [x] Upload key created and backed up
-- [x] `key.properties` created and **not** committed
-- [x] Gradle signs release builds with the release config
-- [x] `keytool -printcert` shows your certificate
-- [x] Server address and version updated
+- [x] Upload keystore created and backed up with its passwords
+- [x] `android/key.properties` created and **not** committed
+- [x] `version:` raised (version code higher than the last upload) and the in-app version texts updated
+- [x] Server address and package name are yours
+- [x] `apksigner verify --print-certs` shows your certificate
 - [x] Release build tested on a real phone
 
 **Next:** [Google Play Listing & Review →](doc:app/play-console)

@@ -1,13 +1,13 @@
 ---
 title: Dashboard
-description: The workspace home screen: the setup checklist, compliance and credit warnings, call KPIs, live calls, recent calls, campaigns, appointments and provider status.
+description: The workspace home screen: the setup checklist, compliance and credit warnings, call KPIs, live calls, recent calls, campaigns, appointments, provider status, the workspace switcher and the notifications bell.
 ---
 
 The **Dashboard** (`/app`) is the first page a workspace user sees after signing in. It answers three questions at a glance: is everything set up, what is happening right now and how did the last few days go. It is built in `apps/web/src/pages/app/Dashboard.tsx` and needs the `dashboard.view` permission, which every built-in role has.
 
 The header greets you by first name with today's date. On the right are a period switch (**7 days**, **30 days**, **90 days**) and, if you can manage campaigns, a **New campaign** button that opens the [campaign wizard](doc:admin/campaigns).
 
-![Dashboard](/docs/voxpilot/images/platform-dashboard.webp "The workspace dashboard with KPIs, call performance, live calls and recent activity")
+![Dashboard](/docs/voxpilot/images/platform-dashboard.webp "The workspace dashboard: period switch, KPI cards, call performance and lead status")
 
 ## Get your AI calling live
 
@@ -62,6 +62,29 @@ Four cards summarise the selected period and show the change against the previou
 :::tip Fallback mode is normal on a fresh install
 Without provider keys VoxPilot runs on the [call simulator](doc:providers/call-simulator), demo voices and the offline language engine. The dashboard says **Fallback mode** for those providers until a Super Admin adds keys under [Providers & API Keys](doc:superadmin/providers).
 :::
+
+## The top bar and notifications
+
+The bar above every workspace page holds:
+
+- **Workspace switcher**: the workspace name, a green **Verified** badge once [business verification](doc:admin/verification-kyc) is approved, and your role. Open it to switch to another workspace you belong to (a toast confirms *Switched to …*) or choose **Create workspace**.
+- **Notifications** (the bell). A red counter shows unread items (**9+** above nine). The panel lists the latest 40 notifications for the workspace, newest first, with a coloured dot for the level (green success, amber warning, red error, purple info). Click one to open the related page. **Mark all read** clears the counter. Active platform **Announcements** from the Super Admin are pinned at the top ([Announcements](doc:superadmin/announcements)). With nothing new it reads *You're all caught up.* The list refreshes every 30 seconds.
+- **Account menu** (your avatar): **Profile & security**, **Super Admin console** (platform admins only), language and **Sign out**.
+
+Typical notifications:
+
+| Notification | Raised when |
+|---|---|
+| **Campaign "…" paused** | A running campaign stops by itself, for example because credits ran out |
+| **Campaign "…" completed** | Every contact in a campaign has been processed |
+| **Credits are running low** / **n credits added** | The balance drops below the low-credit threshold, or a Super Admin adds or removes credits |
+| **Payment received** / **Payment failed** / **Payment past due** / **Subscription canceled** | Payment gateway events ([Billing](doc:admin/billing-credits)) |
+| **You're on the … plan** | The plan changes |
+| **Business verification approved** / **needs changes** / **in review** | The platform reviews your [business verification](doc:admin/verification-kyc) |
+| **Platform support accessed your workspace** | A platform admin opened your workspace with a support grant |
+| **Workspace status changed to …** | A Super Admin suspends, reactivates or closes the workspace |
+
+The mobile app shows the same list under **More → Notifications** ([App Features Tour](doc:app/features-tour)).
 
 ## Related
 

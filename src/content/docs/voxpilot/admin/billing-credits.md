@@ -5,7 +5,7 @@ description: How VoxPilot credits work (1 credit ≈ 1 call minute), plan limits
 
 **Billing & Credits** (`/app/billing`, under **Configure**) shows your plan, credit balance, usage, invoices and the full credit ledger. Viewing needs `billing.view`; changing the plan and buying credits needs `billing.manage` (Owner and Billing Manager by default; Admins can view billing but not change it).
 
-![Billing & Credits](/docs/voxpilot/images/platform-billing.webp "Billing & Credits: current plan, credit balance, plan usage and provider costs")
+![Billing & Credits](/docs/voxpilot/images/platform-billing.webp "Billing & Credits: current plan, available and reserved credits, how credits work, plan usage and provider costs (billed separately)")
 
 ## How credits work
 

@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import { QwikmartDetails } from "./QwikmartDetails";
 import { BooqoraDetails } from "./BooqoraDetails";
+import { VoxPilotDetails } from "./VoxPilotDetails";
 
 /**
  * Products whose description area is a hand-built page instead of the generic sections.
@@ -10,4 +11,5 @@ import { BooqoraDetails } from "./BooqoraDetails";
 export const customDetails: Record<string, ComponentType> = {
   "qwikmart-all-in-one-quick-commerce-ecommerce-platform": QwikmartDetails,
   "booqora-rental-management-booking-platform": BooqoraDetails,
+  "voxpilot-ai-voice-calling-agents-crm-saas": VoxPilotDetails,
 };

@@ -27,7 +27,7 @@ Every customer business gets its own **workspace**. The sidebar is grouped the s
 
 Menu items appear only when the user's role has the matching permission. Some items (Flow Builder, Forms, Website Widget, WhatsApp, Business Verification) also disappear when the Super Admin switches the matching plugin off. See [Plugins](doc:superadmin/plugins).
 
-![Workspace dashboard](/docs/voxpilot/images/platform-dashboard.webp "The Workspace Platform dashboard with the onboarding checklist, KPIs and live calls")
+![Workspace dashboard](/docs/voxpilot/images/platform-dashboard.webp "The Workspace Platform dashboard: sidebar, workspace switcher, notifications bell, KPIs and charts")
 
 ### Workspace roles
 
@@ -67,13 +67,13 @@ A platform user who is also a member of a workspace sees a **Super Admin** link 
 
 ## The Mobile App
 
-The Flutter app (`io.voxpilot.voxpilot_mobile`) is for **workspace users only**. It uses the same REST API as the web app and shows only the actions the user's role allows. It covers:
+The Flutter app (package `com.infidec.voxpilot`, version `1.0.2+3`) is for **workspace users only**. It uses the same REST API as the web app and shows only the actions the user's role allows. It covers:
 
 - **Home**: credits and plan, live calls, KPIs, call trend, campaigns, appointments and recent calls.
-- **Calls**: search, filters, call detail with AI insights, transcript, recording player and live transcript.
+- **Calls**: search, filters, call detail with AI insights, transcript, recording player, live transcript and ending a live call.
 - **Leads & CRM**: the pipeline by stage, hot, warm and cold filters, appointments and tasks.
-- **Campaigns**: progress and live results, with start, pause, resume and cancel.
-- **More**: AI agents, contacts, WhatsApp, analytics, knowledge base, website widgets, phone numbers, billing, team, notifications and profile.
+- **Campaigns**: progress and live results, start, pause, resume and cancel, and **creating a new campaign**.
+- **More**: AI agents (publish, test chat), voice library, forms, knowledge base (add files, pages, websites and text), website widgets, contacts, WhatsApp, analytics, notifications, phone numbers, billing, team, business verification (KYC) with document upload, and profile. Flow builder, integrations and workspace settings open on the website.
 
 ![Mobile App home](/docs/voxpilot/images/app-dashboard.webp "The Mobile App home screen")
 

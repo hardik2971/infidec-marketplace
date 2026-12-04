@@ -5,7 +5,7 @@ description: Manage the people your agents call: add contacts, import a CSV with
 
 **Contacts** (**Engage → Contacts**, `/app/contacts`) holds every lead and customer your agents can call, with consent, do-not-call status and lead scores. Viewing needs `contacts.view`; adding, importing and editing needs `contacts.manage`; **Export** needs `contacts.export`.
 
-![Contacts](/docs/voxpilot/images/platform-contacts.webp "The contact list with tags, stage, score, consent and last called")
+![Contacts](/docs/voxpilot/images/platform-contacts.webp "Contacts and Do-not-call list tabs, Export, Import CSV, Add contact, filters and the list with tags, stage, score and consent")
 
 The page has two tabs: **Contacts** and **Do-not-call list**. The header has **Export**, **Import CSV** and **Add contact**.
 

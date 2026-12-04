@@ -23,7 +23,7 @@ index.ts          API entry: HTTP server, migrations (PGlite), media WebSockets,
 worker.ts         Standalone worker entry (PostgreSQL only)
 app.ts            Express app: security headers, CORS, rate limits, auth, route mounting
 config.ts         Environment parsing and production secret checks
-db/               schema.ts (Drizzle, 64 tables), client, migrate, seed/
+db/               schema.ts (Drizzle, 65 tables), client, migrate, seed/
 modules/          REST routes under /api/v1 (auth, agents, campaigns, calls, admin …)
 engine/           dialer, call state machine, post-call insights, simulator, RAG,
                   flow runtime, workflows and webhooks, hooks, maintenance

@@ -80,6 +80,10 @@ For Twilio numbers, the compliance team can create **regulatory bundles** (carri
 Verification is a regulatory gate for buying numbers. It does not replace the calling rules in [Compliance & Do-Not-Call](doc:admin/compliance), which apply to every call.
 :::
 
+## On the mobile app
+
+Owners and admins can also complete verification in the mobile app (**More → Verification**): fill in the details, add documents with **Take a photo**, **Choose from photos** or **Choose a file**, and **Submit for review**. A verified workspace can be re-opened with **Update my details**. See [App Features Tour](doc:app/features-tour#business-verification-kyc).
+
 ## Related
 
 - [Phone Numbers](doc:admin/phone-numbers)

@@ -45,7 +45,10 @@ Android uses this title in the recent-apps screen.
 | Splash wordmark | `lib/features/onboarding/splash_screen.dart` | `'VoxPilot'` and the tagline `'AI voice agents · Leads · CRM'` |
 | Onboarding header | `lib/features/onboarding/onboarding_screen.dart` | `'VoxPilot'` next to the logo |
 | Sign-in screen | `lib/features/auth/login_screen.dart` | `'New to VoxPilot?'`, `'Welcome back'`, `'Sign in to manage your AI agents, calls and leads.'`, `'Encrypted sign-in · GDPR & TCPA-ready'` |
-| More tab footer | `lib/features/more/more_screen.dart` | `'VoxPilot for mobile · v1.0.0'` |
+| More tab footer | `lib/features/more/more_screen.dart` | `'VoxPilot for mobile · v1.0.2'` |
+| Billing screen | `lib/features/more/modules.dart` | `'Opens secure checkout on the VoxPilot website…'` |
+| Business verification | `lib/features/verification/verification_screen.dart` | `'…sent to the VoxPilot team…'` and `'The VoxPilot team is checking your details.'` |
+| iOS permission texts | `ios/Runner/Info.plist` | `NSCameraUsageDescription` and `NSPhotoLibraryUsageDescription` ("VoxPilot uses the camera…", "VoxPilot lets you choose a photo…") |
 | Sign-out dialog | `lib/features/more/profile_screen.dart` | `'You’ll need to sign in again to use VoxPilot on this device.'` |
 | Network errors | `lib/core/api.dart` | `'Can’t reach VoxPilot…'` and `'VoxPilot is temporarily unavailable…'` |
 
@@ -64,7 +67,7 @@ Class names such as `VoxPilotApp`, `VpColors` and `VpTheme` are code identifiers
 
 ## 4. Version text
 
-The app shows the version in two hard-coded places: the More tab footer (`v1.0.0`) and **Profile & settings → About → Version** (`'1.0.0'` in `profile_screen.dart`). They do not read `pubspec.yaml`, so update them together with `version:` for each release ([Release Build & Keystore](doc:app/deployment)).
+The app shows the version in two hard-coded places: the More tab footer (`v1.0.2` in `more_screen.dart`) and **Profile & settings → About → Version** (`'1.0.0'` in `profile_screen.dart`, which the shipped code has not updated). They do not read `pubspec.yaml`, so update them together with `version:` for each release ([Release Build & Keystore](doc:app/deployment)).
 
 ## 5. Rebuild
 

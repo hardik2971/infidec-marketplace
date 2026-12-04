@@ -5,7 +5,7 @@ description: Let website visitors talk to your AI agent in the browser: create a
 
 The **Website Widget** (**Build → Website Widget**, `/app/widgets`) puts a voice assistant on your website. Visitors click a launcher, speak (or type) and your AI agent answers in the browser. Each conversation lands in [Calls](doc:admin/calls) with a transcript, insights and a lead score. Viewing needs `agents.view`; creating and editing needs `widgets.manage` (Owner, Admin and Agent Builder). The menu item appears when the **Website Voice Widget** plugin is enabled ([Plugins](doc:superadmin/plugins)).
 
-![Website widget](/docs/voxpilot/images/platform-widgets.webp "Widget cards, the Setup tab and the live appearance preview")
+![Website widget](/docs/voxpilot/images/platform-widgets.webp "Widget cards and the selected widget with Setup, Embed, Try it live and Conversations tabs and the live preview")
 
 ## Before you start
 

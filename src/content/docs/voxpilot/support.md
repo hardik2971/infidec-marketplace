@@ -5,9 +5,9 @@ description: How to get help with VoxPilot, where to find the logs that explain 
 
 ## Before you contact us
 
-1. Search these docs (<kbd>Ctrl</kbd> + <kbd>K</kbd>) and read the [FAQs](doc:faqs).
+1. Search these docs (<kbd>Ctrl</kbd> + <kbd>K</kbd>), read the [FAQs](doc:faqs) and the installation [Troubleshooting](doc:installation/troubleshooting) page.
 2. Check the server health: `GET /health/live` (the process is up) and `GET /health/ready` (the database is reachable; `503` otherwise). As a Super Admin, open **Super Admin → Overview** for provider status, failed jobs and failed webhooks.
-3. Read the **API and worker logs**. On a server installed with the script, run `pm2 logs voxpilot-api` and `pm2 logs voxpilot-worker`; with Docker, `docker compose logs -f api worker`; locally, the `npm run dev` terminal. Logs are structured JSON with secrets redacted. Every error carries a request ID (`x-request-id` header) that you can search for.
+3. Read the **API and worker logs**. On a server installed with the script, run `vpm2 logs voxpilot-api` and `vpm2 logs voxpilot-worker` (or `source ~/.voxpilot/env` and then `pm2 logs ...`); with Docker, `docker compose logs -f api worker`; locally, the `npm run dev` terminal. Logs are structured JSON with secrets redacted. Every error carries a request ID (`x-request-id` header) that you can search for.
 4. For background work (campaign dialling, webhooks, imports, migrations), open **Super Admin → Calls & Queue** and filter jobs by `failed` to read the last error ([Usage, Job Queue & Audit Log](doc:superadmin/usage-queue-audit)).
 5. Check the **browser console** (workspace platform, Super Admin console, website) or the **`flutter run`** output (mobile app), and the troubleshooting section in [Run the App](doc:app/run-the-app).
 6. If you use the Firebase Hosting layout, check the `voxpilotProxy` function logs in the Firebase console ([Firebase Hosting (Optional)](doc:installation/firebase-hosting)).
@@ -38,7 +38,8 @@ We reply within **1–2 business days**.
 - [ ] I searched the docs and the [FAQs](doc:faqs)
 - [ ] `npm run db:migrate` reports no pending migrations
 - [ ] `PUBLIC_WEBHOOK_BASE_URL` is my public HTTPS address and provider webhooks point to it ([Provider Webhooks](doc:installation/provider-webhooks))
-- [ ] I restarted the API and worker after changing `.env` (`pm2 reload ecosystem.config.cjs`)
+- [ ] I restarted the API and worker after changing `.env` (`vpm2 restart all`, or `pm2 restart all`)
+- [ ] After updating, I ran `npm run build` and `npm run db:migrate` as the PM2 user, not as `root` ([Troubleshooting](doc:installation/troubleshooting))
 - [ ] I can reproduce the problem and have the steps written down
 - [ ] I attached screenshots and the exact error text, with secrets removed
 

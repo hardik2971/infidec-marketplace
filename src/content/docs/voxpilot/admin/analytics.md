@@ -5,7 +5,7 @@ description: Read call volume, connection and qualified rates, sentiment, lead t
 
 **Analytics** (`/app/analytics`, under **Insights** in the sidebar) shows how your calls perform and what they cost in credits. Everything on the page comes from the same call log you see in [Calls](doc:admin/calls); test calls are excluded. You need the `analytics.view` permission (Owner, Admin, Campaign Manager, Analyst and Read-only have it; see [Team, Roles & Permissions](doc:admin/team-roles)).
 
-![Analytics](/docs/voxpilot/images/platform-analytics.webp "Analytics: KPI cards, call volume trend, outcomes, sentiment and lead temperature")
+![Analytics](/docs/voxpilot/images/platform-analytics.webp "Analytics: 7 / 30 / 90 days, Export CSV, Export PDF, six KPI cards, call volume and call outcomes")
 
 ## Period and time zone
 

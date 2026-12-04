@@ -1,15 +1,15 @@
 ---
 title: Change Package Name
-description: Replace io.voxpilot.voxpilot_mobile with your own Android application ID and iOS bundle identifier before the first store upload, then clean and rebuild the app.
+description: Replace com.infidec.voxpilot with your own Android application ID and iOS bundle identifier before the first store upload, then clean and rebuild the app.
 ---
 
-The **package name** (Android `applicationId`) and the **bundle identifier** (iOS) uniquely identify the app in Google Play and the App Store. The app ships with VoxPilot's IDs:
+The **package name** (Android `applicationId`) and the **bundle identifier** (iOS) uniquely identify the app in Google Play and the App Store. The app ships with these IDs (version `1.0.2+3`):
 
 | Platform | Current value | Example of your own |
 |---|---|---|
-| Android `applicationId` | `io.voxpilot.voxpilot_mobile` | `com.yourbrand.voice` |
-| Android `namespace` | `io.voxpilot.voxpilot_mobile` | `com.yourbrand.voice` |
-| iOS bundle ID | `io.voxpilot.voxpilotMobile` | `com.yourbrand.voice` |
+| Android `applicationId` | `com.infidec.voxpilot` | `com.yourbrand.voice` |
+| Android `namespace` | `com.infidec.voxpilot` | `com.yourbrand.voice` |
+| iOS bundle ID | `com.infidec.voxpilot` (tests: `com.infidec.voxpilot.RunnerTests`) | `com.yourbrand.voice` |
 
 :::danger Choose it once
 After the first upload to Google Play the package name can **never** be changed. A different package name is a different app with no reviews, installs or history. The same applies to the bundle ID once an app exists in App Store Connect. Decide before your first upload.
@@ -38,7 +38,7 @@ android {
 The activity lives in a folder that matches the package:
 
 ```text
-android/app/src/main/kotlin/io/voxpilot/voxpilot_mobile/MainActivity.kt
+android/app/src/main/kotlin/com/infidec/voxpilot/MainActivity.kt
 ```
 
 Move it to the matching new folder and update its first line:
@@ -70,7 +70,9 @@ PRODUCT_BUNDLE_IDENTIFIER = com.yourbrand.voice.RunnerTests;
 
 ## 4. Nothing else to re-register
 
-The VoxPilot app does not use Firebase, Google services files, push certificates or deep-link domains, so there is nothing to register again after the rename. Sign-in, the API and recordings keep working with any package name.
+The VoxPilot app does not use Firebase, Google services files, push certificates or deep-link domains, so there is nothing to register again after the rename. Sign-in, the API, recordings, the camera and file pickers (verification documents, knowledge uploads) and "Open on website" links keep working with any package name.
+
+The upload keystore is not tied to the package name either; you can sign the renamed app with the key from [Release Build & Keystore](doc:app/deployment). A renamed app is a **new** listing in Google Play, so start its version code from any value you like.
 
 The package name does not appear in `lib/`. Brand text, logo and colours are covered on the next pages:
 

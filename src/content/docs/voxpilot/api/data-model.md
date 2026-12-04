@@ -3,7 +3,7 @@ title: Data Model (PostgreSQL)
 description: The VoxPilot PostgreSQL schema grouped by domain: identity, billing, providers, agents, CRM, campaigns, calls, knowledge, automation, platform and the feature tables.
 ---
 
-The schema is defined with Drizzle ORM in `apps/api/src/db/schema.ts` (64 tables) and applied by the SQL migrations in `apps/api/drizzle/`. This page summarises the tables by domain; read `schema.ts` for every column.
+The schema is defined with Drizzle ORM in `apps/api/src/db/schema.ts` (65 tables) and applied by the SQL migrations in `apps/api/drizzle/`. This page summarises the tables by domain; read `schema.ts` for every column.
 
 ## Conventions
 

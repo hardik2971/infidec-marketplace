@@ -16,6 +16,10 @@ This layout is **optional**. By default your Ubuntu server serves everything on 
 
 The browser talks to a **single origin**, so sign-in cookies keep working. The server keeps running the API, database, worker and call engine.
 
+:::warning The server still needs its own web build
+`firebase.json` tells Hosting to **ignore** `index.html`. Every page request (`/`, `/login`, `/app/...`) therefore goes through the proxy to your server, which returns `index.html` with your SEO and branding tags. So `apps/web/dist` must exist **on the server too** (`npm run build` there, as the PM2 user). Otherwise every page shows *VoxPilot web app is not built on this server* (HTTP 503). See [Troubleshooting](doc:installation/troubleshooting#web-app-is-not-built-503).
+:::
+
 Two details make this work:
 
 - Firebase Hosting forwards **only one cookie, named `__session`**. When `FIREBASE_PROXY_SECRET` is set, the server names its cookies `__session`.
@@ -70,13 +74,22 @@ The default region is `us-central1`. To use a region closer to your server, chan
 From the project root on your computer:
 ```bash title="Terminal"
 npm run build
-cd infrastructure/firebase/functions && npm install && cd ../../..
+cd infrastructure/firebase/functions
+npm install
+cd ../../..
 npx firebase-tools login
 npx firebase-tools deploy
 ```
+`firebase deploy` uploads `apps/web/dist` to Hosting and deploys the `voxpilotProxy` function (codebase `voxpilot-proxy`, Node.js 22) together with its `.env`. It ends with *Deploy complete!* and the Hosting URL.
 :::
 
 Open `https://your-firebase-project.web.app`. The Marketing Website should load, and signing in should work.
+
+| Later change | Command |
+|---|---|
+| New web build only | `npm run build`, then `npx firebase-tools deploy --only hosting` |
+| Proxy settings (`functions/.env`) or `index.js` changed | `npx firebase-tools deploy --only functions` |
+| Both | `npx firebase-tools deploy` |
 
 ## Gotchas
 
@@ -87,7 +100,9 @@ Firebase Hosting serves the files that were in `apps/web/dist` when you last dep
 - **Webhook URLs**: the **Webhook URLs** card in **Super Admin → Providers & Keys** builds its addresses from the browser's address, so behind Firebase it shows the `*.web.app` origin. In provider consoles, use your **server** domain (`PUBLIC_WEBHOOK_BASE_URL`) instead. See [Provider Webhooks](doc:installation/provider-webhooks).
 - **Google OAuth**: the default redirect URI is built from `API_URL`, so it becomes the Firebase address. Register that address in Google Cloud, or set `GOOGLE_REDIRECT_URI`.
 - **Website widget**: `APP_URL` and `CORS_ORIGINS` must include the origin people actually use.
-- **Errors from the proxy**: `proxy_not_configured` (HTTP 500) means the function's `.env` is missing or the secret is shorter than 32 characters; `upstream_unreachable` (HTTP 502) means the function cannot reach `VOXPILOT_API_ORIGIN`.
+- **Errors from the proxy**: `proxy_not_configured` (HTTP 500) means the function's `.env` is missing or the secret is shorter than 32 characters; `upstream_unreachable` (HTTP 502) means the function cannot reach `VOXPILOT_API_ORIGIN`. A plain-text *VoxPilot web app is not built on this server* (HTTP 503) comes from your server: build the web app there as well.
+- **Server secret too short**: `FIREBASE_PROXY_SECRET` must be at least 32 characters, or the API stops at start-up with *Invalid environment configuration*.
+- **Demo logins**: `DEMO_MODE` is read by the server, not by Firebase. See [Demo Mode & Demo Logins](doc:installation/demo-mode).
 - **Caching**: API responses are sent with `private, no-store` unless the server sets its own `Cache-Control`, so the CDN never caches personal data.
 - **Costs**: Hosting and Cloud Functions have free quotas, then bill per use. See [Third-Party Service Costs](doc:admin/third-party-costs).
 

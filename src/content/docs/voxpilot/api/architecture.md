@@ -19,7 +19,7 @@ VoxPilot is a modular monolith: one API codebase, one PostgreSQL database and on
                  │ SQL (Drizzle) · enqueue()
                  ▼
         PostgreSQL + pgvector  ◄──── jobs table (durable queue) ────►  Worker process
-        (64 tables, tenant_id on business rows)                       queue consumers,
+        (65 tables, tenant_id on business rows)                       queue consumers,
                                                                        campaign scheduler,
                                                                        maintenance, hooks
 ```

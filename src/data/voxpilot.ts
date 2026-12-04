@@ -23,9 +23,9 @@ export const voxpilotProduct: Product = {
   chips: ["Workspace Platform", "Super Admin", "Mobile App", "Website", "Voice Widget", "REST API"],
   summary:
     "Launch your own AI calling SaaS: build human-sounding voice agents and visual call flows, run compliant outbound campaigns and inbound lines, qualify leads automatically, book appointments and manage everything in a built-in CRM — with analytics, credits billing, a Super Admin console and a Flutter app for Android and iOS.",
-  version: "1.3.0",
+  version: "1.4.0",
   releaseDate: "24-11-2026",
-  lastUpdate: "27-11-2026",
+  lastUpdate: "04-12-2026",
   platform: "Node.js 20+",
   techStack: ["React 19", "Node.js", "Express 5", "PostgreSQL + pgvector", "Drizzle ORM", "Flutter"],
   integrations: [
@@ -41,8 +41,8 @@ export const voxpilotProduct: Product = {
   bannerArt: true,
 };
 
-/** Premium product-page image (public/images/voxpilot, 1848 px wide). */
-const sc = (name: string, height: number, alt: string) => ({ src: `/images/voxpilot/${name}.webp`, alt, width: 1848, height });
+/** Product-page image (public/images/voxpilot/details, 1170 px wide at 2x). Same images as VoxPilotDetails. */
+const sc = (name: string, height: number, alt: string) => ({ src: `/images/voxpilot/details/${name}.webp`, alt, width: 1170, height });
 
 export const voxpilotContent: ProductContent = {
   docsUrl: "/docs/voxpilot",
@@ -57,90 +57,78 @@ export const voxpilotContent: ProductContent = {
   demos: [
     { label: "Website", sub: "Web Demo" },
     { label: "Workspace Platform", sub: "Web Demo" },
-    { label: "Mobile App", sub: "Android (on request)" },
-    { label: "Mobile App", sub: "iOS (on request)" },
+    { label: "Android App", sub: "Google Play" },
+    { label: "Super Admin", sub: "On request" },
   ],
-  demoLinks: [{ label: "Website & Platform Demo", href: "https://voxpilot-infidec.web.app/" }],
+  demoLinks: [
+    { label: "Website Demo", href: "https://voxpilot-infidec.web.app/" },
+    { label: "Workspace Platform Demo", href: "https://voxpilot-infidec.web.app/login" },
+    { label: "Android App (Google Play)", href: "https://play.google.com/store/apps/details?id=com.infidec.voxpilot" },
+  ],
   demoNote:
-    "Browse the live website and sign in to the Workspace Platform. Demo logins for the workspace and the Super Admin console, and the Android demo app, are shared on request.",
-  credentials: [],
+    "Sign in to the Workspace Platform with the demo login (or click the demo account on the sign-in page) and use the same login in the mobile app. The demo phone numbers use the built-in call simulator and payments run in sandbox mode. Install the Android app from Google Play. A Super Admin demo login is shared on request.",
+  credentials: [{ panel: "Workspace Platform & Mobile App (owner)", email: "demo@voxpilot.test", password: "Demo@1234" }],
 
   showcase: [
     {
-      id: "platform",
+      id: "features",
       label: "Platform",
-      title: "Your own AI calling SaaS, ready to launch",
-      intro: "AI voice agents, campaigns, a lead CRM and analytics for every workspace — on the web and on your phone.",
+      title: "One platform for AI calling, leads and CRM",
+      intro: "Five connected products on one self-hosted backend.",
       images: [
-        sc("01-platform", 1120, "VoxPilot workspace dashboard on the web and the VoxPilot mobile app with calls, qualified leads, campaigns and appointments"),
-        sc("02-ecosystem", 1500, "VoxPilot ecosystem: Workspace Platform, Super Admin console, marketing website with voice widget, Flutter mobile app and REST API on one Node.js and PostgreSQL backend"),
-      ],
-    },
-    {
-      id: "tech-stack",
-      label: "Tech Stack & Workflow",
-      title: "Modern stack and a clear calling workflow",
-      intro: "React, Node.js, PostgreSQL with pgvector and Flutter — and how a lead travels from import to booked appointment.",
-      images: [
-        sc("03-tech-stack", 1900, "VoxPilot tech stack: React 19, Vite, Tailwind CSS, Node.js, Express 5, PostgreSQL with pgvector, Drizzle ORM, Flutter, Twilio, Plivo, SIP, OpenAI, ElevenLabs, Stripe, PayPal, Razorpay and WhatsApp"),
-        sc("04-workflow", 1680, "VoxPilot workflow: build an agent, import contacts, launch a campaign, AI calls and qualifies, CRM and appointments, analytics"),
-      ],
-    },
-    {
-      id: "agents",
-      label: "AI Agents & Flows",
-      title: "AI agents and visual call flows",
-      intro: "Prompt-based agents with a voice, a knowledge base and tools — or step-by-step flows built on a canvas.",
-      images: [
-        sc("05-agents", 1360, "VoxPilot AI agent editor with prompt, voice, knowledge base, call settings and a live test chat"),
-        sc("06-flow-builder", 1500, "VoxPilot visual flow builder with message, question, condition, appointment, webhook, WhatsApp and transfer nodes"),
-      ],
-    },
-    {
-      id: "campaigns",
-      label: "Campaigns & Calls",
-      title: "Campaigns, live calls and AI insights",
-      intro: "Compliant outbound campaigns with calling windows and retries, and AI insights on every call.",
-      images: [
-        sc("07-campaigns", 1360, "VoxPilot campaign live monitor with calls placed, connection rate, qualified leads, appointments and progress"),
-        sc("08-call-insights", 1360, "VoxPilot call detail with AI summary, lead score, sentiment, transcript, recording player and keywords"),
-      ],
-    },
-    {
-      id: "crm",
-      label: "Leads & CRM",
-      title: "A built-in CRM that fills itself",
-      intro: "Every call updates the contact, the lead stage and temperature — with appointments, tasks and notes in one place.",
-      images: [
-        sc("09-crm", 1360, "VoxPilot leads pipeline with hot, warm and cold leads, contact detail, appointments and tasks"),
-        sc("10-channels", 1300, "VoxPilot channels: website voice widget, WhatsApp messaging, inbound phone lines and lead forms"),
+        sc("01-hero", 1334, "VoxPilot workspace platform and mobile app with AI agents, flow builder, campaigns, leads and CRM, WhatsApp and analytics"),
+        sc("02-industries", 935, "Made for solar, real estate, clinics, insurance, education, home services, automotive and agencies"),
+        sc("03-ecosystem", 1484, "Workspace Platform, Super Admin console, website and voice widget, mobile app and Node.js API on one PostgreSQL backend"),
+        sc("04-how-it-works", 1290, "From contact import and campaign to AI call, booked appointment, AI insights and CRM follow-up"),
       ],
     },
     {
       id: "mobile-app",
       label: "Mobile App",
-      title: "Your calling floor, in your pocket",
-      intro: "A Flutter app for Android and iOS with the dashboard, live calls, transcripts, leads and campaigns.",
-      images: [sc("11-mobile-app", 1280, "VoxPilot mobile app screens: splash, onboarding, dashboard, calls, call detail, leads and campaigns")],
-    },
-    {
-      id: "admin",
-      label: "Analytics & Super Admin",
-      title: "Analytics, Super Admin and developer API",
-      intro: "Decide with real numbers, run the SaaS from one console and connect anything with the REST API and webhooks.",
+      title: "Your AI call centre, in your pocket",
+      intro: "A Flutter app for Android and iOS with the same live workspace.",
       images: [
-        sc("12-analytics", 1240, "VoxPilot analytics: call minutes, outcomes, sentiment, top agents, heatmap, keywords and PDF reports"),
-        sc("13-super-admin", 1360, "VoxPilot Super Admin console: tenants, plans and credit packages, providers, phone numbers, KYC, plugins, branding and job queue"),
-        sc("14-api", 1240, "VoxPilot developer platform: REST API with API keys, Swagger playground, signed webhooks and workflows"),
+        sc("05-mobile-app", 897, "VoxPilot mobile app home dashboard, leads pipeline and more menu"),
+        sc("06-mobile-calls", 1094, "Calls, call details with AI insights and notifications on mobile"),
+        sc("07-mobile-crm", 966, "Leads pipeline, appointments, tasks and contacts on mobile"),
+        sc("08-mobile-campaigns", 966, "Campaigns, campaign detail, AI agents and agent detail on mobile"),
+        sc("09-mobile-more", 966, "Knowledge base, website widget, analytics and billing on mobile"),
+        sc("10-all-mobile-screens", 4242, "All VoxPilot mobile app screens"),
       ],
     },
     {
-      id: "scale",
-      label: "Requirements",
-      title: "What you need — and what you get",
+      id: "platform",
+      label: "Workspace Platform",
+      title: "Everything a calling team needs",
+      intro: "Agents, flows, campaigns, leads, calls and analytics in one web platform.",
       images: [
-        sc("15-requirements", 1340, "Requirements: Ubuntu VPS, Node.js 20+, PostgreSQL with pgvector, Nginx and SSL, Twilio or Plivo, OpenAI, ElevenLabs, SMTP, payment gateway, Google Play and Apple Developer accounts"),
-        sc("16-what-you-get", 1200, "Everything included: workspace platform, Super Admin console, website and voice widget, REST API, Flutter mobile app, deployment scripts, documentation and updates"),
+        sc("11-platform-dashboard", 816, "Workspace dashboard and analytics with KPIs, call performance and lead status"),
+        sc("12-ai-agents", 1622, "AI agent editor with identity, prompt, voice, knowledge and the test console"),
+        sc("13-agent-templates", 1111, "Create an AI agent from conversational and flow templates"),
+        sc("14-flow-builder", 1344, "Visual flow builder with message, question, condition, appointment, form, webhook, transfer, delay and audio nodes"),
+        sc("15-voice-library", 897, "Voice library with previews and voice cloning with consent"),
+        sc("16-knowledge-forms", 1250, "Knowledge base with test retrieval and structured forms"),
+        sc("17-website-widget", 816, "Website voice widget setup with allowed websites and embed snippet"),
+        sc("18-campaigns", 1512, "Outbound campaigns with schedules, concurrency, retries and compliance gates"),
+        sc("19-contacts-leads", 1287, "Leads pipeline and contacts with consent, do-not-call status and lead scores"),
+        sc("20-appointments-tasks", 1032, "Appointments booked by AI and follow-up tasks"),
+        sc("21-calls", 1304, "Calls and conversations with transcripts, recordings and AI summaries"),
+        sc("22-whatsapp", 1009, "WhatsApp inbox and message templates"),
+        sc("23-analytics", 837, "Analytics with call volume, outcomes and CSV or PDF export"),
+        sc("24-numbers-engines", 1026, "Phone numbers, SIP trunks and three voice engines"),
+        sc("25-verification-integrations-billing", 964, "Business verification, integrations and billing and credits"),
+        sc("26-super-admin", 1773, "Super Admin console: tenants, plans, providers, plugins, languages and KYC reviews"),
+        sc("27-website", 1111, "VoxPilot marketing website and sign-in page with demo logins"),
+        sc("28-all-platform-screens", 6286, "All VoxPilot workspace platform screens"),
+      ],
+    },
+    {
+      id: "requirements",
+      label: "Tech Stack & Requirements",
+      title: "Modern, typed and self-hosted",
+      images: [
+        sc("29-tech-stack", 1037, "VoxPilot tech stack: React, Node.js, Express, PostgreSQL with pgvector, Drizzle, Flutter, Twilio, Plivo, OpenAI, ElevenLabs, Stripe, PayPal, Razorpay, Nginx, PM2 and Docker"),
+        sc("30-what-you-get", 809, "Everything included in the VoxPilot package and what you need to launch"),
       ],
     },
   ],

@@ -1,9 +1,9 @@
 ---
 title: Google Play Listing & Review
-description: Create your re-branded VoxPilot app in Google Play Console, fill in the store listing, App content and Data safety forms, give reviewers a login and release through testing tracks.
+description: Create your re-branded VoxPilot app in Google Play Console, fill in the store listing, App content and Data safety forms (including camera, photos and files for verification documents), give reviewers a login and release through testing tracks.
 ---
 
-This page walks through publishing your re-branded build on Google Play. Answers below are suggestions based on what the app does; review them for your own business and server setup before you submit.
+This page walks through publishing your re-branded build on Google Play. The answers below describe what the app (version `1.0.2+3`) actually does; review them for your own business and server setup before you submit.
 
 **Before you start:**
 
@@ -15,8 +15,8 @@ This page walks through publishing your re-branded build on Google Play. Answers
 
 Play Console → **Create app**:
 
-- App name, for example `YourBrand – AI Calling CRM` (max 30 characters).
-- Default language, for example English (United Kingdom) or English (US).
+- **App name**, for example `YourBrand – AI Voice Agents` (max 30 characters).
+- **Default language**, for example English (United States).
 - **App**, **Free**. Accept the declarations.
 
 ## 2. Store listing
@@ -25,13 +25,13 @@ Grow → Store presence → **Main store listing**:
 
 | Field | Suggestion |
 |---|---|
-| Short description (max 80) | "Monitor AI voice agents, calls, leads and campaigns from your phone." |
-| Full description (max 4000) | Live calls and transcripts, AI call insights, lead pipeline, campaign controls, contacts and Do-Not-Call, WhatsApp replies, analytics, team invitations, dark mode. Say clearly that a workspace account is required |
+| Short description (max 80) | "AI voice calling, leads, campaigns and analytics for your workspace." |
+| Full description (max 4000) | Dashboard, live calls and transcripts with AI insights, recording playback, lead pipeline with appointments and tasks, campaign controls and new campaigns, AI agents with test chat and publishing, voice library, forms, knowledge uploads, contacts and Do-Not-Call, WhatsApp replies, analytics, business verification, notifications, team invitations, dark mode and workspace switching. Say clearly that a workspace account is required and that access depends on the user's role. |
 | App icon | 512 × 512 PNG, exported from the same artwork as `assets/brand/icon.png` |
 | Feature graphic | 1024 × 500 PNG |
-| Phone screenshots | 2 to 8 portrait screenshots: Home, Calls, call details, Leads, Campaigns, More |
+| Phone screenshots | 2 to 8 portrait screenshots (for example 1080 × 1920): Home, Calls, call details, Leads, Campaigns, More |
 
-Store settings: category **Business**, your **contact e-mail**, your **website** and the **privacy policy URL** `https://your-domain.com/privacy`. The web app ships a Privacy Policy page at `/privacy`; review its wording for your business ([Public Pages & Content](doc:web/public-pages)).
+Store settings: category **Business** (tags such as Business, Productivity, CRM), your **contact e-mail**, your **website** and the **privacy policy URL** `https://your-domain.com/privacy`. The web app ships a Privacy Policy page at `/privacy`; review its wording for your business ([Public Pages & Content](doc:web/public-pages)). Set a real support address in **Super Admin → Platform Settings → Branding → Support email** first, because the contact page and account-deletion requests rely on it.
 
 ## 3. App content
 
@@ -42,15 +42,16 @@ Policy → **App content**. Complete every card:
 | Privacy policy | `https://your-domain.com/privacy` |
 | Ads | No ads |
 | App access | *All or some functionality is restricted*. Add reviewer instructions (below) |
-| Content rating | Category *Utility, Productivity, Communication or other*. Answer **No** to violence, sexual content, language, controlled substances and gambling |
+| Content rating | Category *Utility, Productivity, Communication or other*. Answer **No** to violence, sexual content, language, controlled substances and gambling. For "users can interact or exchange content" answer **Yes**, because WhatsApp messages can be sent to leads. |
 | Target audience | 18 and over (business app) |
 | News app / Government / Health | No |
-| Financial features | None. The app shows credit balances but takes no payments; purchases happen on the website |
+| Financial features | None. The app shows credit balances; **Buy credits or change plan** opens checkout on your website, and no payment happens inside the app |
 | Data safety | See section 4 |
+| Account deletion | A URL such as `https://your-domain.com/contact`, with text explaining that users e-mail support from their account address to have the account and its data deleted. The app has no in-app delete button. |
 
 ### Reviewer access
 
-The app requires an account, so Google needs a working login. Create a **dedicated reviewer workspace** on your production server with sample agents, calls, leads and a campaign. Do not use the demo password `Demo@1234`; the seeded demo data must not be loaded on a production server.
+The app requires an account, so Google needs a working login. Create a **dedicated reviewer workspace** on your production server with sample agents, calls, leads and a campaign. Do not load the seeded demo data on a production server, and do not reuse the default demo password.
 
 ```text title="App access instructions"
 This is a business app for teams that use the YourBrand AI calling platform.
@@ -61,7 +62,7 @@ Email: <reviewer-account-email>
 Password: <entered in the Console field only>
 
 After signing in you land on Home. Bottom tabs: Home, Calls, Leads,
-Campaigns, More. Calls in this workspace are sample data.
+Campaigns, More. No real calls are placed from the app.
 ```
 
 :::warning Keep reviewer credentials private
@@ -72,29 +73,44 @@ Type the password only into the Play Console field. Never put it in the reposito
 
 - Does the app collect or share required data types? **Yes**
 - Is all data encrypted in transit? **Yes**, if your server address is `https://`
-- Can users request deletion? **Yes**, through your support contact (Google may ask for an account-deletion URL; your `/contact` page can serve as the request form)
+- Can users request deletion? **Yes**, through your support contact (see Account deletion above)
 
-| Data type | Collected | Shared | Purpose |
-|---|---|---|---|
-| Name | Yes | No | App functionality, Account management |
-| Email address | Yes | No | App functionality, Account management |
-| Phone number (of contacts entered by the user) | Yes | No | App functionality |
-| Messages (WhatsApp replies) | Yes | No | App functionality |
-| Other user-generated content (notes, tasks, lead stages) | Yes | No | App functionality |
-| Audio (call recordings, played back only) | No | — | — |
-| Location, photos, contacts on the phone | No | — | — |
-| Crash logs and analytics | No | — | — |
+Every type below is **collected, not shared** (the data goes to **your** VoxPilot server, which you operate). Purposes: **App functionality** and **Account management**.
 
-The app requests only the `INTERNET` permission. It does not read the phone's address book, camera or microphone. Data entered in the app is sent to **your** VoxPilot server.
+| Category | Data type | Why |
+|---|---|---|
+| Personal info | **Name** | User profile; contact records the user creates |
+| Personal info | **Email address** | Sign-in; contact records |
+| Personal info | **Phone number** | Contact records the user creates or edits |
+| Personal info | **User IDs** | Account and workspace identifiers |
+| Personal info | **Address** | Registered business address entered for business verification |
+| Messages | **Other in-app messages** | WhatsApp replies sent from the app |
+| Photos and videos | **Photos** | A photo of a business verification document, taken with the camera or chosen from the gallery, uploaded only when the user adds a document |
+| Files and docs | **Files and docs** | Verification documents (PDF, PNG, JPG) and knowledge-base files (PDF, DOCX, TXT, MD) the user picks and uploads |
+| App activity | **Other user-generated content** | Notes, tasks, lead stages, campaigns, form review status |
+
+The app does **not** collect location, the phone's address book, audio (recordings are only *played*), health or financial info, device IDs, crash logs or analytics.
+
+### Permissions
+
+| Platform | Entry | Used for |
+|---|---|---|
+| Android | `android.permission.INTERNET` | Talking to your VoxPilot server |
+| Android | `<queries>` for `android.media.action.IMAGE_CAPTURE` | Opening the camera app to photograph a verification document (no `CAMERA` permission is requested; the system camera app takes the picture) |
+| Android | `<queries>` for `VIEW` with `https` | **Open on website**, **Buy credits or change plan** and opening uploaded documents in the browser |
+| iOS | `NSCameraUsageDescription` | "VoxPilot uses the camera to photograph business verification documents." |
+| iOS | `NSPhotoLibraryUsageDescription` | "VoxPilot lets you choose a photo of a business verification document." |
+
+Photos are picked with the system photo picker and files with the system document picker, so no storage permission is declared in `AndroidManifest.xml`. Plugins can merge extra entries into the final manifest; check **Merged Manifest** in Android Studio (or the **App bundle explorer** in Play Console) before you answer the permission questions, and adjust the iOS texts in `ios/Runner/Info.plist` to your brand.
 
 ## 5. Testing tracks and release
 
 :::steps
 ### Create a testing release
-Test and release → Testing → **Internal testing** (or **Closed testing**) → **Create new release**. Upload the `.aab`, name it `1.0.0 (1)`, add release notes and start the rollout. On the **Testers** tab create an e-mail list and share the opt-in link.
+Test and release → Testing → **Internal testing** (or **Closed testing**) → **Create new release**. Upload the `.aab` and name the release after the version, for example `1.0.2 (3)`. Add release notes and start the rollout. On the **Testers** tab create an e-mail list and share the opt-in link.
 
 ### Use Play App Signing
-On the first upload accept **Use Google-generated key**. Google re-signs the app for users; your `.jks` stays the **upload** key. If you lose the upload key, Google can reset it.
+On the first upload accept **Play App Signing** (Google-generated app signing key). Google re-signs the app for users; your `.jks` stays the **upload** key. If you lose the upload key, Google can reset it.
 
 ### Meet the testing requirement
 **New personal developer accounts** must run a **closed test with at least 12 testers for 14 days** in a row before they can apply for production access. Organisation accounts are exempt.
@@ -103,19 +119,31 @@ On the first upload accept **Use Google-generated key**. Google re-signs the app
 Test and release → Production → **Countries/regions**: add the markets you serve.
 
 ### Promote to production
-Production → **Create new release** → *Add from library* → select the tested build → **Send for review**. First reviews usually take 1–7 days.
+Production → **Create new release** → *Add from library* → select the tested build → **Send for review**. First reviews usually take a few days to a week.
 :::
 
 ## 6. Updates
 
-Raise `version` in `pubspec.yaml` (for example `1.0.0+1` → `1.0.1+2`), update the version text in the app, run `flutter build appbundle --release` and upload the new `app-release.aab` to the same track.
+:::steps
+### Raise the version
+In `pubspec.yaml` raise both parts, for example `1.0.2+3` → `1.0.3+4`. The number after `+` (version code) must be higher than any bundle you have uploaded, on any track. Update the in-app version texts too ([Release Build & Keystore](doc:app/deployment#3-set-the-version)).
+
+### Build the bundle
+`flutter build appbundle --release`. On Windows, build from a `subst` drive if the path contains `&` ([Release Build & Keystore](doc:app/deployment#windows-paths-with-or-spaces)).
+
+### Upload
+Upload `build/app/outputs/bundle/release/app-release.aab` as a new release on the same track, then promote it.
+:::
+
+If the app now uses the camera, photos or files for the first time compared with your previous release (for example when you update from a build before `1.0.2`), update the **Data safety** form before you send the new release for review.
+
 ## Checklist
 
 - [x] Upload key and passwords backed up
 - [x] Listing texts, icon, feature graphic and screenshots show your brand
-- [x] Privacy policy reachable at your domain
+- [x] Privacy policy and support e-mail reachable at your domain
 - [x] Reviewer account works on the production server; password only in the Console
-- [x] Data safety and App content completed
-- [x] Closed test finished (new personal accounts)
+- [x] Data safety lists photos and files for verification documents
+- [x] App content completed; closed test finished (new personal accounts)
 
 **Next:** [iOS Build & App Store →](doc:app/ios)

@@ -5,7 +5,7 @@ description: Run outbound calling campaigns: the four-step wizard, goals, audien
 
 A **campaign** calls a list of contacts with one AI agent, inside a calling window you choose, with concurrency limits, retries and compliance gates. Campaigns live under **Engage → Campaigns** (`/app/campaigns`). Viewing needs `campaigns.view`; creating and running needs `campaigns.manage` (Owner, Admin and Campaign Manager).
 
-![Campaigns](/docs/voxpilot/images/platform-campaigns.webp "Campaign cards with progress, connection rate, qualified leads and bookings")
+![Campaigns](/docs/voxpilot/images/platform-campaigns.webp "Campaigns: KPI cards, status filters, search and campaign cards with progress, calls, connection rate, qualified and booked")
 
 The list shows four KPIs (**Active campaigns**, **Calls placed**, **Connection rate**, **Appointments booked**), a status filter (**All**, **Running**, **Scheduled**, **Paused**, **Drafts**, **Completed**, **Cancelled**) and a search box. Each card shows progress, calls, connect rate, qualified leads and bookings, with **Pause**, **Resume**, **Launch…** and **Duplicate** in its menu. The list refreshes every few seconds while a campaign is running.
 
@@ -119,6 +119,10 @@ The header shows the goal, agent and version, caller ID and calling window, with
 | `cancelled` | The campaign was cancelled |
 
 After each call, the outcome becomes the recipient's **Last outcome** and updates the contact's lead stage. See [dispositions](doc:admin/calls#dispositions).
+
+## On the mobile app
+
+The mobile app can create campaigns too (**Campaigns → New campaign**) with the essentials: name, goal, agent, caller number, recipients (all, by tag or by lead stage), calling days and hours, concurrency and recording, then **Create and start** or **Save as draft**. See [App Features Tour](doc:app/features-tour#create-a-new-campaign).
 
 ## Related
 

@@ -8,7 +8,7 @@ Welcome to the **VoxPilot** documentation. VoxPilot is a ready-to-run SaaS platf
 This guide takes you from the downloaded package to a live platform. You run it on your own computer first (no database or API keys needed), deploy it to an Ubuntu server with the included script, connect telephony and AI providers, then re-brand and publish the Mobile App.
 
 :::note Version
-These docs cover **VoxPilot v1.3.0** (Mobile App build `1.0.0+1`). See the [Changelog](doc:changelog).
+These docs cover **VoxPilot v1.4.0** (Mobile App build `1.0.2+3`). See the [Changelog](doc:changelog).
 :::
 
 ## What is included
@@ -20,7 +20,7 @@ These docs cover **VoxPilot v1.3.0** (Mobile App build `1.0.0+1`). See the [Chan
 | **Workspace Platform** | React 19, Vite, Tailwind CSS 4, TanStack Query | `apps/web/` (route `/app`) | Agents, Flow Builder, voices, knowledge, campaigns, contacts, leads, calls, WhatsApp, analytics, numbers, billing, team and settings |
 | **Super Admin console** | Same React app | `apps/web/` (route `/admin`) | Tenants, users, plans, credit packages, providers and keys, phone inventory, SIP trunks, queue, webhooks, plugins, languages and platform settings |
 | **Marketing Website** | Same React app | `apps/web/src/pages/public/` | Landing, pricing, legal and contact pages, plus sign-in and registration |
-| **Mobile App** | Flutter (Android and iOS) | `apps/mobile/` (`io.voxpilot.voxpilot_mobile`) | The workspace on a phone: dashboard, calls, leads, campaigns, agents, contacts, WhatsApp and more |
+| **Mobile App** | Flutter (Android and iOS) | `apps/mobile/` (package / bundle ID `com.infidec.voxpilot`) | The workspace on a phone: dashboard, calls, leads, campaigns, agents, contacts, voices, knowledge, forms, business verification, WhatsApp and more |
 | **Shared package** | TypeScript | `packages/shared/` | Roles and permissions, Zod schemas and constants used by both the API and the web app |
 | **Infrastructure** | Bash, Nginx, Docker, Firebase | `infrastructure/` | Ubuntu install and update scripts, Nginx site, Docker Compose stack and an optional Firebase Hosting proxy |
 
@@ -33,9 +33,10 @@ VoxPilot is a **monorepo** with one API, one web app and one mobile app:
 - A separate **worker process** runs the job queue: campaign scheduling, dialling, post-call analysis, knowledge indexing, webhook deliveries and maintenance. With the embedded PGlite database the worker runs inside the API process instead.
 - **Providers sit behind adapters**: Twilio or Plivo (and SIP trunks) for telephony, ElevenLabs for voices, OpenAI for the LLM, embeddings and realtime voice, and Stripe, PayPal or Razorpay for payments. Keys are stored encrypted in **Super Admin → Providers & Keys** or read from `.env`.
 - Without provider keys VoxPilot still works end to end: a **call simulator**, a demo voice catalogue, offline reasoning with local embeddings and a **sandbox payment gateway** take over. See [Call Simulator & Offline Mode](doc:providers/call-simulator).
+- **Demo logins** on the web and mobile sign-in screens are switched by the `DEMO_MODE` setting: on for local installs, off in production unless you turn it on for a public demo site. See [Demo Mode & Demo Logins](doc:installation/demo-mode).
 - **Nginx** terminates HTTPS in front of the API. Optionally, the web assets can be served from **Firebase Hosting** with a small proxy function that forwards everything else to your server. See [Firebase Hosting (Optional)](doc:installation/firebase-hosting).
 
-![VoxPilot workspace dashboard](/docs/voxpilot/images/platform-dashboard.webp "The workspace dashboard: KPIs, call trend, live calls, campaigns and appointments")
+![VoxPilot workspace dashboard](/docs/voxpilot/images/platform-dashboard.webp "The workspace dashboard: KPIs against the previous period, call performance and lead status")
 
 ## Key features
 
@@ -55,6 +56,8 @@ VoxPilot is a **monorepo** with one API, one web app and one mobile app:
 ![VoxPilot marketing website](/docs/voxpilot/images/public-landing.webp "The built-in marketing website served from the same domain")
 
 ## Recommended path
+
+New to servers? Follow [Easy Setup (Step by Step)](doc:installation/easy-setup), which lists every command in order. The short version:
 
 :::steps
 ### Try it locally

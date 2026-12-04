@@ -5,6 +5,10 @@ description: The complete VoxPilot installation on one page, from a local test r
 
 This section installs VoxPilot **from scratch**. Follow the pages in order; each one ends with a link to the next. Plan for about **30 minutes** for a local run and **one to two hours** for a production server, plus the time your providers need to approve accounts and numbers.
 
+:::tip New to servers?
+Start with [Easy Setup (Step by Step)](doc:installation/easy-setup). It lists every command in order, from the local quick start to the first workspace, with what you should see after each one. If something goes wrong, see [Troubleshooting](doc:installation/troubleshooting).
+:::
+
 ## The pieces you will run
 
 | Piece | Runs as | Built from |
@@ -55,8 +59,11 @@ Add Twilio or Plivo, OpenAI, ElevenLabs and a payment gateway, then set their ca
 ### Super Admin and the first workspace
 Sign in as Super Admin, review the platform settings and create a workspace. See [Super Admin & First Workspace](doc:installation/first-workspace) and the [Setup Guide](doc:installation/setup-guide).
 
+### Demo logins off (or on for a demo site)
+Real platforms must not show demo logins. See [Demo Mode & Demo Logins](doc:installation/demo-mode).
+
 ### Keep it running
-Updates, backups and monitoring. See [Updates, Backups & Monitoring](doc:installation/backups).
+Updates, backups and monitoring. See [Updates, Backups & Monitoring](doc:installation/backups) and [Troubleshooting](doc:installation/troubleshooting).
 
 ### Mobile App
 Point the app at your server, re-brand it and publish it. Start at [App Prerequisites](doc:app/prerequisites).
@@ -75,8 +82,13 @@ npm run dev          # API http://localhost:4000 · Web http://localhost:5173
 ```bash title="Ubuntu server (from the project root, as a sudo user)"
 bash infrastructure/deployment/deploy-ubuntu.sh your-domain.com you@your-domain.com [superadmin@your-domain.com]
 
-# later releases
+# later releases (backup, npm ci, build, db:migrate, PM2 reload)
 bash infrastructure/deployment/update-ubuntu.sh
+
+# manage the processes (open a new shell after the install)
+vpm2 status
+vpm2 logs voxpilot-api
+vpm2 restart all
 ```
 
 :::warning Never seed a production server

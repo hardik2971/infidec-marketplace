@@ -7,7 +7,7 @@ The **Flow Builder** (**Build → Flow Builder**, `/app/flows`) designs a call n
 
 The page has three tabs: **My Flows**, **Templates** and **Execution Logs**, plus a **Create Flow** button.
 
-![Flow Builder](/docs/voxpilot/images/platform-flows.webp "My Flows: Active and Inactive flow cards with node and connection counts")
+![Flow Builder](/docs/voxpilot/images/platform-flows.webp "My Flows, Templates and Execution Logs tabs; flow cards with the Active switch, node and connection counts, Edit and Test")
 
 ## Active and Inactive
 
@@ -49,6 +49,8 @@ The editor opens. Flows are drafts until you switch them on.
 | Appointment booking flow | Scheduling | Asks for a time, confirms it and books |
 | Customer survey flow | Research | NPS score, follow-up for detractors, tags the contact |
 | Receptionist routing flow | Support | Routes to Sales, Support or Billing, or lets the AI help |
+
+![Flow templates](/docs/voxpilot/images/platform-flows-templates.webp "The Templates tab: category, node and connection counts, node-type icons, Preview and Use template")
 
 **Preview** lists a template's nodes; **Use template** opens **Create Flow** with it selected.
 

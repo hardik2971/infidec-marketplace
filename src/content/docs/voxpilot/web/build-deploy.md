@@ -61,7 +61,16 @@ Nginx terminates HTTPS and forwards everything to `127.0.0.1:4000` (`infrastruct
 - first install: `infrastructure/deployment/deploy-ubuntu.sh` ([Ubuntu Server Deployment](doc:installation/ubuntu-server));
 - later releases: `bash infrastructure/deployment/update-ubuntu.sh`, which installs packages, builds, migrates and reloads PM2 ([Updates, Backups & Monitoring](doc:installation/backups)).
 
-After editing website files on the server, run `npm run build` and `pm2 reload ecosystem.config.cjs --update-env`, or simply the update script. The API only serves `dist` if the folder exists when it starts.
+After editing website files on the server, rebuild and restart as the user that runs PM2 (never with `sudo`), or simply run the update script:
+
+```bash title="Server"
+cd ~/voxpilot
+source ~/.voxpilot/env
+npm run build
+pm2 restart all
+```
+
+The API only serves `dist` if the folder exists when it starts, so restart after the first build. If `apps/web/dist/index.html` is missing or unreadable (for example because it was built by `root`), every page answers **503** with *VoxPilot web app is not built on this server*. See [Troubleshooting](doc:installation/troubleshooting#web-app-is-not-built-503).
 
 :::note Content Security Policy
 When `SERVE_WEB=true`, the API sends a strict Content Security Policy: scripts, styles, fonts and API calls must come from your own domain. Third-party scripts such as analytics, chat widgets or externally hosted fonts are blocked until you add their domains to the `contentSecurityPolicy` directives in `apps/api/src/app.ts`.
@@ -100,7 +109,7 @@ npx firebase-tools deploy
 
 Put your own project ID in `.firebaserc`. The function needs the Firebase **Blaze** plan. Set the same region in `firebase.json` and `infrastructure/firebase/functions/index.js` (default `us-central1`), ideally close to your server.
 
-Redeploy Hosting (`npx firebase-tools deploy`) every time you rebuild the web app, because the static files live on Firebase, not on your server.
+Redeploy Hosting (`npx firebase-tools deploy --only hosting`) every time you rebuild the web app, because the static files live on Firebase. Build on the **server** as well: `index.html` is ignored by Hosting and always comes from your server through the proxy.
 
 ## After deploying
 
