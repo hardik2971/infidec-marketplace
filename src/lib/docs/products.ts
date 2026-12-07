@@ -1617,7 +1617,260 @@ const voxpilot: DocsProduct = {
   ],
 };
 
-export const docsProducts: Record<string, DocsProduct> = { qwikmart, go4foodie, go4ride, classiadshub, go4market, booqora, voxpilot };
+const evento: DocsProduct = {
+  slug: "evento",
+  name: "Evento",
+  tagline: "Complete guide for the Evento event discovery, ticketing & professional networking platform",
+  description:
+    "Install, configure, brand and publish Evento: the Firebase backend with Cloud Functions, the Flutter mobile app for attendees and hosts (Android, iOS and Web) and the Flutter Web Admin Panel with role-based access.",
+  version: "1.0.1",
+  updated: "6 December 2026",
+  colors: { accent: "#7B5CFA", ink: "#4B30C9", soft: "#F1ECFF" },
+  logo: "/docs/evento/logo.png",
+  installSlug: "installation/requirements",
+  quickStart: [
+    {
+      title: "Create Firebase & deploy the backend",
+      text: "Create your Firebase project on the Blaze plan, connect the code to it and deploy Cloud Functions, Firestore rules and indexes.",
+      slug: "installation/firebase-project",
+    },
+    {
+      title: "Publish the app & Admin Panel",
+      text: "Build the Flutter Web app and the Admin Panel, deploy both to Firebase Hosting, create your Super Admin and load the demo data.",
+      slug: "installation/hosting",
+    },
+    {
+      title: "Brand & publish the mobile app",
+      text: "Change the package name, app name, logo and Dusk colours, sign the release and upload it to Google Play and the App Store.",
+      slug: "app/prerequisites",
+    },
+  ],
+  sections: [
+    {
+      key: "intro",
+      title: "Introduction",
+      description: "What Evento is, what is included in the package and how the pieces fit together.",
+      icon: "BookOpen",
+      items: [{ title: "Introduction", slug: "intro" }],
+    },
+    {
+      key: "admin",
+      title: "Admin Panel",
+      description:
+        "Set up Firebase, deploy the backend and run the platform: users, events, orders, tickets, hosts, plans, moderation, broadcasts, team roles and the audit log.",
+      icon: "LayoutDashboard",
+      badge: "Start here",
+      tab: true,
+      items: [
+        { title: "Admin Panel Overview", slug: "admin/overview" },
+        { title: "Demo Instructions", slug: "admin/demo-instructions" },
+        { title: "Third-Party Service Costs", slug: "admin/third-party-costs" },
+        {
+          title: "Installation",
+          children: [
+            { title: "Installation Overview", slug: "installation/overview" },
+            { title: "Requirements", slug: "installation/requirements" },
+            { title: "Create the Firebase Project", slug: "installation/firebase-project" },
+            { title: "Connect the Code to Your Project", slug: "installation/connect-your-project" },
+            { title: "Secrets & Environment", slug: "installation/environment-configuration" },
+            { title: "Deploy Functions, Rules & Indexes", slug: "installation/backend-deploy" },
+            { title: "Build & Deploy to Hosting", slug: "installation/hosting" },
+            { title: "Create the Super Admin", slug: "installation/super-admin" },
+            { title: "Load the Demo Data", slug: "installation/demo-data" },
+            { title: "Custom Domains & SSL", slug: "installation/domains" },
+            { title: "Setup Guide (First 10 Steps)", slug: "installation/setup-guide" },
+            { title: "Localhost Setup", slug: "installation/localhost-setup" },
+            { title: "Testing, Backups & Monitoring", slug: "installation/backups" },
+          ],
+        },
+        {
+          title: "Payments & Email",
+          children: [
+            { title: "Payment Gateways", slug: "admin/payment-gateways" },
+            { title: "Email (SMTP) & Templates", slug: "admin/email-smtp" },
+          ],
+        },
+        {
+          title: "Overview",
+          children: [
+            { title: "Sign-in & Navigation", slug: "admin/sign-in-navigation" },
+            { title: "Dashboard", slug: "admin/dashboard" },
+          ],
+        },
+        {
+          title: "Operations",
+          children: [
+            { title: "Users", slug: "admin/users" },
+            { title: "Events", slug: "admin/events" },
+            { title: "Orders & Payments", slug: "admin/orders" },
+            { title: "Tickets & Check-ins", slug: "admin/tickets" },
+          ],
+        },
+        {
+          title: "Business",
+          children: [
+            { title: "Hosts & Payouts", slug: "admin/hosts" },
+            { title: "Organizations", slug: "admin/organizations" },
+          ],
+        },
+        {
+          title: "Growth",
+          children: [
+            { title: "Plans & Subscriptions", slug: "admin/plans" },
+            { title: "Campaigns", slug: "admin/campaigns" },
+            { title: "Promo Codes", slug: "admin/promo-codes" },
+          ],
+        },
+        {
+          title: "Community & Trust",
+          children: [
+            { title: "Community (Posts)", slug: "admin/community" },
+            { title: "Reports & Moderation", slug: "admin/reports" },
+            { title: "Networking & Verification", slug: "admin/networking" },
+            { title: "Messaging", slug: "admin/messaging" },
+          ],
+        },
+        {
+          title: "Platform",
+          children: [
+            { title: "Notifications & Broadcast", slug: "admin/broadcast" },
+            { title: "Content & Config", slug: "admin/content" },
+            { title: "Admin Team & Roles", slug: "admin/team-roles" },
+            { title: "Audit Log", slug: "admin/audit-log" },
+            { title: "Settings", slug: "admin/settings" },
+            { title: "Customise the Admin Panel", slug: "admin/customise" },
+          ],
+        },
+      ],
+    },
+    {
+      key: "guide",
+      title: "User Guide",
+      description:
+        "Every attendee and host workflow in the app, step by step: discover and book events, tickets, networking, matching, chat, creating and running events, plans and organizations.",
+      icon: "Globe",
+      badge: "Attendees & hosts",
+      tab: true,
+      items: [
+        { title: "User Guide Overview", slug: "guide/overview" },
+        {
+          title: "Getting Started",
+          children: [
+            { title: "Sign Up, Sign In & Onboarding", slug: "guide/sign-up-onboarding" },
+            { title: "Home & Discover Events", slug: "guide/home-discover" },
+            { title: "Event Details & RSVP", slug: "guide/event-details-rsvp" },
+            { title: "Tickets, Checkout & Refunds", slug: "guide/tickets-checkout" },
+            { title: "Your Profile, QR & Insights", slug: "guide/profile" },
+          ],
+        },
+        {
+          title: "Networking",
+          children: [
+            { title: "Network & Connections", slug: "guide/network-connections" },
+            { title: "AI Matching & Meetups", slug: "guide/matching" },
+            { title: "Messages & Group Chats", slug: "guide/messages" },
+            { title: "Community Feed & Posts", slug: "guide/community-feed" },
+          ],
+        },
+        {
+          title: "Hosting",
+          children: [
+            { title: "Create an Event", slug: "guide/create-event" },
+            { title: "Create an Event with AI", slug: "guide/create-with-ai" },
+            { title: "Manage Your Event", slug: "guide/manage-event" },
+            { title: "Sales, Guests & Summary", slug: "guide/sales-guests" },
+            { title: "Check-in & QR Scanning", slug: "guide/check-in" },
+            { title: "Promo Codes & Campaigns", slug: "guide/promos-campaigns" },
+            { title: "Co-hosts, Roles & Requests", slug: "guide/roles-requests" },
+            { title: "Fundraising & Donations", slug: "guide/fundraising" },
+          ],
+        },
+        {
+          title: "Plans & Account",
+          children: [
+            { title: "Evento Plans & Credits", slug: "guide/plans-credits" },
+            { title: "Host Plans (Subscriptions)", slug: "guide/host-plans" },
+            { title: "Organizations", slug: "guide/organizations" },
+            { title: "Notifications", slug: "guide/notifications" },
+            { title: "Settings, Payments & Privacy", slug: "guide/settings" },
+          ],
+        },
+      ],
+    },
+    {
+      key: "app",
+      title: "Mobile App",
+      description:
+        "Configure, re-brand and publish the Flutter Evento app (com.evento.app) for Android, iOS and the Web.",
+      icon: "Smartphone",
+      badge: "Android · iOS · Web",
+      tab: true,
+      items: [
+        { title: "App Prerequisites", slug: "app/prerequisites" },
+        { title: "Firebase Setup", slug: "app/firebase-setup" },
+        { title: "Run the App", slug: "app/run-the-app" },
+        { title: "Project Structure", slug: "app/project-structure" },
+        { title: "Change Package Name", slug: "app/change-package-name" },
+        { title: "Change App Name", slug: "app/change-app-name" },
+        { title: "Change Logo & App Icon", slug: "app/change-app-logo" },
+        { title: "Splash & Onboarding", slug: "app/splash-onboarding" },
+        { title: "Theme, Colours & Fonts (Dusk)", slug: "app/change-theme" },
+        { title: "Illustrations", slug: "app/illustrations" },
+        { title: "Demo Logins", slug: "app/demo-logins" },
+        { title: "App Features Tour", slug: "app/features-tour" },
+        { title: "Payments (Test Mode & Gateways)", slug: "app/payments" },
+        { title: "AI Features (Gemini)", slug: "app/ai-features" },
+        { title: "Google, Apple & Phone Sign-in", slug: "app/social-login" },
+        { title: "Push Notifications", slug: "app/push-notifications" },
+        { title: "Maps & Location", slug: "app/maps-location" },
+        { title: "Web Build", slug: "app/web-build" },
+        { title: "Android Release & Keystore", slug: "app/deployment" },
+        { title: "Google Play Listing & Review", slug: "app/play-console" },
+        { title: "iOS Build & App Store", slug: "app/ios" },
+      ],
+    },
+    {
+      key: "api",
+      title: "Backend & API",
+      description: "Firestore data model, Cloud Functions reference, the admin API and roles, booking and payment flow, security rules and the test tools.",
+      icon: "Code",
+      items: [
+        { title: "Backend Overview", slug: "api/overview" },
+        { title: "Data Model (Firestore)", slug: "api/data-model" },
+        { title: "Cloud Functions Reference", slug: "api/cloud-functions" },
+        { title: "Admin API & Roles", slug: "api/admin-api" },
+        { title: "Booking & Payment Flow", slug: "api/payment-flow" },
+        { title: "Security Rules", slug: "api/security-rules" },
+        { title: "Test & Maintenance Tools", slug: "api/tools" },
+      ],
+    },
+    {
+      key: "changelog",
+      title: "Changelog",
+      description: "Release history of Evento.",
+      icon: "History",
+      items: [{ title: "Changelog", slug: "changelog" }],
+    },
+    {
+      key: "support",
+      title: "Support",
+      description: "How to get help, what support covers and how to report an issue.",
+      icon: "LifeBuoy",
+      tab: true,
+      items: [{ title: "Support", slug: "support" }],
+    },
+    {
+      key: "faqs",
+      title: "FAQs",
+      description: "Answers to common Firebase, deployment, payment, AI, admin role, mobile app and store review questions.",
+      icon: "CircleHelp",
+      tab: true,
+      items: [{ title: "FAQs", slug: "faqs" }],
+    },
+  ],
+};
+
+export const docsProducts: Record<string, DocsProduct> = { qwikmart, go4foodie, go4ride, classiadshub, go4market, booqora, voxpilot, evento };
 
 export const getDocsProduct = (slug: string): DocsProduct | undefined => docsProducts[slug];
 

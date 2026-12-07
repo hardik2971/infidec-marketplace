@@ -7,6 +7,7 @@ import { CLASSIADSHUB_SLUG, classiadshubContent } from "./classiadshub";
 import { GO4MARKET_SLUG, go4marketContent } from "./go4market";
 import { BOOQORA_SLUG, booqoraContent } from "./booqora";
 import { VOXPILOT_SLUG, voxpilotContent } from "./voxpilot";
+import { EVENTO_SLUG, eventoContent } from "./evento";
 
 export type Card = { title: string; text: string };
 
@@ -60,6 +61,7 @@ export function productContent(p: Product): ProductContent {
   if (p.slug === GO4MARKET_SLUG) return go4marketContent;
   if (p.slug === BOOQORA_SLUG) return booqoraContent;
   if (p.slug === VOXPILOT_SLUG) return voxpilotContent;
+  if (p.slug === EVENTO_SLUG) return eventoContent;
 
   if (p.type === "addon") {
     return {

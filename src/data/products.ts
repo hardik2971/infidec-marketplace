@@ -5,6 +5,7 @@ import { classiadshubProduct } from "./classiadshub.ts";
 import { go4marketProduct } from "./go4market.ts";
 import { booqoraProduct } from "./booqora.ts";
 import { voxpilotProduct } from "./voxpilot.ts";
+import { eventoProduct } from "./evento.ts";
 
 export type ProductType = "app" | "addon";
 
@@ -87,6 +88,7 @@ export const products: Product[] = [
   classiadshubProduct,
   booqoraProduct,
   voxpilotProduct,
+  eventoProduct,
 ];
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
