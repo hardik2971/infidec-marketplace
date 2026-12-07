@@ -7,9 +7,9 @@ import { absUrl } from "@/lib/site";
 import { thumbDataUri } from "@/lib/thumbs";
 
 export const metadata: Metadata = {
-  title: "Products – Health, Food & Wellness App Source Code and Product Kits",
+  title: "Products – Ready-Made App Source Code and Product Kits",
   description:
-    "Browse ready-made grocery delivery, diet planner, meal subscription, fitness, clinic and wellness app source code and product kits. Filter by category, price and rating.",
+    "Browse ready-made quick commerce, multi-vendor marketplace, restaurant POS, taxi booking, rental, classifieds, event and AI voice agent app source code with admin panels. Filter by category, price and rating.",
   alternates: { canonical: "/products" },
   openGraph: { url: "/products" },
 };
@@ -42,8 +42,8 @@ export default function ProductsPage() {
           { href: "/", label: "Home" },
           { href: "/products", label: "Products" },
         ]}
-        title="Launch Faster with Ready-Made Health & Food App Solutions"
-        description="Find the perfect application stack. Filter by category, price, or reviews and get instant deploy access."
+        title="Launch Faster with Ready-Made App Platforms"
+        description="Quick commerce, restaurant, taxi, rental, classifieds, events and AI voice solutions with full source code. Filter by category, price or reviews and get instant deploy access."
       />
       <div className="container-x py-10">
         <ProductsExplorer products={products} inlineThumbs={inlineThumbs} />

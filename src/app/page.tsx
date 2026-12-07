@@ -36,7 +36,17 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const quickTags = ["Grocery", "Diet", "Fitness", "Meal", "Marketplace"];
+/** Hero search chips: label shown, q = search term that matches the products (title, name, tagline, summary). */
+const quickTags = [
+  { label: "Quick Commerce", q: "quick commerce" },
+  { label: "Multi-Vendor", q: "multi-vendor" },
+  { label: "Restaurant POS", q: "restaurant" },
+  { label: "Taxi Booking", q: "taxi" },
+  { label: "Rental", q: "rental" },
+  { label: "Classifieds", q: "classified" },
+  { label: "Events", q: "event" },
+  { label: "AI Voice Agents", q: "ai voice" },
+];
 
 const stats = [
   {
@@ -61,10 +71,10 @@ const stats = [
 
 const reasons = [
   { title: `${products.length}+ Proven Products`, text: "Choose from solutions tested by thousands of businesses worldwide.", Icon: Boxes },
-  { title: "Trusted by 24,000+ Clients", text: "Helping startups and businesses bring healthy ideas to market faster.", Icon: ShieldCheck },
+  { title: "Trusted by 24,000+ Clients", text: "Helping startups and businesses bring their app ideas to market faster.", Icon: ShieldCheck },
   { title: "Dedicated Product Support", text: "Work directly with the same team that creates and maintains every product.", Icon: Headset },
   { title: "Rated 4.8★ for Quality & Support", text: "Verified buyers consistently praise our products and service.", Icon: Smile },
-  { title: "Serving 50+ Countries Worldwide", text: "Our products power food, fitness and wellness entrepreneurs around the world.", Icon: Globe2 },
+  { title: "Serving 50+ Countries Worldwide", text: "Our products power commerce, mobility, rental and service businesses around the world.", Icon: Globe2 },
   { title: "Backed by 10+ Years of Experience", text: "Built by a team with a decade of software product expertise.", Icon: BadgeCheck },
 ];
 
@@ -110,11 +120,12 @@ export default function HomePage() {
             id="hero-title"
             className="mt-7 max-w-5xl text-[34px] leading-[1.12] font-semibold tracking-tight text-white sm:text-5xl lg:text-[60px] lg:leading-[1.08]"
           >
-            Ready Made Health &amp; Food App Solutions - Source Code &amp; Product Kits
+            Ready-Made App Source Code to Launch Your Business Platform Faster
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-7 text-white/85">
-            Skip months of development with proven, customizable food delivery, diet, fitness and wellness apps backed by
-            10+ years of software development experience.
+            Quick commerce, multi-vendor marketplaces, restaurant POS, taxi booking, rentals, classifieds, events and AI voice
+            agents — complete apps, admin panels and Firebase backends with full source code, backed by 10+ years of
+            software development experience.
           </p>
 
           <form action="/products" method="get" role="search" className="mt-10 w-full max-w-[580px]">
@@ -143,12 +154,12 @@ export default function HomePage() {
 
           <ul aria-label="Popular searches" className="mt-5 flex flex-wrap justify-center gap-3">
             {quickTags.map((t) => (
-              <li key={t}>
+              <li key={t.label}>
                 <Link
-                  href={`/products?q=${encodeURIComponent(t.toLowerCase())}`}
+                  href={`/products?q=${encodeURIComponent(t.q)}`}
                   className="inline-flex min-h-9 items-center rounded-full border border-white/30 bg-white/10 px-4 text-[15px] text-white backdrop-blur-sm hover:border-white hover:bg-white hover:text-brand-700"
                 >
-                  {t}
+                  {t.label}
                 </Link>
               </li>
             ))}
@@ -161,7 +172,7 @@ export default function HomePage() {
         <SectionHeading
           id="featured-title"
           title="Featured Products"
-          description="Explore best-selling health, food & wellness App & Web source code built to launch, customize, and grow your business."
+          description="Explore best-selling app and web source code — quick commerce, restaurant, taxi, rental and more — built to launch, customize and grow your business."
           icon={<Flame aria-hidden="true" className="size-5" />}
           cta={{ href: "/products", label: "View All Products" }}
         />
@@ -202,7 +213,7 @@ export default function HomePage() {
           <SectionHeading
             id="kits-title"
             title="Our Kits"
-            description="Complete, ready-to-launch product kits — customer apps, websites and admin panels with full source code, built by our team for health, food and wellness businesses."
+            description="Complete, ready-to-launch product kits — customer apps, websites and admin panels with full source code, built by our team for commerce, mobility, rental and service businesses."
             icon={<Layers aria-hidden="true" className="size-5" />}
             cta={{ href: "/products", label: "View All Kits" }}
           />
