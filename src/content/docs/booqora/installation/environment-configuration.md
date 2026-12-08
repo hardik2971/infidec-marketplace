@@ -46,15 +46,15 @@ firebase functions:secrets:set MAIL_FROM_ADDRESS
 It is convenient to keep the values in one **git-ignored** file and set the secrets from it. Add a `secret/` folder at the repository root to your `.gitignore` for this:
 
 ```bash title="secret/.env (never commit this file)"
-MAIL_USERNAME=bookings@yourrentals.com
+MAIL_USERNAME=bookings@example.com
 MAIL_PASSWORD=<your-smtp-app-password>
-MAIL_FROM_ADDRESS=bookings@yourrentals.com
+MAIL_FROM_ADDRESS=bookings@example.com
 ```
 
 Set one secret from a value without typing it into the prompt:
 
 ```bash title="Terminal"
-printf '%s' "bookings@yourrentals.com" | firebase functions:secrets:set MAIL_USERNAME --data-file=-
+printf '%s' "bookings@example.com" | firebase functions:secrets:set MAIL_USERNAME --data-file=-
 ```
 
 After changing a secret, **redeploy the functions** so they pick up the new version.
@@ -66,7 +66,7 @@ After changing a secret, **redeploy the functions** so they pick up the new vers
 ```bash title="platform/functions/.env"
 MAIL_HOST=smtp.gmail.com
 MAIL_PORT=587                # 465 = SSL, 587 = STARTTLS
-EXTRA_RETURN_ORIGINS=        # optional, comma separated, e.g. https://app.yourrentals.com
+EXTRA_RETURN_ORIGINS=        # optional, comma separated, e.g. https://app.example.com
 ```
 
 | Variable | Default | Effect |

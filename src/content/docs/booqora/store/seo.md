@@ -51,7 +51,7 @@ Ways to get and share it:
 - **Product links**: each product has its own URL, `/s/<workspace-slug>/p/<product-slug>`, which you can copy from the browser and share directly. The slug is the one set on the product's **Online store** tab; a product without a slug uses its ID, and links with the ID keep working.
 
 :::tip Use your own domain
-Connect a custom domain to the platform's Hosting site in the Firebase console so your store link reads, for example, `https://book.yourcompany.com/s/<slug>`. Then add that domain to `ALLOWED_RETURN` in `functions/index.js` so Stripe and PayPal can return to it ([Online Store Payments](doc:store/payments)).
+Connect a custom domain to the platform's Hosting site in the Firebase console so your store link reads, for example, `https://book.example.com/s/<slug>`. Then add that domain to `ALLOWED_RETURN` in `functions/index.js` so Stripe and PayPal can return to it ([Online Store Payments](doc:store/payments)).
 :::
 
 ## Checklist before you share

@@ -29,7 +29,7 @@ Every visitor uses the same demo workspace and accounts, so products, orders and
 
 1. **Sign in.** Open the Rental Platform, click **Use** under the sign-in form and sign in.
 2. **Dashboard.** Look at *Revenue this month*, *Active rentals*, *Going out* and *Coming back*, then open the **Setup Guide** from the sidebar.
-3. **Inventory → New product.** Create a rental product, for example *Sony A7 IV*, priced **per day** with a quantity of 3. Tick *show in store*.
+3. **Inventory → New product.** Create a rental product, for example *Mirrorless Camera Body*, priced **per day** with a quantity of 3. Tick *show in store*.
 4. **Customers → New customer.** Add a customer with an e-mail address.
 5. **New order.** Pick the customer, choose pickup and return dates, add the camera and a coupon if you made one. Watch the price, tax and deposit update, then click **Reserve**.
 6. **Calendar.** The order appears on its pickup and return dates.

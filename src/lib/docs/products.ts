@@ -1379,6 +1379,14 @@ const booqora: DocsProduct = {
       tab: true,
       items: [{ title: "FAQs", slug: "faqs" }],
     },
+    {
+      key: "credits",
+      title: "Credits & Licenses",
+      description: "Third-party libraries, fonts, icons and images used by Booqora, with their licenses.",
+      icon: "BookOpen",
+      tab: true,
+      items: [{ title: "Credits & Licenses", slug: "credits" }],
+    },
   ],
 };
 

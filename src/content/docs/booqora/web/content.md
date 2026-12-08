@@ -94,7 +94,7 @@ Run `npm run dev`, open the new URL, then `npm run build`. The new page is pre-r
 ## Screenshots and photos
 
 - **`public/shots/`** holds real screenshots of the Rental Platform (`dashboard`, `orders`, `order`, `calendar`, `customers`, `inventory`, `product`, `documents`, `online-store`, `storefront`, `reports`, `apps`, `assistant`, `settings`) and the Mobile App (`m-home`, `m-orders`, `m-order`, `m-calendar`, `m-inventory`, `m-payment`, `m-invoice`, `m-more`). Replace a file with your own capture of the **same name** to update every page that uses it. Desktop shots are shown in `BrowserFrame`, phone shots in `PhoneFrame`.
-- **`public/industries/`** holds one photo per industry. The included photos are from Unsplash (Unsplash License); replace them with your own if you prefer.
+- **`public/industries/`** holds one image per industry. The package ships neutral placeholder images (`camera-av-rental.webp`, `bike-scooter-rental.webp` and so on, 1200 × 800 px). Replace each one with your own photo under the same file name. The live demo website uses the same placeholders.
 - Use `.webp` and keep files small. The export does not resize images (`images.unoptimized`), so what you upload is what visitors download.
 
 :::tip Rebrand screenshots

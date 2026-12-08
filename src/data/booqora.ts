@@ -10,7 +10,7 @@ export const BOOQORA_SLUG = "booqora-rental-management-booking-platform";
 export const booqoraProduct: Product = {
   slug: BOOQORA_SLUG,
   name: "Booqora",
-  title: "Booqora - Rental Management & Online Booking Platform",
+  title: "Booqora | Rental Management and Online Booking Platform",
   type: "app",
   category: "business-service",
   featured: true,
