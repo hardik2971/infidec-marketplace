@@ -1878,7 +1878,232 @@ const evento: DocsProduct = {
   ],
 };
 
-export const docsProducts: Record<string, DocsProduct> = { qwikmart, go4foodie, go4ride, classiadshub, go4market, booqora, voxpilot, evento };
+const omniconnect: DocsProduct = {
+  slug: "omniconnect",
+  name: "OmniConnect",
+  tagline: "Complete guide for the OmniConnect WhatsApp Business automation, team inbox & commerce SaaS platform",
+  description:
+    "Install, configure, brand and publish OmniConnect: the Laravel API with queues, scheduler and Reverb websockets on MySQL, the Next.js customer platform, the Next.js marketing website, and the WhatsApp Cloud API, AI, payment and connector integrations.",
+  version: "1.0.0",
+  updated: "8 December 2026",
+  colors: { accent: "#10A37F", ink: "#087A5B", soft: "#EDFAF4" },
+  logo: "/docs/omniconnect/logo.png",
+  productUrl: "/products/omniconnect-whatsapp-business-automation-saas",
+  installSlug: "installation/requirements",
+  quickStart: [
+    {
+      title: "Run it locally",
+      text: "Install PHP, Composer, Node.js and MySQL, configure the API .env, migrate and seed the database, then start the API, queue worker, scheduler, Reverb and both Next.js apps.",
+      slug: "installation/localhost-setup",
+    },
+    {
+      title: "Deploy the API & publish the apps",
+      text: "Deploy the Laravel API to Ubuntu with Nginx, PHP-FPM, MySQL, systemd services and SSL, then publish the platform and website to Firebase Hosting or your own Node.js server.",
+      slug: "installation/ubuntu-server",
+    },
+    {
+      title: "Connect WhatsApp & go live",
+      text: "Create your Meta app, connect a WhatsApp Business number with Embedded Signup, set the webhook, sync templates and add AI, payment and connector keys.",
+      slug: "providers/meta-app",
+    },
+  ],
+  sections: [
+    {
+      key: "intro",
+      title: "Introduction",
+      description: "What OmniConnect is, what is included in the package and how the pieces fit together.",
+      icon: "BookOpen",
+      items: [{ title: "Introduction", slug: "intro" }],
+    },
+    {
+      key: "admin",
+      title: "Customer Platform",
+      description:
+        "Install OmniConnect and run WhatsApp for business: team inbox, contacts, campaigns, templates, chatbots, automations, AI, commerce, connectors, analytics, billing and settings.",
+      icon: "LayoutDashboard",
+      badge: "Start here",
+      tab: true,
+      items: [
+        { title: "Platform Overview", slug: "admin/overview" },
+        { title: "Demo Instructions", slug: "admin/demo-instructions" },
+        { title: "Third-Party Service Costs", slug: "admin/third-party-costs" },
+        {
+          title: "Installation",
+          children: [
+            { title: "Installation Overview", slug: "installation/overview" },
+            { title: "Requirements", slug: "installation/requirements" },
+            { title: "Localhost Setup", slug: "installation/localhost-setup" },
+            { title: "Environment Configuration", slug: "installation/environment-configuration" },
+            { title: "Database, Migrations & Seeders", slug: "installation/database" },
+            { title: "Ubuntu Server Deployment (API)", slug: "installation/ubuntu-server" },
+            { title: "Queue, Scheduler & Realtime", slug: "installation/queue-scheduler-realtime" },
+            { title: "Deploy the Platform & Website", slug: "installation/frontend-hosting" },
+            { title: "Domains, Nginx & SSL", slug: "installation/domains-ssl" },
+            { title: "Create Your First Workspace", slug: "installation/first-workspace" },
+            { title: "Demo Account", slug: "installation/demo-account" },
+            { title: "Setup Guide (First 10 Steps)", slug: "installation/setup-guide" },
+            { title: "Updates, Backups & Monitoring", slug: "installation/backups" },
+            { title: "Troubleshooting", slug: "installation/troubleshooting" },
+          ],
+        },
+        {
+          title: "Conversations",
+          children: [
+            { title: "Sign Up, Sign In & Onboarding", slug: "admin/getting-started" },
+            { title: "Dashboard", slug: "admin/dashboard" },
+            { title: "Team Inbox", slug: "admin/team-inbox" },
+            { title: "WhatsApp Groups", slug: "admin/groups" },
+            { title: "WhatsApp Calling", slug: "admin/calling" },
+            { title: "Notifications", slug: "admin/notifications" },
+          ],
+        },
+        {
+          title: "Contacts & Campaigns",
+          children: [
+            { title: "Contacts", slug: "admin/contacts" },
+            { title: "Import & Export Contacts", slug: "admin/contact-import" },
+            { title: "Attributes & Segments", slug: "admin/segments-attributes" },
+            { title: "Message Templates", slug: "admin/message-templates" },
+            { title: "Broadcast Campaigns", slug: "admin/campaigns" },
+          ],
+        },
+        {
+          title: "Automation & AI",
+          children: [
+            { title: "Chatbots & Chatbot Builder", slug: "admin/chatbots" },
+            { title: "Automation Rules", slug: "admin/automation-rules" },
+            { title: "Drips & Sequences", slug: "admin/drips-sequences" },
+            { title: "WhatsApp Flows", slug: "admin/whatsapp-flows" },
+            { title: "AI Assistant & Copywriter", slug: "admin/ai-assistant" },
+            { title: "Knowledge Base", slug: "admin/knowledge-base" },
+          ],
+        },
+        {
+          title: "Commerce",
+          children: [
+            { title: "Catalog & Storefront", slug: "admin/catalog-storefront" },
+            { title: "Orders & Checkout", slug: "admin/orders-checkout" },
+            { title: "Payment Links, QR & Transactions", slug: "admin/payments" },
+            { title: "Order Automations", slug: "admin/order-automations" },
+            { title: "Shopify & Abandoned Carts", slug: "admin/shopify" },
+          ],
+        },
+        {
+          title: "Connectors",
+          children: [
+            { title: "Integrations (HubSpot, Google Sheets)", slug: "admin/integrations" },
+            { title: "API Access & Tokens", slug: "admin/api-access" },
+            { title: "Outgoing Webhooks", slug: "admin/webhooks" },
+          ],
+        },
+        {
+          title: "Insights",
+          children: [{ title: "Analytics & Reports", slug: "admin/analytics" }],
+        },
+        {
+          title: "Settings & Account",
+          children: [
+            { title: "WhatsApp Channel", slug: "admin/channel" },
+            { title: "Team, Teams & Roles", slug: "admin/team-roles" },
+            { title: "Inbox Settings & Materials", slug: "admin/inbox-settings" },
+            { title: "Notification Preferences & Push", slug: "admin/notification-settings" },
+            { title: "Profile & Security (2FA)", slug: "admin/security" },
+            { title: "Backups & Data Export", slug: "admin/data-backups" },
+            { title: "Billing, Plans & Limits", slug: "admin/billing" },
+          ],
+        },
+      ],
+    },
+    {
+      key: "providers",
+      title: "WhatsApp & Integrations",
+      description:
+        "Connect the WhatsApp Cloud API with Embedded Signup and webhooks, calling, AI providers, payment gateways, Google, HubSpot and Shopify apps, e-mail and push notifications.",
+      icon: "Globe",
+      badge: "Providers",
+      tab: true,
+      items: [
+        { title: "Providers Overview", slug: "providers/overview" },
+        { title: "Meta App & WhatsApp Cloud API", slug: "providers/meta-app" },
+        { title: "Embedded Signup & Phone Numbers", slug: "providers/embedded-signup" },
+        { title: "WhatsApp Webhook", slug: "providers/whatsapp-webhook" },
+        { title: "WhatsApp Business Calling", slug: "providers/calling" },
+        { title: "AI Providers (Gemini, OpenAI, Claude)", slug: "providers/ai" },
+        { title: "Payments (Razorpay & Creem)", slug: "providers/payments" },
+        { title: "Google Sign-In & Sheets", slug: "providers/google" },
+        { title: "HubSpot & Shopify Apps", slug: "providers/hubspot-shopify" },
+        { title: "E-mail (SMTP)", slug: "providers/email-smtp" },
+        { title: "Push Notifications (Web, FCM, APNs)", slug: "providers/push" },
+      ],
+    },
+    {
+      key: "web",
+      title: "Marketing Website",
+      description: "The Next.js marketing website: pages and content, lead forms, consent and analytics, branding, SEO and deployment.",
+      icon: "Globe",
+      badge: "Next.js",
+      tab: true,
+      items: [
+        { title: "Website Overview", slug: "web/overview" },
+        { title: "File Structure", slug: "web/file-structure" },
+        { title: "Editing Content", slug: "web/content" },
+        { title: "Lead Forms & Spam Protection", slug: "web/lead-forms" },
+        { title: "Branding, SEO, Consent & Analytics", slug: "web/branding-seo" },
+        { title: "Build & Deploy", slug: "web/deployment" },
+      ],
+    },
+    {
+      key: "api",
+      title: "Backend & API",
+      description: "Architecture, data model, REST API conventions, the public connector API, realtime events, multi-tenancy, roles, plan limits and tests.",
+      icon: "Code",
+      tab: true,
+      items: [
+        { title: "Backend Overview", slug: "api/overview" },
+        { title: "Architecture, Queues & Scheduler", slug: "api/architecture" },
+        { title: "Data Model (MySQL)", slug: "api/data-model" },
+        { title: "REST API Conventions", slug: "api/rest-api" },
+        { title: "Public Connector API", slug: "api/public-api" },
+        { title: "Realtime Events (Reverb)", slug: "api/realtime" },
+        { title: "Security, Tenancy, Roles & Plan Limits", slug: "api/security" },
+        { title: "Testing & Quality", slug: "api/testing" },
+      ],
+    },
+    {
+      key: "changelog",
+      title: "Changelog",
+      description: "Release history of OmniConnect.",
+      icon: "History",
+      items: [{ title: "Changelog", slug: "changelog" }],
+    },
+    {
+      key: "support",
+      title: "Support",
+      description: "How to get help, what support covers and how to report an issue.",
+      icon: "LifeBuoy",
+      tab: true,
+      items: [{ title: "Support", slug: "support" }],
+    },
+    {
+      key: "faqs",
+      title: "FAQs",
+      description: "Answers to common installation, WhatsApp Cloud API, templates, billing, AI and deployment questions.",
+      icon: "CircleHelp",
+      tab: true,
+      items: [{ title: "FAQs", slug: "faqs" }],
+    },
+    {
+      key: "credits",
+      title: "Credits & Licenses",
+      description: "Third-party libraries, fonts, icons and images used by OmniConnect, with their licenses.",
+      icon: "BookOpen",
+      tab: true,
+      items: [{ title: "Credits & Licenses", slug: "credits" }],
+    },
+  ],
+};
+
+export const docsProducts: Record<string, DocsProduct> = { qwikmart, go4foodie, go4ride, classiadshub, go4market, booqora, voxpilot, evento, omniconnect };
 
 export const getDocsProduct = (slug: string): DocsProduct | undefined => docsProducts[slug];
 

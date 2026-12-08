@@ -1,0 +1,175 @@
+---
+title: Architecture, Queues & Scheduler
+description: How a request flows through the OmniConnect API, which jobs run on the database queue, every scheduled command, and how Reverb, storage, mail and external clients fit in.
+---
+
+OmniConnect's backend is a modular Laravel monolith: one codebase, one MySQL database and three long-running processes next to PHP-FPM (the queue worker, the Reverb websocket server and the scheduler). There is no Redis or separate message broker to run; the queue, cache and sessions all use MySQL by default.
+
+## Components
+
+```text
+ Customer Platform / mobile app / integrations        Meta · Razorpay · Creem · Shopify · HubSpot
+              │  HTTPS /api/v1 (Bearer token)                   │ signed webhooks
+              ▼                                                 ▼
+ ┌──────────────────────── Nginx → PHP-FPM (Laravel 12) ───────────────────────────┐
+ │ CORS → auth:sanctum → ResolveBusiness → EnsureBusiness → role → entitlement     │
+ │ → controller → service → ApiResponse envelope                                   │
+ └───────┬──────────────────────────────┬───────────────────────────────┬─────────┘
+         │ SQL                          │ dispatch()                    │ broadcast()
+         ▼                              ▼                               ▼
+   MySQL 8 (tenant tables      jobs table ──► queue worker ──► Reverb (Pusher protocol)
+   with business_id)                  ▲      (php artisan        ▲   private-business.{id}
+                                      │       queue:work)        │   private-user.{id}
+                    cron: schedule:run every minute               └── browsers (laravel-echo)
+```
+
+## Request lifecycle
+
+Every authenticated tenant request to `/api/v1` goes through the same chain. The aliases are registered in `bootstrap/app.php`.
+
+:::steps
+### CORS
+`config/cors.php` allows the paths `api/*`, `sanctum/csrf-cookie` and `broadcasting/auth` from `FRONTEND_URL` and `WEBSITE_URL` only. CSRF checks are disabled for `api/*` because the API uses bearer tokens, not cookies.
+
+### auth:sanctum
+The `Authorization: Bearer <token>` header is resolved to a user through Sanctum's `personal_access_tokens` table. Missing or invalid tokens get `401 Unauthenticated.`
+
+### business (ResolveBusiness)
+Reads the business bound to the token (`personal_access_tokens.business_id`, falling back to `users.current_business_id`), then checks that:
+- the user is active (`403 Your account is disabled.`),
+- the membership in `business_user` exists and is active (`403 You no longer have access to this business.`),
+- the token was created after any `tokens_invalidated_at` cut-off on the user or the business (`401 Session expired. Please sign in again.`).
+
+It then calls `Tenant::set($businessId)` and stores the business and the membership `roles` on the request.
+
+### business.required (EnsureBusiness)
+Routes that need a workspace return `409 Select a business account first.` when no business is active.
+
+### role:… (EnsureRole)
+`role:broadcast_manager`, `role:operator,contact_manager` and so on. A request passes when the membership holds one of the listed roles, or `owner` / `administrator` (they pass every gate). Otherwise `403 You do not have permission to perform this action.`
+
+### EnsureEntitlement (plan features)
+Applied to plan-gated routes, for example `EnsureEntitlement::class.':scheduled_reports'`, `:advanced_analytics`, `:knowledge_base`, `:webhook_endpoints`, `:integration:google`, `:integration:hubspot`. Count limits (contacts, segments, seats, campaigns per month) are enforced inside the services. See [Security, Tenancy, Roles & Plan Limits](doc:api/security).
+
+### Controller, service, envelope
+The controller validates input, calls a service in `app/Services`, and returns an `ApiResponse`. Exceptions on `api/*` are rendered as JSON envelopes: `422` with `errors`, `401`, `404` (`Record not found.` or `Endpoint not found.`), any HTTP exception with its own status, and a generic `500 Something went wrong. Please try again.` when `APP_DEBUG=false`.
+:::
+
+The public connector API (`/api/v1/public/*`) uses a different chain: connector token → scope → monthly quota and rate limit. See [Public Connector API](doc:api/public-api).
+
+## Tenancy in jobs and webhooks
+
+Tenant models filter by `Tenant::id()` through a global scope. Code that runs outside a request (jobs, webhooks, scheduled commands) resolves the business first and wraps its work in `Tenant::run($businessId, fn () => …)`, which restores the previous tenant afterwards. Queued jobs receive the business ID and do this inside `handle()`.
+
+## Queue
+
+The queue uses the **database** driver: jobs are rows in the `jobs` table, failures go to `failed_jobs`. `retry_after` is 90 seconds (`DB_QUEUE_RETRY_AFTER`).
+
+```bash title="Production worker (systemd)"
+php artisan queue:work database --sleep=3 --tries=3 --max-time=3600 --memory=256
+```
+
+:::warning Realtime needs the worker
+All realtime events implement `ShouldBroadcast`, so they are queued before Reverb receives them. If the worker is stopped, the inbox stops updating live, campaigns stop sending and webhooks pile up as pending.
+:::
+
+### Jobs
+
+| Area | Job | What it does |
+|---|---|---|
+| Inbox | `Inbox\ProcessWhatsAppWebhook` | Processes a stored Meta webhook event (messages, statuses, calls, groups, templates). 3 tries, backoff 10 s / 60 s |
+| Campaigns | `Campaigns\DispatchCampaign` | Resolves the audience and splits recipients into chunks (`CAMPAIGN_CHUNK_SIZE`, default 70) |
+| Campaigns | `Campaigns\SendCampaignChunk` | Sends one chunk of template messages |
+| Campaigns | `Campaigns\RunCampaignSimulationChunk` | Runs a campaign simulation without sending |
+| Drips | `Campaigns\EnrollDripCampaign`, `Campaigns\SendDripStep` | Enrols contacts in a drip and sends each step |
+| Sequences | `Sequences\SendSequenceStep` | Sends a delayed sequence step |
+| Chatbot | `Bot\ResumeBotDelayJob` | Resumes a chatbot session parked on a Time Delay node |
+| Automation | `Automation\ProcessCustomerUnresponsiveJob` | Fires the "customer unresponsive" follow-up rule (`CUSTOMER_UNRESPONSIVE_DELAY_SECONDS`, default 600) |
+| Connectors | `Connectors\DeliverConnectorWebhook` | Delivers a signed outgoing webhook; 3 attempts, backoff 30 s / 120 s |
+| Connectors | `Connectors\SyncHubspotContact`, `Connectors\ProcessHubspotWebhookEvents` | HubSpot contact sync in both directions |
+| Payments | `Payments\ProcessRazorpayWebhookEvent`, `Payments\ProcessCreemWebhookEvent` | Process stored payment webhooks |
+| Shopify | `Shopify\ProcessShopifyWebhookJob`, `Shopify\RegisterShopifyWebhooksJob`, `Shopify\ProcessAbandonedCartJob` | Shopify order webhooks, webhook registration, abandoned-cart reminders |
+| Analytics | `Analytics\SendWeeklyAnalyticsReport`, `Analytics\SendAccountReport` | Build and e-mail scheduled reports |
+| Website | `Landing\BroadcastLandingNotification`, `Landing\SendLandingWelcomePush` | Web Push to Marketing Website visitors |
+| Broadcasts | Every realtime event | Published to Reverb |
+
+### Domain events and listeners
+
+Services raise domain events (`ContactCreated`, `ConversationAssigned`, `InboundMessageReceived`, `MessageStatusUpdated`) and listeners in `app/Listeners` react to them: inbound automation and chatbot handling, unresponsive follow-ups, stopping drips and sequences on a customer reply, syncing campaign recipient statuses, catalog orders and gated checkouts, Shopify COD replies, outgoing connector webhooks and the HubSpot timeline and contact sync.
+
+## Scheduler
+
+`routes/console.php` defines every scheduled command. All of them use `withoutOverlapping()`, so a slow run is never started twice.
+
+| Command | Frequency | Purpose |
+|---|---|---|
+| `inbox:expire-windows` | Every minute (in background) | Marks conversations whose 24-hour WhatsApp window has closed as expired and broadcasts `conversation.updated` |
+| `campaigns:dispatch-scheduled` | Every minute | Dispatches scheduled campaigns that are due |
+| `campaigns:reap-stuck` | Every 15 minutes | Finalises or re-dispatches broadcast campaigns stuck in sending (idle for 15 minutes by default) |
+| `drips:reconcile` | Every 15 minutes | Closes stranded drip recipients and finalises their campaigns |
+| `bot:process-delays` | Every 15 seconds | Resumes chatbot sessions paused on a Time Delay node that are now due (backstop to the delayed job) |
+| `bot:process-timers` | Every minute | Ends chatbot sessions idle longer than the configured timer and sends exit notices |
+| `payments:reconcile-razorpay` | Every minute | Reconciles active Razorpay payment requests and re-processes stale webhook rows |
+| `payments:reconcile-creem` | Every minute | Same for Creem |
+| `orders:flush-gated-checkouts` | Every minute | Releases catalog checkouts waiting on their order-placed delivery status and captures finished chatbot addresses |
+| `shopify:retention` | Twice a day (03:00 and 15:00) | Purges Shopify customer data past retention and stale unclaimed stores, renews expiring Shopify refresh tokens |
+| `subscriptions:apply-creem-switches` | Every 5 minutes | Moves Creem subscriptions onto their scheduled billing cycle near period end |
+| `subscriptions:apply-shopify-cancels` | Every 5 minutes | Cancels Shopify-billed plans flagged to cancel at cycle end |
+| `landing:prune-devices` | Twice a day (03:00 and 15:00) | Deletes website push devices that cannot receive push and have not visited for 13 months |
+| `analytics:dispatch-due-reports` | Every minute | Queues due inbox, WhatsApp-calls and account e-mail reports |
+
+In production one cron line drives all of them:
+
+```text title="/etc/cron.d/omniconnect"
+* * * * * www-data cd /var/www/omniconnect-api/current && php artisan schedule:run >> /dev/null 2>&1
+```
+
+During development run `php artisan schedule:work` instead. The `bot:process-delays` entry runs every 15 seconds, which `schedule:run` handles by staying alive for the rest of the minute.
+
+## Realtime (Reverb)
+
+`BROADCAST_CONNECTION=reverb`. Laravel publishes events to the Reverb server over its HTTP API; browsers connect over websockets with the Pusher protocol and join private channels authorised at `/broadcasting/auth` with their Sanctum token. With the included deploy configuration Reverb listens on `127.0.0.1:8090` and Nginx proxies `/app` (client sockets) and `/apps` (server publish API) to it. Details in [Realtime Events (Reverb)](doc:api/realtime) and [Queue, Scheduler & Realtime](doc:installation/queue-scheduler-realtime).
+
+## Storage
+
+| Disk | Root | Used for |
+|---|---|---|
+| `public` | `storage/app/public`, URL `{APP_URL}/storage` | Uploaded media, chatbot media, group media, user and business profile pictures |
+| `local` | `storage/app/private` | Workspace backups (`backups/{business_id}`) |
+
+Run `php artisan storage:link` (or create the `public/storage` symlink) so public files are served. The `s3` disk is available through the standard Laravel `AWS_*` variables if you move files to object storage. Uploaded media is sent to WhatsApp by URL or uploaded to Meta to get a media ID.
+
+## Mail
+
+Mail uses Laravel's mailer (`MAIL_MAILER`, `log` by default; use `smtp` in production). Mailables in `app/Mail`: `InvitationMail`, `OtpMail` (sign-in codes, e-mail verification, password reset, 2FA), report mails (inbox, WhatsApp calls, account), chat export and the Shopify data-request mail. See [E-mail (SMTP)](doc:providers/email-smtp).
+
+## External HTTP clients
+
+All external calls use Laravel's `Http` client with timeouts and live in `app/Services`.
+
+| Client | Endpoint | Configuration |
+|---|---|---|
+| Meta Graph API (`WhatsAppCloudService`, `WabaService`, `MetaFlowClient`) | `https://graph.facebook.com/{META_GRAPH_VERSION}` (default `v23.0`), bearer = the business's encrypted access token; 30 s timeout, 120 s for media | `META_APP_ID`, `META_APP_SECRET`, `META_CONFIG_ID`, `WHATSAPP_WEBHOOK_VERIFY_TOKEN`, `META_FLOW_JSON_VERSION` |
+| AI (`ClaudeClient`) | Anthropic Messages API, or any OpenAI-compatible `/chat/completions`; 90 s timeout | `AI_PROVIDER`, `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `OPENAI_API_KEY`, `OPENAI_MODEL`, `OPENAI_BASE_URL` |
+| AI images | NVIDIA image API (`/ai/generate-image` returns 501 when unset) | `NVIDIA_API_KEY`, `NVIDIA_IMAGE_API_BASE`, `NVIDIA_IMAGE_MODEL` |
+| Razorpay, Creem | Payment requests, refunds and platform subscriptions | `RAZORPAY_*`, `CREEM_*` (merchants connect their own keys per workspace) |
+| Shopify, HubSpot, Google | OAuth apps and APIs | `SHOPIFY_*`, `HUBSPOT_*`, `GOOGLE_*` |
+| Push | Web Push (VAPID), FCM HTTP v1, APNs | `VAPID_*`, `FCM_*`, `APNS_*` |
+
+### AI provider switch
+
+`ClaudeClient::provider()` picks the provider for every AI feature:
+
+1. `AI_PROVIDER=anthropic` or `AI_PROVIDER=openai` wins when set.
+2. Otherwise Anthropic is used if `ANTHROPIC_API_KEY` is set (or if no OpenAI key is set), else OpenAI.
+
+With `openai`, requests go to `https://api.openai.com/v1/chat/completions`, or to `OPENAI_BASE_URL` + `/chat/completions` for any OpenAI-compatible provider (for example Google Gemini at `https://generativelanguage.googleapis.com/v1beta/openai`). When the selected provider has no key, AI features report "not configured" and the Customer Platform hides or disables them. Provider errors become `502` (or `429` when the provider rate-limits). See [AI Providers](doc:providers/ai).
+
+## Related
+
+:::cards
+- [Queue, Scheduler & Realtime](doc:installation/queue-scheduler-realtime) Install the worker, cron and Reverb as services.
+- [Realtime Events (Reverb)](doc:api/realtime) Channels, events and payloads.
+- [Security, Tenancy, Roles & Plan Limits](doc:api/security) Middleware and entitlement details.
+- [Data Model (MySQL)](doc:api/data-model) The tables behind every module.
+:::

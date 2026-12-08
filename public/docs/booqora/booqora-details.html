@@ -1,13 +1,7 @@
-<!-- Booqora product details: shown in the description area of
-     /products/booqora-rental-management-booking-platform.
-     Simple tags only (span, strong, a, img, ul, ol, li, svg) with inline styles.
-     Ids used by the page tabs: #overview, #support, #features. -->
-<!-- Inter font (Google Fonts) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
 
-<!-- ============ 1. Intro ============ -->
 <span id="overview" style="display:block;font-family:Inter,'Segoe UI',Roboto,Arial,sans-serif;scroll-margin-top:96px;margin:0 0 14px;font-size:20px;font-weight:600;line-height:1.3;color:#1c0938;">Booqora | Rental Management and Online Booking Platform</span>
 <span style="display:block;font-family:Inter,'Segoe UI',Roboto,Arial,sans-serif;margin:0 0 18px;padding:16px 20px;border-radius:14px;background:#fff4e5;border:2px solid #f59e0b;font-size:15px;line-height:1.6;color:#7c2d12;"><strong style="display:block;font-size:18px;font-weight:800;color:#9a3412;margin-bottom:4px;">⚠ The mobile app is provided for Android only</strong>The Flutter mobile app is provided and configured for <strong style="font-weight:700;">Android only</strong>. iOS is not set up and not supported. The package also includes the Rental Platform and Online Store (Flutter Web), the Firebase backend and the marketing website (Next.js).</span>
 <span style="display:block;font-family:Inter,'Segoe UI',Roboto,Arial,sans-serif;margin:0;font-size:15px;line-height:1.75;color:#4b3f66;"><strong style="font-weight:600;color:#1c0938;">Booqora</strong> is a ready-to-launch rental management platform with full source code. One purchase includes the <strong style="font-weight:600;color:#1c0938;">Rental Platform</strong> (Flutter Web) for your team, a branded <strong style="font-weight:600;color:#1c0938;">customer Online Store</strong> with customer accounts, an <strong style="font-weight:600;color:#1c0938;">Android app</strong> built in Flutter with the same live data, and a <strong style="font-weight:600;color:#1c0938;">marketing website</strong> built in Next.js. Everything runs on <strong style="font-weight:600;color:#1c0938;">Google Firebase</strong>, so there is no PHP, no MySQL and no VPS to rent, patch or scale.</span>
@@ -26,24 +20,19 @@
   <li style="margin-top:8px;"><strong style="font-weight:600;color:#1c0938;">Ready to sell:</strong> a Next.js marketing website with SEO-ready feature, industry, integration and guide pages is part of the package.</li>
   <li style="margin-top:8px;"><strong style="font-weight:600;color:#1c0938;">Clear documentation:</strong> 73 step-by-step pages covering installation, every module, the mobile app, the website and the backend.</li>
 </ul>
-
-<!-- ============ 2. Support & services (icons animate with SVG <animate> tags, no CSS needed) ============ -->
 <ul id="support" aria-label="Support and services" style="font-family:Inter,'Segoe UI',Roboto,Arial,sans-serif;scroll-margin-top:96px;list-style:none;margin:0;padding:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;">
   <li style="margin:0;">
     <a href="/contact-us?product=booqora" style="display:flex;flex-direction:column;align-items:flex-start;height:100%;box-sizing:border-box;padding:20px 18px 18px;border-radius:20px;background:radial-gradient(170px 170px at 100% 0%,#efe9fd,rgba(255,255,255,0) 70%),#ffffff;border:1px solid #e6e1f0;box-shadow:0 18px 40px -30px rgba(28,9,56,.55);text-decoration:none;">
       <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true" style="display:block;overflow:visible;margin:-6px 0 6px -6px;">
         <defs><linearGradient id="bq-grad-support" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3ff2"/><stop offset="1" stop-color="#351db1"/></linearGradient></defs>
-        <!-- dashed ring: slow spin -->
         <circle cx="42" cy="42" r="39" fill="none" stroke="#7b3ff2" stroke-width="2" stroke-dasharray="5 5" opacity=".35">
           <animateTransform attributeName="transform" type="rotate" from="0 42 42" to="360 42 42" dur="14s" repeatCount="indefinite"/>
         </circle>
-        <!-- icon tile: float -->
         <g style="filter:drop-shadow(0 10px 10px #7b3ff266);">
           <animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="3.2s" begin="0s" repeatCount="indefinite"/>
           <rect x="12" y="12" width="60" height="60" rx="18" fill="url(#bq-grad-support)"/>
           <g transform="translate(27 27) scale(1.25)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></g>
         </g>
-        <!-- sparks: pop and fade -->
         <circle cx="78" cy="8" r="4" fill="#7b3ff2" opacity="0">
           <animate attributeName="r" values="1;4;6" dur="2.4s" repeatCount="indefinite"/>
           <animate attributeName="opacity" values="0;.9;0" keyTimes="0;.3;1" dur="2.4s" repeatCount="indefinite"/>
@@ -64,17 +53,14 @@
     <a href="/docs/booqora" style="display:flex;flex-direction:column;align-items:flex-start;height:100%;box-sizing:border-box;padding:20px 18px 18px;border-radius:20px;background:radial-gradient(170px 170px at 100% 0%,#e8f0fe,rgba(255,255,255,0) 70%),#ffffff;border:1px solid #e6e1f0;box-shadow:0 18px 40px -30px rgba(28,9,56,.55);text-decoration:none;">
       <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true" style="display:block;overflow:visible;margin:-6px 0 6px -6px;">
         <defs><linearGradient id="bq-grad-docs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient></defs>
-        <!-- dashed ring: slow spin -->
         <circle cx="42" cy="42" r="39" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 5" opacity=".35">
           <animateTransform attributeName="transform" type="rotate" from="0 42 42" to="360 42 42" dur="14s" repeatCount="indefinite"/>
         </circle>
-        <!-- icon tile: float -->
         <g style="filter:drop-shadow(0 10px 10px #2563eb66);">
           <animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="3.2s" begin="-0.8s" repeatCount="indefinite"/>
           <rect x="12" y="12" width="60" height="60" rx="18" fill="url(#bq-grad-docs)"/>
           <g transform="translate(27 27) scale(1.25)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M16 12h2"/><path d="M16 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/><path d="M6 12h2"/><path d="M6 8h2"/></g>
         </g>
-        <!-- sparks: pop and fade -->
         <circle cx="78" cy="8" r="4" fill="#2563eb" opacity="0">
           <animate attributeName="r" values="1;4;6" dur="2.4s" repeatCount="indefinite"/>
           <animate attributeName="opacity" values="0;.9;0" keyTimes="0;.3;1" dur="2.4s" repeatCount="indefinite"/>
@@ -95,17 +81,14 @@
     <a href="https://wa.me/918866993323?text=Hi%2C%20I%20have%20a%20pre-sales%20question%20about%20Booqora." target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;align-items:flex-start;height:100%;box-sizing:border-box;padding:20px 18px 18px;border-radius:20px;background:radial-gradient(170px 170px at 100% 0%,#fde7f3,rgba(255,255,255,0) 70%),#ffffff;border:1px solid #e6e1f0;box-shadow:0 18px 40px -30px rgba(28,9,56,.55);text-decoration:none;">
       <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true" style="display:block;overflow:visible;margin:-6px 0 6px -6px;">
         <defs><linearGradient id="bq-grad-presales" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#db2777"/><stop offset="1" stop-color="#9d174d"/></linearGradient></defs>
-        <!-- dashed ring: slow spin -->
         <circle cx="42" cy="42" r="39" fill="none" stroke="#db2777" stroke-width="2" stroke-dasharray="5 5" opacity=".35">
           <animateTransform attributeName="transform" type="rotate" from="0 42 42" to="360 42 42" dur="14s" repeatCount="indefinite"/>
         </circle>
-        <!-- icon tile: wobble -->
         <g style="filter:drop-shadow(0 10px 10px #db277766);">
           <animateTransform attributeName="transform" type="rotate" values="0 42 42;-10 42 42;8 42 42;-4 42 42;0 42 42;0 42 42" keyTimes="0;.2;.4;.6;.8;1" dur="2.8s" repeatCount="indefinite"/>
           <rect x="12" y="12" width="60" height="60" rx="18" fill="url(#bq-grad-presales)"/>
           <g transform="translate(27 27) scale(1.25)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></g>
         </g>
-        <!-- sparks: pop and fade -->
         <circle cx="78" cy="8" r="4" fill="#db2777" opacity="0">
           <animate attributeName="r" values="1;4;6" dur="2.4s" repeatCount="indefinite"/>
           <animate attributeName="opacity" values="0;.9;0" keyTimes="0;.3;1" dur="2.4s" repeatCount="indefinite"/>
@@ -126,17 +109,14 @@
     <a href="https://wa.me/918866993323?text=Hi%2C%20I%20would%20like%20to%20hire%20you%20for%20Booqora%20setup%20or%20customization." target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;align-items:flex-start;height:100%;box-sizing:border-box;padding:20px 18px 18px;border-radius:20px;background:radial-gradient(170px 170px at 100% 0%,#e7f7ed,rgba(255,255,255,0) 70%),#ffffff;border:1px solid #e6e1f0;box-shadow:0 18px 40px -30px rgba(28,9,56,.55);text-decoration:none;">
       <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true" style="display:block;overflow:visible;margin:-6px 0 6px -6px;">
         <defs><linearGradient id="bq-grad-hire" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16a34a"/><stop offset="1" stop-color="#065f46"/></linearGradient></defs>
-        <!-- dashed ring: slow spin -->
         <circle cx="42" cy="42" r="39" fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="5 5" opacity=".35">
           <animateTransform attributeName="transform" type="rotate" from="0 42 42" to="360 42 42" dur="14s" repeatCount="indefinite"/>
         </circle>
-        <!-- icon tile: float -->
         <g style="filter:drop-shadow(0 10px 10px #16a34a66);">
           <animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="3.2s" begin="-1.6s" repeatCount="indefinite"/>
           <rect x="12" y="12" width="60" height="60" rx="18" fill="url(#bq-grad-hire)"/>
           <g transform="translate(27 27) scale(1.25)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></g>
         </g>
-        <!-- sparks: pop and fade -->
         <circle cx="78" cy="8" r="4" fill="#16a34a" opacity="0">
           <animate attributeName="r" values="1;4;6" dur="2.4s" repeatCount="indefinite"/>
           <animate attributeName="opacity" values="0;.9;0" keyTimes="0;.3;1" dur="2.4s" repeatCount="indefinite"/>
@@ -155,7 +135,6 @@
   </li>
 </ul>
 
-<!-- ============ 3. Live demo (dark panel: each block below shares the same background) ============ -->
 <span style="display:block;font-family:Inter,'Segoe UI',Roboto,Arial,sans-serif;margin:28px 0 0;padding:40px 28px 0;border-radius:24px 24px 0 0;background:#1c0a42;text-align:center;">
   <span style="display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#e9deff;">Try it before you buy</span>
 </span>
@@ -228,7 +207,6 @@
 </ol>
 <span style="display:block;font-family:Inter,'Segoe UI',Roboto,Arial,sans-serif;margin:0;padding:14px 28px 30px;border-radius:0 0 24px 24px;background:#1c0a42;text-align:center;font-size:12.5px;line-height:1.6;color:rgba(233,222,255,.65);">Payments run in test mode — no real money is charged. The demo workspace is shared by all visitors and resets are not guaranteed, so please do not enter real personal data.</span>
 
-<!-- ============ 4. Platform ============ -->
 <span id="features" style="display:block;font-family:Inter,'Segoe UI',Roboto,Arial,sans-serif;scroll-margin-top:96px;margin:48px 0 4px;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#6431dd;">Platform</span>
 <span style="display:block;font-family:Inter,'Segoe UI',Roboto,Arial,sans-serif;margin:0;font-size:28px;font-weight:700;letter-spacing:-.01em;line-height:1.3;color:#1c0938;">One platform for the whole rental business</span>
 <span style="display:block;font-family:Inter,'Segoe UI',Roboto,Arial,sans-serif;margin:6px 0 20px;font-size:14.5px;line-height:1.75;color:#4b3f66;">Bookings, inventory, payments, documents and a customer booking store — for every kind of rental business.</span>
@@ -237,7 +215,6 @@
 <img src="https://marketplace.infidec.com/images/booqora/details/preview-3.png" alt="Rental Platform, Online Store, Android App and Marketing Website on one Firebase backend" loading="lazy" style="display:block;width:100%;height:auto;margin:0;">
 <img src="https://marketplace.infidec.com/images/booqora/details/preview-4.png" alt="Order workflow from booking to reserved, picked up, returned, invoiced and reported" loading="lazy" style="display:block;width:100%;height:auto;margin:0;">
 
-<!-- ============ 5. Android App ============ -->
 <span id="mobile-app" style="display:block;font-family:Inter,'Segoe UI',Roboto,Arial,sans-serif;scroll-margin-top:96px;margin:48px 0 4px;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#6431dd;">Android App</span>
 <span style="display:block;font-family:Inter,'Segoe UI',Roboto,Arial,sans-serif;margin:0;font-size:28px;font-weight:700;letter-spacing:-.01em;line-height:1.3;color:#1c0938;">Your rental counter, in your pocket</span>
 <span style="display:block;font-family:Inter,'Segoe UI',Roboto,Arial,sans-serif;margin:6px 0 20px;font-size:14.5px;line-height:1.75;color:#4b3f66;">A Flutter app with the same live workspace as the web platform.</span>
@@ -248,7 +225,6 @@
 <img src="https://marketplace.infidec.com/images/booqora/details/preview-9.png" alt="Product page, Ask Bora, setup guide and online store on mobile" loading="lazy" style="display:block;width:100%;height:auto;margin:0;">
 <img src="https://marketplace.infidec.com/images/booqora/details/preview-10.png" alt="All Booqora Android app screens" loading="lazy" style="display:block;width:100%;height:auto;margin:0;">
 
-<!-- ============ 6. Rental Platform ============ -->
 <span id="platform" style="display:block;font-family:Inter,'Segoe UI',Roboto,Arial,sans-serif;scroll-margin-top:96px;margin:48px 0 4px;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#6431dd;">Rental Platform</span>
 <span style="display:block;font-family:Inter,'Segoe UI',Roboto,Arial,sans-serif;margin:0;font-size:28px;font-weight:700;letter-spacing:-.01em;line-height:1.3;color:#1c0938;">Rental Platform for your team</span>
 <span style="display:block;font-family:Inter,'Segoe UI',Roboto,Arial,sans-serif;margin:6px 0 20px;font-size:14.5px;line-height:1.75;color:#4b3f66;">A realtime web platform: dashboard, orders, calendar, inventory, customers, documents and the online store.</span>
@@ -263,7 +239,6 @@
 <img src="https://marketplace.infidec.com/images/booqora/details/preview-19.png" alt="Reports, Ask Bora and the setup guide" loading="lazy" style="display:block;width:100%;height:auto;margin:0;">
 <img src="https://marketplace.infidec.com/images/booqora/details/preview-20.png" alt="All Booqora Rental Platform screens" loading="lazy" style="display:block;width:100%;height:auto;margin:0;">
 
-<!-- ============ 7. Tech Stack & Requirements ============ -->
 <span id="requirements" style="display:block;font-family:Inter,'Segoe UI',Roboto,Arial,sans-serif;scroll-margin-top:96px;margin:48px 0 4px;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#6431dd;">Tech Stack &amp; Requirements</span>
 <span style="display:block;font-family:Inter,'Segoe UI',Roboto,Arial,sans-serif;margin:0 0 20px;font-size:28px;font-weight:700;letter-spacing:-.01em;line-height:1.3;color:#1c0938;">Serverless, and ready to launch</span>
 <img src="https://marketplace.infidec.com/images/booqora/details/preview-21.png" alt="Booqora tech stack: Flutter, Next.js, Firebase, Razorpay, Stripe, PayPal and GitHub Actions" loading="lazy" style="display:block;width:100%;height:auto;margin:0;">

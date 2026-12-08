@@ -1,0 +1,213 @@
+---
+title: Team Inbox
+description: Work every WhatsApp conversation as a team: folders and filters, statuses, assignment, tags, notes, replies, templates, AI help, the 24-hour window and calls.
+---
+
+The **Team inbox** (`/inbox`) is one shared WhatsApp inbox for your whole team. Every customer message lands here in real time; teammates see replies, notes, status changes and assignments the moment they happen. It is where operators spend their day.
+
+The inbox opens for the **Owner**, **Administrator** and **Operator** roles. The sidebar item shows a badge with the number of unread conversations.
+
+![Team inbox](/docs/omniconnect/images/platform-inbox.webp "The team inbox: conversation list, open chat and contact details panel")
+
+## Layout
+
+The inbox has three columns:
+
+| Column | Contents |
+|---|---|
+| **Conversation list** (left) | Folders, search, status filter and one row per conversation |
+| **Chat** (middle) | The selected conversation: header actions, messages and the composer |
+| **Details panel** (right) | Contact, assignment, tags, AI summary, internal notes and conversation facts. Toggle it with the panel icon in the chat header. |
+
+On a phone the list and the chat take the full screen in turn (use the back arrow to return to the list) and the details panel opens as a **Contact details** sheet. The URL carries the open conversation (`/inbox?c=<id>`), so you can share or bookmark a chat.
+
+## The conversation list
+
+### Folders and filters
+
+| Control | What it does |
+|---|---|
+| **All** | Every conversation in the selected status |
+| **Mine** | Conversations assigned to you |
+| **Unassigned** | Conversations nobody owns yet |
+| **Unread only** | Show only conversations with unread customer messages |
+| **Name or number** search | Matches the contact's name or phone number (try the last digits) |
+| Status filter | **Any status**, **Open** (selected by default), **Pending**, **Solved** or **Blocked** |
+
+Each folder tab shows a live count. The list loads 25 conversations at a time and loads more as you scroll.
+
+### What a row shows
+
+- The contact's avatar, name (or number) and the time of the last message.
+- A bot badge on the avatar while a **chatbot** is handling the conversation.
+- A pin icon for **pinned** conversations and a star for **favourites**.
+- The last message preview (*You:* for your own replies; media show as *Photo*, *Voice message*, *Document*, *Template message* and so on).
+- A green counter with the number of unread messages.
+- The assignee's name and up to two tags.
+
+## Conversation statuses
+
+| Status | Meaning |
+|---|---|
+| **Open** | Needs attention. New conversations start here. |
+| **Pending** | Waiting on something (for example the customer's answer or an internal check). A customer message moves it back to Open. |
+| **Solved** | Done. A new customer message reopens it automatically. |
+| **Blocked** | The contact is blocked; you cannot send and they cannot reach you. |
+
+Change the status from the status menu in the chat header (**Open**, **Pending**, **Solved**), with the tick button (**Mark solved**), or from the **⋮** menu (**Mark solved** / **Reopen conversation**). Every change is written into the thread as a small activity line, for example who solved it and when.
+
+## Working a conversation
+
+:::steps
+### Pick a conversation
+Click a row. The chat opens at the newest message and the conversation is marked read for you. Scroll up to load earlier messages (40 at a time).
+
+### Take ownership
+Choose yourself in **Assignment** in the details panel. Sending a manual reply also assigns the conversation to you and pauses the chatbot for it.
+
+### Reply
+Type in the composer and press <kbd>Enter</kbd> to send (<kbd>Shift</kbd> + <kbd>Enter</kbd> adds a new line). Attach files, insert a canned response or a template as described below.
+
+### Close the loop
+Set the status to **Solved** when you are done, or **Pending** if you are waiting for something.
+:::
+
+## Assignment
+
+The **Assignment** section of the details panel has two selectors:
+
+- **Assign to agent**: **Unassigned** or any active member of the workspace.
+- **Assign to team**: **No team** or one of your teams (create teams in [Team, Teams & Roles](doc:admin/team-roles)).
+
+The new owner (or every member of the team) gets a notification (*Chat assigned to you* / *Chat assigned to your team*), and an activity line records the change in the thread. When a member is removed from the workspace or loses inbox access, their conversations are handed back to the chatbot.
+
+Automatic assignment of new conversations (manual, round robin or least busy), the maximum open chats per member, auto-solve after silence and whether operators see unassigned chats are set in [Inbox Settings & Materials](doc:admin/inbox-settings).
+
+### Chatbot hand-over
+
+The robot button in the chat header shows whether a chatbot is replying. Click it to **Hand over to chatbot**, or, while the bot is active, to pause it (*Chatbot is replying. Click to pause it.*). See [Chatbots & Chatbot Builder](doc:admin/chatbots).
+
+## Conversation menu
+
+The **⋮** (**More actions**) menu in the chat header:
+
+| Action | What it does |
+|---|---|
+| **Mark solved** / **Reopen conversation** | Changes the status |
+| **Add to favourites** / **Remove from favourites** | Stars the conversation |
+| **Pin conversation** / **Unpin conversation** | Pins it in the list |
+| **Mark as unread** | Puts the unread marker back so you or a teammate come back to it |
+| **Call on WhatsApp** | Starts a browser voice call (see [Calls](#calls-from-a-conversation)) |
+| **Download transcript** | Downloads a `.txt` transcript of the conversation, with times in the workspace time zone |
+| **Block contact** / **Unblock contact** | Blocks or unblocks the number |
+
+:::warning Blocking
+A blocked contact cannot message you, cannot be messaged from the inbox and is skipped by campaigns. The list of blocked numbers, with **Unblock**, is in **Settings → Blocked contacts**.
+:::
+
+## Tags and internal notes
+
+- **Tags**: type a tag and press <kbd>Enter</kbd>; existing tags are suggested. Remove a tag with its ×. Tags show on the conversation row and can drive [automation rules](doc:admin/automation-rules). Manage the tag list in **Settings → Tags**.
+- **Internal notes**: type in *Only your team sees notes* and click **Add note**. Notes are never sent to the customer. Each note shows its author and time; hover a note to delete it.
+
+## Replying
+
+The composer offers:
+
+| Button | What it does |
+|---|---|
+| Smiley | Opens a quick emoji picker |
+| Paperclip (**Attach a file**) | Uploads and sends an image, video, audio file or document (PDF, Word, Excel, CSV, TXT) |
+| Document icon (**Send a template**) | Opens the template picker |
+| Sparkles (**Suggest a reply with AI**) | Drafts a reply into the composer |
+| **Send** | Sends the text |
+
+WhatsApp's size limits apply to attachments:
+
+| Type | Maximum | Formats |
+|---|---|---|
+| Image | 5 MB | JPEG, PNG |
+| Video | 16 MB | MP4, 3GPP |
+| Audio | 16 MB | AAC, AMR, MP3, MP4 audio, OGG/Opus, M4A |
+| Document | 100 MB | Any |
+
+### Replying to a specific message
+
+Hover a message and click **Reply**. A *Replying to:* bar appears above the composer (× cancels it) and your message is sent as a quoted reply in WhatsApp.
+
+### Canned responses
+
+Type `/` at the start of the composer to search your saved replies by title or shortcut (for example `/thanks`). Click one to insert its text, then edit and send. Canned responses are created in **Settings → Canned responses**; a response can use `{{name}}` for the contact's name. See [Inbox Settings & Materials](doc:admin/inbox-settings).
+
+### Templates
+
+**Send a template** opens *Send a template* with your **approved** templates only. Search, pick one, fill each **Variable {{1}}**, **{{2}}**… and check the live preview, then click **Send template**. See [Message Templates](doc:admin/message-templates).
+
+### AI reply suggestions
+
+Click the sparkles button and OmniConnect drafts a reply from the conversation (and your [knowledge base](doc:admin/knowledge-base) when one is set up). The draft goes into the composer; nothing is sent until you press **Send**. AI features need an AI provider configured on the API ([AI Providers](doc:providers/ai)) and count against your plan's AI allowance.
+
+## The 24-hour customer service window
+
+:::warning WhatsApp rule
+You can send free-form messages (text, media, quoted replies) only within **24 hours of the customer's last message**. After that, WhatsApp accepts only an **approved template**. Each new customer message reopens the window for another 24 hours.
+:::
+
+When the window is closed, the composer is replaced by *The 24-hour reply window has closed. Send an approved template to restart the conversation.* and a **Send template** button. The **Conversation** section of the details panel shows **Reply window: Open** or **Closed** and when the customer last wrote. A brand-new conversation that you start from a contact (**Message** on the contact) has no open window, so it also starts with a template.
+
+## Message statuses and retries
+
+Your outgoing messages show WhatsApp's delivery status in the bottom-right corner of the bubble:
+
+| Icon | Status |
+|---|---|
+| Clock | **Queued**: waiting to go out |
+| One grey tick | **Sent** to WhatsApp |
+| Two grey ticks | **Delivered** to the customer's phone |
+| Two blue ticks | **Read** by the customer |
+| Red alert | **Failed** |
+
+A failed message is outlined in red with the reason and a **Retry** link (for example *The 24-hour customer service window is closed…. Retry*). Retrying resends the same text, media or template; only failed outgoing messages can be retried. Statuses update live as WhatsApp reports them.
+
+Messages sent by a chatbot carry a bot label with the bot's name; messages from teammates show the sender's name above the bubble.
+
+### Reactions and pins
+
+- When a customer reacts to a message with an emoji, the reaction appears on the bubble.
+- Hover a message and click the pin icon to pin it for 7 days; pinned messages show a **Pinned** label. Click again to unpin. Activity lines cannot be pinned.
+
+## Realtime and typing
+
+The inbox is live over websockets (Laravel Reverb): new messages, status ticks, assignments, tags and status changes appear for everyone without refreshing. When a typing event arrives for the open conversation, the header shows *typing…* and a typing bubble appears at the bottom of the thread. If the realtime connection is down, the inbox still works; refresh to see the latest state. See [Queue, Scheduler & Realtime](doc:installation/queue-scheduler-realtime).
+
+## AI summary
+
+In the details panel, **Summarise this conversation** asks the AI for a short summary of the chat so far. Once a summary exists, the refresh button regenerates it after new messages. If it fails you see *Couldn't summarise right now.*
+
+## Calls from a conversation
+
+**Call on WhatsApp** in the **⋮** menu starts a WhatsApp voice call in the browser to this contact. If the customer has not allowed calls yet, OmniConnect sends them a call-permission request instead, which WhatsApp only delivers inside the 24-hour window. See [WhatsApp Calling](doc:admin/calling).
+
+## Contact details panel
+
+The top of the panel shows the contact's name, number, conversation status and source, plus **Open contact** to edit the full contact record. The bottom **Conversation** section shows when it **Started**, the **Last customer message** and the **Reply window** state.
+
+When phone-number masking is switched on for the workspace (the business's `phone_masking_enabled` flag on the API), roles other than owner and administrator get masked numbers in transcripts and contact exports, unless the exception for the team inbox (`phone_masking_except_team_inbox`) is also on.
+
+## Keyboard shortcuts
+
+| Keys | Action |
+|---|---|
+| <kbd>Enter</kbd> | Send the message |
+| <kbd>Shift</kbd> + <kbd>Enter</kbd> | New line |
+| <kbd>/</kbd> at the start of the composer | Search canned responses |
+| <kbd>Ctrl</kbd> + <kbd>K</kbd> (<kbd>⌘</kbd> + <kbd>K</kbd> on Mac) | Command palette: jump to any page |
+
+## Related
+
+:::cards
+- [Inbox Settings & Materials](doc:admin/inbox-settings) Auto-assignment, canned responses, business hours and quick materials.
+- [Message Templates](doc:admin/message-templates) Templates for re-opening conversations and campaigns.
+- [WhatsApp Calling](doc:admin/calling) Voice calls in the browser.
+- [Notifications](doc:admin/notifications) Alerts for assignments, new messages and calls.
+:::

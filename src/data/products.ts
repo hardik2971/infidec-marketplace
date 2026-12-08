@@ -6,6 +6,7 @@ import { go4marketProduct } from "./go4market.ts";
 import { booqoraProduct } from "./booqora.ts";
 import { voxpilotProduct } from "./voxpilot.ts";
 import { eventoProduct } from "./evento.ts";
+import { omniconnectProduct } from "./omniconnect.ts";
 
 export type ProductType = "app" | "addon";
 
@@ -89,6 +90,7 @@ export const products: Product[] = [
   booqoraProduct,
   voxpilotProduct,
   eventoProduct,
+  omniconnectProduct,
 ];
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);

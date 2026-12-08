@@ -1,0 +1,208 @@
+---
+title: HubSpot & Shopify Apps
+description: Create the HubSpot public app and the Shopify app behind the connectors: redirect URIs, scopes, webhooks, workflow action, compliance webhooks and API version.
+---
+
+OmniConnect's HubSpot and Shopify connectors use **your** developer apps. You, the platform operator, create one HubSpot app and one Shopify app and put their credentials in the API `.env`. Each workspace then connects its own HubSpot portal or Shopify store by OAuth; tokens are stored per workspace.
+
+| Connector | What workspaces get | Where they connect |
+|---|---|---|
+| **HubSpot** | Two-way contact sync, a "Send WhatsApp template" action in HubSpot workflows, WhatsApp messages on the contact timeline | **Connectors → Integrations → Connect HubSpot** |
+| **Shopify** | Order confirmations, shipping updates, COD confirmation, abandoned cart recovery, Shopify orders in the platform | **Commerce → Storefront → Shopify store**, or by installing your app from Shopify |
+
+Connecting either counts as an integration on the workspace's plan. Only owners and administrators can connect or disconnect.
+
+:::note Developer consoles change
+HubSpot and Shopify both moved to new developer platforms in 2025 (HubSpot *projects*, Shopify's *Dev Dashboard*), while older accounts still show the classic screens. The settings below exist in both; the menu names vary by account.
+:::
+
+## Part 1: HubSpot
+
+### 1. Create the app
+
+:::steps
+### Get a developer account
+Sign up at [developers.hubspot.com](https://developers.hubspot.com) and create (or open) a **developer account**. Also create a **test account** from it for trying the app.
+
+### Create a public app
+Go to **Apps → Create app** (public app). Under **App info** set the name your customers will see, a logo and a description.
+
+### Auth settings
+Open the **Auth** tab. Add the **Redirect URL** `https://api.yourdomain.com/api/v1/connectors/hubspot/callback`.
+
+### Scopes
+Add these **required scopes**: `oauth`, `crm.objects.contacts.read`, `crm.objects.contacts.write` and `automation`.
+
+### Copy the credentials
+Copy the **Client ID** and **Client secret** from the Auth tab.
+:::
+
+### 2. Contact webhooks
+
+HubSpot pushes contact changes to OmniConnect so the sync is two-way.
+
+:::steps
+### Open Webhooks
+In the app, open **Webhooks** (on the projects platform, the app's webhooks component).
+
+### Set the target URL
+Set **Target URL** to `https://api.yourdomain.com/api/v1/connectors/hubspot/webhook`.
+
+### Create subscriptions
+Subscribe to **Contact → Created**, **Contact → Deleted** and **Contact → Property changed** for `firstname`, `lastname` and `phone` (the properties OmniConnect syncs). Activate the subscriptions.
+:::
+
+Creation and property-change events pull the contact into the workspace; deletion events remove the local link. Every request is verified with the `X-HubSpot-Signature-v3` header (HMAC-SHA256 with the client secret over method, URL, body and timestamp; requests older than 5 minutes are refused), with the older `X-HubSpot-Signature` as fallback.
+
+### 3. Workflow action "Send WhatsApp template" (optional)
+
+Lets HubSpot users add a step to a **contact-based workflow** that sends an approved WhatsApp template to the enrolled contact.
+
+Create a **custom workflow action** for your app (HubSpot's automation actions API, or a workflow-action component on the projects platform) with:
+
+| Setting | Value |
+|---|---|
+| Action URL | `https://api.yourdomain.com/api/v1/connectors/hubspot/workflow-action` |
+| Object type | Contact |
+| Input field `templateName` | Text, required: the exact WhatsApp template name |
+| Input field `language` | Text, optional: template language code, such as `en_US` |
+| Output field `message` | Text: OmniConnect's result message |
+
+The contact must already be synced to OmniConnect. The action always answers `200` with `success`, `message` and `outputFields.message` (for example *WhatsApp template sent.* or *This contact is not synced to OmniConnect.*), so HubSpot never retries and double-sends.
+
+### 4. Timeline events (optional)
+
+To log WhatsApp messages on the HubSpot contact's activity timeline, create a **timeline event type** for your app with three properties: `direction` (Received/Sent), `messageType` and `body`. Put its identifier in `HUBSPOT_TIMELINE_EVENT_TYPE`. Leave it empty to turn timeline logging off.
+
+### 5. Environment variables
+
+```bash title="/var/www/omniconnect-api/shared/.env"
+HUBSPOT_CLIENT_ID=...
+HUBSPOT_CLIENT_SECRET=...
+HUBSPOT_REDIRECT_URI=https://api.yourdomain.com/api/v1/connectors/hubspot/callback
+HUBSPOT_WEBHOOK_URL=https://api.yourdomain.com/api/v1/connectors/hubspot/webhook
+HUBSPOT_WORKFLOW_ACTION_URL=https://api.yourdomain.com/api/v1/connectors/hubspot/workflow-action
+HUBSPOT_TIMELINE_EVENT_TYPE=
+```
+
+| Variable | What it does |
+|---|---|
+| `HUBSPOT_CLIENT_ID`, `HUBSPOT_CLIENT_SECRET` | OAuth credentials; the secret also verifies webhook and workflow-action signatures |
+| `HUBSPOT_REDIRECT_URI` | Must match the app's redirect URL. Empty = `{APP_URL}/api/v1/connectors/hubspot/callback` |
+| `HUBSPOT_WEBHOOK_URL`, `HUBSPOT_WORKFLOW_ACTION_URL` | The exact public URLs HubSpot signs. Set them when the API sits behind a proxy, so the signature check uses the URL HubSpot called |
+| `HUBSPOT_TIMELINE_EVENT_TYPE` | Timeline event type for message logging (optional) |
+
+Run `php8.3 artisan optimize` afterwards.
+
+### 6. How a workspace connects HubSpot
+
+In **Connectors → Integrations** an owner or administrator clicks **Connect HubSpot**, picks the HubSpot account and approves the scopes. HubSpot returns to the API, which stores the tokens (refreshed automatically) and sends the browser back to `/connectors/integrations?hubspot=connected`. The card then offers **Sync contacts now** (a full backfill) and **Disconnect**.
+
+![Integrations](/docs/omniconnect/images/platform-connectors.webp "Connectors → Integrations: HubSpot, Google Sheets, Shopify, Razorpay and Creem")
+
+:::tip Listing on the HubSpot Marketplace
+Unlisted public apps can be installed by up to a limited number of portals. To offer the connector to every customer, submit the app for HubSpot Marketplace listing (requirements and limits vary; check HubSpot's current app listing rules).
+:::
+
+## Part 2: Shopify
+
+### 1. Create the app
+
+:::steps
+### Open the developer console
+Sign in to the [Shopify Partner Dashboard](https://partners.shopify.com) (or Shopify's Dev Dashboard) and go to **Apps → Create app → Create app manually**. Name it.
+
+### URLs
+Set **App URL** to `https://api.yourdomain.com/api/v1/connectors/shopify/install` and add `https://api.yourdomain.com/api/v1/connectors/shopify/callback` to **Allowed redirection URL(s)**.
+
+### Copy the credentials
+Under **Client credentials** (or **Overview**), copy the **Client ID** (API key) and **Client secret** (API secret key).
+
+### Request protected customer data
+Orders and checkouts contain customer names, phone numbers, e-mails and addresses. Under **API access → Protected customer data access**, request access and select the **name**, **email**, **phone** and **address** fields, with your reasons (order notifications and cart recovery on WhatsApp).
+
+### Compliance webhooks
+Under **Compliance webhooks** (or in the app configuration) set:
+- **Customer data request**: `https://api.yourdomain.com/api/v1/connectors/shopify/compliance/customers/data-request`
+- **Customer data erasure**: `https://api.yourdomain.com/api/v1/connectors/shopify/compliance/customers/redact`
+- **Shop data erasure**: `https://api.yourdomain.com/api/v1/connectors/shopify/compliance/shop/redact`
+:::
+
+These three are **mandatory** for every Shopify app. OmniConnect answers them: a data request e-mails an export of the shop's orders, abandoned checkouts and contacts to the store's e-mail (or to `MAIL_FROM_ADDRESS` when unknown); the redact requests erase the customer's or the shop's data.
+
+### 2. Scopes
+
+OmniConnect requests these scopes by default: `read_orders`, `read_fulfillments`, `read_checkouts`, `read_customers`, `write_orders`, `read_merchant_managed_fulfillment_orders`, `read_third_party_fulfillment_orders`. Override them with `SHOPIFY_SCOPES` (comma-separated) only if you know you need different ones. If your app configuration declares scopes, keep them identical.
+
+### 3. Webhooks
+
+You do **not** add order webhooks by hand. When a store connects, the API registers these topics with the Admin GraphQL API, pointing at `SHOPIFY_WEBHOOK_URL`:
+
+`ORDERS_CREATE`, `ORDERS_UPDATED`, `ORDERS_PAID`, `ORDERS_FULFILLED`, `FULFILLMENTS_CREATE`, `FULFILLMENTS_UPDATE`, `FULFILLMENT_ORDERS_PLACED_ON_HOLD`, `CHECKOUTS_CREATE`, `CHECKOUTS_UPDATE`, `APP_UNINSTALLED`, `APP_SUBSCRIPTIONS_UPDATE`.
+
+Every Shopify webhook is verified with the `X-Shopify-Hmac-Sha256` header and the API secret.
+
+### 4. Environment variables
+
+```bash title="/var/www/omniconnect-api/shared/.env"
+SHOPIFY_API_KEY=your-client-id
+SHOPIFY_API_SECRET=your-client-secret
+SHOPIFY_API_VERSION=2025-07
+SHOPIFY_SCOPES=
+SHOPIFY_REDIRECT_URI=https://api.yourdomain.com/api/v1/connectors/shopify/callback
+SHOPIFY_WEBHOOK_URL=https://api.yourdomain.com/api/v1/connectors/shopify/webhook
+SHOPIFY_APP_STORE_URL=
+SHOPIFY_DEFAULT_COUNTRY=IN
+```
+
+| Variable | Default | What it does |
+|---|---|---|
+| `SHOPIFY_API_KEY`, `SHOPIFY_API_SECRET` | none | App credentials; the connector is off until both are set |
+| `SHOPIFY_API_VERSION` | `2025-07` | Admin API version in every request. Shopify supports each version for about a year; move to a newer one before it is retired |
+| `SHOPIFY_SCOPES` | the list above | OAuth scopes |
+| `SHOPIFY_REDIRECT_URI` | `{APP_URL}/api/v1/connectors/shopify/callback` | Must be an allowed redirection URL |
+| `SHOPIFY_WEBHOOK_URL` | `{APP_URL}/api/v1/connectors/shopify/webhook` | Where order and checkout webhooks are registered |
+| `SHOPIFY_APP_STORE_URL` | empty | Your App Store listing. When set, **Connect Shopify** without a store address opens this listing |
+| `SHOPIFY_DEFAULT_COUNTRY` | `IN` | Country used to read Shopify phone numbers that have no country code |
+
+### 5. How a store connects
+
+There are two entry points; both end in the same consent screen:
+
+- **From OmniConnect**: in **Commerce → Storefront**, the **Shopify store** card asks for the **Store address** (`your-store.myshopify.com`). **Connect Shopify** opens Shopify's consent screen for that store.
+- **From Shopify**: the merchant installs your app from the Shopify App Store or their admin. Shopify opens your **App URL** (`/install`), which verifies Shopify's HMAC and redirects straight to consent.
+
+After approval Shopify calls `/callback`. The API exchanges the code, then hands the browser to the platform with a short-lived claim token (valid 30 minutes) that attaches the store to the signed-in workspace (`POST /connectors/shopify/claim`) and provisions the Shopify message templates when WhatsApp is connected. **Reconnect** re-runs consent to grant new scopes; **Disconnect** asks *Disconnect Shopify?* and stops order sync and cart recovery.
+
+### 6. Billing through Shopify
+
+Stores can pay through their Shopify bill: OmniConnect supports plans billed as a Shopify app subscription and the optional *Shopify automations* add-on (US$4.99 per 30 days). Charges are created as **test charges** unless `APP_ENV` is `production` or `staging`. Shopify requires apps listed in the App Store to bill through Shopify.
+
+### 7. Distribution
+
+| Distribution | Use when |
+|---|---|
+| **Public (App Store)** | You sell OmniConnect to any Shopify merchant. Requires Shopify's app review, including the compliance webhooks, protected data access and billing through Shopify |
+| **Custom** | A single store (for example your own). No review, installed by link |
+
+Create a development store in the Partner Dashboard to test installs before review.
+
+## Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| HubSpot connect returns to `?hubspot=error` | Redirect URL or client secret mismatch. Check `HUBSPOT_REDIRECT_URI` against the app's Auth tab. |
+| HubSpot webhooks return `401` *Invalid HubSpot signature.* | `HUBSPOT_WEBHOOK_URL` differs from the target URL HubSpot calls, the server clock is off by more than 5 minutes, or the client secret is wrong. |
+| Workflow action says the contact is not synced | Run **Sync contacts now**, or wait for the contact webhook. |
+| Shopify consent shows `redirect_uri is not whitelisted` | Add the exact `SHOPIFY_REDIRECT_URI` to **Allowed redirection URL(s)**. |
+| Orders do not arrive | The store connected before `SHOPIFY_WEBHOOK_URL` was correct. Click **Reconnect** to register the webhooks again. |
+| *To connect your store, install OmniConnect from your Shopify admin…* | **Connect Shopify** was clicked without a store address and `SHOPIFY_APP_STORE_URL` is empty. Enter the `.myshopify.com` address. |
+
+## Related
+
+:::cards
+- [Integrations (HubSpot, Google Sheets)](doc:admin/integrations) Using the connectors inside a workspace.
+- [Shopify & Abandoned Carts](doc:admin/shopify) Order updates, COD and cart recovery.
+- [Google Sign-In & Sheets](doc:providers/google) The Google OAuth client.
+- [Outgoing Webhooks](doc:admin/webhooks) Send OmniConnect events to your own systems.
+:::
