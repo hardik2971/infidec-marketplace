@@ -28,7 +28,7 @@ Booqora needs the **Blaze (pay-as-you-go)** plan because it uses Cloud Functions
 |---|---|---|
 | **Cloud Firestore** | 50,000 reads and 20,000 writes per day, 1 GiB stored | Opening lists and dashboards, Online Store visits, orders and activity logs |
 | **Cloud Functions** | 2 million invocations per month | Payment configuration, checkout, verification, e-mails and the online-booking trigger |
-| **Secret Manager** | A small number of active secret versions free, then a few cents each per month | Booqora binds **8 secrets** (payments and SMTP) |
+| **Secret Manager** | A small number of active secret versions free, then a few cents each per month | Booqora binds **3 secrets** (SMTP) |
 | **Authentication** | E-mail/password and anonymous sign-in are free for normal volumes | – |
 | **Cloud Storage** | About 5 GB stored on the default bucket | Product images, logos, avatars |
 | **Hosting** | 10 GB stored, about 360 MB per day of transfer | The Rental Platform (Flutter Web) and the Marketing Website |
@@ -47,9 +47,9 @@ Gateways charge **per successful transaction**, not per month. Typical rates:
 
 | Gateway | Typical fee | Notes |
 |---|---|---|
-| **Razorpay** | Around 2 % per domestic transaction in India; higher for international cards, Amex and some methods | Charges in the currency set by `RAZORPAY_CURRENCY` (default `INR`) |
+| **Razorpay** | Around 2 % per domestic transaction in India; higher for international cards, Amex and some methods | Charged to the business that connects its own Razorpay account; charges in the store currency |
 | **Stripe** | A percentage plus a small fixed fee per card payment; varies by country | Stripe Checkout charges in the store's own currency |
-| **PayPal** | A percentage plus a fixed fee, higher for cross-border payments | Charges in `PAYPAL_CURRENCY` (default `USD`), so it is unavailable for stores in other currencies |
+| **PayPal** | A percentage plus a fixed fee, higher for cross-border payments | Charged to the business that connects its own PayPal account; charges in the store currency when PayPal supports it |
 
 Booqora itself adds no fee. See [Payment Gateways](doc:admin/payment-gateways).
 

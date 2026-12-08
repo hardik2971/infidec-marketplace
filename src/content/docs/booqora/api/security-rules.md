@@ -29,6 +29,7 @@ Anonymous Online Store visitors and signed-in store customers ([Customer Account
 | `users/{uid}` | Only that user | Create and update by that user; **never deleted** from the client |
 | `publicStores/{slug}` | **Everyone** (the Online Store looks up stores by slug) | Create by a member, or by the owner in the workspace-creation batch; update by a member without changing `workspaceId`; delete by an admin |
 | `invites/{email}` | Get by the invitee (matching e-mail) or a member; list by members | Create and update by an admin, role must be `admin` or `member`; delete by the invitee or an admin |
+| `paymentAccounts/{wid}` | **Nobody** (`allow read, write: if false`) | **Nobody** from a client. Only the `paymentAccount` and payment Cloud Functions (Admin SDK) read and write each workspace's own provider keys |
 
 ## The workspace document
 

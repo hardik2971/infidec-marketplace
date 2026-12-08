@@ -43,7 +43,7 @@ The platform has its own checklist too: the **Setup progress** card in the sideb
 
 ## Before you announce the store
 
-- [ ] Payment providers switched to **live** keys (Razorpay `rzp_live_…`, Stripe `sk_live_…`, `PAYPAL_ENV=live`) and functions redeployed
+- [ ] Each business has connected its own payment account in *Settings → Payment providers* and switched to **live** keys (Razorpay `rzp_live_…`, Stripe `sk_live_…`, PayPal **Live**)
 - [ ] A real test payment made and refunded from the provider's dashboard
 - [ ] SMTP e-mails arriving in the inbox, not spam (set up SPF/DKIM for your sending domain)
 - [ ] `web/privacy.html` edited with your company's details and redeployed

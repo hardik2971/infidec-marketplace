@@ -13,20 +13,19 @@ The scripts in `tools/` run against your **deployed** project, signed in through
 |---|---|---|
 | `node tools/live_test.js` | About 40 end-to-end checks: security rules, pricing and promo codes, a paid booking, idempotent checkout, check-in, cancel and refund, create + publish + RSVP ("Evento Live Test Meetup"), connections, chat, feed triggers, plans and AI. Results go to `tools/live_test_results.json` | The `tools/seed.js` accounts |
 | `node tools/live_test.js --clean` | Removes the live test event and everything tagged `liveTest: true` | – |
-| `node tools/admin_smoke.js` | Calls every admin callable as a super admin, and checks that a normal user and a support user get *permission denied*. Only changes data it creates (throwaway `admin.smoke.*` accounts, "Admin Smoke Test Event", fixtures tagged `adminSmoke`) and removes it at the end. Results go to `tools/admin_smoke_results.json` | The `tools/seed.js` accounts **and** `admin.ops@example.com` as `super_admin` |
+| `node tools/admin_smoke.js` | Calls every admin callable as a super admin, and checks that a normal user and a support user get *permission denied*. Only changes data it creates (throwaway `admin.smoke.*` accounts, "Admin Smoke Test Event", fixtures tagged `adminSmoke`) and removes it at the end. Results go to `tools/admin_smoke_results.json` | The `tools/seed.js` accounts (it creates and deletes its own throwaway super admin) |
 | `node tools/admin_cleanup.js [--apply]` | Removes leftovers of an interrupted `admin_smoke.js` or `admin_tour.js` run (dry run without `--apply`) | – |
 | `node tools/reconcile.js --dry` | Reports drift in denormalised counters (event stats, profile stats, points, duplicate badges). Run without `--dry` to fix | – |
 
 ```bash title="Terminal"
 node tools/seed.js                                                       # test accounts (once)
-node tools/set_admin.js admin.ops@example.com super_admin --create --name "Ops Team"   # for admin_smoke (once)
 node tools/live_test.js
 node tools/admin_smoke.js
 node tools/reconcile.js --dry
 ```
 
 :::warning Run the tests on a staging project
-The tests create and then delete real documents and `@example.com` accounts with the demo password. Run them on a staging or demo project. On production, remove the test accounts afterwards (`node tools/seed.js --clean`, `node tools/set_admin.js admin.ops@example.com --revoke`, then delete that account in **Authentication**).
+The tests create and then delete real documents and `@example.com` accounts with the demo password. Run them on a staging or demo project. On production, remove the test accounts afterwards (`node tools/seed.js --clean`; `node tools/admin_cleanup.js --apply` if a run was interrupted).
 :::
 
 ## Option 1: Firestore scheduled backups (recommended)

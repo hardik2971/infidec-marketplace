@@ -1,6 +1,6 @@
 ---
 title: Team & Security
-description: Invite team members, the owner, admin and member roles, seat limits per plan, and the Security settings for two-factor authentication, IP restrictions and SSO.
+description: Invite team members (no limit on the number of members), the owner, admin and member roles, and the Security settings for two-factor authentication, IP restrictions and SSO.
 ---
 
 A workspace can have several people working in it. Each person signs in with their own account and is stored as a **member** in `workspaces/<id>/members/<uid>`.
@@ -10,7 +10,7 @@ A workspace can have several people working in it. Each person signs in with the
 | Role | How you get it | Can do |
 |---|---|---|
 | **Owner** | Created the workspace | Everything, including changing roles and removing members |
-| **Admin** | Invited or promoted | "Full access, including settings and team management": invite and revoke invites, open Security settings, choose a plan |
+| **Admin** | Invited or promoted | "Full access, including settings and team management": invite and revoke invites, open Security settings, connect payment accounts |
 | **Member** | Invited | "Can manage orders, customers and inventory" |
 
 Only the **owner** can change another person's role (Admin or Member) or remove them. Nobody can change or remove the owner or themselves from this screen.
@@ -19,22 +19,15 @@ Only the **owner** can change another person's role (Admin or Member) or remove 
 
 **Settings → Team** (`/settings/team`).
 
-![Team settings](/docs/booqora/images/platform-settings-team.webp "Seat usage, the members table and pending invites")
+![Team settings](/docs/booqora/images/platform-settings-team.webp "Team summary, the members table and pending invites")
 
-The header shows "Team — N active, X seats left" and a seat bar ("N of M seats used"). Seats are counted as **active members plus pending invites**.
-
-| Plan | Seats |
-|---|---|
-| Trial | 5 |
-| Starter | 3 |
-| Pro | 10 |
-| Business | 25 |
+The header shows "Team — N active" and a summary card with the number of team members and pending invites. **There is no limit on the number of team members**: Booqora has no plans or seats.
 
 ### Inviting someone
 
 :::steps
 ### Click Invite team member
-Available to admins and the owner. If no seats are left you see "No seats left on your plan. Upgrade to invite more people."
+Available to admins and the owner.
 
 ### Enter the email and pick a role
 Choose **Member** or **Admin** and click **Send invite**.

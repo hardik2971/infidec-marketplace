@@ -38,6 +38,7 @@ Every visitor uses the same demo accounts, so events, posts, chats and settings 
 - **Push notifications** appear in the in-app notification centre, not on the lock screen.
 - **AI** features use the built-in template generator unless the project has a `GEMINI_API_KEY`.
 - **Identity verification** is approved automatically on upload.
+- **Admin Panel changes.** The three demo staff accounts are **read-only**. You can open every module their role allows, with real data, but every change (saving settings, refunds, broadcasts, moderation, role changes) is refused with *"This is a read-only demo account: changes are disabled in the live demo."* A banner at the top of the console says so.
 
 ## Suggested tour (15 minutes)
 
@@ -51,7 +52,7 @@ Every visitor uses the same demo accounts, so events, posts, chats and settings 
 8. **Create an event with AI.** Tap **+**, choose **Create with AI**, type something like "AI founders breakfast in San Francisco next Friday 9am" and review the draft before publishing.
 9. **Plans.** Open Ava's host plan page and the plans paywall to see Evento plans and credits.
 10. **Admin Panel.** Open the console and sign in with the **Ops Team** tile. Look at the **Dashboard**, then open **Events** and find the event you booked; your test order is under **Orders & Payments**.
-11. **Moderate.** Open **Community (Posts)** and hide a post, then open **Audit Log** and see the entry with its before/after diff. Unhide the post again.
+11. **Moderate.** Open **Community (Posts)** and try **Hide** on a post: the read-only demo account is refused. Then open **Audit Log** and look at the before/after diffs of earlier changes.
 12. **Try the roles.** Sign out and sign in with **Sam Support**. The same detail pages show no action buttons, and **Admin Team & Roles** is not available.
 
 ![Event detail](/docs/evento/images/app-event-detail.webp "An event page in the app: ticket tiers, host, guests and RSVP Now")
@@ -75,6 +76,9 @@ const kShowDemoLogins = bool.fromEnvironment('DEMO_LOGINS', defaultValue: true);
 :::steps
 ### Create the demo accounts
 Run `node tools/seed_demo.js` for the app accounts and `node tools/set_admin.js` with `--create` for the three staff accounts ([Load the Demo Data](doc:installation/demo-data)).
+
+### Make the demo staff accounts read-only
+Add `--demo` to the three `set_admin.js` commands ([Create the Super Admin](doc:installation/super-admin#optional-the-demo-staff-accounts)). The accounts get the extra claim `demo: true`: they can open every screen of their role, but the server refuses every change, so visitors cannot invite staff, change roles, send broadcasts, refund orders or moderate content on your public demo.
 
 ### Use a separate Firebase project if you can
 A public demo is easiest to keep clean in its own Firebase project, separate from your production users.

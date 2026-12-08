@@ -7,7 +7,7 @@ The single source of truth for collection names and document shapes is `platform
 
 ## Conventions
 
-- **Tenant data** lives under `workspaces/{wid}/<collection>`. Only four collections are at the top level.
+- **Tenant data** lives under `workspaces/{wid}/<collection>`. Only five collections are at the top level.
 - Every tenant document created through `Db.create` gets `createdAt` and `updatedAt` (server timestamps) and `createdBy` (the user's uid). Updates refresh `updatedAt`.
 - `tags` (list of strings) is optional on most documents.
 - Orders, customers and documents get a sequential `number` from `workspaces/{wid}.counters`, assigned in a transaction by `Db.nextNumber`. Online Store orders and customers take their numbers from the same counters, in the transaction run by the `onlineOrder` and `storeAccount` Cloud Functions.
@@ -30,8 +30,6 @@ The single source of truth for collection names and document shapes is `platform
 |---|---|---|
 | `name`, `slug`, `industry` | string | `slug` is unique and matches `publicStores/{slug}` |
 | `ownerId` | string | uid of the owner; cannot be changed by an update |
-| `plan` | string | `trial`, `starter`, `pro` or `business` |
-| `trialEndsAt` | timestamp | 14 days after creation |
 | `counters` | map | `order`, `customer`, `quote`, `contract`, `invoice`, `packing` |
 | `onboarding` | map of bool | Setup Guide steps done: `product`, `customer`, `order`, `tax`, `store`, `payments`, `team`, `branding` |
 | `settings` | map of maps | Sections: `general`, `pricing`, `taxes`, `rentalPeriod`, `payments`, `emails`, `documents`, `translations`, `security`, `store`, `crossSell`, `fulfillment`, `checkout`, `seo` |
@@ -45,6 +43,16 @@ The public directory the Online Store reads by address. Fields: `workspaceId`, `
 ### `invites/{email}`
 
 Document ID is the invitee's e-mail in lower case. Fields: `workspaceId`, `workspaceName`, `role` (`admin` or `member`), `invitedBy`, `createdAt`.
+
+### `paymentAccounts/{wid}` (server only)
+
+Each workspace's **own** payment provider keys, saved by the `paymentAccount` Cloud Function after the keys were tested with the provider. The Firestore rules deny all client reads and writes; only the Cloud Functions use it.
+
+| Field | Type | Notes |
+|---|---|---|
+| `razorpay` | map | `keyId`, `keySecret`, `updatedAt`, `updatedBy` |
+| `stripe` | map | `secretKey` (`sk_…` or restricted `rk_…`), `updatedAt`, `updatedBy` |
+| `paypal` | map | `clientId`, `clientSecret`, `env` (`sandbox` or `live`), `updatedAt`, `updatedBy` |
 
 ## Workspace sub-collections
 

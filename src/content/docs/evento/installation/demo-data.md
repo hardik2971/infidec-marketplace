@@ -66,7 +66,7 @@ node tools/seed.js           # create or update
 node tools/seed.js --clean   # remove everything tagged seed:true, including the accounts
 ```
 
-You need it only if you run `tools/live_test.js` or `tools/admin_smoke.js`, which sign in as these accounts. `admin_smoke.js` also signs in as `admin.ops@example.com` (super admin, password `Evento@2026`), which no seed script creates: create it with `node tools/set_admin.js admin.ops@example.com super_admin --create --name "Ops Team"`. See [Testing, Backups & Monitoring](doc:installation/backups) and [Test & Maintenance Tools](doc:api/tools).
+You need it only if you run `tools/live_test.js` or `tools/admin_smoke.js`, which sign in as these accounts. `admin_smoke.js` creates and deletes its own throwaway super admin, so it needs no staff account. See [Testing, Backups & Monitoring](doc:installation/backups) and [Test & Maintenance Tools](doc:api/tools).
 
 ## Removing the demo data
 

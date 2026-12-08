@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Inter font (Google Fonts CDN) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>QwikMart | Quick Commerce and Grocery Delivery App With Flutter, Next.js, Firebase and Admin Panel</title>
+  <meta name="description" content="QwikMart is a multi-store Quick Commerce and eCommerce solution built with Flutter, Next.js and Firebase.">
+
+  <!-- =====================================================================
+       INTERNAL STYLES
+       ===================================================================== -->
+  <style>
+    /* ---------- 1. Design tokens ---------- */
+    :root {
+      --primary: #2f7bf5;          /* blue buttons, eyebrow labels, icons */
+      --primary-dark: #1f63d6;
+      --text: #111827;             /* headings */
+      --text-body: #374151;        /* paragraphs */
+      --text-muted: #6b7280;       /* sub labels */
+      --border: #e5e7eb;
+      --bg: #ffffff;
+      --bg-soft: #f8fafc;          /* intro card / demo cards */
+      --bg-info: #eef4ff;          /* info note box */
+      --border-info: #d6e4ff;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --container: 1025px;
+      --gutter: 22px;
+      --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    /* ---------- 2. Base / reset ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text-body);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { color: var(--text); margin: 0; line-height: 1.3; }
+    p { margin: 0; }
+
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    /* ---------- 3. Intro card ---------- */
+    .intro { padding-top: 16px; }
+    .intro__card {
+      background: #fff;
+      padding: 12px 0 0;
+    }
+    .intro__title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .intro__card p + p { margin-top: 16px; }
+    .intro__subtitle {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 24px 0 10px;
+    }
+    .intro__list {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .intro__list li { margin-top: 8px; }
+    .intro__card strong { color: var(--text); font-weight: 600; }
+
+    /* ---------- Quick links (top of page) ---------- */
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding-top: 16px;
+      margin-bottom: 8px;
+    }
+    .quick-links__item { display: block; transition: transform .2s; }
+    .quick-links__item:hover { transform: translateY(-2px); }
+    .quick-links__item img { width: 100%; height: auto; display: block; }
+    @media (max-width: 768px) {
+      .quick-links { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ---------- 4. Demo apps ---------- */
+    .demo { padding-top: 48px; }
+    .demo__title {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .demo__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .demo-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 12px 18px;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .demo-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 6px 18px rgba(47, 123, 245, .12);
+      transform: translateY(-2px);
+    }
+    /* Android cards: the QR image is the whole card */
+    .demo-card--qr {
+      background: none;
+      border: 0;
+      border-radius: 0;
+      padding: 0;
+      overflow: hidden;
+      justify-content: center;
+    }
+    .demo-card--qr:hover { box-shadow: none; }
+    .demo-card--qr img {
+      width: 100%; height: auto; display: block;
+      /* the card outline in the image is a faint 1px line that fades when scaled down;
+         this traces the image shape so the rounded corners stay visible */
+      filter: drop-shadow(0 0 0.6px rgba(0, 0, 0, .45));
+    }
+    .demo-card__icon {
+      width: 80px;
+      height: 80px;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .06);
+      color: var(--primary);
+      margin-bottom: 18px;
+    }
+    .demo-card__name {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .demo-card__meta {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* ---------- Live demo header + "Scan to try the apps" card ---------- */
+    .live-demo {
+      background: #f3f6f4;
+      border-radius: 18px;
+      padding: 32px 28px 28px;
+    }
+    .live-demo__head { text-align: center; margin-bottom: 24px; }
+    .live-demo__eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #0f8a5f;
+      margin-bottom: 6px;
+    }
+    .live-demo__title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      color: #0b1f17;
+      line-height: 1.2;
+    }
+    .live-demo__title span { color: #0f9d6b; }
+    .live-demo__lead {
+      max-width: 600px;
+      margin: 10px auto 0;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #4b5563;
+    }
+    .scan-card {
+      background: #fff;
+      border: 1px solid #e3e8e5;
+      border-radius: 16px;
+      padding: 22px 22px 8px;
+    }
+    .scan-card__title { font-size: 20px; font-weight: 700; color: #0b1f17; }
+    .scan-card__lead { font-size: 14px; color: #6b7280; margin-top: 2px; }
+    .scan-layout {
+      display: flex;
+      align-items: stretch;
+      gap: 22px;
+      margin-top: 18px;
+    }
+    .scan-grid {
+      display: grid;
+      grid-template-columns: 96px repeat(2, 150px);
+      column-gap: 18px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    /* Website + panel "Live demo" cards (right of the QR codes) */
+    .web-grid {
+      flex: 1;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto 1fr;
+      column-gap: 18px;
+    }
+    .web-card {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid #e3e8e5;
+      border-radius: 14px;
+      padding: 8px;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .web-card:hover {
+      border-color: #0f9d6b;
+      box-shadow: 0 6px 18px rgba(15, 157, 107, .14);
+      transform: translateY(-2px);
+    }
+    .web-card__thumb {
+      position: relative;
+      flex: 1;
+      min-height: 70px;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #eef2f0;
+    }
+    .web-card__thumb img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top center;
+    }
+    .web-card__pill {
+      position: absolute; top: 7px; left: 7px;
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #fff;
+      border-radius: 999px;
+      padding: 2px 9px 2px 7px;
+      font-size: 11.5px; font-weight: 700; color: #0b1f17;
+      line-height: 1.6;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+    }
+    .web-card__pill::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, .18);
+    }
+    .web-card__body {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 2px 2px 4px;
+    }
+    .web-card__meta { font-size: 13px; color: #4b5563; line-height: 1.35; }
+    .web-card__go {
+      width: 30px; height: 30px; flex-shrink: 0;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      background: #0f7a5a; color: #fff;
+    }
+    .scan-grid__app {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0b1f17;
+      padding-bottom: 10px;
+    }
+    .scan-grid__app-icon {
+      width: 24px; height: 24px;
+      display: grid; place-items: center;
+      background: #0f9d6b; color: #fff;
+      border-radius: 6px; flex-shrink: 0;
+    }
+    .scan-grid__platform {
+      display: flex; flex-direction: column; gap: 2px;
+      font-size: 14px; font-weight: 700; color: #0b1f17; line-height: 1.3;
+    }
+    .scan-grid__platform-name { display: flex; align-items: center; gap: 6px; }
+    .scan-grid__platform-name svg { color: #3ddc84; }
+    .scan-grid__platform a {
+      font-size: 13px; font-weight: 600; color: #0f9d6b;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .scan-grid__platform a:hover { text-decoration: underline; }
+    .qr {
+      display: block;
+      position: relative;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #e3e8e5;
+      border-radius: 12px;
+      padding: 8px;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .qr:hover {
+      border-color: #0f9d6b;
+      box-shadow: 0 6px 18px rgba(15, 157, 107, .14);
+      transform: translateY(-2px);
+    }
+    .qr__crop { display: block; position: relative; width: 100%; height: 100%; overflow: hidden; }
+    /* Source image is a 270x318 card; crop to the QR area only (x 46-224, y 32-210) */
+    .qr__crop img {
+      position: absolute;
+      width: 151.7%;
+      max-width: none;
+      left: -25.84%;
+      top: -17.98%;
+    }
+    .qr__badge {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 22%; aspect-ratio: 1 / 1;
+      display: grid; place-items: center;
+      background: #d9f5e6;
+      border: 3px solid #fff;
+      border-radius: 6px;
+      color: #0f9d6b;
+    }
+    .qr__badge svg { width: 62%; height: auto; }
+    @media (max-width: 960px) {
+      .scan-layout { flex-direction: column; gap: 18px; }
+      .web-card__thumb { min-height: 0; flex: none; aspect-ratio: 16 / 10; }
+    }
+    @media (max-width: 600px) {
+      .live-demo { padding: 24px 14px 18px; }
+      .live-demo__title { font-size: 24px; }
+      .scan-card { padding: 18px 14px 6px; }
+      .scan-grid { grid-template-columns: 72px repeat(2, minmax(0, 1fr)); column-gap: 10px; }
+      .web-grid { column-gap: 10px; }
+      .scan-grid__app { font-size: 13px; gap: 6px; }
+    }
+
+    /* Demo buttons */
+    .demo__buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 72px;
+      border-radius: 8px;
+      background: #16a34a;          /* QwikMart green */
+      color: #fff;
+      font-weight: 700;
+      font-size: 22px;
+      transition: background .2s;
+    }
+    .btn svg { width: 22px; height: 22px; }
+    .btn:hover { background: #15803d; }
+
+    /* Demo login credentials image */
+    .demo__credentials { margin: 16px 0 0; }
+    .demo__credentials img { width: 100%; height: auto; display: block; }
+
+    /* Info note */
+    .note {
+      margin-top: 16px;
+      background: var(--bg-info);
+      border: 1px solid var(--border-info);
+      border-radius: var(--radius-md);
+      padding: 14px 13px;
+      font-size: 13.5px;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    /* ---------- 6. Feature sections ---------- */
+    .section { padding-top: 34px; }
+    .section + .section,
+    .demo + .section { padding-top: 48px; }
+    .section__eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: #16a34a;           /* QwikMart green */
+      margin-bottom: 4px;
+    }
+    .section__title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+    }
+    .section__lead {
+      font-size: 14.5px;
+      color: var(--text-body);
+      margin-top: 6px;
+    }
+
+    /* Feature image panels */
+    .panels {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 20px;
+    }
+    .panel {
+      margin: 0;
+      border-radius: 0;
+      overflow: hidden;
+      background: var(--bg-soft);
+    }
+    .panel img { width: 100%; display: block; }
+
+    /* ---------- 7. Footer ---------- */
+    .footer {
+      margin-top: 48px;
+      padding: 24px 0 40px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ---------- 8. Responsive ---------- */
+    @media (max-width: 768px) {
+      :root { --gutter: 16px; }
+
+      .demo__grid { grid-template-columns: repeat(2, 1fr); }
+      .section__title { font-size: 23px; }
+
+    }
+    @media (max-width: 420px) {
+      .demo__buttons { grid-template-columns: 1fr; }
+      .demo-card__icon { width: 64px; height: 64px; }
+    }
+    /* Android-only / third-party costs notice */
+    .platform-notice { margin: 0 0 18px; background: #fff7ed; border: 1px solid #fed7aa; border-left: 4px solid #f97316; border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 1.7; color: #7c2d12; }
+    .platform-notice p + p { margin-top: 6px; }
+    .credentials { overflow-x: auto; border: 1px solid #e5e7eb; border-radius: 10px; margin-top: 10px; }
+    .credentials table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .credentials th, .credentials td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e5e7eb; white-space: nowrap; }
+    .credentials thead th { background: #f8fafc; font-weight: 600; }
+    .credentials tbody tr:last-child th, .credentials tbody tr:last-child td { border-bottom: 0; }
+    .credentials code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       SECTION 0: QUICK LINKS (Support / Documentation / Pre-Sales / Hire Us)
+       ===================================================================== -->
+  <nav class="quick-links container" aria-label="Quick links">
+    <a class="quick-links__item" href="https://marketplace-infidec.web.app/contact-us" target="_blank" rel="noopener"><img src="https://i.ibb.co/ymGFNJxW/get-Supports.gif" alt="Get Support" width="293" height="234"></a>
+    <a class="quick-links__item" href="https://marketplace-infidec.web.app/docs/qwikmart" target="_blank" rel="noopener"><img src="https://i.ibb.co/0VCC02FB/Documents.gif" alt="Documentation" width="293" height="234"></a>
+    <a class="quick-links__item" href="https://wa.me/918866993323?text=Hi%2C%20I%20have%20a%20pre-sales%20question%20about%20QwikMart." target="_blank" rel="noopener"><img src="https://i.ibb.co/gZBcGf91/Pre-Sales.gif" alt="Pre-Sales Questions" width="293" height="234"></a>
+    <a class="quick-links__item" href="https://wa.me/918866993323?text=Hi%2C%20I%20would%20like%20to%20hire%20you%20for%20QwikMart%20setup%20or%20customization." target="_blank" rel="noopener"><img src="https://i.ibb.co/Hf9qJh2t/Hire-Us.gif" alt="Hire Us" width="293" height="234"></a>
+  </nav>
+
+  <!-- =====================================================================
+       SECTION 1: INTRO / PRODUCT OVERVIEW
+       ===================================================================== -->
+  <header class="intro container">
+    <div class="intro__card">
+      <h1 class="intro__title">QwikMart | Quick Commerce and Grocery Delivery App With Flutter, Next.js, Firebase and Admin Panel</h1>
+      <div class="platform-notice" role="note">
+        <p><strong>Please note:</strong> the Customer App and the Delivery Partner App are provided for <strong>Android only</strong>. iOS is not set up in this package. The website and the web panels work in any modern browser.</p>
+        <p>Third-party services (Google Maps, SMS and payment gateways, etc.) involve additional costs not covered by the purchase price.</p>
+      </div>
+      <p><strong>QwikMart</strong> is a ready-to-launch platform for grocery and everyday-essentials delivery, with full source code. One purchase includes a <strong>customer app</strong> and a <strong>delivery partner app</strong> built in Flutter for Android, a <strong>customer website</strong> built in Next.js, and one web dashboard with three panels: <strong>Super Admin</strong>, <strong>Store</strong> and <strong>Delivery Partner</strong>. Everything runs on <strong>Google Firebase</strong>, so there is no PHP, no SQL database, no cron job and no VPS to rent, patch or scale.</p>
+      <p>Customers choose between <strong>Quick</strong> delivery, in minutes from the nearest store, and <strong>eCommerce</strong> delivery, a wider catalogue shipped in 1–4 days. Both live in the same app, behind one switch. QwikMart suits hyperlocal grocery startups, supermarket chains, pharmacies, bakeries and any retailer with several stores or dark stores.</p>
+
+      <h2 class="intro__subtitle">Why businesses choose QwikMart</h2>
+      <ul class="intro__list">
+        <li><strong>Two ways to sell, one app:</strong> Quick and eCommerce modes, each with its own categories, home screen layout and delivery rules.</li>
+        <li><strong>Delivery zones on a map:</strong> draw each zone, attach stores, and set delivery charges, delivery time, peak-hour surge pricing and extra zone charges.</li>
+        <li><strong>Multi-store from day one:</strong> every store gets its own login, stock, store-specific prices, commission rate and staff with role-based permissions.</li>
+        <li><strong>Automatic rider assignment:</strong> new orders can be assigned to the nearest online rider automatically, or assigned by hand from the order screen.</li>
+        <li><strong>Live tracking with a secure hand-over:</strong> customers watch the rider on the map, and every delivery is confirmed with a one-time delivery code.</li>
+        <li><strong>Design without code:</strong> a drag-and-drop Home Builder for each zone, mode and category tab, with a live phone preview and draft/publish workflow.</li>
+        <li><strong>Pay your way:</strong> Cash on Delivery, an in-app Wallet and 8 online gateways (Razorpay, Stripe, PayPal, Cashfree, PhonePe, Paystack, PayTabs and Midtrans).</li>
+        <li><strong>Server-side and secure:</strong> prices, coupons, wallet, refunds, stock and order status are calculated in Cloud Functions behind strict Firestore security rules. Payment keys never ship inside the apps.</li>
+        <li><strong>Serverless scaling:</strong> you pay Google only for what you use, and there's no server to maintain.</li>
+        <li><strong>Clear documentation:</strong> a step-by-step User Guide (PDF + HTML) written for non-technical owners, plus a helper that creates your first Super Admin account.</li>
+      </ul>
+
+      <h2 class="intro__subtitle">Technical requirements</h2>
+      <ul class="intro__list">
+        <li><strong>Flutter:</strong> 3.41 or newer, stable channel (Dart &gt;=3.11.1 &lt;4.0.0).</li>
+        <li><strong>Node.js:</strong> 22 LTS — for the Next.js website, the Next.js Admin Panel and the Cloud Functions.</li>
+        <li><strong>Android:</strong> compileSdk / targetSdk 36, minSdk 24 (Android 7.0+); Java 21 and Android Studio to build.</li>
+        <li><strong>Firebase:</strong> a project on the Blaze (pay-as-you-go) plan — Cloud Functions, Firestore, Authentication, Storage, Hosting and Cloud Messaging.</li>
+        <li><strong>Accounts:</strong> Google Play Console to publish the apps; optional payment gateway, SMTP, SMS gateway and Gemini API key.</li>
+      </ul>
+
+      <h2 class="intro__subtitle">AI disclosure</h2>
+      <p>AI coding assistants were used to help write and refactor parts of the source code and documentation. All code was reviewed, tested and integrated by the author.</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================================================================
+         SECTION 2: TRY THE DEMO APPS
+         =================================================================== -->
+    <section class="demo container" aria-labelledby="demo-title">
+      <div class="live-demo">
+        <div class="live-demo__head">
+          <p class="live-demo__eyebrow">Try it before you buy</p>
+          <h2 class="live-demo__title" id="demo-title">See everything running in a <span>live demo</span></h2>
+          <p class="live-demo__lead">Install the demo apps on your phone, or open the website and the panels in your browser.</p>
+        </div>
+
+        <!-- Scan to try the apps -->
+        <div class="scan-card">
+          <h3 class="scan-card__title">Scan to try the apps</h3>
+          <p class="scan-card__lead">Point your phone camera at a code to install the demo.</p>
+
+          <div class="scan-layout">
+          <div class="scan-grid">
+            <!-- Column headers -->
+            <span></span>
+            <span class="scan-grid__app">
+              <span class="scan-grid__app-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+              Customer App
+            </span>
+            <span class="scan-grid__app">
+              <span class="scan-grid__app-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3"/><circle cx="18.5" cy="17.5" r="3"/><path d="M15 6h2l3 11.5"/><path d="M5.5 17.5 9 10h6l-3 7.5h6.5"/></svg></span>
+              Delivery App
+            </span>
+
+            <!-- Row: Android -->
+            <span class="scan-grid__platform">
+              <span class="scan-grid__platform-name">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.87 3.23a11.4 11.4 0 0 0-9.82 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+                Android
+              </span>
+              <a href="https://play.google.com/store/apps/details?id=com.qwikmartapp.customer" target="_blank" rel="noopener">Play Store live</a>
+            </span>
+            <a class="qr" href="https://play.google.com/store/apps/details?id=com.qwikmartapp.customer" target="_blank" rel="noopener" aria-label="Customer App on Google Play - scan QR code">
+              <span class="qr__crop"><img src="https://i.ibb.co/jPDHVzKB/customer-android-card-1.png" alt="Customer App QR code" loading="lazy"></span>
+              <span class="qr__badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.87 3.23a11.4 11.4 0 0 0-9.82 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg></span>
+            </a>
+            <a class="qr" href="https://play.google.com/store/apps/details?id=com.qwikmartapp.delivery" target="_blank" rel="noopener" aria-label="Delivery App on Google Play - scan QR code">
+              <span class="qr__crop"><img src="https://i.ibb.co/hFTcK3bn/delivery-android-card-1.png" alt="Delivery App QR code" loading="lazy"></span>
+              <span class="qr__badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.87 3.23a11.4 11.4 0 0 0-9.82 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg></span>
+            </a>
+          </div>
+
+          <!-- Website + Admin Panel live demos -->
+          <div class="web-grid">
+            <span class="scan-grid__app">
+              <span class="scan-grid__app-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg></span>
+              Customer Website
+            </span>
+            <span class="scan-grid__app">
+              <span class="scan-grid__app-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span>
+              Admin Panel
+            </span>
+
+            <a class="web-card" href="https://qwikmart-infidec.web.app/" target="_blank" rel="noopener" aria-label="Open the Customer Website live demo">
+              <span class="web-card__thumb">
+                <img src="https://i.ibb.co/SwtnfXZ4/preview-6.png" alt="" loading="lazy">
+                <span class="web-card__pill">Live demo</span>
+              </span>
+              <span class="web-card__body">
+                <span class="web-card__meta">Shop as a customer</span>
+                <span class="web-card__go"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+              </span>
+            </a>
+            <a class="web-card" href="https://qwikmart-admin.web.app" target="_blank" rel="noopener" aria-label="Open the Admin Panel live demo">
+              <span class="web-card__thumb">
+                <img src="https://i.ibb.co/ksp3vq2x/preview-13.png" alt="" loading="lazy">
+                <span class="web-card__pill">Live demo</span>
+              </span>
+              <span class="web-card__body">
+                <span class="web-card__meta">Run the whole business</span>
+                <span class="web-card__go"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+              </span>
+            </a>
+          </div>
+          </div>
+          <div style="height:14px"></div>
+        </div>
+      </div>
+
+      <!-- Demo info note -->
+      <p class="note">Open the live website (<a href="https://qwikmart-infidec.web.app" target="_blank" rel="noopener">qwikmart-infidec.web.app</a>) and the panels (<a href="https://qwikmart-admin.web.app" target="_blank" rel="noopener">qwikmart-admin.web.app</a>) with the logins below. Customers can also sign in with phone <strong>+91 9876543210</strong> and OTP <strong>123456</strong>. The demo is shared by everyone, so some actions may be limited. You can also run the complete platform on your own computer with the fictitious sample data included in the package — see Demo Instructions in the documentation.</p>
+
+      <h3 class="intro__subtitle">Demo credentials</h3>
+      <div class="credentials">
+        <table>
+          <thead><tr><th scope="col">Panel / app</th><th scope="col">Login</th><th scope="col">Email</th><th scope="col">Password</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Super Admin</th><td>/admin/login</td><td><code>admin@gmail.com</code></td><td><code>123456</code></td></tr>
+            <tr><th scope="row">Store Panel</th><td>/store/login</td><td><code>mumbai@store.com</code></td><td><code>Mumbai@1</code></td></tr>
+            <tr><th scope="row">Delivery Boy Panel &amp; App</th><td>/delivery/login</td><td><code>alex@gmail.com</code></td><td><code>Alex@1234</code></td></tr>
+            <tr><th scope="row">Customer Website &amp; App</th><td>Login screen</td><td><code>customer@gmail.com</code></td><td><code>123456</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Demo login credentials -->
+      <figure class="demo__credentials">
+        <img src="https://i.ibb.co/Gv9t7QG8/preview-1.png" alt="Demo login credentials for Admin Panel, Store Panel, Delivery Boy Panel, Customer Website, Customer App and Delivery Boy App" loading="lazy">
+      </figure>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 4: PLATFORM
+         =================================================================== -->
+    <section class="section container" id="platform">
+      <p class="section__eyebrow">Platform</p>
+      <h2 class="section__title">Quick commerce &amp; eCommerce — one platform</h2>
+      <p class="section__lead">One catalogue, one checkout and one admin panel power 10-minute delivery and a full online store.</p>
+
+      <div class="panels">
+        <!-- 4.1 Two systems in one -->
+        <figure class="panel">
+          <img src="https://i.ibb.co/rfpQzCsq/preview-2.png" alt="Why run two systems when QwikMart does both? Save cost, one platform, scale faster, better experience" loading="lazy">
+        </figure>
+        <!-- 4.2 Complete package / ecosystem -->
+        <figure class="panel">
+          <img src="https://i.ibb.co/1tFCDpHj/preview-3.png" alt="One ecosystem, six apps and panels: website, customer app, admin, store and rider panels, delivery boy app" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 5: TECH STACK & WORKFLOW
+         =================================================================== -->
+    <section class="section container" id="tech-stack">
+      <p class="section__eyebrow">Tech Stack &amp; Workflow</p>
+      <h2 class="section__title">Serverless tech stack and realtime order workflow</h2>
+      <p class="section__lead">Flutter apps, Next.js web and a Firebase backend — and how an order flows from tap to doorstep.</p>
+
+      <div class="panels">
+        <!-- 5.1 Tech stack -->
+        <figure class="panel">
+          <img src="https://i.ibb.co/0yW5155n/preview-4.png" alt="Modern serverless tech stack: Flutter, Next.js, Firebase, payment gateways, integrations and security" loading="lazy">
+        </figure>
+        <!-- 5.2 Order workflow -->
+        <figure class="panel">
+          <img src="https://i.ibb.co/KpPnqWkj/preview-5.png" alt="How an order flows: customer orders, store packs, rider assigned, live tracking, OTP delivery" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 6: CUSTOMER APP & WEBSITE
+         =================================================================== -->
+    <section class="section container" id="customer-app">
+      <p class="section__eyebrow">Customer App &amp; Website</p>
+      <h2 class="section__title">Customer App &amp; Website</h2>
+      <p class="section__lead">A fast shopping experience on Android and the web — sharing one cart, wallet and order history.</p>
+
+      <div class="panels">
+        <!-- 6.1 Shopping: quick commerce + eCommerce toggle -->
+        <figure class="panel">
+          <img src="https://i.ibb.co/SwtnfXZ4/preview-6.png" alt="Quick commerce and eCommerce in one tap on the website and app" loading="lazy">
+        </figure>
+        <!-- 6.2 Search -->
+        <figure class="panel">
+          <img src="https://i.ibb.co/JRxryZnd/preview-7.png" alt="Product search in the customer app" loading="lazy">
+        </figure>
+        <!-- 6.4 Live order tracking -->
+        <figure class="panel">
+          <img src="https://i.ibb.co/RG3ZmXFK/preview-9.png" alt="Live order tracking with the rider on the map" loading="lazy">
+        </figure>
+        <!-- 6.5 Delivery OTP -->
+        <figure class="panel">
+          <img src="https://i.ibb.co/mr47bpkG/preview-8.png" alt="Secure delivery with a 6-digit OTP" loading="lazy">
+        </figure>
+        <!-- 6.6 Wallet & Refer and Earn -->
+        <figure class="panel">
+          <img src="https://i.ibb.co/99yVMKZD/preview-10.png" alt="Wallet, cashback and Refer &amp; Earn" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 7: DELIVERY BOY APP
+         =================================================================== -->
+    <section class="section container" id="delivery-boy">
+      <p class="section__eyebrow">Delivery Boy App</p>
+      <h2 class="section__title">Delivery Boy App &amp; Panel</h2>
+      <p class="section__lead">Riders register, go online and follow a guided pickup-to-delivery workflow with earnings and COD cash tracking.</p>
+
+      <div class="panels">
+        <!-- 7.1 Rider workflow -->
+        <figure class="panel">
+          <img src="https://i.ibb.co/vxzjMh7x/preview-11.png" alt="Delivery Boy App: register, go online, deliver" loading="lazy">
+        </figure>
+        <!-- 7.2 Earnings & COD -->
+        <figure class="panel">
+          <img src="https://i.ibb.co/kgcsY8ZF/preview-12.png" alt="Earnings, COD cash and withdrawals for riders" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 8: ADMIN & STORE PANEL
+         =================================================================== -->
+    <section class="section container" id="admin-panel">
+      <p class="section__eyebrow">Admin &amp; Store Panel</p>
+      <h2 class="section__title">Admin Panel &amp; Store Panel</h2>
+      <p class="section__lead">Run the whole business from one realtime, role-based panel — and give every store its own.</p>
+
+      <div class="panels">
+        <!-- 8.1 Dashboard & analytics -->
+        <figure class="panel">
+          <img src="https://i.ibb.co/ksp3vq2x/preview-13.png" alt="Live dashboard and business analytics" loading="lazy">
+        </figure>
+        <!-- 8.2 Order management -->
+        <figure class="panel">
+          <img src="https://i.ibb.co/4wK2LCv6/preview-14.png" alt="Unified order management with rider assignment, live map and invoice PDF" loading="lazy">
+        </figure>
+        <!-- 8.3 Delivery zones & pricing -->
+        <figure class="panel">
+          <img src="https://i.ibb.co/BHrTfVGV/preview-15.png" alt="Delivery zones and flexible pricing drawn on the map" loading="lazy">
+        </figure>
+        <!-- 8.4 Home screen builder -->
+        <figure class="panel">
+          <img src="https://i.ibb.co/v6q5VC2n/preview-16.png" alt="Home screen builder per zone" loading="lazy">
+        </figure>
+        <!-- 8.5 Catalogue -->
+        <figure class="panel">
+          <img src="https://i.ibb.co/WvB87g54/preview-17.png" alt="Catalogue management: categories, products, brands and stock" loading="lazy">
+        </figure>
+        <!-- 8.6 Roles & permissions -->
+        <figure class="panel">
+          <img src="https://i.ibb.co/fV8pTwYp/preview-19.png" alt="Role-based access for admin and store staff" loading="lazy">
+        </figure>
+        <!-- 8.7 System settings -->
+        <figure class="panel">
+          <img src="https://i.ibb.co/R4Dw48y1/preview-20.png" alt="Configure everything from System Settings" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 9: REQUIREMENTS
+         =================================================================== -->
+    <section class="section container" id="requirements">
+      <p class="section__eyebrow">Requirements</p>
+      <h2 class="section__title">Built to scale — and what you need to launch</h2>
+
+      <div class="panels">
+        <!-- 9.1 Multi-store, multi-country -->
+        <figure class="panel">
+          <img src="https://i.ibb.co/9kTcGJ8F/preview-23.png" alt="Built to scale: multi-store, multi-country, multi-language with RTL" loading="lazy">
+        </figure>
+        <!-- 9.2 Launch requirements -->
+        <figure class="panel">
+          <img src="https://i.ibb.co/G31Qt89c/preview-21.png" alt="What you need to launch: Firebase, Flutter, Play Console, payment gateway, SMTP and SMS, maps" loading="lazy">
+        </figure>
+        <!-- 9.3 Package contents -->
+        <figure class="panel">
+          <img src="https://i.ibb.co/Hfty9dj3/preview-22.png" alt="Everything you get in the package: apps, website, panels, Firebase backend, docs and updates" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       SECTION 10: FOOTER
+       ===================================================================== -->
+  <footer class="footer">
+    <div class="container">&copy; QwikMart | Quick Commerce and Grocery Delivery App With Flutter, Next.js, Firebase and Admin Panel</div>
+  </footer>
+
+</body>
+</html>

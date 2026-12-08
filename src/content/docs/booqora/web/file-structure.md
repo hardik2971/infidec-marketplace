@@ -16,7 +16,6 @@ src/
     features/[slug]/page.tsx    /features/<slug> — generateStaticParams + generateMetadata from features.ts
     industries/page.tsx         /industries
     industries/[slug]/page.tsx  /industries/<slug> — from industries.ts
-    pricing/page.tsx            /pricing
     integrations/page.tsx       /integrations
     mobile-app/page.tsx         /mobile-app (screens and FAQs are defined in this file)
     about/page.tsx              /about
@@ -24,12 +23,11 @@ src/
     blog/page.tsx               /blog
     blog/[slug]/page.tsx        /blog/<slug> — renders post blocks, Article JSON-LD
   components/
-    site-header.tsx             sticky header, desktop drop-down menus, mobile menu, Log in / Start free trial
+    site-header.tsx             sticky header, desktop drop-down menus, mobile menu, Log in / Create your workspace
     sections.tsx                AuroraHero, Breadcrumbs, FaqSection, CtaBand, SiteFooter, JsonLd,
                                 breadcrumbLd(), faqLd()
     ui-kit.tsx                  Logo, PrimaryButton, GhostButton, Eyebrow, SectionHeading,
                                 BrowserFrame, PhoneFrame, Chip, IntegrationTile
-    pricing-table.tsx           plan cards with the monthly / yearly toggle
     contact-form.tsx            mailto: contact form (no backend)
     motion.tsx                  Reveal, Stagger, Float, Parallax helpers (motion/react)
     home/hero-visual.tsx        the layered screenshot collage in the home hero
@@ -38,10 +36,10 @@ src/
   content/                      ALL editable copy — see Editing Content
     features.ts                 13 feature entries (11 pages + Mobile app + Integrations menu links)
     industries.ts               6 industries
-    catalog.ts                  plans, integrations, pricing FAQs, home FAQs
+    catalog.ts                  integrations, home FAQs
     posts.ts                    blog guides
   lib/
-    site.ts                     site name, URL, e-mail, platform login/signup/privacy URLs, trial days, currency
+    site.ts                     site name, URL, e-mail, platform login/signup/privacy URLs
     utils.ts                    cn() class-name helper
 public/
   logo-mark.png                 logo used in the header, footer and JSON-LD
@@ -74,7 +72,7 @@ The website has its **own** `firebase.json` and `.firebaserc` inside `website/`.
 | Favicon / Apple icon | `src/app/icon.png`, `src/app/apple-icon.png` |
 | Site URL, support e-mail, platform URL | `src/lib/site.ts` |
 | Default title, description, keywords, Open Graph | `metadata` in `src/app/layout.tsx` |
-| Feature, industry, plan, integration, FAQ or blog text | `src/content/*.ts` ([Editing Content](doc:web/content)) |
+| Feature, industry, integration, FAQ or blog text | `src/content/*.ts` ([Editing Content](doc:web/content)) |
 | Header menu items | `src/components/site-header.tsx` |
 | Footer columns and links | `SiteFooter` in `src/components/sections.tsx` |
 | Home page sections | `src/app/page.tsx` |

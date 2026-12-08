@@ -16,14 +16,14 @@ Use the live demo to explore Booqora before installing it, or to check how a fea
 | **Android app** | [Google Play](https://play.google.com/store/apps/details?id=io.booqora.booqora_mobile) | Sign in with the Rental Platform demo account |
 
 :::warning The demo is shared
-Every visitor uses the same demo workspace and accounts, so products, orders and settings may have been changed by someone else. Resets of the demo data are **not guaranteed**. Do not enter real customer data; online payments run in **test mode** only. Your own installation uses **your** Firebase project and **your** payment keys and never connects to the demo.
+Every visitor uses the same demo workspace and accounts, so products, orders and settings may have been changed by someone else. Resets of the demo data are **not guaranteed**. Do not enter real customer data; online payments run in **test mode** only. Your own installation uses **your** Firebase project, every business in it connects **its own** payment accounts, and it never connects to the demo.
 :::
 
 ## What the demo will not do
 
 - **Online payments** use test or sandbox keys. Razorpay test cards and UPI test IDs work; no real money moves.
-- **PayPal** is configured for USD, so it is unavailable for stores that use INR. See [Payment Gateways](doc:admin/payment-gateways).
-- **Plan changes** under *Settings → Account and billing* only record the chosen plan. No card is collected; billing is arranged by the platform operator.
+- **PayPal** is not connected in the demo store. Connecting, updating and disconnecting payment accounts is shown in *Settings → Payment providers* ([Payment Gateways](doc:admin/payment-gateways)).
+- **Payment providers** in the demo are connected with the demo business's own **test** keys, so no real money is charged. In your installation every business connects its own Razorpay, Stripe or PayPal account ([Payment Gateways](doc:admin/payment-gateways)).
 
 ## Suggested tour (15 minutes)
 

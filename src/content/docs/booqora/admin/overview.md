@@ -22,7 +22,7 @@ There is **no separate super-admin**. Every new sign-up without a pending invite
 
 ## The workspace model
 
-A **workspace** is one rental business. It is a document at `workspaces/{workspaceId}` with the company name, the store `slug`, the `ownerId`, the plan, the trial end date and all settings. Everything the business owns sits underneath it: `orders`, `customers`, `products`, `stockItems`, `documents`, `payments` and so on.
+A **workspace** is one rental business. It is a document at `workspaces/{workspaceId}` with the company name, the store `slug`, the `ownerId` and all settings. Everything the business owns sits underneath it: `orders`, `customers`, `products`, `stockItems`, `documents`, `payments` and so on.
 
 - A user belongs to **one workspace at a time**. The link is the `workspaceId` field on `users/{uid}` plus a membership document at `workspaces/{workspaceId}/members/{uid}`.
 - The security rules allow access only when that membership document exists, so two businesses on the same installation can never see each other's data.
@@ -45,14 +45,14 @@ See [Data Model](doc:api/data-model) for the full list of collections.
 | Apps | `/apps`, `/apps/:id` | [App Store](doc:admin/apps) |
 | Reports | `/reports`, `/reports/:type` (`performance`, `products`, `availability`, `fulfillment`, `customers`, `coupons`, `activity`) | [Reports & Analytics](doc:admin/reports) |
 | Ask Bora | `/assistant` | [Bora Assistant](doc:admin/assistant) |
-| Settings | `/settings/:section`: `general`, `pricing`, `taxes`, `rental-period`, `payments`, `custom-fields`, `locations`, `emails`, `documents`, `translations`, `security`, `team`, `billing` | The *Settings & Integrations* pages in this sidebar |
+| Settings | `/settings/:section`: `general`, `pricing`, `taxes`, `rental-period`, `payments`, `custom-fields`, `locations`, `emails`, `documents`, `translations`, `security`, `team`, `account` | The *Settings & Integrations* pages in this sidebar |
 | Profile menu | `/profile` | – |
 
 ## Public and sign-in routes
 
 | Route | Page | Who |
 |---|---|---|
-| `/login`, `/signup`, `/forgot` | Sign in, start a free trial, reset password | Signed-out visitors |
+| `/login`, `/signup`, `/forgot` | Sign in, create a workspace, reset password | Signed-out visitors |
 | `/welcome` | Workspace onboarding: accept an invite or create a workspace | Signed-in users without a workspace |
 | `/loading` | Splash while the session loads | Everyone |
 | `/s/:slug`, `/s/:slug/p/:pid` | Online Store home and product page | Public |
@@ -67,7 +67,6 @@ The router (`lib/core/router.dart`) redirects automatically: signed-out users go
 - **Scan a barcode** in the sidebar: use a USB or Bluetooth scanner, or type a stock identifier, SKU or order number to jump straight to it.
 - **Setup progress** in the sidebar opens the [Setup Guide](doc:installation/setup-guide) checklist until all eight steps are done.
 - **Ask Bora** in the top bar and the sidebar.
-- **Trial banner** with the days left and a link to **Settings → Account and billing**.
 - **CSV export** on the orders, customers, inventory, documents and report pages.
 
 ![Setup guide](/docs/booqora/images/platform-setup-guide.webp "The Setup Guide: eight steps from first product to logo")

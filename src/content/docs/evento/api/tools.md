@@ -66,6 +66,7 @@ Afterwards, `node tools/reconcile.js --dry` should report *0 change(s)*. See [Lo
 node tools/set_admin.js you@yourdomain.com super_admin                       # grant or change a role
 node tools/set_admin.js ops@yourdomain.com moderator --create --name "Mia"   # create the Auth account first
 node tools/set_admin.js ops@yourdomain.com --revoke                          # remove console access
+node tools/set_admin.js admin.ops@example.com super_admin --demo             # read-only demo account
 node tools/set_admin.js --list                                               # list staff accounts
 ```
 
@@ -107,7 +108,7 @@ Sends **one real message of each template** (welcome, booking, receipt, donation
 
 ## `admin_smoke.js` and `admin_tour.js`: Admin Panel tests
 
-`admin_smoke.js` signs in as `admin.ops@example.com` (super_admin; create it with `set_admin.js --create`) and calls **every admin callable** over HTTPS, including validation errors and denials for a normal user (`qa.tester`) and a support-role user. It changes only data it creates: throwaway `admin.smoke.*` accounts, the "Admin Smoke Test Event" (`admin_smoke_event`) and fixtures tagged `adminSmoke`, all removed at the end. The test broadcast goes to one throwaway account, and `config/app` is restored after its round-trip test. The `adminAudit` entries it writes stay in the log. Results: `tools/admin_smoke_results.json`.
+`admin_smoke.js` creates a throwaway super admin (`admin.smoke.ops@example.com` with a random password) and calls **every admin callable** over HTTPS, including validation errors and denials for a normal user (`qa.tester`) and a support-role user. It changes only data it creates: throwaway `admin.smoke.*` accounts, the "Admin Smoke Test Event" (`admin_smoke_event`) and fixtures tagged `adminSmoke`, all removed at the end. If `admin.ops@example.com` is a read-only demo account (`--demo`), it also checks that its reads work and its changes are refused. The test broadcast goes to one throwaway account, and `config/app` is restored after its round-trip test. The `adminAudit` entries it writes stay in the log. Results: `tools/admin_smoke_results.json`.
 
 `admin_tour.js` drives the deployed console in Chromium (Playwright, 1440×900) and saves screenshots to `docs/qa/admin/`. Pass your console URL as the first argument; it defaults to the author's. Its fixtures are tagged `adminTour` and removed at the end.
 

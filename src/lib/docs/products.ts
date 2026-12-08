@@ -1193,7 +1193,7 @@ const booqora: DocsProduct = {
   quickStart: [
     {
       title: "Create Firebase & deploy the backend",
-      text: "Create your Firebase project on the Blaze plan, store the payment and SMTP secrets and deploy Cloud Functions, Firestore and Storage rules.",
+      text: "Create your Firebase project on the Blaze plan, store the SMTP secrets and deploy Cloud Functions, Firestore and Storage rules. Each business then connects its own payment accounts.",
       slug: "installation/firebase-project",
     },
     {
@@ -1276,7 +1276,7 @@ const booqora: DocsProduct = {
             { title: "Documents & Translations", slug: "admin/documents-translations" },
             { title: "Team, Roles & Security", slug: "admin/team-security" },
             { title: "App Store (Integrations)", slug: "admin/apps" },
-            { title: "Plans & Billing", slug: "admin/billing" },
+            { title: "Account", slug: "admin/account" },
             { title: "Bora Assistant", slug: "admin/assistant" },
           ],
         },

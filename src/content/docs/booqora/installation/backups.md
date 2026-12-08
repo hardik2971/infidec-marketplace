@@ -58,7 +58,8 @@ Turn on **Point-in-time recovery (PITR)** in **Firestore → Disaster recovery**
 | Item | Where it lives | How to back it up |
 |---|---|---|
 | Source code with your changes | Your Git repository | Push to GitHub or another remote |
-| Secrets (payment and SMTP keys) | Secret Manager | Keep a copy in your password manager |
+| Secrets (SMTP credentials) | Secret Manager | Keep a copy in your password manager |
+| Payment keys of each business | `paymentAccounts` collection (included in Firestore exports) | Each business keeps its own copy |
 | Android upload keystore and `key.properties` | Your computer | Store offline and in a password manager; see [Release Build & Keystore](doc:app/deployment) |
 | Hosting releases | Firebase Hosting | Kept automatically; roll back in **Release history** |
 

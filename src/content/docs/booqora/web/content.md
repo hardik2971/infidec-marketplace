@@ -1,15 +1,15 @@
 ---
 title: Editing Content
-description: Edit the Marketing Website copy in src/content — features, industries, plans, integrations, FAQs and blog posts — and add new pages, screenshots and photos.
+description: Edit the Marketing Website copy in src/content — features, industries, integrations, FAQs and blog posts — and add new pages, screenshots and photos.
 ---
 
-Almost all the text on the Marketing Website lives in four typed TypeScript files in `website/src/content/`. The pages read these files at build time, so adding or changing a feature, industry, plan or blog post is a **data change**, not a code change. Run `npm run dev` while you edit and the browser refreshes on save ([Build & Deploy](doc:web/deployment)).
+Almost all the text on the Marketing Website lives in four typed TypeScript files in `website/src/content/`. The pages read these files at build time, so adding or changing a feature, industry, integration or blog post is a **data change**, not a code change. Run `npm run dev` while you edit and the browser refreshes on save ([Build & Deploy](doc:web/deployment)).
 
 | File | Controls |
 |---|---|
 | `features.ts` | `/features`, `/features/<slug>`, the Features menu, the footer product columns |
 | `industries.ts` | `/industries`, `/industries/<slug>`, the Industries menu, the footer, the About page |
-| `catalog.ts` | `/pricing`, `/integrations`, the home integrations section, home and pricing FAQs, plan offers in JSON-LD |
+| `catalog.ts` | `/integrations`, the home integrations section, home FAQs |
 | `posts.ts` | `/blog`, `/blog/<slug>` |
 
 TypeScript checks every entry. If you leave out a required field, `npm run build` stops with an error that names the file and line.
@@ -48,14 +48,13 @@ The order of the array is the order in menus and the footer: the footer shows th
 | `faqs` | Page FAQs and FAQPage JSON-LD |
 | `art` | Required by the type (one or more of the `ItemArt` values) but not drawn on the current pages |
 
-## Plans, integrations and FAQs — `catalog.ts`
+## Integrations and FAQs — `catalog.ts`
 
-- **`plans`** — `key`, `name`, `tagline`, `monthly` (in rupees), `seats`, `features` and `popular` (adds the "Most popular" highlight). The yearly price is calculated by `yearlyMonthly()` as 20% off; `inr()` formats the amount. Keep the plans in step with **Settings → Account and billing** in the Rental Platform ([Plans & Billing](doc:admin/billing)).
 - **`integrations`** — mirrors the app catalogue in the platform ([App Store (Integrations)](doc:admin/apps)). `category` groups the cards; `color` tints the tile; `beta: true` adds a Beta badge; `builtIn: true` marks the payment providers.
-- **`pricingFaqs`** and **`homeFaqs`** — `{ q, a }` pairs for the pricing page and the home page.
+- **`homeFaqs`** — `{ q, a }` pairs for the home page.
 
-:::warning Keep prices honest
-The pricing page, the home page and the SoftwareApplication JSON-LD all read `plans`. If you change your prices, change them here **and** in the platform's billing settings.
+:::note No pricing page
+The Marketing Website has no pricing page and shows no subscription prices, because Booqora has no plans. Each business connects its own payment accounts in the Rental Platform.
 :::
 
 ## Blog posts — `posts.ts`

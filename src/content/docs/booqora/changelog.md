@@ -3,6 +3,19 @@ title: Changelog
 description: Release history of Booqora.
 ---
 
+## v1.0.3 — 8 December 2026
+
+Mobile App build `1.0.3+4`.
+
+- **Each business uses its own payment accounts.** Owners and admins connect their own Razorpay, Stripe and PayPal accounts in *Settings → Payment providers* (Rental Platform and Mobile App). The new `paymentAccount` Cloud Function tests the keys with the provider and stores them server-only in `paymentAccounts/{workspaceId}`; `paymentConfig`, `createPayment` and `verifyPayment` now use the keys of the workspace being paid, so customer payments go directly to that business ([Payment Gateways](doc:admin/payment-gateways)).
+- **No more platform-wide payment secrets.** `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `STRIPE_SECRET_KEY`, `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` and the `RAZORPAY_CURRENCY`, `PAYPAL_ENV`, `PAYPAL_CURRENCY` options are gone; only the three SMTP secrets remain ([Secrets & Environment](doc:installation/environment-configuration)). Every provider charges in the store currency.
+- **Firestore rules**: new `paymentAccounts/{wid}` match that denies all client access ([Security Rules](doc:api/security-rules)).
+- **Subscription plans removed.** The Starter / Pro / Business plans, prices, the 14-day trial, the trial banner and the seat limits were removed from the Rental Platform, the Mobile App and the Marketing Website (including the `/pricing` page). *Settings → Account and billing* is now *Settings → Account* ([Account](doc:admin/account)). There is no limit on team members.
+
+:::warning Updating from v1.0.2
+Deploy the functions and the Firestore rules together (`firebase deploy --only firestore,functions --project your-firebase-project-id`), then deploy the platform and the website. After the update, each business must connect its own payment accounts in *Settings → Payment providers*; until then online payments are not offered. You can delete the old payment secrets from Secret Manager.
+:::
+
 ## v1.0.2 — 3 December 2026
 
 Mobile App build `1.0.2+3`.
@@ -28,7 +41,7 @@ First release of Booqora: the Rental Platform, the Online Store, the Mobile App,
 **Backend (Firebase)**
 
 - Cloud Functions v2 in JavaScript (Node 22, `asia-south1`): `paymentConfig`, `createPayment`, `verifyPayment` and `sendEmail` (callable) and the `onOnlineOrder` Firestore trigger ([Cloud Functions Reference](doc:api/cloud-functions)).
-- Payment and SMTP credentials stored as Secret Manager secrets (`RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `STRIPE_SECRET_KEY`, `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`); non-secret options such as currencies, `PAYPAL_ENV`, `MAIL_HOST` and `MAIL_PORT` in `functions/.env`.
+- SMTP credentials stored as Secret Manager secrets (`MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`); `MAIL_HOST` and `MAIL_PORT` in `functions/.env`.
 - Server-side payment verification with idempotent recording on the order, test / live mode detection and per-store currency checks.
 - Branded HTML e-mails with an `emailLog` per workspace.
 - Firestore security rules and indexes; Storage rules based on uploader metadata ([Security Rules](doc:api/security-rules)).
@@ -40,7 +53,7 @@ First release of Booqora: the Rental Platform, the Online Store, the Mobile App,
 - Inventory: products, trackable stock items with their own identifiers, bundles, collections, pricing structures, downtime, live availability including late returns and shortages.
 - Quotes, contracts, invoices and packing slips as branded documents.
 - Reports: performance, fulfilment, products, availability, customers, coupons and activity.
-- Settings: general, rental, pricing, taxes, locations, custom fields, documents, e-mails, payment providers, team, translations, security and billing (Starter, Pro and Business plans with a 14-day trial).
+- Settings: general, rental, pricing, taxes, locations, custom fields, documents, e-mails, payment providers, team, translations, security and account.
 - App Store (integrations catalogue) and **Bora**, a rule-based assistant that answers from live workspace data.
 
 **Online Store**

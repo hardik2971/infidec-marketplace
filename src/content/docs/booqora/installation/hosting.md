@@ -66,9 +66,9 @@ On Windows PowerShell set the variable first with `$env:NEXT_PUBLIC_SITE_URL = "
 ## 4. Check the result
 
 - [ ] `https://your-platform-site.web.app/login` shows the Booqora sign-in page
-- [ ] `https://your-platform-site.web.app/signup` shows **Start your 14-day free trial**
+- [ ] `https://your-platform-site.web.app/signup` shows **Create your workspace**
 - [ ] `https://your-platform-site.web.app/privacy` shows the privacy policy
-- [ ] The Marketing Website's **Log in** and **Start free trial** buttons open your platform (they use `PLATFORM_URL` in `src/lib/site.ts`)
+- [ ] The Marketing Website's **Log in** and **Create your workspace** buttons open your platform (they use `PLATFORM_URL` in `src/lib/site.ts`)
 
 :::warning A blank page or "permission denied" after sign-in
 Check that you deployed the Firestore rules ([Deploy Functions, Rules & Indexes](doc:installation/backend-deploy#2-deploy-the-security-rules-and-indexes)) and that `lib/firebase_options.dart` points at your project. A wrong `projectId` signs users into one project and reads data from another.

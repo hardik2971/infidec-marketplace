@@ -83,4 +83,4 @@ The configure screen warns: "Never paste secret keys here — they belong on you
 
 Add an `AppDef` entry to `appCatalog` in `app_catalog.dart` with an `id`, `name`, one of the `appCategories`, `short` and `long` text, a `pricing` label, an icon, a brand colour, optional `beta: true` and a list of `configFields` as `(key, label)` pairs. Rebuild and redeploy the Rental Platform.
 
-**Next:** [Plans & Billing →](doc:admin/billing)
+**Next:** [Account →](doc:admin/account)

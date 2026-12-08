@@ -1,6 +1,6 @@
 ---
 title: Cloud Functions Reference
-description: Reference for Booqora's eight Cloud Functions (paymentConfig, createPayment, verifyPayment, sendEmail, onlineOrder, storeAccount, onOrderStatus, onOnlineOrder), with inputs, outputs, secrets and behaviour.
+description: Reference for Booqora's nine Cloud Functions (paymentConfig, paymentAccount, createPayment, verifyPayment, sendEmail, onlineOrder, storeAccount, onOrderStatus, onOnlineOrder), with inputs, outputs, secrets and behaviour.
 ---
 
 All functions live in one file, `platform/functions/index.js`, written as ES modules for **Cloud Functions v2** on **Node.js 22**.
@@ -11,16 +11,17 @@ setGlobalOptions({ region: 'asia-south1', maxInstances: 10, memory: '256MiB' });
 
 | Function | Type | Auth | Secrets |
 |---|---|---|---|
-| `paymentConfig` | Callable (`onCall`) | None needed | Payment |
-| `createPayment` | Callable | Signed in (anonymous allowed) | Payment |
-| `verifyPayment` | Callable | None needed; checks the session and the provider | Payment + Mail |
+| `paymentConfig` | Callable (`onCall`) | None needed | – (reads the workspace's own keys) |
+| `paymentAccount` | Callable | Signed in, **not anonymous**, workspace **owner or admin** | – (writes the workspace's own keys) |
+| `createPayment` | Callable | Signed in (anonymous allowed) | – (uses the workspace's own keys) |
+| `verifyPayment` | Callable | None needed; checks the session and the provider | Mail |
 | `sendEmail` | Callable | Signed in, **not anonymous**, workspace member | Mail |
 | `onlineOrder` | Callable | None needed; a signed-in store customer books under their account | – |
 | `storeAccount` | Callable | Signed in with e-mail, **not anonymous** (a store customer account) | – |
 | `onOrderStatus` | Firestore `onDocumentUpdated` on `workspaces/{wid}/orders/{oid}` | – | – |
 | `onOnlineOrder` | Firestore `onDocumentCreated` on `workspaces/{wid}/orders/{oid}` | – | Mail |
 
-*Payment* secrets are `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `STRIPE_SECRET_KEY`, `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`. *Mail* secrets are `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`. See [Secrets & Environment](doc:installation/environment-configuration).
+The only Secret Manager secrets are the *mail* secrets `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS` ([Secrets & Environment](doc:installation/environment-configuration)). There are **no platform-wide payment keys**: each workspace's own Razorpay, Stripe and PayPal keys are stored server-only in `paymentAccounts/{workspaceId}` (saved by `paymentAccount`, below) and every payment function loads the keys of the workspace it is working for.
 
 Clients call the payment and e-mail functions through `Payments` in `lib/data/payments.dart` with `FirebaseFunctions.instanceFor(region: 'asia-south1')` and a 60-second timeout. The Online Store calls `onlineOrder` and `storeAccount` through the separate `booqora-store` Firebase app in `lib/features/storefront/storefront_account.dart`, with the same region and timeout. Errors are thrown as `HttpsError` with a readable message, which the apps show as-is.
 
@@ -43,12 +44,37 @@ Tells a client which payment providers a store can use right now. Public, so the
   "providers": {
     "razorpay": { "configured": true, "enabled": true, "available": true, "mode": "test", "currency": "INR", "keyId": "rzp_test_…", "reason": null },
     "stripe":   { "configured": true, "enabled": true, "available": true, "mode": "test", "currency": "INR", "reason": null },
-    "paypal":   { "configured": true, "enabled": true, "available": false, "mode": "test", "currency": "USD", "reason": "PayPal is set up for USD; this store uses INR." }
+    "paypal":   { "configured": false, "enabled": true, "available": false, "mode": "test", "currency": "INR", "reason": "PayPal is not connected. Add this store's own PayPal keys in Settings → Payment providers." }
   }
 }
 ```
 
-A provider is **available** when its keys are set (`configured`), it is not switched off in *Settings → Payment providers* (`enabled`) and its currency matches the store. `mode` is `live` for `rzp_live…` / `sk_live…` keys or `PAYPAL_ENV=live`, otherwise `test`. `reason` explains why a provider is unavailable.
+A provider is **available** when the workspace has connected its own account (`configured`), it is not switched off in *Settings → Payment providers* (`enabled`) and the provider can charge the store currency. `mode` is `live` for `rzp_live…` / `sk_live…` / `rk_live…` keys or a PayPal account saved as **Live**, otherwise `test`. `reason` explains why a provider is unavailable.
+
+## `paymentAccount`
+
+Lets the **owner or an admin** of a workspace connect the workspace's **own** Razorpay, Stripe and PayPal accounts. Customer payments are then created with these keys, so the money goes directly to that business.
+
+| Input | Type | Notes |
+|---|---|---|
+| `workspaceId` | string | Required; the caller must be an `owner` or `admin` member |
+| `action` | string | `status` (default), `save` or `remove` |
+| `provider` | string | `razorpay`, `stripe` or `paypal` (for `save` / `remove`) |
+| `keys` | map | `save` only. Razorpay: `keyId` (`rzp_test_…` / `rzp_live_…`), `keySecret`. Stripe: `secretKey` (`sk_…` or `rk_…`). PayPal: `clientId`, `clientSecret`, `env` (`sandbox` or `live`) |
+
+`save` validates the format, then **tests the keys with the provider** (Razorpay: `GET /v1/orders?count=1`; Stripe: `GET /v1/balance`; PayPal: an OAuth token request). Rejected keys return `invalid-argument` and nothing is stored. Accepted keys are merged into `paymentAccounts/{workspaceId}`, a collection the Firestore rules close to all clients. `remove` deletes the provider's keys. Both write an `activity` entry.
+
+**Returns** masked details only; secrets are never sent back:
+
+```json
+{
+  "accounts": {
+    "razorpay": { "connected": true, "mode": "test", "hint": "rzp_test_AbC123", "env": null },
+    "stripe":   { "connected": true, "mode": "test", "hint": "sk_test_…9xYz", "env": null },
+    "paypal":   { "connected": false, "mode": "test", "hint": null, "env": null }
+  }
+}
+```
 
 ## `createPayment`
 
@@ -237,9 +263,7 @@ E-mail failures are logged as warnings and never block the booking.
 
 | Variable (`functions/.env`) | Default | Used by |
 |---|---|---|
-| `RAZORPAY_CURRENCY` | `INR` | Provider availability |
-| `PAYPAL_ENV` | `sandbox` | PayPal API host and mode |
-| `PAYPAL_CURRENCY` | `USD` | Provider availability |
+| `EXTRA_RETURN_ORIGINS` | empty | Extra Stripe/PayPal return origins (custom domain) |
 | `MAIL_HOST`, `MAIL_PORT` | `smtp.gmail.com`, `587` | SMTP transport |
 
 `ALLOWED_RETURN`, a constant in `index.js`, lists the origins allowed as Stripe/PayPal return URLs. Update it for your domains ([Custom Domains & SSL](doc:installation/domains#3-allow-the-domain-as-a-payment-return-url)).

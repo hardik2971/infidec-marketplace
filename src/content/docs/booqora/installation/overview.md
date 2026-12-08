@@ -35,7 +35,7 @@ Blaze plan, Firestore in `asia-south1`, Authentication (e-mail/password and anon
 Replace the project ID, the Firebase options files and the Hosting site IDs. See [Connect the Code to Your Project](doc:installation/connect-your-project).
 
 ### Secrets and environment
-Create the eight Secret Manager secrets and check `functions/.env`. See [Secrets & Environment](doc:installation/environment-configuration).
+Create the three SMTP secrets in Secret Manager and check `functions/.env`. See [Secrets & Environment](doc:installation/environment-configuration).
 
 ### Deploy the backend
 Functions, Firestore rules, indexes and Storage rules. See [Deploy Functions, Rules & Indexes](doc:installation/backend-deploy).

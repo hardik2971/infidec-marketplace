@@ -46,7 +46,7 @@ The trade-off is that server-only Next.js features are not available: no API rou
 
 ## The prefetch-file mirroring
 
-When a visitor hovers a link, the Next.js client router prefetches the next page's data with a **dotted** file name, for example `/pricing/__next.pricing.__PAGE__.txt`. The static export writes those files **nested** instead (`/pricing/__next.pricing/__PAGE__.txt`). On Firebase Hosting the dotted request would return 404 and the router would fall back to a full page load.
+When a visitor hovers a link, the Next.js client router prefetches the next page's data with a **dotted** file name, for example `/features/__next.features.__PAGE__.txt`. The static export writes those files **nested** instead (`/features/__next.features/__PAGE__.txt`). On Firebase Hosting the dotted request would return 404 and the router would fall back to a full page load.
 
 The second half of `postbuild-seo.mjs` fixes this: it finds every `__next.*` folder in `out/` and copies each file inside it to the dotted name next to it. Always build with `npm run build` (not `npx next build` alone) so this step runs.
 
@@ -94,7 +94,7 @@ The `website` target in `firebase.json` serves `out/` with:
 
 | Rule | Purpose |
 |---|---|
-| `cleanUrls: true`, `trailingSlash: false` | `/pricing` serves `pricing.html`; no trailing slashes |
+| `cleanUrls: true`, `trailingSlash: false` | `/features` serves `features.html`; no trailing slashes |
 | `/_next/static/**` → `max-age=31536000, immutable` | Hashed JS and CSS are cached for a year |
 | Images and fonts → `max-age=604800` | One-week cache for `.png`, `.jpg`, `.webp`, `.svg`, `.ico`, `.woff`, `.woff2` |
 | `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: SAMEORIGIN`, `Permissions-Policy` | Security headers on every response |
@@ -119,7 +119,6 @@ firebase hosting:channel:deploy preview --only website --expires 7d --project yo
 
 - [x] `src/lib/site.ts`: `PLATFORM_URL`, `email` and the fallback `url` are yours
 - [x] Logo, `icon.png`, `apple-icon.png` and `og.png` replaced
-- [x] Plans in `catalog.ts` match **Settings → Account and billing** in the platform
 - [x] Screenshots in `public/shots` show your brand
 - [x] `.firebaserc` points at your project and website site
 - [x] Built with `NEXT_PUBLIC_SITE_URL` set to the live domain

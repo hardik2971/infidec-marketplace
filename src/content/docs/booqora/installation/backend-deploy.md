@@ -51,7 +51,7 @@ firebase deploy --only functions --project your-firebase-project-id
 ```
 
 :::warning "Secret … not found" errors
-Every secret a function binds must exist in Secret Manager. Create any missing one (a placeholder is fine for providers you do not use, see [Secrets & Environment](doc:installation/environment-configuration#2-create-the-secrets)) and deploy again.
+Every secret a function binds must exist in Secret Manager. Create any missing one of the three mail secrets ([Secrets & Environment](doc:installation/environment-configuration#2-create-the-secrets)) and deploy again.
 :::
 
 :::note Deploy functions from your own computer

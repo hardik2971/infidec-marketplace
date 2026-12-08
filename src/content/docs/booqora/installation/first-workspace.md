@@ -9,7 +9,7 @@ Booqora does not have a separate super-admin account or a seed script. The first
 
 :::steps
 ### Open the sign-up page
-Go to `https://your-platform-site.web.app/signup` (or click **Start free trial** on the sign-in page).
+Go to `https://your-platform-site.web.app/signup` (or click **Create a workspace** on the sign-in page).
 
 ### Enter your details
 **Full name**, **Work email** and a **Password**. Tick *I agree to the Terms of Service and Privacy Policy* and continue. This creates a Firebase Authentication user and a `users/{uid}` profile document.
@@ -18,7 +18,7 @@ Go to `https://your-platform-site.web.app/signup` (or click **Start free trial**
 Because you are signed in but not yet a member of any workspace, the router sends you to `/welcome`.
 :::
 
-![Sign-up page](/docs/booqora/images/platform-signup.webp "Start your 14-day free trial: name, work e-mail and password")
+![Sign-up page](/docs/booqora/images/platform-signup.webp "Create your workspace: name, work e-mail and password")
 
 ## 2. Create the workspace
 
@@ -40,7 +40,7 @@ Click **Create workspace**.
 
 | Document | Contents |
 |---|---|
-| `workspaces/{wid}` | Name, unique `slug`, industry, `ownerId`, `plan: trial`, `trialEndsAt` (14 days), counters and default settings (general, pricing, taxes, rental period, documents, store, checkout, fulfilment, SEO, security) |
+| `workspaces/{wid}` | Name, unique `slug`, industry, `ownerId`, counters and default settings (general, pricing, taxes, rental period, documents, store, checkout, fulfilment, SEO, security) |
 | `workspaces/{wid}/members/{uid}` | You, with `role: owner` |
 | `workspaces/{wid}/collections/all-products` | The system collection *All products* |
 | `workspaces/{wid}/locations/main` | *Main location*, pickup enabled, default |
@@ -67,7 +67,7 @@ Go to **Settings → Team → Invite team member**, enter an e-mail and choose *
 | **Member** | Work with all workspace data; cannot manage the team |
 
 :::note Several businesses on one installation
-Because every sign-up can create a workspace, one installation can host many rental businesses, each fully isolated by the security rules. If you want a private installation for a single business, keep the sign-up link off your public pages and invite staff instead. The plan only sets the number of team seats (trial 5, Starter 3, Pro 10, Business 25) and the trial banner; nothing locks when the trial ends. See [Plans & Billing](doc:admin/billing).
+Because every sign-up can create a workspace, one installation can host many rental businesses, each fully isolated by the security rules. Each business connects its **own** Razorpay, Stripe or PayPal account, so its customers' payments go directly to that business ([Payment Gateways](doc:admin/payment-gateways)). There are no plans, trial or seat limits ([Account](doc:admin/account)). If you want a private installation for a single business, keep the sign-up link off your public pages and invite staff instead.
 :::
 
 **Next:** [Custom Domains & SSL →](doc:installation/domains)

@@ -63,6 +63,7 @@ Staff can also be managed with the service-account tool in `tools/` (it needs yo
 node tools/set_admin.js <email> <super_admin|admin|moderator|support>       # grant or change a role
 node tools/set_admin.js <email> moderator --create --name "Mia Moderator"   # create the Auth account first
 node tools/set_admin.js <email> --revoke                                    # remove console access
+node tools/set_admin.js <email> <role> --demo                               # read-only demo account (public demos)
 node tools/set_admin.js --list                                              # list staff accounts
 ```
 

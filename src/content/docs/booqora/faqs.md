@@ -14,8 +14,8 @@ No. Everything runs on Firebase: Hosting serves the platform and the website, an
 ### Is Booqora for one business or many?
 Many. Every person who signs up on the Rental Platform creates their own **workspace** with its own products, orders, customers, settings and Online Store. You can run it for your own rental business or offer it to other rental businesses.
 
-### Does the platform charge workspaces for their plan automatically?
-No. **Settings → Account and billing** shows the 14-day trial and lets a workspace choose Starter, Pro or Business, which updates the workspace's `plan` field. It does not take a subscription payment. Collecting subscription fees is up to you ([Plans & Billing](doc:admin/billing)).
+### Does Booqora include subscription plans or billing of workspaces?
+No. Booqora has no subscription plans, trial or seat limits, and nothing in the platform, the app or the website asks for a subscription payment. Every workspace has all features ([Account](doc:admin/account)).
 
 ## Installation & Firebase
 
@@ -23,7 +23,7 @@ No. **Settings → Account and billing** shows the 14-day trial and lets a works
 The package ships with placeholders (`your-firebase-project-id`, `YOUR_FIREBASE_API_KEY`, `YOUR_APP_ID`, `your-platform-site`, `your-website-site`). Replace them with your own everywhere: `platform/.firebaserc` and the platform's `lib/firebase_options.dart`, `mobile_app/lib/firebase_options.dart` and `android/app/google-services.json`, and `website/.firebaserc` ([Connect the Code to Your Project](doc:installation/connect-your-project)).
 
 ### The functions deploy fails because a secret does not exist
-Every secret the functions bind must exist in Secret Manager, even for a provider you will not use ([Secrets & Environment](doc:installation/environment-configuration)). Then turn the unused provider off in **Settings → Payment providers** so it is never offered.
+Nothing to do. Payment providers are connected per business in **Settings → Payment providers**; a provider that a business has not connected is never offered to its customers ([Payment Gateways](doc:admin/payment-gateways)).
 
 ### The functions deploy times out during discovery
 Deploy from a fast local disk and raise the timeout, for example `FUNCTIONS_DISCOVERY_TIMEOUT=60`, then run `firebase deploy --only functions` again ([Deploy Functions, Rules & Indexes](doc:installation/backend-deploy)).
@@ -43,7 +43,7 @@ Yes, in three places: `setGlobalOptions({ region })` in `functions/index.js`, an
 E-mail and password, with password reset. Enable **Email/Password** in Firebase Authentication. The Mobile App uses the same accounts.
 
 ### How do I invite my staff?
-From **Settings → Team**. Seats depend on the plan: 5 during the trial, 3 on Starter, 10 on Pro and 25 on Business ([Team, Roles & Security](doc:admin/team-security)).
+From **Settings → Team**. There is no limit on the number of team members ([Team, Roles & Security](doc:admin/team-security)).
 
 ### Can I change the wording or language of the platform?
 **Settings → Translations** lets each workspace override the default English text. Clearing the overrides restores the defaults ([Documents & Translations](doc:admin/documents-translations)).
@@ -78,13 +78,13 @@ The checkout is priced on the server by the `onlineOrder` function: tax from eac
 ## Payments
 
 ### Why is PayPal not offered in my store?
-PayPal charges in `PAYPAL_CURRENCY` (default **USD**). If the store currency is different, for example INR, PayPal is unavailable with the reason "PayPal is set up for USD; this store uses INR." Razorpay works the same way with `RAZORPAY_CURRENCY` (default INR). Stripe charges in the store currency ([Payment Gateways](doc:admin/payment-gateways)).
+Every provider charges in the store currency. PayPal is unavailable when PayPal does not support the store currency, with the reason "PayPal does not support XYZ." ([Payment Gateways](doc:admin/payment-gateways)).
 
 ### Settings → Payment providers says "Not configured"
-The keys for that provider are missing on the server. Create the secrets (`RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`, `STRIPE_SECRET_KEY`, or `PAYPAL_CLIENT_ID` and `PAYPAL_CLIENT_SECRET`) and redeploy the functions.
+This business has not connected its own account for that provider yet. The owner or an admin opens **Settings → Payment providers**, clicks **Connect account** and saves the keys of the business's own Razorpay, Stripe or PayPal account.
 
 ### How do I switch from test to live payments?
-Replace the secrets with live keys and redeploy the functions. Razorpay and Stripe are detected as live from the key prefix (`rzp_live_…`, `sk_live_…`); for PayPal set `PAYPAL_ENV=live` in `functions/.env`.
+In **Settings → Payment providers** click **Update keys** and save the live keys of the business's own account. Razorpay and Stripe are detected as live from the key prefix (`rzp_live_…`, `sk_live_…`); for PayPal choose **Live** when saving.
 
 ### Stripe or PayPal fails with "returnUrl is not allowed"
 `createPayment` only accepts return URLs that start with an address in `ALLOWED_RETURN` in `functions/index.js`. The package lists `your-platform-site` placeholders and `http://localhost`. Put your own platform domain in the list (a custom domain can also go in `EXTRA_RETURN_ORIGINS` in `functions/.env`) and redeploy the functions ([Payment Flow](doc:api/payment-flow)).
@@ -128,7 +128,7 @@ Only for barcode scanning. Frames are processed on the device and not collected 
 ### Do I have to use the Marketing Website?
 No. It is optional. The Rental Platform and Online Store work without it.
 
-### The Log in and Start free trial buttons open the wrong address
+### The Log in and Create your workspace buttons open the wrong address
 Set `NEXT_PUBLIC_PLATFORM_URL` in `website/.env.local` or change the default `PLATFORM_URL` in `website/src/lib/site.ts`, update the hard-coded links listed in [Branding, Images & SEO](doc:web/branding-seo), then rebuild and deploy.
 
 ### Does the contact form send e-mail?

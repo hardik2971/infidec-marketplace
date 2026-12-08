@@ -23,7 +23,7 @@ All workspace configuration lives under **Settings** (`/settings/<section>`). Ea
 | Translations | `/settings/translations` | [Documents & Translations](doc:admin/documents-translations) |
 | Security | `/settings/security` | [Team & Security](doc:admin/team-security) |
 | Team | `/settings/team` | [Team & Security](doc:admin/team-security) |
-| Account and billing | `/settings/billing` | [Plans & Billing](doc:admin/billing) |
+| Account | `/settings/account` | [Account](doc:admin/account) |
 
 Under **Online bookings** a link opens **Online store settings** (`/online-store`), described in [Online Store Overview](doc:store/overview). On narrow screens the side navigation becomes a dropdown.
 

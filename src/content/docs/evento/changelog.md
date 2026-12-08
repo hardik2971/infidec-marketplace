@@ -53,6 +53,11 @@ A design and sign-in update for the Evento app and the Admin Panel, plus **real 
 - Sending never blocks a payment or booking. Every attempt is logged in `mailLog`; orders get `emailStatus` / `refundEmailStatus`. Addresses at `example.com` and other reserved test domains are skipped, and `TEST_EMAIL_TO` redirects all mail to one inbox for testing ([Email (SMTP) & Templates](doc:admin/email-smtp)).
 - Secrets in Secret Manager (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PAYPAL_CLIENT_SECRET`, `RAZORPAY_KEY_SECRET`, `MAIL_USERNAME`, `MAIL_PASSWORD`); other settings in `functions/.env` (see `functions/.env.example`). New tools: `tools/payments_smoke.js` and `tools/mail_test.js`.
 
+**Read-only demo staff**
+
+- New `--demo` option in `tools/set_admin.js` sets the claim `demo: true`. Demo staff accounts can open every screen of their role, but every admin callable that changes data refuses them, and the console shows a "Live demo · read-only" banner ([Demo Instructions](doc:admin/demo-instructions)).
+- `tools/admin_smoke.js` now creates and deletes its own throwaway super admin instead of signing in as `admin.ops@example.com`.
+
 **Upgrading from v1.0.0**
 
 1. Replace `evento_app/` and `evento_admin/` with the new versions, keeping your own `firebase_options.dart`, `google-services.json`, `GoogleService-Info.plist`, package name, `Info.plist` URL schemes and brand files.

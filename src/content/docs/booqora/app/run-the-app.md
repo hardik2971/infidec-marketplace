@@ -40,7 +40,7 @@ Press `r` for hot reload and `R` for hot restart. The first Android build downlo
 ## First launch
 
 1. The native splash appears, then the animated in-app splash.
-2. On the very first launch you see four **onboarding** pages, then the **intro** screen with *Create free account* and *I already have an account*.
+2. On the very first launch you see four **onboarding** pages, then the **intro** screen with *Create account* and *I already have an account*.
 3. Sign up (or sign in with an account you created on the Rental Platform).
 4. A new account goes through the workspace step (`/welcome`) and then lands on **Home**.
 

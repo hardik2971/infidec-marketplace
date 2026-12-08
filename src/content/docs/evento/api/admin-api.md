@@ -24,6 +24,8 @@ A staff member is a normal Firebase Auth account with the custom claims:
 
 Claims are set by `tools/set_admin.js` (first Super Admin, see [Create the Super Admin](doc:installation/super-admin)) or by `adminSetRole` / `adminInviteAdmin` from the console. `adminSetRole` and `set_admin.js` also copy the role to `users/{uid}.adminRole` when the person has an app profile, which the Users list uses for its role filter.
 
+**Read-only demo accounts.** A staff account with the extra claim `demo: true` (`tools/set_admin.js <email> <role> --demo`) passes the role check for reading but is refused by every callable that changes data, with `failed-precondition` and the message *"This is a read-only demo account: changes are disabled in the live demo."* In `functions/src/admin.js`, `adminCall` (the default, for changes) blocks demo accounts and `adminRead` (lists, details, overview, broadcast preview) allows them, so a new callable is blocked for demo accounts unless it is explicitly declared as a read. `adminListAdmins` only shows `@example.com` staff to demo accounts.
+
 A role change reaches the person's ID token on their next token refresh. The Admin Panel forces a refresh when someone signs in (`getIdToken(true)` in `evento_admin/lib/data/session.dart`), so the safe instruction is: **sign out and sign in again**. A signed-in account without the claims lands on the *no access* page.
 
 ## The guard: `requireAdmin` and `adminCall`

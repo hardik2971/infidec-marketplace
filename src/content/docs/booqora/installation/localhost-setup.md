@@ -73,7 +73,7 @@ You only need the emulator if you change `functions/index.js` and want to test b
 
 :::steps
 ### Add local secrets
-Create `platform/functions/.secret.local` with your **test** values, one `NAME=value` per line, for the eight secrets in [Secrets & Environment](doc:installation/environment-configuration). It is git-ignored and never deployed.
+Create `platform/functions/.secret.local` with your **test** values, one `NAME=value` per line, for the three SMTP secrets in [Secrets & Environment](doc:installation/environment-configuration). It is git-ignored and never deployed.
 
 ### Start the emulator
 ```bash title="Terminal"

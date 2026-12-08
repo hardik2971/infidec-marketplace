@@ -70,7 +70,7 @@ Stripe and PayPal use **hosted checkout pages**. Tap **Create link** and the app
 After paying, the customer lands on the Rental Platform's return page (`/pay/return`). That page calls `verifyPayment`, which retrieves the Stripe session or captures the PayPal order on the server and records the payment. The order in the app updates live through Firestore; there is no need to refresh.
 
 :::warning PayPal and currencies
-PayPal is set up for one currency, USD by default (`PAYPAL_CURRENCY`). It is unavailable for stores in INR. Razorpay is INR by default (`RAZORPAY_CURRENCY`). Stripe charges in the store currency.
+Every provider charges in the store currency, using the business's own connected account ([Payment Gateways](doc:admin/payment-gateways)). PayPal is offered only when PayPal supports the store currency.
 :::
 
 ## Configuration checklist

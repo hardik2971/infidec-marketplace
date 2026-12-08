@@ -13,7 +13,8 @@ Booqora's backend is **Firebase only**. There is no REST API server to host. The
 | **Cloud Firestore** | All business data, one workspace per business | `lib/data/schema.dart`, `firestore.rules` |
 | **Cloud Storage** | Product, bundle and collection images, logos, avatars | `storage.rules` |
 | **Cloud Functions v2** | Online Store orders and customer accounts, stock of sold items, payments (Razorpay, Stripe, PayPal) and SMTP e-mail | `platform/functions/index.js` |
-| **Secret Manager** | Payment keys and SMTP credentials | `defineSecret()` in `index.js` |
+| **Secret Manager** | SMTP credentials of the installation | `defineSecret()` in `index.js` |
+| **`paymentAccounts/{wid}`** (server-only Firestore) | Each workspace's own Razorpay, Stripe and PayPal keys | `paymentAccount` function; rules deny all client access |
 | **Firebase Hosting** | Rental Platform + Online Store; Marketing Website | `firebase.json` in each project |
 
 ## How a request flows

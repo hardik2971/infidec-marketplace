@@ -3,13 +3,13 @@ title: Payment Flow
 description: How an online payment moves through Booqora, from paymentConfig and createPayment to the provider's checkout, verifyPayment and the /pay/return page, on the web and in the Mobile App.
 ---
 
-Booqora takes online payments through **Razorpay**, **Stripe** and **PayPal**. The same four steps run whether a customer pays in the Online Store or staff collect a payment on an order. Secret keys stay in the Cloud Functions; the browser and the app only ever see the Razorpay Key ID and the provider's hosted checkout.
+Booqora takes online payments through **Razorpay**, **Stripe** and **PayPal**. The same four steps run whether a customer pays in the Online Store or staff collect a payment on an order. Every step uses the **workspace's own** provider account, connected by the business in *Settings → Payment providers* and stored server-only in `paymentAccounts/{workspaceId}`, so the money goes straight to that business. Secret keys stay in the Cloud Functions; the browser and the app only ever see the Razorpay Key ID and the provider's hosted checkout.
 
 ## The four steps
 
 :::steps
 ### 1. paymentConfig
-The client asks which providers this store can use, the store currency and the checkout mode. Providers that are not configured, switched off, or set up for another currency come back with `available: false` and a `reason`.
+The client asks which providers this store can use, the store currency and the checkout mode. Providers the business has not connected, has switched off, or that cannot charge the store currency come back with `available: false` and a `reason`.
 
 ### 2. createPayment
 The client sends the order ID, the provider and the purpose. The function works out the amount on the server, creates the provider object (Razorpay order, Stripe Checkout Session or PayPal order) and saves a `paymentSessions` document with `status: pending`.
@@ -97,7 +97,7 @@ A `payments` document (method `online`, with the provider and transaction refere
 |---|---|---|
 | Razorpay | Key ID starts `rzp_test_` | Key ID starts `rzp_live_` |
 | Stripe | Secret key starts `sk_test_` | Secret key starts `sk_live_` |
-| PayPal | `PAYPAL_ENV=sandbox` | `PAYPAL_ENV=live` |
+| PayPal | Account saved as **Sandbox** | Account saved as **Live** |
 
 Test-mode payments are labelled *(test mode)* in the payment note, so they are easy to spot in reports.
 

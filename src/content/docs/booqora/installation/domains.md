@@ -73,7 +73,7 @@ The Mobile App cannot read a browser address, so it has two constants. Set them 
 
 ## 5. Update the Marketing Website
 
-In `website/src/lib/site.ts` set `PLATFORM_URL` (or `NEXT_PUBLIC_PLATFORM_URL` in `.env.local`) to `https://app.yourrentals.com` (the **Log in**, **Start free trial** and privacy links use it). Build with `NEXT_PUBLIC_SITE_URL=https://www.yourrentals.com` so canonical URLs, `sitemap.xml` and `robots.txt` use your domain. Then build and deploy as in [Build & Deploy](doc:web/deployment).
+In `website/src/lib/site.ts` set `PLATFORM_URL` (or `NEXT_PUBLIC_PLATFORM_URL` in `.env.local`) to `https://app.yourrentals.com` (the **Log in**, **Create your workspace** and privacy links use it). Build with `NEXT_PUBLIC_SITE_URL=https://www.yourrentals.com` so canonical URLs, `sitemap.xml` and `robots.txt` use your domain. Then build and deploy as in [Build & Deploy](doc:web/deployment).
 
 ## 6. Payment provider dashboards
 

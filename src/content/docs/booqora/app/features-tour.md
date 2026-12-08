@@ -72,7 +72,7 @@ Seven reports, each with a CSV export: **Company performance**, **Product perfor
 
 ## Settings
 
-`/settings` mirrors the platform: **General**, **Pricing**, **Taxes**, **Rental period**, **Payments**, **Custom fields**, **Locations**, **Emails**, **Documents**, **Translations**, **Security**, **Team** and **Account and billing**. More also links to **Apps** (the integration catalogue), the **Setup guide**, **Help** and the user **Profile**.
+`/settings` mirrors the platform: **General**, **Pricing**, **Taxes**, **Rental period**, **Payments**, **Custom fields**, **Locations**, **Emails**, **Documents**, **Translations**, **Security**, **Team** and **Account**. More also links to **Apps** (the integration catalogue), the **Setup guide**, **Help** and the user **Profile**.
 
 ## Bora
 

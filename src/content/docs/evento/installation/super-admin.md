@@ -97,10 +97,12 @@ node tools/set_admin.js --list                                           # list 
 The Admin Panel's **Try a demo account** panel lists three staff accounts. Create them only for a demo installation, never on a production platform:
 
 ```bash title="Terminal"
-node tools/set_admin.js admin.ops@example.com super_admin --create --name "Ops Team"
-node tools/set_admin.js demo.moderator@example.com moderator --create --name "Mia Moderator"
-node tools/set_admin.js demo.support@example.com support --create --name "Sam Support"
+node tools/set_admin.js admin.ops@example.com super_admin --create --name "Ops Team" --demo
+node tools/set_admin.js demo.moderator@example.com moderator --create --name "Mia Moderator" --demo
+node tools/set_admin.js demo.support@example.com support --create --name "Sam Support" --demo
 ```
+
+`--demo` makes them **read-only demo accounts** (claim `demo: true`): they can open every screen of their role, but every admin callable that changes data refuses them, and the console shows a "Live demo · read-only" banner. Their password is public, so always use `--demo` on a public demo. Remove the flag with `--no-demo`.
 
 Without `EVENTO_ADMIN_PASSWORD` they get the demo password `Evento@2026`, which is what the panel expects. See [Demo Instructions](doc:admin/demo-instructions).
 

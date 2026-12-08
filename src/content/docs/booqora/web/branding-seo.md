@@ -20,19 +20,15 @@ export const site = {
   loginUrl: `${PLATFORM_URL}/login`,
   signupUrl: `${PLATFORM_URL}/signup`,
   privacyUrl: `${PLATFORM_URL}/privacy`,
-  trialDays: 14,
-  currency: "INR",
 } as const;
 ```
 
 | Key | What it does |
 |---|---|
-| `PLATFORM_URL` | Base of the **Log in**, **Start free trial** and **Privacy policy** links. Set it to your Rental Platform URL or custom domain ([Custom Domains & SSL](doc:installation/domains)) |
+| `PLATFORM_URL` | Base of the **Log in**, **Create your workspace** and **Privacy policy** links. Set it to your Rental Platform URL or custom domain ([Custom Domains & SSL](doc:installation/domains)) |
 | `url` | Public URL of the website, used for canonical links, Open Graph URLs, JSON-LD and the sitemap. Comes from `NEXT_PUBLIC_SITE_URL`, falling back to the default shown |
 | `name`, `legalName`, `tagline`, `description` | Organisation name and default description (meta tags and JSON-LD) |
 | `email` | Footer and contact page address, and the target of the contact form |
-| `trialDays` | Shown on the contact page ("Start a 14-day free trial") |
-| `currency` | `priceCurrency` of the plan offers in JSON-LD |
 
 The package ships with placeholder URLs (`https://your-platform-site.web.app` and `https://your-website-site.web.app`). Replace both with yours, or set `NEXT_PUBLIC_PLATFORM_URL` in `.env.local` and `NEXT_PUBLIC_SITE_URL` when you build.
 
@@ -101,9 +97,9 @@ If you rename the product, search the whole `src/` folder for "Booqora": the nam
 
 | Where | Types |
 |---|---|
-| Every page (`layout.tsx`) | `Organization`, `WebSite`, `SoftwareApplication` with one `Offer` per plan |
+| Every page (`layout.tsx`) | `Organization`, `WebSite`, `SoftwareApplication` (name, category, operating system; no prices) |
 | Every inner page | `BreadcrumbList` (`breadcrumbLd()` in `sections.tsx`) |
-| Pages with FAQs (home, pricing, mobile app, feature and industry pages) | `FAQPage` (`faqLd()`, added by `FaqSection`) |
+| Pages with FAQs (home, mobile app, feature and industry pages) | `FAQPage` (`faqLd()`, added by `FaqSection`) |
 | Blog posts | `Article` with date, keywords and publisher logo |
 
 Test a page with Google's Rich Results Test after you deploy.
@@ -112,7 +108,7 @@ Test a page with Google's Rich Results Test after you deploy.
 
 There is no `sitemap.ts` route. After `next build`, `scripts/postbuild-seo.mjs` walks `out/`, collects every exported `.html` page (skipping the 404 page) and writes:
 
-- `out/sitemap.xml` — one `<url>` per page with today's date and a priority: home `1.0`, `/pricing` and `/features` `0.9`, feature, industry and mobile-app pages `0.8`, blog `0.6`, everything else `0.5`.
+- `out/sitemap.xml` — one `<url>` per page with today's date and a priority: home `1.0`, `/features` `0.9`, feature, industry and mobile-app pages `0.8`, blog `0.6`, everything else `0.5`.
 - `out/robots.txt` — allows all crawlers and points to `<site URL>/sitemap.xml`.
 
 New pages are included automatically. Submit `https://www.yourdomain.com/sitemap.xml` in Google Search Console once the site is live.

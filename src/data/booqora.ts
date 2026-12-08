@@ -10,7 +10,7 @@ export const BOOQORA_SLUG = "booqora-rental-management-booking-platform";
 export const booqoraProduct: Product = {
   slug: BOOQORA_SLUG,
   name: "Booqora",
-  title: "Booqora | Rental Management and Online Booking Platform With Flutter, Next.js, Firebase and Android App",
+  title: "Booqora - Rental Management & Online Booking Platform",
   type: "app",
   category: "business-service",
   featured: true,
@@ -23,9 +23,9 @@ export const booqoraProduct: Product = {
   chips: ["Rental Platform", "Mobile App", "Online Store", "Website", "Payments", "Invoices"],
   summary:
     "Run any rental business — cameras, events, bikes, tools, outdoor gear or furniture — with live availability, orders, payments, quotes, contracts and invoices, a customer booking store with customer accounts and a Flutter app for Android, on a serverless Firebase backend.",
-  version: "1.0.2",
+  version: "1.0.3",
   releaseDate: "20-11-2026",
-  lastUpdate: "03-12-2026",
+  lastUpdate: "08-12-2026",
   platform: "Flutter 3.x",
   techStack: ["Flutter", "Flutter Web", "Next.js", "Firebase", "Cloud Functions", "Cloud Firestore"],
   integrations: [
@@ -37,34 +37,34 @@ export const booqoraProduct: Product = {
     "Barcode Scanning (Camera)",
     "PDF Generation, Share & Print",
   ],
-  image: "https://i.ibb.co/sJXMwM00/banner-994x505.png",
+  image: "https://marketplace.infidec.com/images/booqora/details/banner-994x505.png",
   bannerArt: true,
 };
 
 /** Product-page images hosted on i.ibb.co (same links as BooqoraDetails). */
 const IMAGES: Record<string, string> = {
-  "01-hero": "https://i.ibb.co/x8fkX6sg/preview-1.png",
-  "03-industries": "https://i.ibb.co/WWrzbY2Q/preview-2.png",
-  "04-ecosystem": "https://i.ibb.co/wNsBWLV6/preview-3.png",
-  "05-workflow": "https://i.ibb.co/tpQZMDrR/preview-4.png",
-  "06-mobile-app": "https://i.ibb.co/V0mjNzK4/preview-5.png",
-  "07-mobile-bookings": "https://i.ibb.co/67hc6Zzk/preview-6.png",
-  "08-mobile-payments": "https://i.ibb.co/4g3tMY2f/preview-7.png",
-  "09-mobile-reports": "https://i.ibb.co/5XKzJRh3/preview-8.png",
-  "10-mobile-more": "https://i.ibb.co/V0qVMhCZ/preview-9.png",
-  "11-all-mobile-screens": "https://i.ibb.co/F4cSbMJP/preview-10.png",
-  "12-platform-dashboard": "https://i.ibb.co/KzLtHMcJ/preview-11.png",
-  "13-platform-orders": "https://i.ibb.co/tpbsBTW8/preview-12.png",
-  "14a-inventory": "https://i.ibb.co/nNqPnDM5/preview-13.png",
-  "14b-customers": "https://i.ibb.co/XfXDP8cY/preview-14.png",
-  "14c-coupons": "https://i.ibb.co/GfDkPYxh/preview-15.png",
-  "14d-orders": "https://i.ibb.co/nsGCCg9p/preview-16.png",
-  "15-platform-documents": "https://i.ibb.co/rGXHw7Px/preview-17.png",
-  "16-online-store": "https://i.ibb.co/KpSLqdpR/preview-18.png",
-  "17-platform-insights": "https://i.ibb.co/fd1H3VNs/preview-19.png",
-  "18-all-platform-screens": "https://i.ibb.co/xShCvKgv/preview-20.png",
-  "19-tech-stack": "https://i.ibb.co/q3v5FDVV/preview-21.png",
-  "20-what-you-get": "https://i.ibb.co/HfVPrw4C/preview-22.png",
+  "01-hero": "https://marketplace.infidec.com/images/booqora/details/preview-1.png",
+  "03-industries": "https://marketplace.infidec.com/images/booqora/details/preview-2.png",
+  "04-ecosystem": "https://marketplace.infidec.com/images/booqora/details/preview-3.png",
+  "05-workflow": "https://marketplace.infidec.com/images/booqora/details/preview-4.png",
+  "06-mobile-app": "https://marketplace.infidec.com/images/booqora/details/preview-5.png",
+  "07-mobile-bookings": "https://marketplace.infidec.com/images/booqora/details/preview-6.png",
+  "08-mobile-payments": "https://marketplace.infidec.com/images/booqora/details/preview-7.png",
+  "09-mobile-reports": "https://marketplace.infidec.com/images/booqora/details/preview-8.png",
+  "10-mobile-more": "https://marketplace.infidec.com/images/booqora/details/preview-9.png",
+  "11-all-mobile-screens": "https://marketplace.infidec.com/images/booqora/details/preview-10.png",
+  "12-platform-dashboard": "https://marketplace.infidec.com/images/booqora/details/preview-11.png",
+  "13-platform-orders": "https://marketplace.infidec.com/images/booqora/details/preview-12.png",
+  "14a-inventory": "https://marketplace.infidec.com/images/booqora/details/preview-13.png",
+  "14b-customers": "https://marketplace.infidec.com/images/booqora/details/preview-14.png",
+  "14c-coupons": "https://marketplace.infidec.com/images/booqora/details/preview-15.png",
+  "14d-orders": "https://marketplace.infidec.com/images/booqora/details/preview-16.png",
+  "15-platform-documents": "https://marketplace.infidec.com/images/booqora/details/preview-17.png",
+  "16-online-store": "https://marketplace.infidec.com/images/booqora/details/preview-18.png",
+  "17-platform-insights": "https://marketplace.infidec.com/images/booqora/details/preview-19.png",
+  "18-all-platform-screens": "https://marketplace.infidec.com/images/booqora/details/preview-20.png",
+  "19-tech-stack": "https://marketplace.infidec.com/images/booqora/details/preview-21.png",
+  "20-what-you-get": "https://marketplace.infidec.com/images/booqora/details/preview-22.png",
 };
 const sc = (name: string, height: number, alt: string) => ({ src: IMAGES[name], alt, width: 2000, height });
 
@@ -158,7 +158,7 @@ export const booqoraContent: ProductContent = {
     { title: "No Double Bookings", text: "Availability is calculated per period from real stock and every reserved and started order." },
     { title: "No Server to Maintain", text: "Firebase Authentication, Firestore, Cloud Functions, Storage and Hosting scale automatically. No VPS, PHP or MySQL." },
     { title: "Web + Mobile in Sync", text: "The Flutter Web platform and the Android app share one workspace and update in real time." },
-    { title: "Secure Payments", text: "Razorpay, Stripe and PayPal payments are created and verified in Cloud Functions; secret keys never reach the browser or app." },
+    { title: "Payments to Your Own Account", text: "Each business connects its own Razorpay, Stripe or PayPal account. Payments are created and verified in Cloud Functions with those keys; secret keys never reach the browser or app." },
     { title: "Sell From Day One", text: "A customer booking store with customer accounts and an SEO-ready marketing website are included." },
   ],
 
@@ -213,7 +213,7 @@ export const booqoraContent: ProductContent = {
       items: [
         { title: "31 Pages", text: "Home, features, industries, pricing, integrations, mobile app, about, contact and guides." },
         { title: "SEO Built In", text: "Per-page metadata, canonical URLs, JSON-LD, sitemap.xml and robots.txt." },
-        { title: "Content in Code", text: "Features, industries, plans, integrations and blog posts edited in simple TypeScript files." },
+        { title: "Content in Code", text: "Features, industries, integrations and blog posts edited in simple TypeScript files." },
         { title: "Firebase Hosting", text: "Static export deployed with one command." },
       ],
     },
@@ -232,7 +232,7 @@ export const booqoraContent: ProductContent = {
     { title: "Rental Platform (Flutter Web)", text: "Orders, calendar, inventory, customers, documents, reports and settings" },
     { title: "Online Store (Flutter Web)", text: "Customer booking page with cart, server-priced checkout, payments and customer accounts" },
     { title: "Mobile App (Flutter)", text: "Android app with Razorpay checkout, barcode scanning and PDFs" },
-    { title: "Marketing Website (Next.js)", text: "SEO-ready pages with login and free-trial links to the platform" },
+    { title: "Marketing Website (Next.js)", text: "SEO-ready pages with login and sign-up links to the platform" },
     { title: "Serverless Backend (Firebase)", text: "Auth, Firestore rules, Cloud Functions for payments and email, Storage" },
     { title: "Real-Time Sync", text: "Changes appear instantly across web and mobile" },
   ],
@@ -242,7 +242,7 @@ export const booqoraContent: ProductContent = {
     { title: "Server Required:", text: "No VPS needed — Firebase Blaze plan (pay as you go) with Firebase Hosting" },
     {
       title: "Third-Party Accounts Required:",
-      text: "Firebase / Google Cloud, Google Play Console, a payment gateway (Razorpay, Stripe or PayPal) and an SMTP mailbox for emails. External services such as Google Maps, SMS gateways and payment gateways involve additional costs that are not covered by the purchase price.",
+      text: "Firebase / Google Cloud, Google Play Console, each business's own payment account (Razorpay, Stripe or PayPal) and an SMTP mailbox for emails. Firebase, Razorpay, Stripe, PayPal and the SMTP provider are external services with their own costs that are not included in the purchase price.",
     },
   ],
 
@@ -258,9 +258,9 @@ export const booqoraContent: ProductContent = {
   ],
 
   revenue: [
-    { title: "Offer It as SaaS", text: "Multi-workspace by design, with Starter, Pro and Business plan tiers as a starting point for selling Booqora to other rental businesses." },
+    { title: "Many Businesses, Own Payments", text: "Multi-workspace by design: every rental business gets its own isolated workspace and connects its own Razorpay, Stripe or PayPal account, so customer payments go straight to that business." },
     { title: "Run Your Own Rentals", text: "Use Booqora to run your own rental business with online bookings from day one." },
-    { title: "Online Payments", text: "Take payments and deposits upfront with Razorpay, Stripe or PayPal." },
+    { title: "Online Payments", text: "Take payments and deposits upfront into your own Razorpay, Stripe or PayPal account." },
     { title: "Fees & Services", text: "Add flat fees, sales items and services to rental orders." },
     { title: "Coupons & Repeat Business", text: "Discount codes and customer history bring renters back." },
     { title: "Setup & Customisation", text: "Offer branded setups, custom domains and integrations to clients." },
@@ -277,7 +277,7 @@ export const booqoraContent: ProductContent = {
     },
     {
       q: "Which payment gateways are supported?",
-      a: "Razorpay (UPI, cards, netbanking and wallets, with native checkout in the app), Stripe and PayPal, plus recorded cash, bank and UPI payments. Payments are created and verified in Cloud Functions. PayPal processes USD, so Razorpay is recommended for INR stores.",
+      a: "Razorpay (UPI, cards, netbanking and wallets, with native checkout in the app), Stripe and PayPal, plus recorded cash, bank and UPI payments. Each business connects its own provider account in Settings → Payment providers; payments are created and verified in Cloud Functions with that business's own keys, so the money goes directly to the business. Every provider charges in the store currency.",
     },
     {
       q: "Can my customers book online?",
@@ -293,7 +293,7 @@ export const booqoraContent: ProductContent = {
     },
     {
       q: "Are third-party services included in the price?",
-      a: "No. Firebase (Blaze plan), payment gateways and their fees, SMTP e-mail, a Google Play developer account, domains and any Google Maps or SMS gateway you add are billed by their providers. These additional costs are not covered by the purchase price.",
+      a: "No. Firebase, Razorpay, Stripe, PayPal and the SMTP provider are external services with their own costs that are not included in the purchase price. Firebase (Blaze plan) usage, payment gateway fees, SMTP e-mail, a Google Play developer account, domains and any Google Maps or SMS gateway you add are billed by their providers.",
     },
     {
       q: "Were AI tools used to build Booqora?",

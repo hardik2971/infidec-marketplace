@@ -1,13 +1,13 @@
 ---
 title: Website Overview
-description: The Booqora Marketing Website, a statically exported Next.js 16 site on Firebase Hosting with feature, industry, pricing and blog pages and login links to the Rental Platform.
+description: The Booqora Marketing Website, a statically exported Next.js 16 site on Firebase Hosting with feature, industry, integration and blog pages and login links to the Rental Platform.
 ---
 
-The Marketing Website (`website/`) is the public face of Booqora. It explains the product, shows real screenshots, lists the plans and sends visitors to the [Rental Platform](doc:admin/overview) to sign up or log in. It is a **Next.js 16** app written in TypeScript and styled with **Tailwind CSS 4**, but it is **exported as plain static files** (`output: "export"`), so there is no Node.js server to run. The files are served by **Firebase Hosting**.
+The Marketing Website (`website/`) is the public face of Booqora. It explains the product, shows real screenshots and sends visitors to the [Rental Platform](doc:admin/overview) to sign up or log in. It is a **Next.js 16** app written in TypeScript and styled with **Tailwind CSS 4**, but it is **exported as plain static files** (`output: "export"`), so there is no Node.js server to run. The files are served by **Firebase Hosting**.
 
 A live copy is linked from [Demo Instructions](doc:admin/demo-instructions). When you install it, it is deployed to a site in **your own** project (`your-firebase-project-id`) and, later, your own domain.
 
-![Marketing website home](/docs/booqora/images/website-home.webp "The home page with the hero, product screenshots and the Start free trial button")
+![Marketing website home](/docs/booqora/images/website-home.webp "The home page with the hero, product screenshots and the Create your workspace button")
 
 ## How it fits with the rest of Booqora
 
@@ -22,7 +22,7 @@ The website does **not** read Firestore and does not use Firebase Authentication
 | Button | Goes to |
 |---|---|
 | **Log in** (header, footer, contact page) | `site.loginUrl` → `<platform>/login` |
-| **Start free trial** (header and every call-to-action band) | `site.signupUrl` → `<platform>/signup` |
+| **Create your workspace** (header and every call-to-action band) | `site.signupUrl` → `<platform>/signup` |
 | **Privacy policy** (footer) | `site.privacyUrl` → `<platform>/privacy` |
 
 All three are built from `PLATFORM_URL` in `src/lib/site.ts`. Change it once and these buttons follow; the 404 page has its own hard-coded login link ([Branding, Images & SEO](doc:web/branding-seo)).
@@ -36,7 +36,6 @@ All three are built from `PLATFORM_URL` in `src/lib/site.ts`. Change it once and
 | `/features/<slug>` | 11 feature pages (see below) | `features.ts` |
 | `/industries` | All industries with photos | `src/content/industries.ts` |
 | `/industries/<slug>` | 6 industry pages (see below) | `industries.ts` |
-| `/pricing` | Plans with a monthly / yearly toggle and pricing FAQs | `catalog.ts` → `plans`, `pricingFaqs` |
 | `/integrations` | The app catalogue grouped by category | `catalog.ts` → `integrations` |
 | `/mobile-app` | Mobile App screens and FAQs | `src/app/mobile-app/page.tsx` |
 | `/about` | Values and the industries served | `src/app/about/page.tsx` |
@@ -55,7 +54,6 @@ All three are built from `PLATFORM_URL` in `src/lib/site.ts`. Change it once and
 ![Feature page](/docs/booqora/images/website-feature-page.webp "A feature page with highlights, sections, screenshots and FAQs")
 
 ![Industry page](/docs/booqora/images/website-industry.webp "An industry page with challenges and how Booqora helps")
-![Pricing page](/docs/booqora/images/website-pricing.webp "Pricing with the monthly / yearly toggle")
 ![Blog](/docs/booqora/images/website-blog.webp "The rental guides index")
 
 ## The contact form
@@ -79,7 +77,7 @@ The site has no backend, so the contact form does **not** post anywhere. On subm
 
 - Real screenshots of the Rental Platform and Mobile App in browser and phone frames.
 - Every feature and industry page is generated from one typed data file, so adding a page is a data change ([Editing Content](doc:web/content)).
-- Structured data on every page: Organization, WebSite, SoftwareApplication with plan offers, BreadcrumbList, FAQPage and Article.
+- Structured data on every page: Organization, WebSite, SoftwareApplication (no prices), BreadcrumbList, FAQPage and Article.
 - Responsive header with drop-down menus on desktop and a slide-in menu panel on mobile.
 - Security headers and long-cache rules in `firebase.json` ([Build & Deploy](doc:web/deployment)).
 
