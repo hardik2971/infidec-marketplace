@@ -37,7 +37,7 @@ export const omniconnectProduct: Product = {
     "Scoped REST API & Outgoing Webhooks",
     "SMTP, Web Push, FCM & APNs",
   ],
-  image: "/images/omniconnect-banner-923x470.webp",
+  image: "/images/omniconnect-banner-v2-923x470.png",
   bannerArt: true,
 };
 
