@@ -31,11 +31,11 @@ Every visitor uses the same demo workspace and accounts, so products, orders and
 2. **Dashboard.** Look at *Revenue this month*, *Active rentals*, *Going out* and *Coming back*, then open the **Setup Guide** from the sidebar.
 3. **Inventory → New product.** Create a rental product, for example *Mirrorless Camera Body*, priced **per day** with a quantity of 3. Tick *show in store*.
 4. **Customers → New customer.** Add a customer with an e-mail address.
-5. **New order.** Pick the customer, choose pickup and return dates, add the camera and a coupon if you made one. Watch the price, tax and deposit update, then click **Reserve**.
+5. **New order.** Pick the customer, choose pickup and return dates, add the camera and the demo coupon **WELCOME10** (10% off all products). Watch the price, tax and deposit update, then click **Reserve**.
 6. **Calendar.** The order appears on its pickup and return dates.
 7. **The order again.** Click **Pick up** (the status becomes *started*), add a cash payment, then click **Return**.
 8. **Create invoice.** From the order, create an invoice, open it under **Documents** and use **Print** or **Send**.
-9. **Online store.** Open the demo store in a private window. Choose dates, add a product to the cart and place a booking. Sign in with the customer demo account to see **My orders**.
+9. **Online store.** Open the demo store in a private window. Choose dates, add a product to the cart, apply the coupon **WELCOME10** and place a booking. Sign in with the customer demo account to see **My orders**.
 10. **Orders.** The online booking arrives with source *online*. Reserve it.
 11. **Ask Bora.** Ask "What is due back today?" and follow the links in the answer.
 12. **Reports → Performance.** See the orders you just created in the charts.
