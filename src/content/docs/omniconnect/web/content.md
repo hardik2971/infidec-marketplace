@@ -18,7 +18,7 @@ npm run dev
 TypeScript checks every entry. If you leave out a required field or misspell a key, the dev server shows the error and `npm run build` stops with the file and line. Run `npm run typecheck` for a full check (on a fresh copy run `npx next typegen` once first).
 
 :::warning Review the sample copy before launch
-The product copy describes what the Customer Platform does, and the prices match the API's plan catalogue. The company details are still **samples**: the name "OmniConnect Technologies Pvt. Ltd.", example e-mails and phone number, social links, the About page history, open roles, ebooks and legal text. Replace them with your own. If you add results or quotes, use only ones you can stand behind.
+The product copy describes what the Customer Platform does, and the prices match the API's plan catalogue. The company details are still **samples**: the name "OmniConnect Technologies Pvt. Ltd.", example e-mails and phone number, social links, ebooks and legal text. Replace them with your own. If you add results or quotes, use only ones you can stand behind.
 :::
 
 ## Content files at a glance
@@ -32,7 +32,7 @@ The product copy describes what the Customer Platform does, and the prices match
 | `content/plans.ts` | The Pro plan card (home and `/pricing`), prices per currency, the "Everything included" table, pricing FAQs, Offer JSON-LD |
 | `content/integrations.ts` | `/integrations`, the library, each integration page, the "works with" marquee |
 | `content/blog.ts` | `/resources/blog` and every post |
-| `content/resources.ts` | Use cases by industry, chatbot library, ebooks, careers, values, milestones |
+| `content/resources.ts` | Use cases by industry, chatbot library, ebooks, About values and product pillars |
 | `content/legal.ts` | `/legal/privacy`, `/legal/terms`, `/legal/refund`, `/legal/cookies` |
 | `content/nav.ts` | Header mega menus |
 | `content/footer.ts` | Footer columns and legal links |
@@ -142,11 +142,10 @@ Every post needs a cover image at `public/blog/<slug>.svg` (the index card and t
 | **Use cases** page `/resources/customers` (`industry`, `headline`, `summary`, `builtWith`, `color`) | `industryUseCases` in `content/resources.ts` |
 | Chatbot library cards (`name`, `category`, `description`, `blocks`, `icon`) | `chatbotTemplates` in `content/resources.ts` |
 | Ebooks | `ebooks` in `content/resources.ts` (cards link to `/contact-sales`) |
-| Careers | `openRoles`, `careerPerks` in `content/resources.ts` |
-| About page values and history | `companyValues`, `milestones` in `content/resources.ts` |
+| About page values and product pillars (Inbox, Engage, Automate, Sell) | `companyValues`, `productPillars` in `content/resources.ts` |
 
-:::tip Careers and JSON-LD
-`/careers` publishes a **JobPosting** structured-data entry for every item in `openRoles`. Search engines treat these as real job ads, so empty the array (or remove the page from the menus and sitemap) if you are not hiring.
+:::tip Adding a careers page
+The package has no careers page, and `/careers` redirects to `/about`. If you are hiring, add a page under `app/(marketing)/careers`, remove the redirect in `next.config.ts`, and add it to `content/nav.ts`, `content/footer.ts` and `app/sitemap.ts`. Publish `JobPosting` structured data only for real open roles.
 :::
 
 ## Legal pages — `content/legal.ts`

@@ -39,7 +39,7 @@ app/
     resources/chatbot-library/  chatbot templates
     resources/ebooks/           ebook cards
     roi-calculator/page.tsx     /roi-calculator
-    about/  careers/            company pages (careers outputs JobPosting JSON-LD)
+    about/page.tsx              /about (values and product pillars)
     contact-sales/page.tsx      contact-sales form page
     book-a-demo/page.tsx        book-a-demo form page
     book-demo/page.tsx          permanent redirect to /book-a-demo
@@ -67,7 +67,7 @@ content/                        ALL editable copy, typed
   plans.ts                      the Pro plan, prices in USD / INR / EUR, "Everything included", pricing FAQs
   integrations.ts               10 integrations, categories, marquee brand names
   blog.ts                       5 posts
-  resources.ts                  industry use cases, chatbot templates, ebooks, careers, values, milestones
+  resources.ts                  industry use cases, chatbot templates, ebooks, values, product pillars
   legal.ts                      privacy, terms, refund and cookie policies
   nav.ts                        header menus and company links
   footer.ts                     footer columns and legal links

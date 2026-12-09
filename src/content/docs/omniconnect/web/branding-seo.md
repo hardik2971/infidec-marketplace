@@ -82,7 +82,6 @@ Each page then calls `buildMetadata()` from `lib/seo.ts` with its own title, des
 | Inner pages with breadcrumbs (`PageHero`) | `BreadcrumbList` |
 | Pages with an FAQ (home, pricing, features, solutions) | `FAQPage` |
 | Blog posts | `BlogPosting` with author, date, publisher logo and image |
-| Careers | `JobPosting` per open role |
 
 The builders are in `lib/seo.ts`; `JsonLd` in `components/ui/json-ld.tsx` escapes the output safely. Test pages with Google's Rich Results Test after you deploy.
 

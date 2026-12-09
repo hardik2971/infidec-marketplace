@@ -108,7 +108,7 @@ First release of OmniConnect: a multi-tenant WhatsApp Business automation SaaS m
 
 **Marketing Website (Next.js 16)**
 
-- Home, features (11 pages), solutions (3 teams, 6 industries), pricing with a monthly / yearly toggle, integrations (index, library, overview, 16 pages), blog (6 posts), customer stories, chatbot library, ebooks, ROI calculator, about, careers, and privacy, terms, refund and cookie pages ([Website Overview](doc:web/overview)).
+- Home, features (11 pages), solutions (3 teams, 6 industries), pricing with a monthly / yearly toggle, integrations (index, library, overview, 16 pages), blog (6 posts), customer stories, chatbot library, ebooks, ROI calculator, about, and privacy, terms, refund and cookie pages ([Website Overview](doc:web/overview)).
 - Sign-up links to the platform with `plan`, `cycle` and `ref` parameters.
 - Contact-sales and book-a-demo forms with validation, honeypot, fill-time check, rate limit, optional Cloudflare Turnstile and signed webhook delivery ([Lead Forms & Spam Protection](doc:web/lead-forms)).
 - Metadata, Open Graph images, JSON-LD, generated `sitemap.xml` and `robots.txt`, cookie consent with Google Analytics 4 and Microsoft Clarity loaded only after consent ([Branding, SEO, Consent & Analytics](doc:web/branding-seo)).

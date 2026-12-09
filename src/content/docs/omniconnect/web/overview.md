@@ -74,6 +74,7 @@ The website's `next.config.ts` also redirects older paths permanently (308), so 
 |---|---|
 | `/terms`, `/privacy` | `/legal/terms`, `/legal/privacy` |
 | `/contact` | `/contact-sales` |
+| `/careers` | `/about` |
 | `/features/instagram-automation`, `/features/click-to-whatsapp-ads` | `/features` |
 | `/integrations/<slug>` of integrations the platform does not offer (WooCommerce, Salesforce, Zoho CRM, Stripe, Google Calendar, Zapier, Make, Meta Ads, Instagram, Freshdesk, Zendesk) | `/integrations/library` |
 | `/resources/blog/click-to-whatsapp-ads-guide` | `/resources/blog` |
@@ -101,8 +102,7 @@ The API also lists `WEBSITE_URL` in its CORS origins and uses it as the default 
 | `/resources/chatbot-library` | Chatbot templates with "use this template" sign-up links | `content/resources.ts` (`chatbotTemplates`) |
 | `/resources/ebooks` | Ebook cards (link to contact sales) | `content/resources.ts` (`ebooks`) |
 | `/roi-calculator` | Interactive ROI calculator (leads, conversion, deal value, agents, agent cost) | `components/marketing/roi-calculator.tsx` |
-| `/about` | Story, values, milestones | `content/resources.ts` (`companyValues`, `milestones`) |
-| `/careers` | Perks and open roles | `content/resources.ts` (`careerPerks`, `openRoles`) |
+| `/about` | Values and product pillars | `content/resources.ts` (`companyValues`, `productPillars`) |
 | `/contact-sales` | Contact-sales form | `components/forms/contact-form.tsx` |
 | `/book-a-demo` | Book-a-demo form | `components/forms/book-demo-form.tsx` |
 | `/book-demo` | Permanent redirect to `/book-a-demo` | `book-demo/page.tsx` |
@@ -128,7 +128,7 @@ The API also lists `WEBSITE_URL` in its CORS origins and uses it as the default 
 The feature, integration and pricing copy describes what the Customer Platform in this package does, and the pricing matches the API's `PlanCatalog`: one **Pro** plan, monthly or yearly, in USD, INR or EUR. The site has no invented customer counts, metrics, testimonials or customer stories.
 
 :::warning Replace the company details before launch
-The company name, contact details, social links, About page history, open roles, ebooks and legal text are still placeholders. Replace them with your own, and if you change prices in the API, change `content/plans.ts` too ([Editing Content](doc:web/content)).
+The company name, contact details, social links, ebooks and legal text are still placeholders. Replace them with your own, and if you change prices in the API, change `content/plans.ts` too ([Editing Content](doc:web/content)).
 :::
 
 ## Header, footer and menus
