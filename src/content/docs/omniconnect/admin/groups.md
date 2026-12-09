@@ -13,11 +13,11 @@ Groups belong to the inbox module, so they open for the **Owner**, **Administrat
 
 | Area | Contents |
 |---|---|
-| **Group list** (left) | **Sync groups from WhatsApp** (refresh icon), **New group** (+), **Search groups** and one row per group |
+| **Group list** (left) | **Sync groups from WhatsApp** (refresh icon), the **New group** button, **Search groups** and one row per group |
 | **Group chat** (middle) | Header with name, description or participant count, **Group info** and **Group actions**; the pinned message bar; the messages; the composer |
 | **Group info** (sheet) | Invite link, join requests and participants |
 
-Before a group is selected the middle shows *Pick a group. Choose a group on the left to read and reply, or create a new one.*
+Before a group is selected the middle shows *Pick a group. Choose a group on the left to read and reply, or create a new one.* With no groups yet, the list says *No groups yet. Create a WhatsApp group or sync the ones you already have.*
 
 ## Sync existing groups
 
@@ -37,7 +37,7 @@ Sync is limited to 10 runs per minute.
 
 :::steps
 ### Open the form
-Click **+** (**New group**).
+Click **New group** at the top of the group list. The **New group** form opens.
 
 ### Fill in the details
 

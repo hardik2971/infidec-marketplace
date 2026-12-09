@@ -20,13 +20,30 @@ When `AI_PROVIDER` is empty, the API uses Anthropic if `ANTHROPIC_API_KEY` is se
 |---|---|---|
 | **Suggest a reply with AI** | Sparkle button in the Team inbox composer | Anyone who can reply |
 | **AI summary** | Contact details panel of a conversation | Anyone who can open the conversation |
-| **AI agent** | Answers customers from the knowledge base; started by a chatbot's AI agent step or an automation rule, hands over when unsure | Configured by automation managers |
+| **AI agent** | Answers customers from the knowledge base (only entries switched on with *The AI agent uses this answer*); started by a chatbot's AI agent step or an automation rule, hands over when unsure | Configured by automation managers |
 | **Knowledge base: ask a question** | **Knowledge base → AI agent** tab, to test answers | Automation managers |
 | **Copywriter** | Template editor: writes message copy from a brief, tone and language | Template managers |
 | **Compliance check** | Campaign wizard: checks the message against WhatsApp policy before sending | Broadcast managers |
 | **Generate a chatbot** | Chatbots list: builds a flow from a description | Automation managers |
 
 The API also exposes `POST /api/v1/ai/generate-image` (AI images through NVIDIA, see below). The Customer Platform does not use it out of the box.
+
+### Hidden when no provider is configured
+
+The platform shows these features only when the server has a working AI key. It reads that from the API: `features.ai_enabled` and `features.ai_image_enabled` on `GET /api/v1/auth/me` and `GET /api/v1/auth/config`, and the per-feature list on `GET /api/v1/ai/status`:
+
+```json title="GET /api/v1/ai/status"
+{
+  "configured": true,
+  "image_configured": false,
+  "features": {
+    "campaign_copy": true, "compliance_check": true, "generate_flow": true, "agent": true,
+    "suggest_reply": true, "conversation_summary": true, "generate_image": false
+  }
+}
+```
+
+Without a key, the AI buttons in the inbox, template editor and campaign wizard and the chatbot generator are not shown, and the knowledge base's **AI agent** tab says *AI isn't configured*. Add a key, run `artisan optimize`, and the features appear after the page is reloaded.
 
 See [AI Assistant & Copywriter](doc:admin/ai-assistant) and [Knowledge Base](doc:admin/knowledge-base) for how workspaces use these features.
 
@@ -48,14 +65,14 @@ Add these to the API `.env`:
 AI_PROVIDER=openai
 OPENAI_API_KEY=AIza...
 OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai
-OPENAI_MODEL=gemini-3.5-flash-lite
+OPENAI_MODEL=gemini-2.5-flash
 ```
 
 ### Apply
 Run `php8.3 artisan optimize` and restart the queue worker (the AI agent runs on the queue).
 :::
 
-The `OPENAI_MODEL` value must be a model name Gemini currently offers; `gemini-3.5-flash-lite` is the example in `.env.example`. Check the model list in AI Studio, because Google retires older models.
+The `OPENAI_MODEL` value must be a model name Gemini currently offers; `.env.example` uses `gemini-2.5-flash` as the Gemini example (its default, `gpt-4o-mini`, is an OpenAI model). Check the model list in AI Studio, because Google retires older models.
 
 :::warning Free-tier limits and data use
 The free tier has per-minute and per-day request limits per project; when they are hit, AI features return an error until the limit resets. On the free tier Google may use prompts to improve its products. For customer conversations in production, enable billing on the Google Cloud project (pay-as-you-go) in AI Studio. Limits and terms vary by account and region.
@@ -135,8 +152,8 @@ Small, fast models (Gemini Flash-Lite, `gpt-4o-mini`, a Claude Haiku or Sonnet m
 
 Leave `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` empty (or empty the key of the provider chosen in `AI_PROVIDER`) and run `artisan optimize`. Then:
 
-- the AI endpoints answer `501` (for example *AI copywriter is not configured on the server.*),
-- the knowledge base reports the AI agent as unavailable,
+- the platform hides every AI feature (see [Hidden when no provider is configured](#hidden-when-no-provider-is-configured)),
+- direct API calls to the AI endpoints answer `501` (for example *AI copywriter is not configured on the server.*),
 - the rest of OmniConnect works normally.
 
 ## Troubleshooting

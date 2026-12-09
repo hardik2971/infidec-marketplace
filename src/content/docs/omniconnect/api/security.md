@@ -28,7 +28,8 @@ New business tables must have `business_id` (foreign key with cascade delete) an
 | Passwords | Hashed with bcrypt (`BCRYPT_ROUNDS`, 12 by default). New passwords need at least 8 characters with letters and numbers |
 | Session tokens | Sanctum personal access tokens, valid 30 days, stored hashed, bound to one business, with IP and user agent recorded |
 | Brute force | Sign-in, registration, OTP, password reset and invitation routes allow 10 requests per minute |
-| E-mail codes | 6-digit codes stored as hashes, valid 10 minutes, 5 attempts, 30-second resend cooldown |
+| E-mail codes | 6-digit codes stored as hashes, valid 10 minutes, 5 attempts, 30-second resend cooldown. Used for sign-in by code, the sign-up e-mail check (when `SIGNUP_EMAIL_OTP` is on, or by default when a real mailer is configured) and **Forgot password** (`POST /otp/send` with `purpose: password_reset`, which answers the same whether or not the e-mail has an account) |
+| Invitations | The e-mail links to `/accept-invite?token=…`; administrators can resend it, which issues a new token. Accepting never re-enables a disabled account |
 | Revocation | Sign-out deletes the token; a password reset deletes all tokens; a password change deletes all other tokens; **Log out sessions** deletes a member's tokens for the workspace; `tokens_invalidated_at` on the user or business rejects older tokens |
 | Disabled users | `users.is_active = false` and inactive memberships are refused on every request |
 
@@ -39,9 +40,11 @@ New business tables must have `business_id` (foreign key with cascade delete) an
 | Method | How |
 |---|---|
 | `email` | A 6-digit code is e-mailed at each sign-in |
-| `totp` | An authenticator app (RFC 6238 TOTP); the secret is stored encrypted in `businesses.two_factor_secret` |
+| `totp` | An authenticator app (RFC 6238 TOTP), set up by scanning a QR code or typing the key; the secret is stored encrypted in `businesses.two_factor_secret` |
 
 When 2FA is on, `POST /auth/login` returns an encrypted **challenge** valid for 10 minutes instead of a token, and the token is issued only by `POST /auth/verify-2fa`. Users manage it under **Settings → Security**, see [Profile & Security (2FA)](doc:admin/security).
+
+Turning 2FA on issues **10 single-use recovery codes** (format `xxxxx-xxxxx`). They are returned once, stored only as SHA-256 hashes in `businesses.two_factor_recovery_codes`, and each one works once. A recovery code is accepted wherever a code is asked for: at sign-in (`verify-2fa`), to turn 2FA off and to generate a new set (`POST /2fa/recovery-codes`, which replaces the old codes). Turning 2FA off needs a current code or a recovery code and deletes the remaining codes. Because 2FA belongs to the workspace, the recovery codes are shared by its members, so keep them with the workspace owner.
 
 ## Roles
 
@@ -50,11 +53,11 @@ Each membership (`business_user.roles`) holds one or more roles. The API checks 
 | Role | Opens in the Customer Platform | Typical API gates |
 |---|---|---|
 | `owner` | Everything | Passes every gate; cannot be assigned or removed, only transferred |
-| `administrator` | Everything | Passes every gate; required for users, teams, backups, WhatsApp channel settings, 2FA, feature flags, Google/HubSpot/Shopify connections, calling settings, business hours |
+| `administrator` | Everything | Passes every gate; required for users (including resending invitations), teams, backups, WhatsApp channel settings, 2FA, feature flags, Google/HubSpot/Shopify connections, calling settings, business hours, workspace inbox rules (`PUT /inbox-settings`), finishing onboarding |
 | `broadcast_manager` | Campaigns, templates | `/campaigns`, drips, sequences, campaign simulation, contact export |
 | `template_manager` | Templates | `/message-templates` writes, WhatsApp Flows |
 | `contact_manager` | Contacts | Contact, attribute, source and segment writes, tags |
-| `operator` | Inbox (also groups, calling, notifications) | `/conversations`, `/messages`, `/groups`, answering and placing calls, tags, knowledge base |
+| `operator` | Inbox (also groups, calling, notifications) | `/conversations`, `/messages`, `/groups`, answering and placing calls, tags, knowledge base, blocking and unblocking numbers |
 | `developer` | Connectors | `/connectors/api` (tokens), `/connectors/webhooks`, campaign simulation |
 | `dashboard_viewer` | Dashboard, analytics | `/dashboard`, `/analytics/*`, call log |
 | `billing_manager` | Billing | `/subscriptions`, `/billing` |
@@ -62,7 +65,7 @@ Each membership (`business_user.roles`) holds one or more roles. The API checks 
 
 ![Team members and roles](/docs/omniconnect/images/platform-settings-team.webp "Settings → Team: members with their roles; the API enforces the same roles")
 
-A request without a matching role gets `403 You do not have permission to perform this action.` Some groups (for example chatbots, rules, AI, orders and products) have no API role gate and are limited to the matching modules in the Customer Platform. See [Team, Teams & Roles](doc:admin/team-roles) for managing members.
+Every role can read and edit its own profile (`GET`/`PATCH /users/me`) and change its own password. A request without a matching role gets `403 You do not have permission to perform this action.` Some groups (for example chatbots, rules, AI, orders and products) have no API role gate and are limited to the matching modules in the Customer Platform. See [Team, Teams & Roles](doc:admin/team-roles) for managing members.
 
 ### Phone number masking
 
@@ -110,7 +113,7 @@ Secrets are stored with Laravel's `encrypted` cast (AES-256 with `APP_KEY`) and 
 - Google, HubSpot and Shopify OAuth access and refresh tokens
 - outgoing webhook signing secrets (`connector_webhooks.secret`)
 
-One-way hashes: user passwords (bcrypt), OTP codes, Sanctum tokens and public API tokens (SHA-256; only a short prefix is kept for display).
+One-way hashes: user passwords (bcrypt), OTP codes, 2FA recovery codes (SHA-256, hidden from JSON), Sanctum tokens and public API tokens (SHA-256; only a short prefix is kept for display).
 
 ## Webhook signature verification
 
@@ -138,6 +141,8 @@ Webhooks that OmniConnect sends to your systems carry `X-OmniConnect-Event`, `X-
 | Scope | Limit |
 |---|---|
 | Sign-in, registration, OTP, password reset, invitations | 10 per minute |
+| `GET /auth/config` | 60 per minute |
+| Payment status for the buyer's `/pay/complete` page (`…/requests/{id}/public-status`) | 30 per minute |
 | 2FA changes, AI summary | 20 per minute |
 | Template, Flow and group sync, Embedded Signup, profile sync, AI summary regenerate, push test | 10 per minute |
 | Send message, typing, channel auth, short-link redirects | 120 per minute |
@@ -170,7 +175,7 @@ MySQL listens on localhost or a private network only, with a dedicated user for 
 Keep the queue worker and Reverb under systemd (or Supervisor) with automatic restart, and the scheduler cron line installed. Run `php artisan queue:restart` after each deploy.
 
 ### Use real mail
-Set `MAIL_MAILER=smtp` and a verified sender. With the default `log` mailer, sign-in codes and invitations are only written to the log.
+Set `MAIL_MAILER=smtp` and a verified sender. With the default `log` mailer, sign-in codes, password-reset codes and invitations are only written to the log, and the sign-up e-mail code step stays off unless `SIGNUP_EMAIL_OTP=true`.
 
 ### Enable 2FA and review roles
 Turn on 2FA for your own workspace, give members the smallest roles they need, and create one public API token per integration with minimal scopes.

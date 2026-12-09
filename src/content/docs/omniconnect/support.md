@@ -9,7 +9,7 @@ description: How to get help with OmniConnect, where to find the logs that expla
 2. Check the API health: open `https://api.yourdomain.com/api/v1/health`. It answers `{"status":"ok"}` inside the standard response envelope when Laravel is up.
 3. Read the **API log** in `storage/logs/laravel.log` (on the server: `/var/www/omniconnect-api/current/storage/logs/laravel.log`). WhatsApp, Meta, payment, AI and e-mail errors are written there with the provider's message.
 4. Check the background services on the server: `sudo systemctl status omniconnect-queue omniconnect-reverb`, `sudo journalctl -u omniconnect-queue -n 100`, and `php artisan queue:failed` for jobs (campaigns, webhooks, imports, reports) that failed ([Queue, Scheduler & Realtime](doc:installation/queue-scheduler-realtime)).
-5. For WhatsApp problems, open **Settings → WhatsApp Channel** in the Customer Platform to see the number's connection and status, and check the webhook set-up in your Meta app ([WhatsApp Webhook](doc:providers/whatsapp-webhook)).
+5. For WhatsApp problems, open **Settings → WhatsApp channel** in the Customer Platform to see the number's connection and status, and check the webhook set-up in your Meta app ([WhatsApp Webhook](doc:providers/whatsapp-webhook)).
 6. Check the **browser console** (Customer Platform, Marketing Website) and, if you host the Next.js apps on Firebase, the **Functions → Logs** page in the Firebase console (or `firebase functions:log --project your-firebase-project-id`).
 
 ## Contact

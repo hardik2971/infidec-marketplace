@@ -8,7 +8,7 @@ Two pages under **Settings → Your account** cover the signed-in person:
 - **Profile** (`/settings/profile`): your name, photo, phone and password.
 - **Security** (`/settings/security`): two-step verification (2FA) for signing in to the workspace.
 
-Both pages are visible to every member, whatever their role.
+Both pages are visible to every member, whatever their role. The profile behind them (`GET` / `PATCH /users/me`) works for every role too, so an operator or a contact manager can update their own name, phone, photo and password.
 
 ![Security](/docs/omniconnect/images/platform-settings-security.webp "Settings → Security: two-step verification with authenticator app or e-mail code")
 
@@ -48,7 +48,11 @@ Forgot your password? Use **Forgot password?** on the sign-in page ([Sign Up, Si
 
 ## Two-step verification (2FA)
 
-Two-step verification asks for a 6-digit code after the password. In OmniConnect it is a **workspace setting**: once it is on, **every member** signing in to the workspace must enter a code. Only the **Owner** and **Administrators** can turn it on or off; other members see its status.
+Two-step verification asks for a 6-digit code after the password.
+
+:::note 2FA is per business, not per member
+In OmniConnect two-step verification is a **workspace setting**. Once it is on, **every member** signing in to the workspace must enter a code, with the same method. There is no personal on/off switch. Only the **Owner** and **Administrators** can turn it on or off and manage recovery codes; other members see its status.
+:::
 
 | Method | How members get the code |
 |---|---|
@@ -64,13 +68,16 @@ The **Two-step verification** card shows **On** or **Off**. When on, it says whe
 On **Settings → Security**, click **Turn on** and choose **Authenticator app**.
 
 ### Add the key to your app
-In your authenticator app, add an account and enter the key shown (use **Copy key**). The key is valid for 15 minutes; if it expires, start again.
+Scan the **QR code** with your authenticator app. If you can't scan it, add an account by hand with the setup key shown below it (**Copy key**), or tap **Open in authenticator app** on a phone. The key is valid for 15 minutes; if it expires, start again.
 
 ### Verify
 Enter the 6-digit code your app shows in **Enter the 6-digit code** and click **Verify and turn on**.
 
+### Save your recovery codes
+**Save your recovery codes** shows 10 one-time codes. Use **Copy codes** or **Download** (a text file, `omniconnect-recovery-codes.txt`) and keep them somewhere safe, then click **I've saved them**. They are shown only this once.
+
 ### Share the key with your team
-Give the same key to each member through a secure channel so they can add it to their own authenticator app before they next sign in.
+Give the same key (or QR code) to each member through a secure channel so they can add it to their own authenticator app before they next sign in.
 :::
 
 ### Turn on with e-mail codes
@@ -81,19 +88,37 @@ Click **Turn on** and choose **Email code**. OmniConnect e-mails you a 6-digit c
 
 ### Verify
 Enter the code and click **Verify and turn on**.
+
+### Save your recovery codes
+Copy or download the 10 recovery codes and click **I've saved them**.
 :::
+
+### Recovery codes
+
+Recovery codes let someone in when they can't get a verification code (a lost phone, an unreachable mailbox). Each code looks like `xxxxx-xxxxx` and works **once**, in place of a 6-digit code. Because 2FA belongs to the workspace, the codes do too: one set for the whole workspace.
+
+- The **Recovery codes** card shows how many are left (for example **7 left**). It warns when few remain.
+- **Generate new codes** issues a fresh set of 10. Confirm with a current code (or a recovery code); your old codes stop working, and the new ones are shown once in **Save your new recovery codes**.
 
 ### Signing in with 2FA on
 
-After the e-mail and password, the sign-in page asks for the code. With **Email code**, the code is sent automatically and can be re-sent from the sign-in page. The sign-in challenge is valid for 10 minutes.
+After the e-mail and password, the sign-in page asks for the code. With **Email code**, the code is sent automatically and can be re-sent with **Resend code**. The sign-in challenge is valid for 10 minutes.
+
+No code to hand? Click **Use a recovery code**, enter one of the saved recovery codes and continue. That code is then used up.
 
 :::warning Keep a way in
-With the authenticator method, everyone depends on the shared key. Store it in your password manager. With the e-mail method, every member needs access to their mailbox and the server needs working SMTP ([E-mail (SMTP)](doc:providers/email-smtp)).
+With the authenticator method, everyone depends on the shared key. Store it, and the recovery codes, in your password manager. With the e-mail method, every member needs access to their mailbox and the server needs working SMTP ([E-mail (SMTP)](doc:providers/email-smtp)).
 :::
 
 ### Turn off
 
-Click **Turn off** on the card. In **Turn off two-step verification?**, enter a current 6-digit verification code and confirm. *Your account will be protected by your password only.*
+Click **Turn off** on the card. In **Turn off two-step verification?** confirm with a code:
+
+- **Authenticator app**: enter the current code from your app.
+- **Email code**: click **Email me a code**, then enter the code.
+- Or click **Use a recovery code instead** and enter one of the recovery codes.
+
+Click **Turn off**. Sign-in is then protected by passwords only.
 
 ## Sessions
 

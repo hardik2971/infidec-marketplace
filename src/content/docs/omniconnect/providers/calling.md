@@ -47,7 +47,7 @@ The settings card reads the live values back from Meta, so it always shows what 
 When a customer taps the call icon:
 
 1. Meta sends a `calls` webhook with a `connect` event and the caller's **SDP offer**.
-2. The API creates a call record, stores the offer and pushes a `call.updated` event to the workspace. Agents with calling access see the ringing overlay and get a notification.
+2. The API creates a call record, stores the offer and pushes a `call.updated` event to the workspace. The call rings for active owners, administrators and operators who are **Available to take calls**: they see the ringing overlay and get a notification. Each member sets this, and **Ringtone for incoming calls**, on the **WhatsApp calls** card under **Settings → Notifications**; members who switch availability off are not rung while teammates still are.
 3. When an agent clicks answer, their browser asks for the microphone, builds an **SDP answer** and posts it to `POST /calling/calls/{id}/answer`. The API sends `pre_accept` and then `accept` to Meta with that answer.
 4. Audio flows directly between Meta and the browser. Either side can hang up; the call ends as *ended*, *missed* or *rejected*.
 

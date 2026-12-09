@@ -40,11 +40,11 @@ The demo workspace has **no WhatsApp number connected**. Everything can be opene
 |---|---|
 | Replying in the team inbox, sending templates or media | Refused: *Your WhatsApp number is not connected. Connect it from Settings → Channel first.* |
 | Sending or scheduling a campaign | Refused, because WhatsApp is not connected for the workspace |
-| Creating a message template | Saved as a **draft** (*WhatsApp is not connected*) instead of being submitted to Meta for review |
+| Creating a message template | Saved as a **draft** (*Template saved as a draft (WhatsApp is not connected)*) instead of being submitted to Meta for review; a draft can be submitted later from a workspace with a connected number |
 | WhatsApp calls | **Calling readiness** shows that the number is not connected; no calls can be placed or received |
 | WhatsApp groups and publishing WhatsApp Flows | Need a connected number to Meta |
 | Payment links and QR codes | Need the workspace's own Razorpay or Creem account, which the demo does not have |
-| AI buttons (reply suggestions, copywriter, flow generation) | Work only if the demo server has an AI provider configured; otherwise they say AI is not configured |
+| AI buttons (reply suggestions, AI summary, copywriter, flow generation) | Shown only if the demo server has an AI provider configured; otherwise they are hidden |
 
 Your own installation has none of these limits once a business connects its number. See [Embedded Signup & Phone Numbers](doc:providers/embedded-signup).
 
@@ -57,10 +57,10 @@ Sign in with the demo login and follow these steps. The sidebar on the left has 
 The first card is a live view of the inbox: open conversations, conversations waiting for an agent and those handled by chatbots. Below it are the KPIs, **Message volume** (sent and received), **Latest activity** and **Campaign performance**. See [Dashboard](doc:admin/dashboard).
 
 ### Team inbox (2 minutes)
-Open **Team inbox**. Look at the three panes: the conversation list, the chat, and the details panel with **Assignment** (agent and team), **Tags**, **Internal notes**, the **Reply window** and the **AI summary**. In the composer, type <kbd>/</kbd> to see canned responses, and note the buttons to attach a file, send a template and **Suggest a reply with AI**. See [Team Inbox](doc:admin/team-inbox).
+Open **Team inbox**. Look at the three panes: the conversation list, the chat, and the details panel with **Assignment** (agent and team), **Tags**, **Internal notes** and the **Reply window** (plus the **AI summary** when AI is set up). Click **New chat** to see how a conversation is started with a template, and hover a message to see **Reply**, the pin and the reaction picker. In the composer, type <kbd>/</kbd> to see canned responses, and note the buttons to attach a file and send a template. See [Team Inbox](doc:admin/team-inbox).
 
 ### Contacts (2 minutes)
-Open **Contacts → All contacts**, then **Segments** and **Attributes**. Open **Import** to see the CSV upload and column mapping. See [Contacts](doc:admin/contacts) and [Import & Export Contacts](doc:admin/contact-import).
+Open **Contacts → All contacts**, then **Segments** and **Attributes**. Open **Import** to see the CSV and Excel (.xlsx) upload and column mapping, and **Blocked** for the blocked numbers. See [Contacts](doc:admin/contacts) and [Import & Export Contacts](doc:admin/contact-import).
 
 ### Templates (2 minutes)
 Open **Campaigns → Template library**: pre-written templates that follow WhatsApp's rules, filtered by industry and category. Pick one and customise it to open the builder with its **Live preview** of how the message looks in WhatsApp. See [Message Templates](doc:admin/message-templates).
@@ -75,7 +75,7 @@ Open **Automations → Rules** to see the trigger and action builder and the bui
 Open **Knowledge base**: the answers your AI agent and team draw on, plus a test box to ask what a customer might and see how the agent answers. See [Knowledge Base](doc:admin/knowledge-base).
 
 ### Commerce (1 minute)
-Open **Commerce** and click through **Catalog**, **Orders**, **Order automations**, **Checkout**, **Payments** (links, QR codes, transactions), **Shopify orders**, **Abandoned carts** and **Storefront**. See [Catalog & Storefront](doc:admin/catalog-storefront).
+Open **Commerce** and click through **Catalog**, **Orders**, **Order automations**, **Checkout**, **Payments** (links, QR codes, transactions), **Shopify store**, **Shopify orders**, **Abandoned carts** and **Storefront**. See [Catalog & Storefront](doc:admin/catalog-storefront).
 
 ### Connectors and analytics (1 minute)
 Open **Connectors → API access**, **Webhooks** and **Integrations** (HubSpot, Google Sheets, Shopify). Then **Analytics → Inbox** and **WhatsApp calls**. See [API Access & Tokens](doc:admin/api-access) and [Analytics & Reports](doc:admin/analytics).

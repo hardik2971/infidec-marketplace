@@ -9,7 +9,7 @@ The Contacts module opens for the **Owner**, **Administrator** and **Contact man
 
 ![Contacts list](/docs/omniconnect/images/platform-contacts.webp "The contacts list with search, tag and consent filters, and bulk selection")
 
-The tabs under the page title switch between **All contacts**, **Segments**, **Attributes** and **Import**.
+The tabs under the page title switch between **All contacts**, **Segments**, **Attributes**, **Import** and **Blocked**.
 
 ## The contact list
 
@@ -34,7 +34,7 @@ Click a row to open the contact. The URL then carries the contact (`/contacts?id
 
 :::steps
 ### Open the form
-Click **Add contact** in the page header.
+Click **Add contact** in the page header. The **Add a contact** form opens.
 
 ### Fill in the details
 
@@ -49,7 +49,10 @@ Click **Add contact** in the page header.
 | **Can receive campaigns** | On by default. *Turn off if this person opted out of marketing.* |
 
 ### Save
-Click **Add contact**. The number is checked and stored in international format; a number that already exists in the workspace is refused.
+Click **Add contact**. The number is checked and stored in international format; a number that already exists in the workspace is refused. The tags, source and campaign consent are saved with the contact.
+
+### Add attributes
+Custom fields are set on the contact itself: click the new row to open it, then in **Attributes** pick an **Attribute**, type a **Value** and click **Add attribute** (the **+** button). See [Attributes](#attributes).
 :::
 
 :::tip Faster ways to add contacts
@@ -102,7 +105,24 @@ The **Source** records where a contact came from: imported contacts get **Import
 
 ## Blocking
 
-Block a contact from their conversation in the inbox (**⋮ → Block contact**). A blocked contact shows the **Blocked** badge, cannot message you and is skipped by campaigns. **Settings → Blocked contacts** lists every blocked number with **Unblock** (*They'll be able to message you again.*).
+A blocked number cannot message you and is skipped by campaigns; the contact shows the **Blocked** badge. When a WhatsApp number is connected, the number is blocked on WhatsApp too.
+
+The **Blocked** tab (`/contacts/blocked`, also under **Settings → Blocked contacts**) lists every blocked number with **Contact**, **WhatsApp number** and the **Blocked** date, and a **Search blocked numbers** box.
+
+:::steps
+### Open the form
+On the **Blocked** tab, click **Block number**.
+
+### Enter the number
+Fill in **Country code** and **WhatsApp number** (or type the full number with `+`). **Name** is optional and is used when the number is not a contact yet.
+
+### Block
+Click **Block number**. The number appears in the list.
+:::
+
+You can also block a contact from their conversation in the inbox (**⋮ → Block contact**).
+
+To unblock, click **Unblock** on the number's row and confirm (*They'll be able to message you again.*), or use **⋮ → Unblock contact** in the conversation.
 
 ## Delete contacts
 

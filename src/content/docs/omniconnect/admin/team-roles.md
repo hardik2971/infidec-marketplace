@@ -51,26 +51,37 @@ Go to **Settings → Members** and click **Invite member**.
 | **Roles** | One or more roles (required). *Administrators can open every part of the workspace.* |
 
 ### Send the invitation
-Click **Create**. OmniConnect e-mails an invitation with an **Accept invitation** button. The link is valid for **7 days**. The member appears in the list straight away and holds a seat while the invitation is pending.
+Click **Create**. OmniConnect e-mails an invitation with an **Accept invitation** button that opens `/accept-invite?token=…`. The link is valid for **7 days**. The member appears in the list straight away as **Invited** and holds a seat while the invitation is pending.
 
 ### The member joins
-The invitee opens the link, sets a password (or signs in, if they already have an OmniConnect account) and lands in the workspace.
+The invitee opens the link and sees **Join** *your business*, with the e-mail and roles they were invited with.
+
+- **New to OmniConnect:** they enter **Your name** and **Create a password** (at least 8 characters, with a letter and a number), then click **Accept invitation**.
+- **Already have an OmniConnect account** with that e-mail: the link is enough. They click **Accept invitation** without a password, and the workspace is added to their account.
+
+Either way they are signed in and land in the workspace.
 :::
 
 :::note
-Invitation e-mails need working SMTP ([E-mail (SMTP)](doc:providers/email-smtp)). Someone who already has an account with the same e-mail joins this workspace in addition to the ones they belong to and can switch between them.
+Invitation e-mails need working SMTP ([E-mail (SMTP)](doc:providers/email-smtp)). Someone who already has an account with the same e-mail joins this workspace in addition to the ones they belong to and can switch between them. If the e-mail is lost or the link has expired, use **Resend invitation** (below).
 :::
 
 ## Manage members
 
-The **Members** list shows each member's **Member** (name, e-mail, *(you)* for yourself), **Roles**, **Status** and **Last active**. Search and sort by name. The row menu offers:
+The **Members** list shows each member's **Member** (name, e-mail, *(you)* for yourself), **Roles**, **Status** (**Active**, **Invited** or **Disabled**), **Teams** and **Last active**. Search and sort by name. The row menu offers:
 
 | Action | What it does |
 |---|---|
 | **Edit** | Change the member's name, phone and roles. The Owner's roles cannot be changed. |
-| **Send password reset** | Sets a new temporary password and e-mails it to the member, and signs them out everywhere. Not available for yourself, for the Owner, or for a member who also belongs to other workspaces (they must reset it themselves). |
+| **Resend invitation** | Only for members who are still **Invited**. E-mails a fresh link, valid for another 7 days; the previous link stops working. |
+| **Send password reset** | Sets a new temporary password and e-mails it to the member, and signs them out everywhere. Not available for yourself, for pending invitations, for the Owner, or for a member who also belongs to other workspaces (they must reset it themselves). |
+| **Disable access** | Signs the member out and blocks them from this workspace until you click **Enable access**. Their account and roles stay. Not available for yourself or the Owner. Enabling someone again takes a seat back. |
 | **Sign out everywhere** | Ends all of the member's sessions in this workspace; they must sign in again |
 | **Delete** | Removes the member from the workspace: their conversations go back to the bot, they leave all teams and their sessions end. You cannot remove yourself or the Owner. |
+
+:::tip Disable or delete?
+Use **Disable access** for someone who is away for a while: switch them back on later with everything intact. Use **Delete** when they have left for good.
+:::
 
 ## Transfer ownership
 
@@ -97,16 +108,20 @@ The new Owner gets full control, including billing. You become an **Administrato
 
 :::steps
 ### Create a team
-Click **New team**, enter a **Team name** and an optional **Description**, then **Create**.
+Click **New team**, enter a **Team name** and an optional **Description**, and pick the people in **Members** (*Chats routed to this team reach these people.*). Click **Create**.
 
-### Add members
-Click the team (or **Manage members** in its menu). In the panel, choose someone in **Add a member…** and click **Add**. Remove someone with the remove icon next to their name.
+### Change its members later
+Click the team (or **Manage members** in its menu). In the panel, choose someone in **Add a member…** and click **Add**. Remove someone with the remove icon next to their name. **Edit** also lets you change the **Members** list.
 
 ### Route conversations to it
 Assign conversations to the team from the [Team Inbox](doc:admin/team-inbox), or automatically with [Automation Rules](doc:admin/automation-rules) and [Chatbots](doc:admin/chatbots).
 :::
 
 The list shows each team with its description, member avatars and member count. Deleting a team removes it from every conversation it was assigned to; the conversations themselves stay.
+
+### The default team
+
+Every workspace has one team marked **Default**. It is created as **General**, with the Owner as its first member, so conversations routed to the default team always reach someone. Add your agents to it or create more teams. If you delete the default team, the next oldest team becomes the default; it can't be deleted while it is the only team.
 
 ## Seats and plan limits
 

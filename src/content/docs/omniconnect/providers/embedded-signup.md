@@ -3,7 +3,7 @@ title: Embedded Signup & Phone Numbers
 description: Create the WhatsApp Embedded Signup configuration, enable the Connect with Meta button in the platform and understand what happens when a workspace connects a number.
 ---
 
-**Embedded Signup** is Meta's guided popup that lets a workspace owner pick or create a WhatsApp Business Account, add and verify a phone number and grant your app access, without leaving OmniConnect. When it is configured, **Settings → WhatsApp channel** (and step 2 of the onboarding wizard) shows a **Connect with Meta** button above the manual form.
+**Embedded Signup** is Meta's guided popup that lets a workspace owner pick or create a WhatsApp Business Account, add and verify a phone number and grant your app access, without leaving OmniConnect. When it is configured, **Settings → WhatsApp channel** (and the **Connect WhatsApp** step of the onboarding wizard) shows a **Connect with Meta** button above the manual form.
 
 You (the platform operator) set it up once in the Meta app. Workspace owners and administrators then use it; other roles cannot connect or disconnect a number.
 
@@ -38,7 +38,7 @@ Name it (for example *OmniConnect signup*) and choose the **WhatsApp Embedded Si
 Choose a **System-user access token** and set **Token expiration** to **Never**.
 
 ### Choose assets and permissions
-Under assets tick **WhatsApp accounts** (and **Catalogs** if workspaces will connect a Commerce catalog). Under permissions tick `whatsapp_business_management` and `whatsapp_business_messaging` (and `business_management` if offered).
+Under assets tick **WhatsApp accounts** (and **Catalogs** if workspaces will connect a Commerce catalog). Under permissions tick `whatsapp_business_management` and `whatsapp_business_messaging`, plus `business_management` and `catalog_management` if offered and workspaces will use **Sync to WhatsApp** for their catalog.
 
 ### Copy the Configuration ID
 Click **Create**. Copy the **Configuration ID** shown in the list.

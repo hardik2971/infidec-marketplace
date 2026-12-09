@@ -32,6 +32,9 @@ NEXT_PUBLIC_WEBSITE_URL=https://www.yourdomain.com
 # Optional (see Environment Configuration)
 NEXT_PUBLIC_META_APP_ID=
 NEXT_PUBLIC_META_CONFIG_ID=
+NEXT_PUBLIC_GOOGLE_CLIENT_ID=      # sign-in buttons: each one shows only when its ID is set
+NEXT_PUBLIC_FACEBOOK_APP_ID=
+NEXT_PUBLIC_APPLE_CLIENT_ID=
 NEXT_PUBLIC_VAPID_PUBLIC_KEY=
 NEXT_PUBLIC_SUPPORT_EMAIL=support@yourdomain.com
 NEXT_PUBLIC_TURN_URL=
@@ -249,7 +252,7 @@ cd /var/www/omniconnect-website && rm -rf .next && npm ci && npm run build && pm
 ## After the first deploy
 
 1. Set `FRONTEND_URL` (platform) and `WEBSITE_URL` (website) in the API `.env` to the final URLs, then run `php8.3 artisan optimize`. These are the only origins allowed by CORS.
-2. Add the platform domain to your Meta app (App domains and Embedded Signup) and to the Google OAuth client's **Authorised JavaScript origins**.
+2. Add the platform domain to your Meta app (App domains and Embedded Signup) and to the Google OAuth client's **Authorised JavaScript origins**. If you show the Facebook sign-in button, also add `https://<platform domain>/signin` to the Meta app's **Valid OAuth Redirect URIs**.
 3. Follow the URL checklist in [Domains, Nginx & SSL](doc:installation/domains-ssl#update-the-urls-everywhere).
 
 ## Related

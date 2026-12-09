@@ -13,7 +13,7 @@ These pages are written for a developer or whoever runs your server: they use th
 |---|---|---|---|
 | **API** (REST API, webhooks) | PHP-FPM behind Nginx in production; `php artisan serve` locally | `omniconnect-api/` | `http://localhost:8000/api/v1` |
 | **Queue worker** (campaign sending, outgoing webhooks, reports) | `php artisan queue:work` as a systemd service | `omniconnect-api/` | — |
-| **Scheduler** (scheduled campaigns, 24-hour windows, chatbot timers, payment reconciliation, reports) | `php artisan schedule:run` from cron every minute; `php artisan schedule:work` locally | `omniconnect-api/` | — |
+| **Scheduler** (scheduled campaigns, 24-hour windows, auto-solving silent chats, chatbot timers, payment reconciliation, reports) | `php artisan schedule:run` from cron every minute; `php artisan schedule:work` locally | `omniconnect-api/` | — |
 | **Reverb** (websockets) | `php artisan reverb:start` as a systemd service, proxied by Nginx | `omniconnect-api/` | `ws://localhost:8080` |
 | **Database** | MySQL 8 | Migrations in `omniconnect-api/database/migrations/` | `127.0.0.1:3306` |
 | **Customer Platform** | Next.js on Firebase Hosting, or `npm run start` behind Nginx | `omniconnect-front/` | `http://localhost:3001` |

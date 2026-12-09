@@ -13,13 +13,15 @@ This page backs up one workspace's conversation data. It does not replace backup
 
 ## What a backup contains
 
-A backup is a single `.zip` file. Inside, every conversation is stored with:
+A backup is a single `.zip` file holding the modules you choose when you export:
 
-- the conversation itself (status, assignment, team)
-- its contact
-- the assigned member (name and e-mail)
-- its tags and internal notes
-- all its messages, with references to media and message templates
+| Module | What it holds |
+|---|---|
+| **Conversations** | Chats with their messages (with references to media and message templates), internal notes, tags, status, assignment and team |
+| **Contacts** | Contacts with their attributes and tags |
+| **Tags** | Your tag list |
+| **Canned responses** | Saved quick replies |
+| **Text materials** | Reusable text snippets |
 
 Each part of the file is encrypted with AES-256 using a key derived from the API's `APP_KEY`. Two consequences:
 
@@ -37,11 +39,13 @@ If the API's `APP_KEY` is lost or changed, existing backup files can no longer b
 Go to **Settings → Backups**.
 
 ### Choose what to include
-In **Export a backup**, tick the parts of the workspace you want: Contacts & attributes, Tags, Segments, Message templates, Canned responses, Chatbots, Rules, Drips & sequences, Products and Materials.
+In **Export a backup**, all five modules are selected: **Conversations**, **Contacts**, **Tags**, **Canned responses** and **Text materials**. Click a module to leave it out (hover it to see what it holds). At least one must stay selected.
 
 ### Download
-Click **Download backup**. The file is named after your workspace. Keep it somewhere safe; it contains customer data.
+Click **Download backup**. The file downloads as `omniconnect-backup-<date>.zip`. Keep it somewhere safe; it contains customer data.
 :::
+
+Segments, templates, chatbots, automation rules, drips and products are not part of a backup; the server backup covers them.
 
 Large workspaces take a while to export because every conversation and message is written to the file.
 
@@ -49,16 +53,16 @@ Large workspaces take a while to export because every conversation and message i
 
 :::steps
 ### Choose the file
-In **Restore from a backup**, drop the backup `.zip` on the drop zone or click to choose it (maximum 100 MB).
+In **Restore from a backup**, drop the backup on the drop zone or click to choose it (maximum 100 MB). Only an OmniConnect backup `.zip` is accepted; any other file is refused with *Choose an OmniConnect backup (.zip)*.
 
 ### Choose the mode
 | Mode | What happens |
 |---|---|
-| **Add to existing** (merge) | Conversations from the file are added or updated; messages that already exist are skipped. Nothing is deleted. |
-| **Replace matches** (replace) | The workspace's current conversations and their messages are deleted first, then the backup is imported. |
+| **Add to existing** (merge) | Conversations from the file are added; messages that already exist are skipped. Contacts, tags, canned responses and text materials that already exist (same ID or same number, name or title) are kept as they are. Nothing is deleted. |
+| **Replace matches** (replace) | When the file holds conversations, the workspace's current conversations and their messages are deleted first. Contacts, tags, canned responses and text materials that match are overwritten with the backup's version. |
 
-### Import
-Click **Import**. With **Replace matches**, confirm **Replace existing data?** first. A toast reports the result.
+### Restore
+Click **Restore**. With **Replace matches**, confirm **Replace existing data?** first. A summary shows how many of each item were imported, and how many were already there and skipped.
 :::
 
 :::danger Replace deletes conversations
@@ -78,17 +82,23 @@ In WhatsApp, open the chat, tap **More** (or the contact name), then **Export ch
 ### Upload it
 In **Import a WhatsApp chat**, drop the `.txt` or `.zip` on the drop zone (maximum 20 MB).
 
-### Choose the contact
-Use **Find contact** (*Name or number*) and **Attach to contact** to pick the OmniConnect contact. Leave it on **Match automatically** to match by the number in the file.
+### Fill in the fields
+| Field | What to enter |
+|---|---|
+| **Find contact** | Type a name or number (*Name or number*) to narrow the list |
+| **Contact** (required) | The OmniConnect contact the chat belongs to. The chat is added to this contact's conversation. The contact needs a full number with country code. |
+| **Your name in the chat** (required) | The name your side has in the exported file. It starts as your workspace name. Lines from this name are imported as messages you sent; all other lines as messages from the customer. |
+| **Date format in the file** | **Detect automatically**, **Day / month / year** or **Month / day / year**. Pick one if the dates in the file are ambiguous. |
+| **From** / **To** (required) | The date range to import. It starts as the last 2 months, which is also the furthest back you can go. |
 
 ### Import
-Click **Import chat**. A toast shows how many messages were imported.
+Click **Import chat**. A toast shows how many messages were imported and how many were skipped as already imported.
 :::
 
 How the import works:
 
 - Both the Android format (`d/m/y, h:mm - Name: text`) and the iOS format (`[d/m/y, h:mm:ss] Name: text`) are understood.
-- Only messages from the **last 2 months** can be imported.
+- Only messages from the **last 2 months**, within **From** and **To**, are imported.
 - Each message gets a fixed ID, so importing the same file again does not create duplicates.
 - Imported messages are history only: nothing is sent to the customer.
 

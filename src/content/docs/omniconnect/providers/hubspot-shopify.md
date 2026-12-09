@@ -8,7 +8,7 @@ OmniConnect's HubSpot and Shopify connectors use **your** developer apps. You, t
 | Connector | What workspaces get | Where they connect |
 |---|---|---|
 | **HubSpot** | Two-way contact sync, a "Send WhatsApp template" action in HubSpot workflows, WhatsApp messages on the contact timeline | **Connectors → Integrations → Connect HubSpot** |
-| **Shopify** | Order confirmations, shipping updates, COD confirmation, abandoned cart recovery, Shopify orders in the platform | **Commerce → Storefront → Shopify store**, or by installing your app from Shopify |
+| **Shopify** | Order confirmations, shipping updates, COD confirmation, abandoned cart recovery, Shopify orders in the platform | **Commerce → Shopify store**, or by installing your app from Shopify |
 
 Connecting either counts as an integration on the workspace's plan. Only owners and administrators can connect or disconnect.
 
@@ -162,21 +162,32 @@ SHOPIFY_DEFAULT_COUNTRY=IN
 | `SHOPIFY_SCOPES` | the list above | OAuth scopes |
 | `SHOPIFY_REDIRECT_URI` | `{APP_URL}/api/v1/connectors/shopify/callback` | Must be an allowed redirection URL |
 | `SHOPIFY_WEBHOOK_URL` | `{APP_URL}/api/v1/connectors/shopify/webhook` | Where order and checkout webhooks are registered |
-| `SHOPIFY_APP_STORE_URL` | empty | Your App Store listing. When set, **Connect Shopify** without a store address opens this listing |
+| `SHOPIFY_APP_STORE_URL` | empty | Your App Store listing. The **Install from Shopify App Store** button opens it; without it that button returns an error |
 | `SHOPIFY_DEFAULT_COUNTRY` | `IN` | Country used to read Shopify phone numbers that have no country code |
 
 ### 5. How a store connects
 
 There are two entry points; both end in the same consent screen:
 
-- **From OmniConnect**: in **Commerce → Storefront**, the **Shopify store** card asks for the **Store address** (`your-store.myshopify.com`). **Connect Shopify** opens Shopify's consent screen for that store.
+- **From OmniConnect**: in **Commerce → Shopify store**, the **Shopify store** card asks for the **Store address** (`your-store.myshopify.com`). **Connect store** opens Shopify's consent screen for that store. The separate **Install from Shopify App Store** button opens your listing (`SHOPIFY_APP_STORE_URL`).
 - **From Shopify**: the merchant installs your app from the Shopify App Store or their admin. Shopify opens your **App URL** (`/install`), which verifies Shopify's HMAC and redirects straight to consent.
 
-After approval Shopify calls `/callback`. The API exchanges the code, then hands the browser to the platform with a short-lived claim token (valid 30 minutes) that attaches the store to the signed-in workspace (`POST /connectors/shopify/claim`) and provisions the Shopify message templates when WhatsApp is connected. **Reconnect** re-runs consent to grant new scopes; **Disconnect** asks *Disconnect Shopify?* and stops order sync and cart recovery.
+:::steps
+### Shopify calls the callback
+After approval Shopify calls `/api/v1/connectors/shopify/callback`. The API verifies the request, exchanges the code for a store token and queues the webhook registration.
+
+### The browser goes to the platform
+The API redirects to `{FRONTEND_URL}/shopify/finish?shop=<store>&token=<claim token>`. The claim token is short-lived (30 minutes). If anything failed, the redirect is `/shopify/finish?error=1`.
+
+### The finish page claims the store
+`/shopify/finish` (signed in) calls `POST /api/v1/connectors/shopify/claim` with the token. This attaches the store to the signed-in workspace and provisions the Shopify message templates when WhatsApp is connected. Only an owner or administrator can claim. The page then shows **Shopify store connected** with **Set up store automations** (`/commerce/shopify`) and **View orders**.
+:::
+
+**Reconnect** re-runs consent to grant new scopes; **Disconnect** asks *Disconnect Shopify?* and stops order sync and cart recovery. Set `FRONTEND_URL` in the API `.env` to the platform's address so the finish redirect lands on the right host.
 
 ### 6. Billing through Shopify
 
-Stores can pay through their Shopify bill: OmniConnect supports plans billed as a Shopify app subscription and the optional *Shopify automations* add-on (US$4.99 per 30 days). Charges are created as **test charges** unless `APP_ENV` is `production` or `staging`. Shopify requires apps listed in the App Store to bill through Shopify.
+Stores can pay through their Shopify bill: OmniConnect supports plans billed as a Shopify app subscription and the optional *Shopify automations* add-on (US$4.99 per 30 days). After the merchant approves the add-on charge, Shopify returns them to `{FRONTEND_URL}/commerce/shopify`, where the platform confirms the charge and turns the automations on. Charges are created as **test charges** unless `APP_ENV` is `production` or `staging`. Shopify requires apps listed in the App Store to bill through Shopify.
 
 ### 7. Distribution
 
@@ -196,7 +207,8 @@ Create a development store in the Partner Dashboard to test installs before revi
 | Workflow action says the contact is not synced | Run **Sync contacts now**, or wait for the contact webhook. |
 | Shopify consent shows `redirect_uri is not whitelisted` | Add the exact `SHOPIFY_REDIRECT_URI` to **Allowed redirection URL(s)**. |
 | Orders do not arrive | The store connected before `SHOPIFY_WEBHOOK_URL` was correct. Click **Reconnect** to register the webhooks again. |
-| *To connect your store, install OmniConnect from your Shopify admin…* | **Connect Shopify** was clicked without a store address and `SHOPIFY_APP_STORE_URL` is empty. Enter the `.myshopify.com` address. |
+| *To connect your store, install OmniConnect from your Shopify admin…* | **Install from Shopify App Store** was clicked while `SHOPIFY_APP_STORE_URL` is empty. Set it, or enter the `.myshopify.com` address and click **Connect store**. |
+| `/shopify/finish` says *We couldn't connect your store* | The approval was cancelled, the claim token expired (30 minutes), or the callback failed (check the API log for `[Shopify] OAuth callback failed`). Connect again. |
 
 ## Related
 

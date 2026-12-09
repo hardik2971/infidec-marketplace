@@ -11,7 +11,7 @@ Campaigns live under **Engage → Campaigns**: **All campaigns** (`/campaigns`),
 
 ## Before you start
 
-- A WhatsApp number is connected ([WhatsApp Channel](doc:admin/channel)). Without it, sending stops with *WhatsApp is not connected for this business.*
+- A WhatsApp number is connected ([WhatsApp Channel](doc:admin/channel)). Without it, the wizard's message step shows *No WhatsApp number is connected. Campaigns need a connected number and an approved template.* with an **Open Settings › WhatsApp channel** button, and sending stops with *WhatsApp is not connected for this business.*
 - At least one **approved** template exists ([Message Templates](doc:admin/message-templates)).
 - Your contacts are imported, tagged or grouped in a segment, and marketing recipients have opted in ([Contacts](doc:admin/contacts)).
 
@@ -25,9 +25,9 @@ The top of **All campaigns** shows four KPI cards and the sending-limit card:
 | **Delivery rate** | Delivered ÷ sent |
 | **Read rate** | Read ÷ sent |
 | **Failed** | Messages WhatsApp could not deliver |
-| **Daily sending limit** | Unique contacts reached by campaigns today out of your daily limit, with your Meta messaging tier and quality rating (*Unique contacts you can start conversations with today.*) |
+| **Daily sending limit** | Unique contacts reached by campaigns today out of your daily limit (or **Unlimited**), with a progress bar, your Meta messaging tier and quality rating (*Unique contacts you can start conversations with today.*) |
 
-Below, the status tabs **All**, **Drafts**, **Scheduled**, **Sending**, **Completed** and **Failed** filter the table, and **Search campaigns** finds a campaign by name. Columns: **Campaign** (name and template), **Status**, **Audience**, **Progress** and **Created**.
+Below, the status tabs **All**, **Drafts**, **Scheduled**, **Sending** (in progress), **Completed** (status `sent`) and **Failed** filter the table, and **Search campaigns** finds a campaign by name. Columns: **Campaign** (name and template), **Status**, **Audience**, **Progress** and **Created**.
 
 The row menu (**⋮**) offers **View report**, **Send now** (drafts and scheduled campaigns; confirms *It goes to n recipients immediately.*), **Unschedule** (scheduled campaigns; *Schedule cleared, campaign moved to drafts*) and **Delete** (drafts and scheduled campaigns only).
 
@@ -53,19 +53,19 @@ The row menu (**⋮**) offers **View report**, **Send now** (drafts and schedule
 
 | Option | Who receives it |
 |---|---|
-| **A segment** | Everyone matching a saved segment when the campaign is sent ([Attributes & Segments](doc:admin/segments-attributes)) |
+| **A segment** | *A saved audience that updates itself.* Everyone matching the chosen segment when the campaign is sent ([Attributes & Segments](doc:admin/segments-attributes)) |
 | **Contacts with tags** | Anyone carrying one of the tags you pick |
-| **Hand-picked contacts** | Contacts you tick one by one (search, tick, see *n selected*); only contacts who allow campaigns are listed |
+| **Hand-picked contacts** | A contact list you build one by one (search, tick, see *n selected*); only contacts who allow campaigns are listed |
 | **Everyone** | All contacts who allow campaigns |
 
-The **Will receive this campaign** card counts the audience live: the number that will actually be messaged, *n in this audience*, *n have an invalid number and will be skipped* and *n opted out of campaigns*.
+The **Will receive this campaign** card counts the audience live: the number that will actually be messaged, *n in this audience*, and how many *opted out of campaigns*, are *blocked and will be skipped* or *have an invalid or duplicate number and will be skipped*.
 
 ### Message
-*Choose the message.* *Campaigns can only use templates Meta has approved.* Search and pick a template; the preview shows it.
+*Choose the message.* *Campaigns can only use templates Meta has approved.* Search and pick a template; the preview shows it. If you have none yet, the step links to **Create a template** and **Your templates**. A drip campaign skips this step: each drip step sends its own message.
 
-- **Fill the variables**: for each `{{1}}`, `{{2}}`… type fixed text, or use **Insert contact field** to personalise: **Contact name**, **Contact phone** or **Attribute: *name*** (inserted as `{{contact.name}}`, `{{contact.phone}}`, `{{attribute.city}}`). Each recipient gets their own value.
+- **Fill the variables**: for each `{{1}}`, `{{2}}`… type fixed text, or use **Insert contact field** to personalise: **Contact name**, **Contact phone**, **Contact first name**, **Contact email** or **Attribute: *name*** (inserted as `{{contact.name}}`, `{{contact.phone}}`, `{{contact.first_name}}`, `{{contact.email}}`, `{{contact.attributes.city}}`). Each recipient gets their own value.
 - **Header image / video / document**: when the template has a media header, paste a public `https://` link or click **Upload** to attach the file every recipient sees above the message.
-- **Check against WhatsApp policy** (optional): an AI review of the template body. The result shows *Looks compliant.* or the issues found. Needs an AI provider ([AI Providers](doc:providers/ai)).
+- **Check against WhatsApp policy** (optional): an AI review of the template body. The result shows *Looks compliant.* or the issues found. The button appears only when an AI provider is configured ([AI Providers](doc:providers/ai)).
 
 ### Schedule
 *When should it go out?*
@@ -76,8 +76,22 @@ The **Will receive this campaign** card counts the audience live: the number tha
 **Retry failed messages automatically** (on by default): *Temporary failures (like a phone being offline) are retried for up to 24 hours.*
 
 ### Review
-*Ready to launch* summarises **Name**, **Type**, **Audience**, **Template**, **Sends** and **Auto retry**. Click **Launch campaign** (or **Schedule campaign**), or **Save draft** to keep it without sending. After launching you are taken to the campaign report.
+*Ready to launch* summarises **Name**, **Type**, **Audience**, **Template** (or **Drip series**), **Sends** and **Auto retry**. Then:
+
+- **Launch campaign** (or **Schedule campaign**) creates the campaign and immediately sends it or schedules it for the chosen time.
+- **Save draft** creates it as a draft without sending; send or schedule it later from the list or the report.
+
+You are then taken to the campaign report. If the campaign was created but could not be sent or scheduled (for example no number is connected), it is kept as a draft and the report opens with the reason (*Saved as a draft but not sent: …*), so you can fix the cause and use **Send now** or **Schedule** there.
 :::
+
+### Start from a drip or a segment
+
+Links can open the wizard pre-filled:
+
+| Link | Pre-fills |
+|---|---|
+| `/campaigns/new?type=drip&drip_id=<id>` | Type **Drip** with that drip series selected |
+| `/campaigns/new?segment_id=<id>` | Audience **A segment** with that segment selected |
 
 :::warning Check before you launch
 A launched campaign cannot be edited or recalled; messages that left cannot be deleted from customers' phones. Send a test to yourself first: create a campaign to **Hand-picked contacts** with only your own number.
@@ -109,16 +123,16 @@ The scheduler (the `php artisan schedule:run` cron line) starts scheduled campai
 
 ![Campaign details](/docs/omniconnect/images/platform-campaign-details.webp "A campaign report: delivery funnel, details and the recipient list")
 
-The header shows the name, template and audience, the status badge and, for drafts and scheduled campaigns, **Schedule** / **Reschedule** and **Send now**. When some messages failed, **Retry *n* failed** resends all failed recipients at once.
+The header shows the name, template (or drip) and audience, and the status badge. Drafts and scheduled campaigns get **Schedule** / **Reschedule** and **Send now**; a scheduled campaign also gets **Unschedule**, which moves it back to drafts (*Schedule cleared, campaign moved to drafts*). When some messages failed, **Retry *n* failed** resends all failed recipients at once.
 
 | Card | Contents |
 |---|---|
-| **Delivery** | Total recipients and bars for **Sent**, **Delivered**, **Read**, **Replied** and **Failed**, with counts and percentages |
-| **Details** | **Type**, **Language**, **Scheduled for**, **Started**, **Completed** and **Skipped** |
+| **Delivery** | Total recipients and bars for **Sent**, **Delivered**, **Read**, **Replied**, **Clicked** and **Failed**, with counts and percentages |
+| **Details** | **Type**, **Audience**, **Language**, **Scheduled for**, **Started**, **Completed**, **Skipped** and **Link clicks** |
 
 ### Recipients
 
-The **Recipients** table lists every contact with **Status**, **Sent** and **Read** times and a **Note** column. Filter by status (**Queued**, **Sent**, **Delivered**, **Read**, **Replied**, **Failed**, **Skipped**) or **Search recipients**. Failed rows show WhatsApp's error and a **Retry** button for that one contact.
+The **Recipients** table lists contacts with **Status**, **Sent** and **Read** times and a **Note** column. The tabs **Sent (n)** and **Not sent (n)** split recipients whose message has left from queued, skipped and failed ones; **Search recipients** finds a contact. Failed rows show WhatsApp's error and a **Retry** button for that one contact; skipped rows show the reason.
 
 | Recipient status | Meaning |
 |---|---|
@@ -144,7 +158,9 @@ Your plan may also cap how many campaigns you publish per month (counted over th
 
 ## Link click tracking
 
-For templates with **Website** buttons, OmniConnect can replace the static URL with a branded tracking link and count clicks (bots and link previews are ignored). Tracking is switched on per template with the `click_tracking_enabled` flag of the template API, before the template is submitted to Meta; the platform's template builder does not show this switch. See [REST API Conventions](doc:api/rest-api).
+For templates with **Website** buttons, OmniConnect can replace the static URL with a branded tracking link and count clicks (bots and link previews are ignored). The campaign report shows the result as **Clicked** in the delivery funnel and **Link clicks** in the details card.
+
+Tracking is switched on per template with the `click_tracking_enabled` flag of the template API, before the template is submitted to Meta; the template builder has no switch for it. See [REST API Conventions](doc:api/rest-api).
 
 ## Related
 

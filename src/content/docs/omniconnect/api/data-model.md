@@ -27,13 +27,14 @@ Encrypted columns can only be read with the `APP_KEY` that wrote them. Changing 
 
 | Table | Key columns |
 |---|---|
-| `businesses` | The workspace (tenant). `business_code` (public 8-character ID), `name`, address, `industry`, `timezone`, `language`, `content_direction`; WhatsApp channel: `phone_number_id`, `waba_id`, `phone_number`, `display_name`, `quality_rating`, `messaging_limit_tier`, `access_token` (encrypted), `channel_status`, `is_coexistence`, `catalog_id`; calling: `calling_enabled`, `calling_language`, `call_auto_assign_user_id`; `owner_user_id`, `trial_ends_at`; 2FA: `two_factor_enabled`, `two_factor_method`, `two_factor_secret` (encrypted); `phone_masking_enabled`, `phone_masking_except_team_inbox`, `tokens_invalidated_at` |
+| `businesses` | The workspace (tenant). `business_code` (public 8-character ID), `name`, address, `industry`, `timezone`, `language`, `content_direction`; WhatsApp channel: `phone_number_id`, `waba_id`, `phone_number`, `display_name`, `quality_rating`, `messaging_limit_tier`, `access_token` (encrypted), `channel_status`, `is_coexistence`, `catalog_id`; calling: `calling_enabled`, `calling_language`, `call_auto_assign_user_id`; `owner_user_id`, `trial_ends_at`, `onboarding_completed_at` (null until the owner finishes onboarding; sent as `onboarding_completed`); 2FA: `two_factor_enabled`, `two_factor_method`, `two_factor_secret` (encrypted), `two_factor_recovery_codes` (SHA-256 hashes, hidden); `phone_masking_enabled`, `phone_masking_except_team_inbox`, `tokens_invalidated_at` |
 | `users` | `name`, `email`, `password` (bcrypt), `google_id`, `facebook_id`, `apple_id`, `avatar_url`, `language`, `is_active`, `is_email_verified`, `current_business_id`, `last_login_at`, `tokens_invalidated_at` |
 | `business_user` | Membership: `business_id`, `user_id`, `roles` (JSON array), `is_active`, `invited_by`, `invitation_token`, `invitation_expires_at`, `accepted_at`. Unique per business and user |
 | `personal_access_tokens` | Sanctum tokens, extended with `business_id`, `ip_address`, `user_agent`, `expires_at` |
 | `otps` | E-mail codes: `email`, `purpose`, `code_hash`, `attempts`, `expires_at`, `consumed_at` |
-| `teams`, `team_user` | Teams (`name`, `color`, `is_default`) and their members |
-| `team_inbox_settings` | Per-user inbox preferences: `show_agent_name`, `show_typing_indicator`, `enable_whatsapp_call`, `auto_assignment_enabled` |
+| `teams`, `team_user` | Teams (`name`, `color`, `is_default`) and their members. Every workspace gets a default **General** team with the owner as its first member |
+| `inbox_settings` | Workspace inbox rules, one row per business: `auto_assign_mode` (`off`, `round_robin`, `least_busy`), `max_open_per_agent` (0 = no cap), `auto_resolve_hours` (0 = off). The welcome message is stored in the built-in Welcome Message rule, not here |
+| `team_inbox_settings` | Per-user inbox preferences: `show_agent_name`, `show_typing_indicator`, `enable_whatsapp_call`, `call_request_language`, `auto_assignment_enabled` |
 | `business_hours` | `working_hours_config` (JSON), `away_message` |
 
 ## Contacts and segments
@@ -57,7 +58,7 @@ Encrypted columns can only be read with the `APP_KEY` that wrote them. Changing 
 | `conversation_tag`, `conversation_teams`, `conversation_pins`, `conversation_notes` | Conversation tags, extra teams, per-user pins and internal notes |
 | `whatsapp_webhook_events` | Raw Meta webhooks: unique `payload_hash`, `payload`, `status`, `attempts`, `processed_at` |
 | `notifications` | In-app notifications: `user_id` (null = everyone), `type`, `event`, `title`, `body`, `link`, `data`, `read_at` |
-| `notification_preferences`, `push_subscriptions` | Muted types and sound; Web Push / FCM / APNs device registrations |
+| `notification_preferences`, `push_subscriptions` | Per member: `in_app_enabled` (the bell), desktop and sound switches per event, `muted_types`, `notification_sound`, `call_sound` and `available_to_take_calls`; Web Push / FCM / APNs device registrations |
 
 ### Reply materials
 
@@ -102,17 +103,17 @@ Encrypted columns can only be read with the `APP_KEY` that wrote them. Changing 
 | `conversation_bot_sessions` | Running chatbot per conversation: `current_node_id`, `variables`, `status`, `resume_at`, pending payment, `step_count`, `fallback_count` |
 | `chatbot_settings`, `chatbot_templates` | Fallback, timer and exit settings; global chatbot templates (seeded) |
 | `whatsapp_flows`, `whatsapp_flow_screens`, `whatsapp_flow_fields` | WhatsApp Flows built in the app: `flow_json`, `meta_flow_id`, `meta_flow_status`, screens and fields |
-| `knowledge_bases`, `knowledge_base_categories`, `knowledge_base_entries` | Knowledge base content, including entries created from messages |
+| `knowledge_bases`, `knowledge_base_categories`, `knowledge_base_entries` | Knowledge base content, including entries created from messages. `knowledge_base_entries.is_active` (default on): only active entries are given to the AI agent |
 | `ai_agent_knowledge` | Text knowledge files for the AI assistant |
 
 ## Commerce and payments
 
 | Table | Key columns |
 |---|---|
-| `products` | `name`, `sku`, `price`, `currency`, `image_url`, `availability` |
-| `orders`, `order_items` | WhatsApp catalog orders: `contact_id`, `total_amount`, `status`, `payment_status`, `payment_method`, `shipping_address`, `checkout_state`, `payment_provider`, `payment_link_url`, `paid_at`, `refunded_at`; items by `retailer_id` |
+| `products` | `name`, `sku`, `retailer_id` (the ID in the WhatsApp catalog), `price`, `sale_price`, `stock`, `currency`, `image_url`, `availability`, `is_active`; catalog sync state `meta_synced_at` (cleared when the product is edited) and `meta_sync_error` |
+| `orders`, `order_items` | Orders: `contact_id`, `total_amount`, `shipping_amount`, `status` (`pending`, `processing`, `completed`, `cancelled`), `source` (`whatsapp` or `manual`; null means WhatsApp), `payment_status` (`unpaid`, `paid`, `refunded`), `payment_method`, `shipping_address`, `checkout_state`, `payment_provider`, `payment_link_url`, `paid_at`, `refunded_at`; items by `retailer_id` |
 | `catalog_order_settings`, `catalog_order_automation_templates` | Which order events send messages, and the template for each event |
-| `catalog_checkout_settings` | `online_enabled`, `cod_enabled`, `collect_address`, `address_capture_method`, `cod_max_amount`, `payment_link_expiry_hours`, `online_payment_provider` |
+| `catalog_checkout_settings` | `online_enabled`, `cod_enabled`, `collect_address`, `address_capture_method`, `cod_max_amount`, `payment_link_expiry_hours`, `online_payment_provider`, `currency` (the store currency; new products default to it) |
 | `razorpay_connections` | The merchant's own Razorpay keys (encrypted), `mode`, `qr_codes_enabled`, webhook health |
 | `payment_requests`, `payments`, `razorpay_webhook_events` | Razorpay payment links and QR codes (`kind`, `status`, `amount_paise`, `short_url`, `expires_at`), captured payments and refunds, stored webhooks |
 | `creem_connections` | The merchant's own Creem API key and webhook secret (encrypted), currency and tax mode |
@@ -136,7 +137,7 @@ Encrypted columns can only be read with the `APP_KEY` that wrote them. Changing 
 | `connector_api_logs` | Audit log per call: `method`, `endpoint`, `status_code`, `ip_address`, `response_time_ms`, `error_message`, `request_body` (truncated), `response_summary` |
 | `connector_api_usages` | Monthly counters per token: `total_calls`, `successful_calls`, `failed_calls`, `rate_limited_calls` |
 | `connector_api_business_limits` | Optional per-business override of the monthly quota and per-group rate limits |
-| `connector_webhooks`, `connector_webhook_logs` | Outgoing webhooks (`url`, `status`, `event_types`, `secret` encrypted) and every delivery attempt |
+| `connector_webhooks`, `connector_webhook_logs` | Outgoing webhooks (`name`, `url`, `status`, `event_types`, `secret` encrypted) and every delivery attempt, including **Send test** deliveries (`event_type` `test`) |
 | `google_connections` | Google account e-mail and encrypted OAuth tokens (Sheets) |
 | `hubspot_connections`, `hubspot_contact_links` | HubSpot portal and encrypted tokens; contact link with sync hash and direction |
 
@@ -154,8 +155,8 @@ Encrypted columns can only be read with the `APP_KEY` that wrote them. Changing 
 
 | Table | Key columns |
 |---|---|
-| `inbox_report_schedules`, `call_report_schedules` | Weekly e-mail reports: `recipients`, `report_day`, `timezone`, `next_run_at`, `last_sent_at` |
-| `account_report_schedules` | Account reports: `repeat_every`, `report_day`, `recipients`, `next_sent_at` |
+| `inbox_report_schedules`, `call_report_schedules` | Weekly e-mail reports: `recipients`, `report_day`, `send_time` (`HH:MM`, default `09:00`), `timezone`, `next_run_at`, `last_sent_at` |
+| `account_report_schedules` | Account reports: `repeat_every`, `report_day`, `send_time`, `timezone`, `recipients`, `next_sent_at` |
 | `landing_page_notifications` | Marketing Website Web Push subscribers (`visitor_id`, `endpoint`, keys, `locale`, `last_seen_at`) |
 
 ## Laravel system tables
@@ -172,7 +173,22 @@ Encrypted columns can only be read with the `APP_KEY` that wrote them. Changing 
 | `google_connections`, `hubspot_connections`, `shopify_connections` | `access_token_encrypted`, `refresh_token_encrypted` |
 | `connector_webhooks` | `secret` |
 
-Hashed (not reversible): `users.password` (bcrypt), `otps.code_hash`, `connector_api_tokens.token_hash` (SHA-256) and Sanctum `personal_access_tokens.token`.
+Hashed (not reversible): `users.password` (bcrypt), `otps.code_hash`, `businesses.two_factor_recovery_codes` (SHA-256), `connector_api_tokens.token_hash` (SHA-256) and Sanctum `personal_access_tokens.token`.
+
+## Migrations in version 1.0.1
+
+Eight migrations dated `2026_12_08_*` come with version 1.0.1. Each checks for its column or table first, so it is safe to run on any database. Run `php artisan migrate` after updating.
+
+| Migration | Change |
+|---|---|
+| `…000300_add_name_to_connector_webhooks_table` | `connector_webhooks.name` (nullable) |
+| `…000410_add_two_factor_recovery_codes_to_businesses_table` | `businesses.two_factor_recovery_codes` (text, nullable) |
+| `…000500_add_send_time_to_report_schedules` | `send_time` (default `09:00`) on the three report schedule tables, and `timezone` on `account_report_schedules` |
+| `…000510_add_owner_to_empty_default_teams` | Data fix: adds the owner to any default team that has no members |
+| `…000520_create_inbox_settings_table` | New `inbox_settings` table |
+| `…000600_add_commerce_product_order_and_store_currency_fields` | `products`: `sale_price`, `stock`, `retailer_id`, `is_active`, `meta_synced_at`, `meta_sync_error`; `orders`: `shipping_amount`, `source`; `catalog_checkout_settings.currency` |
+| `…000700_add_is_active_to_knowledge_base_entries_table` | `knowledge_base_entries.is_active` (default true) |
+| `…000800_add_onboarding_completed_at_to_businesses_table` | `businesses.onboarding_completed_at`. Existing workspaces are marked as onboarded (set to their creation time), so current owners are not sent back to onboarding |
 
 ## Seed data
 

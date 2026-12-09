@@ -50,7 +50,7 @@ php artisan key:generate
 `key:generate` writes a random `APP_KEY` into `.env`. Keep it: it encrypts stored secrets such as connected payment keys, and changing it later makes them unreadable.
 
 ### Point .env at your database
-Open `omniconnect-api/.env` and set the database lines. The template's port and database name are placeholders; for a standard local MySQL use port **3306**:
+Open `omniconnect-api/.env` and set the database lines. The template already uses port **3306**; change the database name, user and password to the ones you just created:
 
 ```ini title="omniconnect-api/.env"
 DB_CONNECTION=mysql
@@ -156,7 +156,7 @@ NEXT_PUBLIC_REVERB_SCHEME=http
 NEXT_PUBLIC_WEBSITE_URL=http://localhost:3000
 ```
 
-Leave `NEXT_PUBLIC_REVERB_APP_KEY` empty to run without realtime. The other variables (Meta Embedded Signup, VAPID, TURN, demo login) are optional; see [Environment Configuration](doc:installation/environment-configuration).
+Leave `NEXT_PUBLIC_REVERB_APP_KEY` empty to run without realtime. The other variables (Meta Embedded Signup, Google/Facebook/Apple sign-in, VAPID, TURN, demo login) are optional; see [Environment Configuration](doc:installation/environment-configuration).
 
 ### Run it
 ```bash title="Terminal 5"
@@ -181,7 +181,9 @@ Open `http://localhost:3000`. The defaults (`NEXT_PUBLIC_SITE_URL=http://localho
 
 :::steps
 ### Sign up
-On `http://localhost:3001`, click through to **Create your workspace** (or open `http://localhost:3001/signup`). Fill in **Your name**, **Business name**, **Work email**, optionally **Phone**, and a **Password** of at least 8 characters with letters and numbers. The workspace starts with a 14-day trial.
+On `http://localhost:3001`, click through to **Create your workspace** (or open `http://localhost:3001/signup`). Fill in **Your name**, **Business name**, **Work email**, **Phone (optional)** and a **Password** of at least 8 characters with an uppercase letter and a number. The workspace starts with a 14-day trial.
+
+With `MAIL_MAILER=log` there is no e-mail code step, so **Create workspace** creates the account straight away. With a real mailer (or `SIGNUP_EMAIL_OTP=true`) the button reads **Continue** and asks for the 6-digit **Verification code** sent to the work e-mail first.
 
 ### Finish onboarding
 The onboarding wizard opens: **Connect WhatsApp**, **Business profile** and **Invite your team**. Use **Skip for now** or **I'll connect later** to come back to them later.
@@ -202,14 +204,14 @@ Run `php artisan omniconnect:demo-account` to create the `demo@omniconnect.app` 
 
 | Symptom | Fix |
 |---|---|
-| `SQLSTATE[HY000] [2002]` or *Connection refused* on migrate | MySQL is not running, or `DB_HOST` / `DB_PORT` are wrong. The template port is a placeholder; local MySQL normally uses `3306`. |
+| `SQLSTATE[HY000] [2002]` or *Connection refused* on migrate | MySQL is not running, or `DB_HOST` / `DB_PORT` are wrong. Local MySQL normally uses `3306`. |
 | `Access denied for user` | Check `DB_USERNAME` / `DB_PASSWORD` and that the user has rights on the database. |
 | Browser shows a CORS error | The platform address does not match `FRONTEND_URL` exactly (scheme, host and port). |
 | New messages and badges only update on reload | Reverb is not running, or `NEXT_PUBLIC_REVERB_APP_KEY` does not match `REVERB_APP_KEY`. Restart `npm run dev` after changing `.env.local`. |
 | Campaigns stay *queued*, reports never arrive | The queue worker is not running. |
 | Scheduled campaigns never start | The scheduler (`schedule:work`) is not running. |
 | Uploaded images do not load | Run `php artisan storage:link`. |
-| AI buttons say AI is not configured | Add an AI key to the API `.env` and restart. See [AI Providers](doc:providers/ai). |
+| No AI buttons anywhere | No AI provider is configured, so the platform hides AI. Add an AI key to the API `.env`, restart, and reload the page. See [AI Providers](doc:providers/ai). |
 
 More in [Troubleshooting](doc:installation/troubleshooting).
 

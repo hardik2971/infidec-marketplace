@@ -130,6 +130,7 @@ From `routes/console.php`. Every entry uses `withoutOverlapping()`, so a slow ru
 | Command | Frequency | What it does |
 |---|---|---|
 | `inbox:expire-windows` | every minute | Marks conversations whose 24-hour WhatsApp window has closed as expired |
+| `inbox:auto-resolve` | every 15 minutes | Solves open and pending chats that have been silent longer than the workspace's auto-solve setting (**Settings → Inbox & chatbot**). Workspaces with auto-solve off are skipped |
 | `campaigns:dispatch-scheduled` | every minute | Starts scheduled campaigns that are due |
 | `campaigns:reap-stuck` | every 15 minutes | Finalizes or re-dispatches broadcasts stuck in *sending* (idle 15 minutes) |
 | `drips:reconcile` | every 15 minutes | Closes stranded drip recipients and finalizes their campaigns |

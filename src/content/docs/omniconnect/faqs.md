@@ -68,7 +68,7 @@ Your server and domain, Firebase Hosting (Blaze plan) if you use it, an AI provi
 Set `AI_PROVIDER` to `anthropic` (with `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`) or `openai` (with `OPENAI_API_KEY`, `OPENAI_MODEL` and optional `OPENAI_BASE_URL`). The `openai` option works with any OpenAI-compatible endpoint, for example Google Gemini at `https://generativelanguage.googleapis.com/v1beta/openai/` ([AI Providers (Gemini, OpenAI, Claude)](doc:providers/ai)).
 
 ### Do I need an AI key?
-No. Without a key the AI features (reply suggestions, summaries, copywriter, compliance check, flow generation) are switched off, and everything else works ([AI Assistant & Copywriter](doc:admin/ai-assistant)).
+No. Without a key the AI features (AI agent, reply suggestions, summaries, copywriter, compliance check, flow generation) are hidden in the Customer Platform, and everything else works. Add a key later and they appear, with no rebuild needed: the platform asks the API which features are configured (`GET /ai/status`, `features.ai_enabled`). Image generation has its own key (`NVIDIA_API_KEY`) ([AI Assistant & Copywriter](doc:admin/ai-assistant)).
 
 ## Payments
 
@@ -84,10 +84,27 @@ Not out of the box. Razorpay and Creem are built in. Another gateway is a custom
 Every new workspace gets a **14-day trial** with full access. After that it needs an active subscription; until then the API answers `402 SUBSCRIPTION_REQUIRED` and the owner subscribes under **Billing**. Feature and usage limits answer `403 PLAN_UPGRADE_REQUIRED` or `403 PLAN_LIMIT_REACHED` ([Billing, Plans & Limits](doc:admin/billing), [Security, Tenancy, Roles & Plan Limits](doc:api/security)).
 
 ### Which plans and prices are included?
-The package ships with one plan, **Pro**, billed monthly or yearly. Indian workspaces pay in INR through Razorpay, others in USD or EUR through Creem (when Creem is not configured, everyone pays through Razorpay). You set the amounts in `app/Services/Subscriptions/PlanCatalog.php` and the gateway plan / product IDs in the API `.env` (`RAZORPAY_PLAN_MONTHLY`, `RAZORPAY_PLAN_ANNUAL`, `CREEM_PRODUCT_*`), then run the plan seeder ([Billing, Plans & Limits](doc:admin/billing)).
+The package ships with one plan, **Pro**, billed monthly or yearly: ₹1,000 / ₹10,000, US$10.99 / US$109 or €9.99 / €99, before tax. Indian workspaces pay in INR through Razorpay, others in USD or EUR through Creem (when Creem is not configured, everyone pays through Razorpay). You set the amounts in `app/Services/Subscriptions/PlanCatalog.php` and the gateway plan / product IDs in the API `.env` (`RAZORPAY_PLAN_MONTHLY`, `RAZORPAY_PLAN_ANNUAL`, `CREEM_PRODUCT_*`), then run the plan seeder ([Billing, Plans & Limits](doc:admin/billing)).
 
-### The website shows four plans but the platform shows one
-The Marketing Website's pricing page is editable marketing copy in `content/plans.ts` and is not connected to billing. Change it to match what you actually sell ([Editing Content](doc:web/content#pricing-contentplansts)).
+### What happens when a customer switches between monthly and yearly?
+The switch takes effect at the **end of the current period**, with no proration: the customer keeps the current cycle until it ends, then the new one starts. **Billing › Switch plan** shows the real plans, prices, cycles and currencies and says this before they confirm ([Billing, Plans & Limits](doc:admin/billing)).
+
+### Does the website's pricing match billing?
+Yes. The website shows the same single Pro plan, monthly or yearly, in USD, INR and EUR, and its sign-up button carries the choice (`?plan=pro&cycle=yearly`) through sign-up and onboarding to **Billing**. The website does not read the prices from the API, so if you change them in `PlanCatalog.php`, change `content/plans.ts` on the website too ([Editing Content](doc:web/content#pricing-contentplansts)).
+
+## Accounts & security
+
+### A member forgot their password. What do they do?
+They click **Forgot password?** on the sign-in page, enter their e-mail, then enter the 6-digit code from the e-mail and a new password, and they are signed in. The code is sent by e-mail, so the API needs a working mailer ([E-mail (SMTP)](doc:providers/email-smtp)).
+
+### Can people sign in with Google, Facebook or Apple?
+Yes, once you configure them. Each button appears on the sign-in and sign-up pages when its keys are set: `NEXT_PUBLIC_GOOGLE_CLIENT_ID`, `NEXT_PUBLIC_FACEBOOK_APP_ID`, or `NEXT_PUBLIC_APPLE_CLIENT_ID` (and `NEXT_PUBLIC_APPLE_REDIRECT_URI` if you registered a different redirect) in the platform, plus the matching server credentials in the API ([Environment Configuration](doc:installation/environment-configuration)).
+
+### We lost access to the authenticator app. How do we sign in?
+Use a **recovery code**. When two-step verification is turned on, the platform shows 10 single-use recovery codes once, to copy or download. At sign-in choose **Use a recovery code**. Two-step verification belongs to the workspace, not to each member, so keep the codes with the owner; an administrator can generate a new set under **Settings › Security** ([Profile & Security (2FA)](doc:admin/security)).
+
+### Is there an e-mail check at sign-up?
+When the API has a real mailer configured, new sign-ups confirm their e-mail with a 6-digit code before the workspace is created. `SIGNUP_EMAIL_OTP=true` or `false` in the API `.env` turns the step on or off whatever the mailer.
 
 ## Deployment & Firebase
 
@@ -109,10 +126,10 @@ Firebase Hosting forwards only the cookie named `__session` to server functions 
 Yes. The Marketing Website reads its name and contact details from `lib/site.ts` and its colours from `app/globals.css` ([Branding, SEO, Consent & Analytics](doc:web/branding-seo)). The Customer Platform has its own theme in `omniconnect-front/src/app/globals.css`. Search both apps for "OmniConnect" to replace the product name in copy.
 
 ### Where do I edit the website text, pricing and blog?
-In the typed files in `omniconnect-website/content/`: features, solutions, plans, integrations, blog, legal pages, menus and footer ([Editing Content](doc:web/content)).
+In the typed files in `omniconnect-website/content/`: features, solutions, plans, integrations, blog, use cases, legal pages, menus and footer ([Editing Content](doc:web/content)). The product copy already matches what the platform does; replace the sample company details, contact information and legal text with your own.
 
 ### Where do the website's contact-sales and demo requests go?
-To the server log, or to any URL you set in `LEADS_WEBHOOK_URL`, signed with `LEADS_WEBHOOK_SECRET` ([Lead Forms & Spam Protection](doc:web/lead-forms)).
+To the server log, or, when you set `LEADS_WEBHOOK_URL`, to that URL as a JSON `POST` (signed with `LEADS_WEBHOOK_SECRET` if you set it). If the webhook fails, the lead is still kept in the server log ([Lead Forms & Spam Protection](doc:web/lead-forms)).
 
 ## Related
 

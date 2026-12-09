@@ -41,19 +41,32 @@ Go to **Connectors → Webhooks** and click **New webhook** (or the button in th
 ### Fill in the endpoint
 | Field | What it does |
 |---|---|
-| **Name** | A label for your team, for example *Order system* |
+| **Name** | Optional label for your team, for example *Order system*. It is shown in the list above the URL. |
 | **Endpoint URL** | The `http` or `https` URL that receives the POST requests (required) |
 | **Events** | One or more events from the table above (required) |
-| **Phone numbers** | Limit events to specific WhatsApp numbers. Leave empty to receive events for every number. |
-| **Signing secret** | At least 16 characters. Leave it empty and OmniConnect generates one that starts with `whsec_`. |
+| **Signing secret (optional)** | At least 16 characters. Leave it empty and OmniConnect generates one that starts with `whsec_`. |
 | **Active** | Only active webhooks receive deliveries |
 
 ### Create
-Click **Create**. The webhook appears in the list with its events and an **Active** switch.
+Click **Create**. The webhook appears in the list with its name, URL, events and an **Active** switch.
 
-### Test it
-Trigger one of the subscribed events, for example send a message to your WhatsApp number, then open **Webhook logs** to check the delivery and your server's response.
+### Send a test
+In the row's menu, click **Send test delivery**. OmniConnect immediately sends a signed `test` event to the URL and shows **Test delivered** or **Test delivery failed** with your server's HTTP status and response body. The test is also listed in **Webhook logs** as *Test delivery*.
 :::
+
+A webhook receives events for the workspace's WhatsApp number, which the page names at the top (*Webhooks receive events for …*). There is no per-number filter.
+
+The test request uses the same headers and signature as real deliveries, with this body:
+
+```json title="Test delivery"
+{
+  "event": "test",
+  "timestamp": "2026-12-09T10:15:30+00:00",
+  "data": { "webhook_id": "9b2e…", "message": "This is a test delivery from OmniConnect." }
+}
+```
+
+Through the API, the same test is `POST /api/v1/connectors/webhooks/{id}/test` (Owner, Administrator or Developer). The response holds the delivery log plus `success`.
 
 :::note Plan feature
 Creating webhooks uses the `webhook_endpoints` plan limit. The paid plan allows unlimited endpoints; after the trial without a subscription the API answers `402 SUBSCRIPTION_REQUIRED` ([Billing, Plans & Limits](doc:admin/billing)).
@@ -61,8 +74,10 @@ Creating webhooks uses the `webhook_endpoints` plan limit. The paid plan allows 
 
 ## Edit, pause and delete
 
-- **Edit**: open the row's menu to change the URL, events, numbers or secret.
+- **Edit**: open the row's menu to change the name, URL or events. Leave **Signing secret** empty to keep the current one, or type a new one.
 - **Pause / Activate**: flip the **Active** switch in the list. A paused webhook keeps its settings but receives nothing.
+- **Send test delivery**: sends a `test` event now (see above).
+- **Signing secret**: shows the current secret with **Copy secret**. **Regenerate** creates a new one after you confirm **Generate a new secret?**; deliveries are signed with it immediately, so update your server first.
 - **View deliveries**: opens Webhook logs filtered to this webhook.
 - **Delete**: removes the webhook. Deliveries still queued for it are marked *Webhook was deleted before delivery.*
 
@@ -148,13 +163,12 @@ Return `200` as soon as you have stored the event and do the heavy work in the b
 | Column | Contents |
 |---|---|
 | **Status** | Your server's HTTP status code (empty while pending or when no response came back) |
-| **Event** | The event key |
+| **Event** | The event, or *Test delivery* for a test |
 | **Endpoint** | The URL it was sent to |
 | **Attempts** | How many attempts were made |
-| **Time** | Duration, when recorded |
-| **When** | Date and time |
+| **When** | Date and time of the latest attempt |
 
-Filter by **All webhooks** (or one webhook) and **All events** (or one event). Click a row to open **Delivery details** with the status, URL and the **Response body** your server returned.
+Filter by **All webhooks** (or one webhook) and **All events** (or one event, including **Test delivery**). Click a row to open **Delivery details** with the status, URL, the **Request body** that was sent and the **Response body** your server returned.
 
 ## Related
 

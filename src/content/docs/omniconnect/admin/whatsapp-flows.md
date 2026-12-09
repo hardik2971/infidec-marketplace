@@ -12,7 +12,7 @@ Flows live under **Automations → WhatsApp Flows** (`/automations/whatsapp-flow
 ## Before you start
 
 - Connect your WhatsApp Business Account first ([WhatsApp Channel](doc:admin/channel)). Flows are created and published on Meta through your account; without it, publishing fails with a clear message and the flow stays a draft.
-- **Publishing** flows is a paid feature (the plan's `whatsapp_flows` feature, Pro or Enterprise). Building and saving drafts works on every plan. On a plan without it, publishing returns *Publishing WhatsApp Flows requires an upgrade to Pro or Enterprise.* See [Billing, Plans & Limits](doc:admin/billing).
+- **Publishing** flows needs the plan's `whatsapp_flows` feature. Building and saving drafts works on every plan. On a plan without it, publishing returns *Publishing WhatsApp Flows requires an upgrade to Pro or Enterprise.* See [Billing, Plans & Limits](doc:admin/billing).
 
 ## The flows list
 
@@ -60,7 +60,7 @@ Click the row (or **Edit JSON**) to open the *Flow JSON* editor. Paste or write 
 }
 ```
 
-Click **Save JSON**. Invalid JSON is caught before saving and shown as *Invalid JSON: …*. The flow needs at least one screen.
+Click **Save JSON** (*Flow JSON saved*). Invalid JSON is caught before saving and shown as *Invalid JSON: …*. The flow needs at least one screen. For published and deprecated flows the editor is read-only and **Save JSON** is disabled.
 
 ### Preview
 Use **Open preview** to try the flow in Meta's web preview, when Meta provides a link for it.
@@ -97,7 +97,20 @@ Commerce checkout uses a WhatsApp Flow to collect the delivery address inside th
 
 ### Chatbots
 
-The chatbot engine can send a published flow as a step and continue the conversation when the customer submits it. Each input field of the flow maps to a contact attribute, so the answers are saved on the contact and can be used in conditions, templates and segments. See [Chatbots & Chatbot Builder](doc:admin/chatbots).
+In the chatbot builder, the **WhatsApp Flow** step (in the **Ask** group) sends a published flow and continues the conversation when the customer submits it:
+
+:::steps
+### Add the step
+Add a **WhatsApp Flow** step and choose a published flow in **WhatsApp Flow** (*Only published Flows can be sent.*). Write the message, an optional **Header** and **Footer**, and the **Button label** (default *Open*, up to 20 characters).
+
+### Add a fallback (optional)
+Turn on **Send a fallback message if the Flow can't be sent** and write the **Fallback message**.
+
+### Use the answers
+When the customer submits the form, each field is saved as a chatbot variable under its field name (and again prefixed with the flow's name, for example `book_a_table_date`), plus `<flow name>_flow_content` with all answers together. Use them in later steps as `{{variable}}`, in **Condition** rules, or save them on the contact with an **Update attribute** step.
+:::
+
+See [Chatbots & Chatbot Builder](doc:admin/chatbots).
 
 ## Delete a flow
 

@@ -48,11 +48,11 @@ The demo account created by `php artisan omniconnect:demo-account` gets a trial 
 ### Add billing details
 Open **Billing → Billing details** and fill in the form (below). A subscription cannot start without billing details.
 
-### Choose the cycle
-Open **Billing → Switch plan** and pick **Monthly** or **Yearly** in the toggle.
+### Open the plans
+Open **Billing → Switch plan**. It lists the plans from the catalogue, one card per cycle (**Pro Monthly** and **Pro Yearly**), with the real price in your currency: **INR** (plus GST, through Razorpay) for India, or **USD** / **EUR** (through Creem) elsewhere, with a USD/EUR switch. The yearly card shows the monthly equivalent and the saving.
 
 ### Choose the plan
-Click **Choose** on the plan card.
+Click **Choose Pro Monthly** or **Choose Pro Yearly**. If billing details are missing, the cards say *Add your billing details first* and link to the form.
 
 ### Pay
 You are redirected to the gateway's checkout: Razorpay for India, Creem elsewhere. Complete the payment.
@@ -69,12 +69,12 @@ The callback page says *We couldn't confirm the payment*. If you were charged, t
 
 | Card | Shows |
 |---|---|
-| Plan header | Status (for example *Active*), the plan name, the price per month or year, **Renews on** or **Access until**, and badges for a scheduled switch or a cancellation. Buttons: **Change plan** and **Manage payment**. |
+| Plan header | Status (for example *Active*), the plan name and cycle (for example *Pro Monthly*), the price per month or year, the gateway it is billed through, the **Current period** (or **Access until** once cancelled), the **Next charge** date, and badges for a scheduled switch or a cancellation. Buttons: **Change plan**, **Manage payment** (Creem) and **Cancel plan**. |
 | **Usage this period** | Used / limit bars for each metered item, turning amber at 75% and red at 90% |
 | **Payment method** | Card brand, last four digits and expiry, with **Update** |
 | **Included in your plan** | Every feature and limit of the plan |
 
-Without a subscription the page shows *You're not on a paid plan* with **See plans**.
+Without a subscription the page shows *You're on a free trial: N days left* (or *You're not on a paid plan* once the trial is over) with **See plans**.
 
 **Manage payment** and **Update** open the Creem customer portal, where card details are managed for Creem subscriptions. Razorpay subscriptions are managed through the Razorpay checkout and e-mails.
 
@@ -104,14 +104,30 @@ When a request goes beyond the plan, the API answers with one of these codes. Th
 
 See [Security, Tenancy, Roles & Plan Limits](doc:api/security) for how the gates are enforced.
 
+### Arriving with a plan already chosen
+
+A link to `/billing/switch-plan?plan=pro&cycle=annual` (or `cycle=monthly`) preselects that plan: the page scrolls to its card, which is highlighted with a **Your pick** badge. This is how a plan picked on the website's pricing page reaches billing: it is carried through sign-up and onboarding ([Sign Up, Sign In & Onboarding](doc:admin/getting-started)).
+
 ## Switch plan
 
-On **Switch plan**, pick the other cycle and click **Choose** on the plan, then confirm **Switch plan**.
+On a paid plan, **Switch plan** shows the same cards in your subscription's currency, marks yours **Your current plan**, and reminds you: *A new plan takes effect when this billing period ends. Switches are not prorated.*
 
-- **Monthly → Yearly**: the switch is scheduled and takes effect when your current paid period ends. **Your plan** shows *Switching to … on …* and offers **Cancel scheduled change**.
+:::steps
+### Pick the new plan
+Click **Choose Pro Yearly** (or the plan you want).
+
+### Confirm the switch
+**Switch to Pro Yearly?** explains that your current plan stays active until the end of the paid period and the new plan starts, and is billed, from then. Click **Schedule switch**. With Razorpay you then authorise the new plan's payment.
+
+### Check Your plan
+**Your plan** shows the badge *Switching to Yearly on* the date, and a note that nothing is prorated. A Razorpay switch still waiting for authorisation shows **Complete payment** and **Discard**.
+:::
+
+- **Switching takes effect at the end of the current period, with no proration.** Nothing is charged on the day you switch and no credit is given for unused time.
 - **Yearly → Monthly**: not available directly. Cancel the plan (it stays active until the year ends), then choose Monthly.
 - Only one switch can be scheduled at a time, and a cancelled plan cannot be switched.
 - The currency of an active plan cannot be changed.
+- A plan billed through Shopify is changed from the Shopify app in the store admin.
 
 ## Billing details
 
@@ -148,8 +164,8 @@ COMPANY_EMAIL=
 
 **Billing → Charges** has two tabs:
 
-- **Payments & invoices**: every subscription payment with **Invoice** number, **Plan**, **Amount**, **Status** and **Date**. **Invoice** opens the invoice.
-- **Usage charges**: the WhatsApp (Meta) messaging charges of the connected WhatsApp Business Account for a period, by category (marketing, utility, authentication, service). They are read from Meta's pricing analytics; when the number is not connected, an estimate from your sent messages is shown without a cost.
+- **Payments & invoices**: one row per subscription payment, with the **Date** it was paid, the **Plan** (for example *Pro Monthly*), the **Amount** in its currency and the **Status** (a failed payment shows the reason under it). Paid rows have an **Invoice** button that opens the invoice.
+- **WhatsApp (Meta) charges**: the WhatsApp (Meta) messaging charges of the connected WhatsApp Business Account for a period, by category (marketing, utility, authentication, service). They are read from Meta's pricing analytics; when the number is not connected, an estimate from your sent messages is shown without a cost.
 
 :::note
 WhatsApp messaging fees are billed by Meta to the payment method on the WhatsApp Business Account, not through OmniConnect. See [Third-Party Service Costs](doc:admin/third-party-costs).

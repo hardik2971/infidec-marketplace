@@ -13,7 +13,7 @@ The dashboard opens for the **Owner**, **Administrator** and **Dashboard viewer*
 
 The title greets you by first name (*Good morning*, *Good afternoon* or *Good evening*, from your device's clock) with the line *Here's how your WhatsApp channel is doing.* On the right:
 
-- **Date range** tabs: **7 days**, **30 days** and **90 days** (7 days is selected when the page opens). The selection is sent with the dashboard request and drives the message volume chart.
+- **Date range** tabs: **7 days**, **30 days** and **90 days** (7 days is selected when the page opens). The range sets how many days the [message volume](#message-volume) chart covers; the live card and the KPI cards keep their own fixed periods.
 - **New campaign** opens the [campaign wizard](doc:admin/campaigns).
 
 ## Live in your inbox
@@ -22,8 +22,8 @@ The dark card on the left is a live view of the team inbox.
 
 | Figure | Meaning |
 |---|---|
-| **open conversations** (large number) | Conversations currently in the *Open* status |
-| **waiting for an agent** | Open conversations that nobody is assigned to |
+| **open conversations** (large number) | Conversations still waiting on your team: those in the *Open* or *Pending* status |
+| **waiting for an agent** | Of those, the ones assigned to neither a member nor a team |
 | **handled by chatbots** | Conversations a chatbot resolved on its own in the last 24 hours (closed without a team member) |
 
 **Open team inbox** jumps to the [Team Inbox](doc:admin/team-inbox).
@@ -47,7 +47,7 @@ A high response rate means customers engage with what you send. Broadcasts to co
 
 ## Message volume
 
-The **Message volume** chart (*Sent and received each day*) plots two series per day: **Sent** (outbound) and **Received** (inbound) for the selected date range. Hover a day to see both counts.
+The **Message volume** chart (*Sent and received each day, last 7 days*, or 30 or 90 with the other range tabs) plots two series per day: **Sent** (outbound) and **Received** (inbound). Days run in the workspace's time zone and include today; days without messages show as zero, so the line has no gaps. Hover a day to see both counts.
 
 ## Latest activity
 

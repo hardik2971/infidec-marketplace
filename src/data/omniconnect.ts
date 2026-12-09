@@ -23,9 +23,9 @@ export const omniconnectProduct: Product = {
   chips: ["Customer Platform", "Marketing Website", "Laravel API", "Team Inbox", "Chatbot Builder", "REST API"],
   summary:
     "Launch your own WhatsApp Business platform: a shared team inbox, broadcast campaigns with approved templates, a visual chatbot builder, automation rules, drips, WhatsApp Flows, browser calling, an AI assistant, in-chat commerce and payments, HubSpot, Google Sheets and Shopify connectors, analytics and subscription billing — multi-tenant and ready to sell as SaaS.",
-  version: "1.0.0",
+  version: "1.0.1",
   releaseDate: "08-12-2026",
-  lastUpdate: "08-12-2026",
+  lastUpdate: "09-12-2026",
   platform: "PHP 8.2+ & Node.js 20+",
   techStack: ["Laravel 12", "MySQL 8", "Laravel Reverb", "Next.js 16", "React 19", "Tailwind CSS 4"],
   integrations: [
@@ -113,7 +113,7 @@ export const omniconnectContent: ProductContent = {
     { title: "Campaigns That Convert", text: "Approved templates, segments, scheduling and per-recipient delivery and read reports." },
     { title: "No-Code Automation", text: "A visual chatbot builder, rules, drips, sequences and WhatsApp Flows with human handover." },
     { title: "AI Built In", text: "Reply suggestions, conversation summaries, copywriting, compliance checks and a knowledge base on Gemini, OpenAI or Claude." },
-    { title: "Sell Inside the Chat", text: "Catalog, orders, checkout, payment links and QR codes, order updates and Shopify cart recovery." },
+    { title: "Sell Inside the Chat", text: "Catalog with WhatsApp catalog sync, orders, checkout, payment links and QR codes, order updates and Shopify cart recovery." },
     { title: "SaaS-Ready From Day One", text: "Multi-tenant workspaces, ten roles, plans, usage limits, trials and subscription billing." },
   ],
 

@@ -5,7 +5,7 @@ description: Connect a WhatsApp Business number to your OmniConnect workspace wi
 
 **Settings → WhatsApp channel** (`/settings/channel`) links one WhatsApp Business phone number to the workspace. Once connected, messages to that number arrive in the [Team Inbox](doc:admin/team-inbox), and campaigns, chatbots and automations send from it. The page also edits the **business profile** customers see in WhatsApp.
 
-The page opens for the **Owner** and **Administrator** roles. Connecting, disconnecting, syncing and editing the profile are limited to them on the API as well.
+The page opens for the **Owner** and **Administrator** roles. Connecting, disconnecting, syncing and editing the profile are limited to them on the API as well. Pages that need a number, such as Message Templates, Drips & Sequences and the Storefront, show a notice with a link here while no number is connected.
 
 ![WhatsApp channel](/docs/omniconnect/images/platform-settings-channel.webp "Settings → WhatsApp channel: connected number, quality rating, messaging limit and business profile")
 
@@ -108,7 +108,7 @@ The **Business profile** form is saved straight to your WhatsApp profile with **
 
 ## WhatsApp catalog
 
-A Meta commerce catalog is connected to the same WhatsApp account from **Commerce → Catalog**, in the **WhatsApp catalog** card: enter the **Catalog ID** from Meta Commerce Manager and connect. Disconnecting the WhatsApp number also clears the catalog connection. See [Catalog & Storefront](doc:admin/catalog-storefront).
+A Meta commerce catalog is connected to the same WhatsApp account from **Commerce → Catalog**, in the **WhatsApp catalog** card: pick one of the catalogs your WhatsApp Business account can use (or enter the **Catalog ID** from Meta Commerce Manager) and click **Connect catalog**. Your storefront links and QR code on **Commerce → Storefront** point to this number. Disconnecting the WhatsApp number also clears the catalog connection. See [Catalog & Storefront](doc:admin/catalog-storefront).
 
 ## Disconnect the number
 

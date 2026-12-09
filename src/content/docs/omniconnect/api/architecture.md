@@ -85,7 +85,7 @@ All realtime events implement `ShouldBroadcast`, so they are queued before Rever
 | Sequences | `Sequences\SendSequenceStep` | Sends a delayed sequence step |
 | Chatbot | `Bot\ResumeBotDelayJob` | Resumes a chatbot session parked on a Time Delay node |
 | Automation | `Automation\ProcessCustomerUnresponsiveJob` | Fires the "customer unresponsive" follow-up rule (`CUSTOMER_UNRESPONSIVE_DELAY_SECONDS`, default 600) |
-| Connectors | `Connectors\DeliverConnectorWebhook` | Delivers a signed outgoing webhook; 3 attempts, backoff 30 s / 120 s |
+| Connectors | `Connectors\DeliverConnectorWebhook` | Delivers a signed outgoing webhook; 3 attempts, backoff 30 s / 120 s. **Send test** (`POST /connectors/webhooks/{id}/test`) makes one signed attempt right away, without the queue |
 | Connectors | `Connectors\SyncHubspotContact`, `Connectors\ProcessHubspotWebhookEvents` | HubSpot contact sync in both directions |
 | Payments | `Payments\ProcessRazorpayWebhookEvent`, `Payments\ProcessCreemWebhookEvent` | Process stored payment webhooks |
 | Shopify | `Shopify\ProcessShopifyWebhookJob`, `Shopify\RegisterShopifyWebhooksJob`, `Shopify\ProcessAbandonedCartJob` | Shopify order webhooks, webhook registration, abandoned-cart reminders |
@@ -95,7 +95,7 @@ All realtime events implement `ShouldBroadcast`, so they are queued before Rever
 
 ### Domain events and listeners
 
-Services raise domain events (`ContactCreated`, `ConversationAssigned`, `InboundMessageReceived`, `MessageStatusUpdated`) and listeners in `app/Listeners` react to them: inbound automation and chatbot handling, unresponsive follow-ups, stopping drips and sequences on a customer reply, syncing campaign recipient statuses, catalog orders and gated checkouts, Shopify COD replies, outgoing connector webhooks and the HubSpot timeline and contact sync.
+Services raise domain events (`ContactCreated`, `ConversationAssigned`, `InboundMessageReceived`, `MessageStatusUpdated`) and listeners in `app/Listeners` react to them: automatic assignment of unassigned chats (round robin or least busy, skipping members at the open-chat cap, from `/inbox-settings`), inbound automation and chatbot handling, unresponsive follow-ups, stopping drips and sequences on a customer reply, syncing campaign recipient statuses, catalog orders and gated checkouts, Shopify COD replies, outgoing connector webhooks and the HubSpot timeline and contact sync.
 
 ## Scheduler
 
@@ -104,6 +104,7 @@ Services raise domain events (`ContactCreated`, `ConversationAssigned`, `Inbound
 | Command | Frequency | Purpose |
 |---|---|---|
 | `inbox:expire-windows` | Every minute (in background) | Marks conversations whose 24-hour WhatsApp window has closed as expired and broadcasts `conversation.updated` |
+| `inbox:auto-resolve` | Every 15 minutes | Solves open and pending chats that have been silent longer than the workspace's **auto-solve** hours (`inbox_settings.auto_resolve_hours`; 0 = off) |
 | `campaigns:dispatch-scheduled` | Every minute | Dispatches scheduled campaigns that are due |
 | `campaigns:reap-stuck` | Every 15 minutes | Finalises or re-dispatches broadcast campaigns stuck in sending (idle for 15 minutes by default) |
 | `drips:reconcile` | Every 15 minutes | Closes stranded drip recipients and finalises their campaigns |
@@ -163,7 +164,7 @@ All external calls use Laravel's `Http` client with timeouts and live in `app/Se
 1. `AI_PROVIDER=anthropic` or `AI_PROVIDER=openai` wins when set.
 2. Otherwise Anthropic is used if `ANTHROPIC_API_KEY` is set (or if no OpenAI key is set), else OpenAI.
 
-With `openai`, requests go to `https://api.openai.com/v1/chat/completions`, or to `OPENAI_BASE_URL` + `/chat/completions` for any OpenAI-compatible provider (for example Google Gemini at `https://generativelanguage.googleapis.com/v1beta/openai`). When the selected provider has no key, AI features report "not configured" and the Customer Platform hides or disables them. Provider errors become `502` (or `429` when the provider rate-limits). See [AI Providers](doc:providers/ai).
+With `openai`, requests go to `https://api.openai.com/v1/chat/completions`, or to `OPENAI_BASE_URL` + `/chat/completions` for any OpenAI-compatible provider (for example Google Gemini at `https://generativelanguage.googleapis.com/v1beta/openai`). When the selected provider has no key, AI features report "not configured": `features.ai_enabled` is `false` in `/auth/me` and `GET /auth/config`, `GET /ai/status` lists each AI feature as off, and the Customer Platform hides its AI actions. Provider errors become `502` (or `429` when the provider rate-limits). See [AI Providers](doc:providers/ai).
 
 ## Related
 

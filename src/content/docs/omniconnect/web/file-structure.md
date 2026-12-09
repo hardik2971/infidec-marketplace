@@ -23,20 +23,19 @@ app/
     template.tsx                CSS page-enter transition on every navigation
     page.tsx                    home (/)
     features/page.tsx           /features
-    features/<slug>/page.tsx    8 dedicated feature pages (team-inbox, campaigns, whatsapp-chatbot,
-                                no-code-chatbots, whatsapp-business-api, whatsapp-business-calling,
-                                click-to-whatsapp-ads, instagram-automation)
+    features/<slug>/page.tsx    6 dedicated feature pages (team-inbox, campaigns, whatsapp-chatbot,
+                                no-code-chatbots, whatsapp-business-api, whatsapp-business-calling)
     features/[slug]/page.tsx    every other feature in content/features.ts
     solutions/page.tsx          /solutions
     solutions/marketing|sales|support/page.tsx   team pages
     solutions/[slug]/page.tsx   industry pages (kind: "industry")
-    pricing/page.tsx            plans, comparison, Meta rates (metaRates), pricing FAQ
+    pricing/page.tsx            Pro plan card, "Everything included" table, Meta rates (metaRates), pricing FAQ
     integrations/page.tsx       /integrations
     integrations/library/       filterable directory
-    integrations/overview/      native apps, Zapier / Make, REST API
+    integrations/overview/      native integrations, AI models, REST API and webhooks
     integrations/[slug]/        one page per integration
     resources/blog/             index + [slug] posts (BlogPosting JSON-LD)
-    resources/customers/        customer stories
+    resources/customers/        Use cases by industry
     resources/chatbot-library/  chatbot templates
     resources/ebooks/           ebook cards
     roi-calculator/page.tsx     /roi-calculator
@@ -44,7 +43,7 @@ app/
     contact-sales/page.tsx      contact-sales form page
     book-a-demo/page.tsx        book-a-demo form page
     book-demo/page.tsx          permanent redirect to /book-a-demo
-    legal/[doc]/page.tsx        /legal/privacy, /terms, /refund, /cookies
+    legal/[doc]/page.tsx        /legal/privacy, /legal/terms, /legal/refund, /legal/cookies
 components/
   layout/header.tsx             sticky header, mega menus, mobile drawer, Log in / Book a demo / Start free trial
   layout/footer.tsx             link columns, social links, legal links, Cookie preferences button
@@ -55,19 +54,20 @@ components/
   forms/fields.tsx              Field, Input, Select, Textarea primitives
   forms/form-success.tsx        success card shown after sending
   marketing/                    page templates and sections: FeaturePage, SolutionPage, PageHero, PricingCards,
-                                ComparisonTable, Faq, CtaBand, Testimonials, BlogCard, IntegrationTile,
-                                IntegrationsDirectory, RoiCalculator, feature-extras (demos on feature pages)
-  visuals/                      HeroChat, FlowBuilder, StatCounter, LogoMarquee, feature mock UIs
+                                ComparisonTable ("Everything included"), Faq, CtaBand, UseCases, BlogCard,
+                                IntegrationTile, IntegrationsDirectory, RoiCalculator,
+                                feature-extras (demos on feature pages)
+  visuals/                      HeroChat, FlowBuilder, LogoMarquee, feature mock UIs
   ui/                           Button, Container, Section, Reveal, JsonLd, CheckList, MotionProvider,
                                 icons (Logo, LogoMark, DoubleTick, social and WhatsApp icons)
 content/                        ALL editable copy, typed
-  home.ts                       home stats, journey, testimonials, home FAQs
-  features.ts                   11 features + dedicatedFeatureSlugs
+  home.ts                       home product facts, journey, team use cases, home FAQs
+  features.ts                   9 features + dedicatedFeatureSlugs
   solutions.ts                  3 team + 6 industry solutions
-  plans.ts                      pricing plans, comparison table, pricing FAQs
-  integrations.ts               16 integrations, categories, marquee brand names
-  blog.ts                       6 posts
-  resources.ts                  customer stories, chatbot templates, ebooks, careers, values, milestones
+  plans.ts                      the Pro plan, prices in USD / INR / EUR, "Everything included", pricing FAQs
+  integrations.ts               10 integrations, categories, marquee brand names
+  blog.ts                       5 posts
+  resources.ts                  industry use cases, chatbot templates, ebooks, careers, values, milestones
   legal.ts                      privacy, terms, refund and cookie policies
   nav.ts                        header menus and company links
   footer.ts                     footer columns and legal links
@@ -80,12 +80,13 @@ lib/
   attribution.ts                keeps UTM parameters and the referrer for the lead
   consent.ts                    oc_consent cookie read / write
   analytics.ts                  GA4 / Clarity IDs, track() events, cookie clean-up
-  utils.ts                      cn() class-name helper
+  utils.ts                      cn() class-name helper, formatINR() (ROI calculator)
 public/
   logo.svg                      logo file used as favicon and in JSON-LD
   blog/<post-slug>.svg          blog cover illustrations
 .env.example                    every environment variable with comments
-next.config.ts                  Cache Components, partial prefetching, Tailwind Turbopack loader
+next.config.ts                  Cache Components, partial prefetching, Tailwind Turbopack loader,
+                                permanent redirects (/terms, /privacy, /contact, retired pages)
 package.json                    scripts: dev, build, start, lint, typecheck
 eslint.config.mjs, tsconfig.json, next-env.d.ts
 ```
@@ -108,7 +109,8 @@ There is no `firebase.json` inside `omniconnect-website/`. The package keeps **o
 | Default title, description, keywords | `metadata` in `app/layout.tsx` |
 | Open Graph image | `app/opengraph-image.tsx`, `app/twitter-image.tsx` |
 | Feature, solution, integration, blog, legal text | `content/*.ts` ([Editing Content](doc:web/content)) |
-| Prices, plans and the comparison table | `content/plans.ts` |
+| Prices, the plan card and the "Everything included" table | `content/plans.ts` (keep in step with `PlanCatalog` in the API) |
+| Redirects of old or retired URLs | `redirects()` in `next.config.ts` |
 | Meta per-message rates on the pricing page | `metaRates` in `app/(marketing)/pricing/page.tsx` |
 | Header menus | `content/nav.ts` |
 | Footer columns and legal links | `content/footer.ts` |

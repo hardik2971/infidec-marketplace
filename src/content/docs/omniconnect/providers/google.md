@@ -5,8 +5,8 @@ description: Set up the Google Cloud project, consent screen and web OAuth clien
 
 OmniConnect uses **one Google OAuth client** for two things:
 
-- **Google Sheets connector**: a workspace owner or administrator clicks **Connect Google** in **Connectors → Integrations**. The workspace's Google account can then read, append and update spreadsheet rows through the API (`/api/v1/connectors/google/sheets/metadata`, `/read`, `/append`, `/update`); the chatbot engine's Google Sheet step uses it to append a row per conversation.
-- **Google sign-in on the API**: `POST /api/v1/auth/google` accepts a Google ID token (or access token) and signs the user in or creates their account. The Customer Platform's sign-in page does not show a Google button out of the box; this endpoint is there for a mobile app or a custom front end you build.
+- **Google Sheets connector**: a workspace owner or administrator clicks **Connect Google** in **Connectors → Integrations**. The workspace can then add a row to a spreadsheet from an automation rule (the **Add a row to Google Sheets** action) or from a chatbot's **Google Sheet** step, and check and preview spreadsheets on the connector card. The API also exposes read, append and update (`/api/v1/connectors/google/sheets/metadata`, `/read`, `/append`, `/update`).
+- **Google sign-in**: when the Customer Platform has `NEXT_PUBLIC_GOOGLE_CLIENT_ID`, `/signin` and `/signup` show a Google button. It sends the Google ID token to `POST /api/v1/auth/google`, which signs the user in or creates their account and workspace. The same endpoint works for a mobile app you build.
 
 You, the platform operator, create the Google project once. Workspaces only click **Connect Google** and approve access.
 
@@ -70,7 +70,7 @@ Go to **Google Auth Platform → Clients** (or **APIs & Services → Credentials
 Set **Application type** to **Web application** and name it *OmniConnect web*.
 
 ### Authorised JavaScript origins
-Add the origins that will show a Google sign-in button, if you build one: `https://app.yourdomain.com` (and `http://localhost:3001` for local development). The Sheets connector does not need any origin.
+Add the Customer Platform's address, which shows the Google sign-in button: `https://app.yourdomain.com` (and `http://localhost:3001` for local development). Exact scheme, host and port, no path or trailing slash. The Sheets connector itself does not need any origin.
 
 ### Authorised redirect URIs
 Add the Sheets callback on the API:
@@ -95,7 +95,13 @@ GOOGLE_SHEETS_REDIRECT_URI=https://api.yourdomain.com/api/v1/connectors/google/c
 | `GOOGLE_CLIENT_SECRET` | Exchanges the Sheets authorisation code for tokens |
 | `GOOGLE_SHEETS_REDIRECT_URI` | Callback sent to Google. Empty = `{APP_URL}/api/v1/connectors/google/callback`. Must match a redirect URI on the client **exactly** |
 
-Run `php8.3 artisan optimize` afterwards. The Sheets connector is available only when both the client ID and secret are set.
+Run `php8.3 artisan optimize` afterwards. The Sheets connector is available only when both the client ID and secret are set; without them the **Connect Google** button is disabled.
+
+To show the Google sign-in button, put the same client ID into the Customer Platform and rebuild it:
+
+```ini title="omniconnect-front/.env.production.local"
+NEXT_PUBLIC_GOOGLE_CLIENT_ID=1234567890-abc123.apps.googleusercontent.com
+```
 
 ## 5. How a workspace connects Google Sheets
 
@@ -109,13 +115,27 @@ Google's consent screen opens. The user picks an account and allows access. The 
 ### Back in the platform
 Google redirects to the API callback, which returns the browser to `/connectors/integrations?google=connected`. The card shows **Connected** with the Google account's e-mail.
 
-### Test a spreadsheet
-Paste a spreadsheet URL or ID into **Test a spreadsheet** and click **Check**. The card shows the spreadsheet title and its sheet names.
+### Check a spreadsheet
+Paste a spreadsheet URL or ID into **Test a spreadsheet** and click **Check**. The card shows the spreadsheet title.
+
+### Pick a tab and preview it
+Choose a tab in **Sheet** and click **Preview**. The card shows the first 10 rows (columns A to Z), with the first row as the header, so you can confirm the connected account can read it.
 :::
 
 **Disconnect** revokes the token at Google and removes it from OmniConnect. Connecting Google counts as an integration on the workspace's plan.
 
-## 6. Testing vs production
+## 6. Add rows from rules and chatbots
+
+Once Google is connected, a workspace can write a row to a sheet automatically. Both places show a notice with a **Connect Google** link while Google is not connected.
+
+| Where | Setup |
+|---|---|
+| **Automations → Rules**, action **Add a row to Google Sheets** | **Spreadsheet link or ID**, **Sheet (tab) name** (default `Sheet1`) and **Columns**: a header and a value per column, for example `Name` = `{{name}}`, `Phone` = `{{phone}}`. Values can use contact variables, `{{message}}` and `{{date}}`. Each time the rule runs it adds one row. |
+| **Chatbot builder**, step **Google Sheet** (group *Integrations*) | **Spreadsheet** (link or ID), **Sheet (tab)**, an optional **Label**, and **Columns** (name and value, with variables the bot collected). Each time a conversation passes the step it adds one row. |
+
+When the sheet is empty, the column names are written as the header row first. The connected Google account needs **edit** access to the spreadsheet. See [Automation Rules](doc:admin/automation-rules) and [Chatbots & Chatbot Builder](doc:admin/chatbots).
+
+## 7. Testing vs production
 
 | Publishing status | Who can connect | Notes |
 |---|---|---|
@@ -134,14 +154,22 @@ When ready, click **Publish app** under **Audience** and confirm.
 Because `spreadsheets` is a sensitive scope, Google asks for verification: a verified domain (Search Console), the privacy policy, a short video showing the Sheets connect flow in OmniConnect and how the data is used, and a justification per scope. Submit under **Verification center**. Review usually takes a few days to a few weeks and varies by app.
 :::
 
-## Google sign-in (API)
+## Google sign-in
 
-To add Google sign-in to your own front end or mobile app:
+:::steps
+### Set both client IDs
+`GOOGLE_CLIENT_ID` in the API `.env` and `NEXT_PUBLIC_GOOGLE_CLIENT_ID` in the Customer Platform must be the **same** web client ID. Rebuild the platform after setting it.
 
-- **Web**: load Google Identity Services with `GOOGLE_CLIENT_ID`, add your origin under **Authorised JavaScript origins**, and send the returned `credential` (ID token) to `POST /api/v1/auth/google` as `{"credential": "..."}`.
-- **Android/iOS**: create Android or iOS OAuth clients in the same project, but request the ID token for the **web** client ID (the *server client ID*), because the API only accepts tokens whose audience is `GOOGLE_CLIENT_ID`.
+### Allow the platform origin
+Under **Authorised JavaScript origins** add `https://app.yourdomain.com` (and `http://localhost:3001` locally). Without it the Google popup refuses to open the sign-in.
 
-The API checks the token with Google, requires a verified e-mail, then signs in the matching account (by Google ID, then by e-mail) or creates a new account and workspace. Workspace two-step verification still applies. Without `GOOGLE_CLIENT_ID` the endpoint answers *Google sign-in is not configured (GOOGLE_CLIENT_ID).*
+### Try it
+Open `/signin`. The Google button appears under the form; on `/signup` it appears too. Pick an account in the popup.
+:::
+
+The platform sends the Google ID token to `POST /api/v1/auth/google` as `{"credential": "..."}`. The API checks the token with Google, requires a verified e-mail, then signs in the matching account (by Google ID, then by e-mail) or creates a new account and workspace; a new account continues to onboarding. Workspace two-step verification still applies. Without `GOOGLE_CLIENT_ID` the endpoint answers *Google sign-in is not configured (GOOGLE_CLIENT_ID).*
+
+For a mobile app, create Android or iOS OAuth clients in the same project, but request the ID token for the **web** client ID (the *server client ID*), because the API only accepts tokens whose audience is `GOOGLE_CLIENT_ID`.
 
 ## Troubleshooting
 
@@ -152,6 +180,9 @@ The API checks the token with Google, requires a verified e-mail, then signs in 
 | Platform returns to `?google=error` | The code exchange failed: wrong client secret, or the Sheets API is not enabled. Check `storage/logs/laravel.log`. |
 | Connection stops working after a week | The consent screen is still in Testing. Publish the app. |
 | **Check** fails for a spreadsheet | The connected Google account cannot open that spreadsheet. Share it with that account. |
+| A rule or chatbot adds no rows | Google is not connected, the tab name is wrong, or the connected account only has view access. Give it edit access and check the tab name. Failures are logged in `storage/logs/laravel.log`. |
+| No Google button on `/signin` | `NEXT_PUBLIC_GOOGLE_CLIENT_ID` was empty when the platform was built. Set it and rebuild. |
+| Google popup: *origin is not allowed* / `origin_mismatch` | Add the platform's exact address to **Authorised JavaScript origins**. Changes can take a few minutes to apply. |
 
 ## Related
 

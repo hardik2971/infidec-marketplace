@@ -29,12 +29,14 @@ The sidebar is grouped the same way as these docs. Items with a count badge (**T
 | **Engage** | **Contacts** (All contacts, Segments, Attributes, Import) | [Contacts](doc:admin/contacts), [Attributes & Segments](doc:admin/segments-attributes), [Import & Export Contacts](doc:admin/contact-import) |
 | | **Campaigns** (All campaigns, Scheduled, Template library, Your templates) | [Broadcast Campaigns](doc:admin/campaigns), [Message Templates](doc:admin/message-templates) |
 | | **Automations** (Rules, Chatbots, Drips, Sequences, WhatsApp Flows) and **Knowledge base** | [Automation Rules](doc:admin/automation-rules), [Chatbots & Chatbot Builder](doc:admin/chatbots), [Drips & Sequences](doc:admin/drips-sequences), [WhatsApp Flows](doc:admin/whatsapp-flows), [Knowledge Base](doc:admin/knowledge-base) |
-| **Grow** | **Commerce** (Catalog, Orders, Order automations, Checkout, Payments, Shopify orders, Abandoned carts, Storefront) | [Catalog & Storefront](doc:admin/catalog-storefront), [Orders & Checkout](doc:admin/orders-checkout), [Payment Links, QR & Transactions](doc:admin/payments), [Order Automations](doc:admin/order-automations), [Shopify & Abandoned Carts](doc:admin/shopify) |
+| **Grow** | **Commerce** (Catalog, Orders, Order automations, Checkout, Payments, Shopify store, Shopify orders, Abandoned carts, Storefront) | [Catalog & Storefront](doc:admin/catalog-storefront), [Orders & Checkout](doc:admin/orders-checkout), [Payment Links, QR & Transactions](doc:admin/payments), [Order Automations](doc:admin/order-automations), [Shopify & Abandoned Carts](doc:admin/shopify) |
 | | **Connectors** (API access, Webhooks, Integrations) | [API Access & Tokens](doc:admin/api-access), [Outgoing Webhooks](doc:admin/webhooks), [Integrations](doc:admin/integrations) |
 | | **Analytics** (Inbox, WhatsApp calls) | [Analytics & Reports](doc:admin/analytics) |
 | **Account** | **Billing** (Your plan, Switch plan, Billing details, Charges), **Settings**, **Help** | [Billing, Plans & Limits](doc:admin/billing), [WhatsApp Channel](doc:admin/channel), [Team, Teams & Roles](doc:admin/team-roles) |
 
-The **AI assistant** has no menu item of its own: its buttons sit where you work, for example **Suggest a reply with AI** and **AI summary** in the team inbox, and the copywriter and compliance check in templates and campaigns. See [AI Assistant & Copywriter](doc:admin/ai-assistant).
+The **AI assistant** has no menu item of its own: its buttons sit where you work, for example **Suggest a reply with AI** and **AI summary** in the team inbox, and the copywriter and compliance check in templates and campaigns. They appear only when an AI provider is configured on the server; otherwise they are hidden. See [AI Assistant & Copywriter](doc:admin/ai-assistant).
+
+The **Contacts** pages also have a **Blocked** tab next to **Import**, for blocking and unblocking numbers ([Contacts](doc:admin/contacts#blocking)).
 
 ### Settings
 
@@ -114,6 +116,15 @@ The platform keeps a websocket connection to **Laravel Reverb** on a private cha
 | `typing` | Typing indicators |
 
 If realtime is not configured (`NEXT_PUBLIC_REVERB_APP_KEY` empty), the platform still works; lists refresh when you reload or navigate. See [Realtime Events (Reverb)](doc:api/realtime) and [Queue, Scheduler & Realtime](doc:installation/queue-scheduler-realtime).
+
+## If a page fails to load
+
+Each section of the platform (Dashboard, Team inbox, Contacts, Campaigns, Settings and so on) has its own error screen. If something goes wrong while a page is shown, only that page is replaced by *This page couldn't load. Something went wrong while showing this page. Try again, or open another page.*; the sidebar and top bar keep working.
+
+- **Try again** loads the page again.
+- **Go to dashboard**, or any sidebar item, takes you elsewhere. The error clears as soon as you move to another page, so one failed page never sticks to the next.
+
+If the screen shows a **Reference** code, include it when you contact support.
 
 ## Related
 

@@ -31,7 +31,11 @@ Go to `https://app.yourdomain.com/signup` (or click **Create a workspace** under
 | **Phone (optional)** | International format, for example `+1 555 010 2030` |
 | **Password** | 8+ characters with an uppercase letter and a number |
 
-Click **Create workspace**. The API creates the user, the business with a **14-day trial**, and signs you in.
+Click **Create workspace**. With SMTP configured, the button reads **Continue** instead: enter the 6-digit code e-mailed to you in **Verification code** and click **Verify and create workspace**. The API creates the user, the business with a **14-day trial**, and signs you in.
+
+:::note The sign-up e-mail code
+`SIGNUP_EMAIL_OTP` in the API `.env` decides whether sign-up asks for the code: `true` always, `false` never. Left empty (the default), the code is asked only when `MAIL_MAILER` is a real mailer (not `log` or `array`), so an installation without e-mail still lets people sign up. After changing it, run `php artisan config:cache`.
+:::
 
 ### Connect WhatsApp
 The onboarding wizard opens at `/onboarding` with four steps: **Connect WhatsApp**, **Business profile**, **Invite your team**, **All set**.
@@ -52,7 +56,7 @@ Not ready yet? Click **I'll connect later**. You can connect any time in **Setti
 Add one row per person: **Name**, **Email** and a **Role** (default *Operator*). Click **Add another** for more rows, then **Send invites**. Each person gets an e-mail invitation. You can change roles any time in **Settings → Members**.
 
 ### Finish
-On **You're ready**, click **Go to the dashboard**.
+On **You're ready**, click **Go to the dashboard**. (If you arrived from the website's pricing page with a plan, you choose between **Choose the … plan**, which opens billing with that plan selected, and **Start with the free trial**.) Finishing is saved on the workspace, so the wizard does not show again; only an Owner who hasn't finished it is sent there.
 
 ![Dashboard](/docs/omniconnect/images/platform-dashboard.webp "The dashboard after onboarding")
 :::
@@ -64,9 +68,9 @@ OmniConnect sends 6-digit codes by e-mail for several flows. Every code is valid
 | Flow | Where | API endpoint |
 |---|---|---|
 | **Sign in with an email code** | Sign-in page → **Sign in with an email code** → **Email me a code** → enter the code → **Verify and sign in** | `POST /api/v1/auth/login-otp-request`, `POST /api/v1/auth/verify-otp-login` |
-| **Forgot password** | **Forgot password?** → code → **New password** / **Confirm new password** | `POST /api/v1/otp/send` (`purpose=password_reset`), `POST /api/v1/auth/reset-password` |
+| **Forgot password** | **Forgot password?** (`/forgot-password`) → **Send code** → code, **New password** / **Confirm new password** → **Update password**, and you are signed in | `POST /api/v1/otp/send` (`purpose=password_reset`), `POST /api/v1/auth/reset-password` |
 | **Two-step verification by e-mail** | After the password, **Two-step verification** asks for the code we e-mailed | `POST /api/v1/auth/verify-2fa` |
-| **E-mail verification** (optional) | Not required by the platform's sign-up form. Your own clients can call `POST /api/v1/otp/send` with `purpose=email_verification` and pass the code as `otp` to `POST /api/v1/auth/register`, which marks the address as verified. | `POST /api/v1/otp/send`, `POST /api/v1/otp/verify` |
+| **Sign-up e-mail verification** | On the sign-up page, after **Continue**: **Verification code** → **Verify and create workspace**. Asked when `SIGNUP_EMAIL_OTP` is on (see above). | `POST /api/v1/otp/send` (`purpose=email_verification`), then the code as `otp` in `POST /api/v1/auth/register` |
 
 :::note
 For privacy, the code request endpoints answer *If an account exists, a code has been sent* whether or not the address is registered. If no e-mail arrives, check the SMTP settings and the API log for *OTP mail failed*.
@@ -74,9 +78,9 @@ For privacy, the code request endpoints answer *If an account exists, a code has
 
 ## Invited team members
 
-1. The invited person receives an e-mail from your workspace. Invitations expire after **7 days**. If one expires, remove the pending member in **Settings → Members** and invite them again.
+1. The invited person receives an e-mail from your workspace with a link to `/accept-invite?token=…`. Invitations expire after **7 days**. If one expires or gets lost, use **Resend invitation** in the member's row menu on **Settings → Members**.
 2. The link opens the **Join <business name>** page, which shows who invited them and with which roles.
-3. They enter **Your name** and **Create a password** (at least 8 characters) and click **Accept invitation**.
+3. A new user enters **Your name** and **Create a password** (at least 8 characters, with a letter and a number) and clicks **Accept invitation**. Someone who already has an OmniConnect account with that e-mail just clicks **Accept invitation**; the link's token is enough.
 4. A user who belongs to several workspaces picks one on **Choose a workspace** after sign-in, and can change later with **Switch workspace** in the profile menu.
 
 ![Team members and roles](/docs/omniconnect/images/platform-settings-team.webp "Settings → Members: invite members and set their roles")

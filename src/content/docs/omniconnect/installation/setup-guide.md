@@ -37,9 +37,9 @@ Outside the 24-hour customer service window, WhatsApp only allows **approved tem
 Details: [Message Templates](doc:admin/message-templates).
 
 ### 5. Import your contacts
-Open **Contacts → Import** and upload a CSV with at least a phone number column. Map the columns to contact fields and custom **Attributes**, and add a tag so you can find this import later. Build **Segments** (for example "Customers in Mumbai") for targeted campaigns.
+Open **Contacts → Import** and upload a CSV or Excel (.xlsx) file with at least a phone number column. Map the columns to contact fields and custom **Attributes**, and add a tag so you can find this import later. Build **Segments** (for example "Customers in Mumbai") for targeted campaigns.
 
-![Contact import](/docs/omniconnect/images/platform-contact-import.webp "Upload a CSV and map its columns")
+![Contact import](/docs/omniconnect/images/platform-contact-import.webp "Upload a CSV or Excel file and map its columns")
 
 Only message people who agreed to hear from you on WhatsApp. Details: [Import & Export Contacts](doc:admin/contact-import), [Attributes & Segments](doc:admin/segments-attributes).
 
@@ -51,19 +51,19 @@ Go to **Campaigns → New campaign**. The wizard has five steps: **Basics**, **A
 Details: [Broadcast Campaigns](doc:admin/campaigns).
 
 ### 7. Build a chatbot
-Open **Automations → Chatbots → New chatbot**, or start from a chatbot template. Use the visual builder to greet customers, show buttons or lists, collect details and hand over to an agent. Start it from a keyword or from an automation rule.
+Open **Automations → Chatbots → New chatbot**, or start from a chatbot template. A new chatbot starts as a **Draft**. Use the visual builder to greet customers, show buttons or lists, collect details and hand over to an agent, then switch it to **Live** (**Make live**); if the flow is incomplete, OmniConnect lists what to fix first. Start it from a keyword or from an automation rule.
 
 ![Chatbot builder](/docs/omniconnect/images/platform-chatbot-builder.webp "The visual chatbot builder")
 
 Details: [Chatbots & Chatbot Builder](doc:admin/chatbots).
 
 ### 8. Add an automation rule
-In **Automations → Rules → New rule**, pick a trigger (for example *A message arrives outside business hours* or *A message contains a keyword*) and an action (*Send a message*, *Assign to a team*, *Start a chatbot*, *Add a tag* …). A good first rule: outside business hours, send a message saying when you will reply.
+In **Automations → Rules → New rule**, pick a trigger (for example *A customer sends a message*), add conditions (for example *Message contains keywords* or *Time of day*) and choose an action (*Send a message*, *Assign the chat*, *Start a chatbot*, *Add a row to Google Sheets* …). A good first rule: when a customer writes outside working hours, send a message saying when you will reply.
 
 Details: [Automation Rules](doc:admin/automation-rules), [Drips & Sequences](doc:admin/drips-sequences).
 
 ### 9. Set up payments and commerce (optional)
-If you sell on WhatsApp, open **Commerce → Payments** and click **Connect Razorpay** or **Connect Creem** to collect payments with links and QR codes in your own account. Add products in **Commerce → Catalog**, configure **Checkout**, and turn on **Order automations** for order confirmations and updates. Shopify stores can connect in **Connectors → Integrations**.
+If you sell on WhatsApp, open **Commerce → Payments** and click **Connect Razorpay** or **Connect Creem** to collect payments with links and QR codes in your own account. Add products in **Commerce → Catalog**, configure **Checkout**, and turn on **Order automations** for order confirmations and updates. Shopify stores connect under **Commerce → Shopify store**.
 
 ![Payment links](/docs/omniconnect/images/platform-payment-links.webp "Payment links you can send in a chat")
 

@@ -1,6 +1,6 @@
 ---
 title: Inbox Settings & Materials
-description: Configure OmniConnect inbox behaviour, canned responses, business hours with an away message, tags, contact sources, blocked contacts and reusable materials.
+description: Configure OmniConnect auto-assignment, auto-solve, the welcome message, chatbot defaults, canned responses, business hours, tags, blocked numbers and materials.
 ---
 
 These settings shape how your team works in the [Team Inbox](doc:admin/team-inbox): how chats are assigned, the saved replies agents insert, when you are open, how conversations are labelled and which numbers are blocked. **Materials** are reusable building blocks (texts, media, alerts and assignment presets) used by replies, chatbots and rules.
@@ -21,29 +21,49 @@ All pages here are under **Settings** and open for the **Owner** and **Administr
 
 ## Inbox & chatbot
 
-**Settings → Inbox & chatbot** has two cards, each saved with **Save changes**.
+**Settings → Inbox & chatbot** (*How new conversations are assigned, and how the chatbot behaves.*) has three cards. Each card is saved on its own with **Save changes**.
 
-**Team inbox** (applies to every member):
+### Team inbox
 
-| Setting | What it does |
-|---|---|
-| **Assign new conversations** | **Manually**, **Round robin across online members** or **To the least busy member** |
-| **Max open chats per member** | Cap on open chats per member; `0` means no limit |
-| **Auto-solve after (hours of silence)** | Solve a conversation after this many hours without messages |
-| **Reopen solved chats when the customer replies** | Switch |
-| **Sign replies with the member's name** | Adds the member's name to replies |
-| **Operators can see unassigned chats** | Switch |
-| **Welcome message for first-time contacts** | Text sent to a new contact |
-
-**Chatbot** (defaults for every chatbot flow):
+*Rules for the whole workspace.* Only owners and administrators can save them. Through the API they are `GET /api/v1/inbox-settings` and `PUT /api/v1/inbox-settings` (fields `auto_assign_mode` = `off` / `round_robin` / `least_busy`, `max_open_per_agent`, `auto_resolve_hours`, `welcome_enabled`, `welcome_message`).
 
 | Setting | What it does |
 |---|---|
-| **Chatbots are on** | Master switch for chatbots |
-| **Keyword to reach a human** | For example `agent` |
-| **End a bot session after (minutes idle)** | Bot session timeout |
-| **Reply when the bot doesn't understand** | The fallback message |
-| **Pause the bot when a member replies** | Hands the chat to the member |
+| **Assign new customer messages** | **Don't assign automatically**, **Round robin: take turns** or **To the member with the fewest open chats**. See below. |
+| **Max open chats per member** | Members who already hold this many open or pending chats are skipped by automatic assignment. `0` means no limit. |
+| **Auto-solve after (hours of silence)** | Open and pending conversations with no message for this many hours are set to **Solved** (up to 720 hours). `0` means never. |
+| **Send a welcome message** | Turns the welcome message on or off. It needs a message text. |
+| **Welcome message** | Up to 1,024 characters. *Sent when a contact starts a chat during business hours and no keyword rule replied. Outside hours, the away message is sent instead.* |
+
+**How automatic assignment works.** When a customer writes in a conversation nobody is assigned to, OmniConnect picks a member of the conversation's team (or of the default team, or of the whole workspace when the team has no members). Only active members who accepted their invitation and are under **Max open chats per member** are considered. **Round robin** gives the chat to whoever was handed one longest ago; **fewest open chats** gives it to the member with the fewest open and pending chats. Conversations a chatbot or the AI agent is handling are left to it; they hand over through their own assign steps. The new assignee gets the usual *Chat assigned to you* notification.
+
+**Auto-solve** runs every 15 minutes (the `inbox:auto-resolve` command in the scheduler, see [Queue, Scheduler & Realtime](doc:installation/queue-scheduler-realtime)), so a conversation is solved within 15 minutes of reaching the limit. A new customer message reopens it as usual.
+
+**The welcome message** is the built-in **Welcome Message** automation rule: this card edits its text and turns it on or off, and the same rule appears in [Automation Rules](doc:admin/automation-rules). The away message outside business hours is set in [Business hours](#business-hours-and-away-message).
+
+### Your inbox preferences
+
+*Only affect you.* Each member sets these for themselves.
+
+| Setting | What it does |
+|---|---|
+| **Sign my replies with my name** | *The customer sees your name in bold above each text reply.* |
+| **Show customers when I'm typing** | While you type a reply, WhatsApp shows the customer a typing indicator. *Only while their 24-hour window is open.* Teammates see that you are typing either way. |
+
+### Chatbot
+
+*Defaults for every chatbot flow.*
+
+| Setting | What it does |
+|---|---|
+| **Default chatbot** | *Starts for unassigned chats when no keyword matched another flow. It must be turned on.* **None** means no default flow. |
+| **Reply when the bot doesn't understand** | When a customer's reply matches none of the offered options, the bot sends the **Didn't-understand reply** and shows the options again |
+| **Give up after (misunderstood replies)** | After this many misunderstood replies (1 to 10, default 3) the chatbot ends and the conversation is left to your team |
+| **Didn't-understand reply** | The fallback text, up to 1,024 characters |
+| **End a bot session after (minutes idle)** | A bot session with no customer reply for this many minutes is ended (up to 1,440). `0` means sessions never time out. |
+| **Warn this many minutes before ending** | How early the warning goes out (0 to 60 minutes) |
+| **Warn the customer before the session ends** | Sends the **Warning message** before an idle session is ended |
+| **Warning message** | The warning text, up to 1,024 characters |
 
 See [Chatbots & Chatbot Builder](doc:admin/chatbots) for building flows.
 
@@ -81,7 +101,7 @@ A canned response is a free-form message, so it can only be sent while the custo
 Switch on **Use business hours** in the **Weekly schedule** card.
 
 ### Choose the timezone
-Pick the **Timezone** the hours are in.
+Pick the **Timezone** the hours are in. The list uses current IANA names, for example **Asia/Kolkata** for India. It starts on the workspace's saved timezone, or on your browser's timezone when none is saved yet. An older name saved earlier or sent by your browser (such as `Asia/Calcutta`) is shown as its current equivalent.
 
 ### Set the days
 For each day, switch it on and set the opening and closing time (24-hour `HH:MM`), or leave it off to show **Closed**. On Monday's row, **Apply to weekdays** copies Monday's hours to Tuesday to Friday. New workspaces start with Monday to Friday, 09:00 to 18:00.
@@ -111,7 +131,7 @@ Tags are applied in the inbox, on contacts and by automation rules and chatbots.
 
 Blocked numbers cannot message you and are skipped by campaigns.
 
-- Block a number from its conversation in the inbox.
+- Block a number from its conversation in the inbox, or click **Block number** on this page (or on **Contacts → Blocked**) and enter the **Country code** and **WhatsApp number**. See [Contacts](doc:admin/contacts#blocking).
 - **Settings → Blocked contacts** lists **Contact**, **WhatsApp number** and **Blocked** date, with **Search blocked numbers**.
 - **Unblock** (and confirm) lets the number message you again.
 

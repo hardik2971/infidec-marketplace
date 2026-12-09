@@ -129,9 +129,9 @@ Workspace Owners and Administrators have their own backup tool in **Settings →
 
 | Card | API endpoint | What it does |
 |---|---|---|
-| **Export a backup** | `POST /api/v1/backups/export` | Downloads an encrypted `.zip` of the workspace's conversations, each with its contact, assignee, tags, notes and messages (with media and template references). API clients can also pass an `email` to receive the file by e-mail. |
-| **Restore from a backup** | `POST /api/v1/backups/import` | Imports a `.zip` exported from OmniConnect (max 100 MB). **Merge** skips messages that already exist; **Replace** wipes the existing data first. |
-| **Import a WhatsApp chat** | `POST /api/v1/backups/import-chat` | Imports a chat exported from the WhatsApp phone app (**More → Export chat**, `.txt` or `.zip`) and attaches it to a contact, matched automatically by the number or chosen by hand. |
+| **Export a backup** | `POST /api/v1/backups/export` | Downloads one encrypted `.zip` with the parts you tick: **Conversations** (messages, notes and tags), **Contacts**, **Tags**, **Canned responses** and **Text materials**. All are ticked by default; API clients pass them as `modules`. API clients can also pass an `email` to receive the file by e-mail. |
+| **Restore from a backup** | `POST /api/v1/backups/import` | Imports a `.zip` exported from this workspace (only `.zip` files, max 100 MB). **Merge** skips what already exists; **Replace** replaces the conversations and overwrites matching records. |
+| **Import a WhatsApp chat** | `POST /api/v1/backups/import-chat` | Imports a chat exported from the WhatsApp phone app (**More → Export chat**, `.txt` or `.zip`). Choose the **Contact**, **Your name in the chat**, the **Date format in the file** and the **From**/**To** dates; messages from the last 2 months can be imported. |
 
 All three routes require the `administrator` role (owners pass every role check).
 

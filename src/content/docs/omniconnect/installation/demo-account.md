@@ -38,6 +38,10 @@ sudo -u www-data php8.3 artisan omniconnect:demo-account \
 
 The command is idempotent: run it again at any time to restore the password if a visitor changed it.
 
+:::note Finish onboarding once
+A demo workspace created by the command starts like any new workspace: onboarding is not finished yet, so the first sign-in as its Owner opens the onboarding wizard. Sign in once yourself, skip the steps (**I'll connect later**, **Skip for now**, then **Go to the dashboard**). Finishing is saved on the workspace, so visitors land on the dashboard from then on.
+:::
+
 :::tip Reset the demo on a schedule
 Visitors can change the demo password or settings. To restore the password automatically, add a daily cron line, for example `0 4 * * * www-data cd /var/www/omniconnect-api/current && /usr/bin/php8.3 artisan omniconnect:demo-account >> /dev/null 2>&1`. The command only resets the password and trial; it does not delete data visitors created.
 :::
@@ -81,7 +85,7 @@ Anyone with the demo login can do everything an Owner can do in that workspace. 
 - **Do not add payment, HubSpot, Shopify or Google keys** to the demo workspace. Visitors could see or use connected accounts.
 - **AI features use your AI key.** Each AI action in the demo costs you tokens. Leave `AI_PROVIDER` keys empty on a demo server, or watch usage with your provider.
 - **Visitors can invite members.** Invitations send real e-mails through your SMTP account. Consider an SMTP account with a sending limit.
-- **Visitors can change the password** and turn on two-step verification, which would lock others out. Reset the account regularly with the command above.
+- **Visitors can change the password** and turn on two-step verification, which would lock others out. The command above restores the password but does **not** turn two-step verification off; if a visitor turns it on, create a fresh demo account with a new `--email` and update `NEXT_PUBLIC_DEMO_EMAIL`.
 - **Reset the data** now and then by restoring the demo workspace from a clean backup (see [Backups & Data Export](doc:admin/data-backups)) or by creating a fresh demo e-mail.
 
 ## Related

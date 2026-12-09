@@ -126,6 +126,7 @@ sudo systemctl restart omniconnect-queue omniconnect-reverb
 | `NEXT_PUBLIC_API_URL` | `https://api.yourdomain.com/api/v1` |
 | `NEXT_PUBLIC_REVERB_HOST` / `PORT` / `SCHEME` | `api.yourdomain.com` / `443` / `https` |
 | `NEXT_PUBLIC_WEBSITE_URL` | `https://www.yourdomain.com` |
+| `NEXT_PUBLIC_APPLE_REDIRECT_URI` | Only if you use Sign in with Apple with a Return URL other than `https://api.yourdomain.com/api/v1/auth/apple/callback` |
 
 ### Marketing Website (`omniconnect-website/.env.production.local`)
 
@@ -142,7 +143,9 @@ Delete each app's `.next` folder and rebuild and redeploy both apps after changi
 |---|---|
 | **Meta app → WhatsApp → Configuration** | Callback URL `https://api.yourdomain.com/api/v1/webhooks/whatsapp` with your `WHATSAPP_WEBHOOK_VERIFY_TOKEN`. See [WhatsApp Webhook](doc:providers/whatsapp-webhook). |
 | **Meta app → Settings / Facebook Login for Business** | Add `app.yourdomain.com` to the app domains and the allowed domains for Embedded Signup. See [Embedded Signup & Phone Numbers](doc:providers/embedded-signup). |
-| **Google Cloud → OAuth client** | Authorised JavaScript origins `https://app.yourdomain.com` and `https://www.yourdomain.com`; redirect URI `https://api.yourdomain.com/api/v1/connectors/google/callback`. See [Google Sign-In & Sheets](doc:providers/google). |
+| **Meta app → Facebook Login → Settings** | Only if you show the Facebook sign-in button: add `https://app.yourdomain.com/signin` to **Valid OAuth Redirect URIs**. See [Meta App & WhatsApp Cloud API](doc:providers/meta-app). |
+| **Google Cloud → OAuth client** | Authorised JavaScript origin `https://app.yourdomain.com` (for the Google sign-in button); redirect URI `https://api.yourdomain.com/api/v1/connectors/google/callback` (for Google Sheets). See [Google Sign-In & Sheets](doc:providers/google). |
+| **Apple Developer → Services ID** | Only if you show the Apple sign-in button: domain `app.yourdomain.com` and Return URL `https://api.yourdomain.com/api/v1/auth/apple/callback`. |
 | **HubSpot and Shopify apps** | Redirect and webhook URLs on the API host. See [HubSpot & Shopify Apps](doc:providers/hubspot-shopify). |
 | **Razorpay / Creem dashboards** | Subscription webhooks `https://api.yourdomain.com/api/v1/subscriptions/webhook` (Razorpay) and `…/subscriptions/creem-webhook` (Creem). See [Payments (Razorpay & Creem)](doc:providers/payments). |
 

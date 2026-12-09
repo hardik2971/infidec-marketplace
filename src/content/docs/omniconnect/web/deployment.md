@@ -46,8 +46,8 @@ All variables are listed with comments in `.env.example`.
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | Build time | Public address of the website, for example `https://www.yourdomain.com`. Used for canonical URLs, Open Graph, JSON-LD, `sitemap.xml` and `robots.txt` |
 | `NEXT_PUBLIC_APP_URL` | Build time | Customer Platform address, for example `https://app.yourdomain.com`. Login goes to `/signin`, sign-up to `/signup` |
-| `LEADS_WEBHOOK_URL` | Server, at runtime | Optional. Receives every lead as JSON |
-| `LEADS_WEBHOOK_SECRET` | Server, at runtime | Optional. Signs webhook requests with HMAC-SHA256 |
+| `LEADS_WEBHOOK_URL` | Server, at runtime | Optional. Every accepted contact-sales and book-a-demo lead is sent here as a JSON `POST` (4-second timeout, one retry). If delivery fails, the lead is kept in the server log and the visitor still sees success. When empty, leads are only written to the server log |
+| `LEADS_WEBHOOK_SECRET` | Server, at runtime | Optional. Adds an `X-OmniConnect-Signature: sha256=…` HMAC-SHA256 header to each webhook request |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Build time | Optional. Cloudflare Turnstile widget on the forms |
 | `TURNSTILE_SECRET_KEY` | Server, at runtime | Optional. Verifies Turnstile tokens (set both keys or neither) |
 | `NEXT_PUBLIC_GA_ID` | Build time | Optional. Google Analytics 4 measurement ID, loaded after consent |
@@ -144,7 +144,7 @@ $env:FUNCTIONS_DISCOVERY_TIMEOUT = "120"; firebase deploy --only hosting:your-we
 The CLI runs `next build`, uploads the static files to the CDN and deploys the server part as a Cloud Function, then prints the Hosting URL.
 
 ### Test
-Open the URL, click **Log in** and **Start free trial** (they must open your platform), and send a test lead from `/contact-sales`.
+Open the URL, click **Log in** and **Start free trial** (they must open your platform), click the button on the pricing card (the platform's sign-up page should name the plan you picked), and send a test lead from `/contact-sales`.
 :::
 
 ### Firebase notes
@@ -223,7 +223,7 @@ pm2 restart omniconnect-website
 ## Release checklist
 
 - [ ] `lib/site.ts` has your company name, e-mails, phone, address and social links
-- [ ] Sample copy, prices, testimonials and legal text replaced ([Editing Content](doc:web/content))
+- [ ] Sample company details, open roles, ebooks and legal text replaced, and `content/plans.ts` prices match the API's plans ([Editing Content](doc:web/content))
 - [ ] `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_APP_URL` set to the live addresses, `.next` deleted before the build
 - [ ] **Log in** and **Start free trial** open your Customer Platform
 - [ ] `LEADS_WEBHOOK_URL` set and a test lead received; Turnstile keys set

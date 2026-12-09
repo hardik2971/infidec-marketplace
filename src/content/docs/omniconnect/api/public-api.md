@@ -48,6 +48,8 @@ A token acts on the whole workspace within its scopes. Never put it in browser J
 
 The same management is available to signed-in users through the main API: `GET /connectors/api/scopes`, `GET|POST /connectors/api/tokens`, `DELETE /connectors/api/tokens/{id}`, `GET /connectors/api/logs`, `GET /connectors/api/usage` and `GET /connectors/api/limits`.
 
+`GET /connectors/api/tokens` is paginated like other lists (`page`, `per_page` up to 100, `search` on the name or prefix) and returns **active** tokens by default. Pass `status=expired`, `revoked` or `all` for the others. Each row has a `usage_count`, and the response adds `counts` with the number of tokens per status (`active`, `expired`, `revoked`, `all`). `GET /connectors/api/logs` rows carry the `token_name`.
+
 ## Scopes
 
 | Group | Scope | Grants |

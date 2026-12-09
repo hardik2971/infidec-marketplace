@@ -83,7 +83,9 @@ Events are sent with a custom name (`broadcastAs`), so listen with a leading dot
 
 Payloads are the same JSON shapes the REST endpoints return, so a client can merge them into its cache. The Customer Platform simply invalidates the matching TanStack Query caches (`conversations`, `conversation`, `inbox-summary`, `notifications`, `calls`) and shows a toast for `notification.created`.
 
-`notification.created` is broadcast to the whole workspace. A notification with a `user_id` is meant for that member only, so filter on `user_id` (null means everyone) before showing it.
+`notification.created` is broadcast to the whole workspace. A notification with a `user_id` is meant for that member only, so filter on `user_id` (null means everyone) before showing it. The member's notification preferences are applied on the server for the notification list (`GET /notifications`) and for push: with the bell turned off (`in_app_enabled: false`) workspace-wide notifications are left out, and muted types (`muted_types`) reach neither the list nor the member's devices. A live client should apply the same two settings to `notification.created` events. Notification links to a chat have the form `/inbox?c=<conversation id>`.
+
+New inbound calls ring only members who can answer calls (owner, administrator, operator) and have **Available to take calls** turned on in their notification preferences; a call already assigned to a member rings only that member.
 
 ### call.updated and SDP
 

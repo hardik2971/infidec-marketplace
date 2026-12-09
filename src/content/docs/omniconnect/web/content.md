@@ -1,6 +1,6 @@
 ---
 title: Editing Content
-description: Edit the Marketing Website text in content/ — features, solutions, pricing, blog posts, testimonials, legal pages, menus and site settings — and add pages and images.
+description: Edit the Marketing Website text in content/ (features, solutions, pricing, integrations, blog posts, use cases, legal pages, menus, site settings) and add pages.
 ---
 
 Almost all the text on the Marketing Website lives in typed TypeScript files in `omniconnect-website/content/`, and the company details live in `lib/site.ts`. Pages read these files at build time, so changing a feature, a price, a blog post or a menu link is a **data change**, not a code change. This page is for whoever maintains the website: a developer, or a marketer comfortable editing a text file.
@@ -18,7 +18,7 @@ npm run dev
 TypeScript checks every entry. If you leave out a required field or misspell a key, the dev server shows the error and `npm run build` stops with the file and line. Run `npm run typecheck` for a full check (on a fresh copy run `npx next typegen` once first).
 
 :::warning Review the sample copy before launch
-The website ships with **sample** content: the company name "OmniConnect Technologies Pvt. Ltd.", example e-mails and phone number, placeholder metrics ("3,000+ businesses"), testimonials, customer stories, open roles, ebooks, prices and legal text. Several pages also promise features that the Customer Platform in this package does not include (Instagram automation, Click-to-WhatsApp ad management, mobile apps, a prepaid Meta wallet, Zapier, Make, WooCommerce, Salesforce, Zoho CRM, Stripe, Freshdesk, Zendesk, Google Calendar). Edit or remove anything you do not offer, and use only results and quotes you can stand behind.
+The product copy describes what the Customer Platform does, and the prices match the API's plan catalogue. The company details are still **samples**: the name "OmniConnect Technologies Pvt. Ltd.", example e-mails and phone number, social links, the About page history, open roles, ebooks and legal text. Replace them with your own. If you add results or quotes, use only ones you can stand behind.
 :::
 
 ## Content files at a glance
@@ -26,14 +26,14 @@ The website ships with **sample** content: the company name "OmniConnect Technol
 | File | Controls |
 |---|---|
 | `lib/site.ts` | Site name, legal name, tagline, description, contact and sales e-mail, phone, address, social links, last-updated date |
-| `content/home.ts` | Home stats, the four-stage journey, testimonials, home FAQs |
+| `content/home.ts` | Home product facts, the four-stage journey, team use cases, home FAQs |
 | `content/features.ts` | `/features`, every `/features/<slug>` page, the feature cards on the home page |
 | `content/solutions.ts` | `/solutions`, team pages and industry pages |
-| `content/plans.ts` | Pricing cards (home and `/pricing`), comparison table, pricing FAQs, Offer JSON-LD |
+| `content/plans.ts` | The Pro plan card (home and `/pricing`), prices per currency, the "Everything included" table, pricing FAQs, Offer JSON-LD |
 | `content/integrations.ts` | `/integrations`, the library, each integration page, the "works with" marquee |
 | `content/blog.ts` | `/resources/blog` and every post |
-| `content/resources.ts` | Customer stories, chatbot library, ebooks, careers, values, milestones |
-| `content/legal.ts` | `/legal/privacy`, `/terms`, `/refund`, `/cookies` |
+| `content/resources.ts` | Use cases by industry, chatbot library, ebooks, careers, values, milestones |
+| `content/legal.ts` | `/legal/privacy`, `/legal/terms`, `/legal/refund`, `/legal/cookies` |
 | `content/nav.ts` | Header mega menus |
 | `content/footer.ts` | Footer columns and legal links |
 
@@ -62,8 +62,8 @@ Each object in the `features` array is one feature page:
 | `name`, `icon`, `blurb` | Card and menu title, `lucide-react` icon (import it at the top of the file), one-line description |
 | `metaTitle`, `metaDescription` | Page `<title>`, meta description, Open Graph and Twitter tags |
 | `title`, `subtitle` | Hero heading and lead |
-| `visual` | The animated mock UI in the hero: `inbox`, `campaign`, `ai-agent`, `flow`, `api`, `calling`, `ctwa`, `instagram`, `automation`, `commerce` or `analytics` |
-| `stats` | Count-up numbers (`value`, optional `prefix` / `suffix`, `label`) |
+| `visual` | The animated mock UI in the hero: `inbox`, `campaign`, `ai-agent`, `flow`, `api`, `calling`, `automation`, `commerce` or `analytics` |
+| `stats` | Three short capability highlights under the hero (`value`, `label`), for example "One number" / "shared by your whole team". Keep them non-numeric unless you can back the number up |
 | `highlights` | Cards with `title`, `body` and `icon` |
 | `steps` | "How to get live" sequence |
 | `benefits` | Tick list |
@@ -81,30 +81,28 @@ Features listed in `dedicatedFeatureSlugs` (at the end of the file) have their o
 | `metaTitle`, `metaDescription`, `title`, `subtitle` | Metadata and hero |
 | `pains` | "What hurts today" list |
 | `plays` | Cards with `title`, `body` and `feature` (a feature slug the card links to) |
-| `outcomes` | Count-up numbers |
-| `quote` | Testimonial: `text`, `name`, `role`, `company` |
+| `outcomes` | Short, non-numeric outcomes (`value`, `label`), for example "Leads in chat" / "instead of abandoned forms" |
 | `faqs` | Page FAQs and FAQPage JSON-LD |
 
 New industries also need a link in `content/nav.ts` and, if you like, `content/footer.ts`.
 
 ## Pricing — `content/plans.ts`
 
-The pricing cards on the home page and `/pricing`, the comparison table and the pricing FAQ all read this file.
+The website sells the same single plan as the API: **Pro**, billed monthly or yearly, with a 14-day free trial and no card required. The pricing card on the home page and `/pricing`, the "Everything included" table, the pricing FAQ and the Offer JSON-LD all read this file.
 
-| Field | Used for |
+| Export | Used for |
 |---|---|
-| `id` | `starter`, `growth`, `pro` or `enterprise`. Sent as `plan=<id>` on the sign-up link |
-| `name`, `blurb`, `seats`, `features` | Card text |
-| `monthly`, `yearly` | Price **per month** in INR when billed monthly / yearly. `null` shows custom pricing (Enterprise) |
-| `highlight` | Marks the featured card |
-| `cta` | `{ label, type }` — `"signup"` links to the platform sign-up with `plan` and `cycle`; `"sales"` links to `/contact-sales` |
+| `plan` | The one plan: `id` (`pro`, sent as `plan=pro` on the sign-up link), `name`, `blurb`, `seats`, `features` (the tick list on the card) and `cta.label` |
+| `plan.prices` | Amount charged **per billing cycle** in each currency: `INR` 1,000 / 10,000, `USD` 10.99 / 109, `EUR` 9.99 / 99 (monthly / yearly, before tax) |
+| `currencies` | The **USD / INR / EUR** toggle on the card: symbol, number format and the tax note under the price |
+| `included` | The "Everything included" table on `/pricing`, in groups of rows. A row's `value` is `true` (tick) or a string such as "Unlimited" or "1,000 a month" |
+| `pricingFaqs` | `{ q, a }` pairs, also output as FAQPage JSON-LD |
+| `planOffers` | One JSON-LD `Offer` per currency and cycle, built from `plan.prices` |
 
-- **`comparison`** — groups of rows; each row has a `label` and exactly four `values` (one per plan, in card order). `true` / `false` show a tick or a dash; a string is shown as text.
-- **`pricingFaqs`** — `{ q, a }` pairs, also output as FAQPage JSON-LD.
-- **Meta rates** — the "Meta messaging charges" table is the `metaRates` array at the top of `app/(marketing)/pricing/page.tsx`.
+The card opens on **yearly** and **USD**; visitors switch with the two toggles, and the sign-up button sends `plan=pro` with the chosen `cycle` ([Website Overview](doc:web/overview#plan-and-source-parameters-on-sign-up-links)). The **Talk to sales** card next to it links to `/contact-sales`. The "Meta messaging charges" table is the `metaRates` array at the top of `app/(marketing)/pricing/page.tsx`, and the ROI calculator uses the INR monthly price.
 
-:::note Website prices are not connected to billing
-The website's plans are marketing copy. What a workspace actually pays is defined by the subscription plans in the API and charged in the Customer Platform under **Billing** ([Billing, Plans & Limits](doc:admin/billing)). When you change prices, update both so visitors see the same offer they will be charged. Prices are rendered in INR; change the `₹` symbol and `formatINR()` in `components/marketing/pricing-cards.tsx` (and `lib/utils.ts`) and `priceCurrency` in `lib/seo.ts` if you sell in another currency.
+:::note Keep the website and billing in step
+The amounts mirror `PlanCatalog` in the API (`app/Services/Subscriptions/PlanCatalog.php`), which is what workspaces are actually charged under **Billing** ([Billing, Plans & Limits](doc:admin/billing)). The website does not read them from the API, so if you change a price there, change `plan.prices` here too. The home FAQ in `content/home.ts` and the pricing FAQ quote the prices in words; update them as well.
 :::
 
 ## Integrations — `content/integrations.ts`
@@ -112,16 +110,18 @@ The website's plans are marketing copy. What a workspace actually pays is define
 | Field | Used for |
 |---|---|
 | `slug`, `name` | URL `/integrations/<slug>` and tile title |
-| `category` | One of `E-commerce`, `CRM`, `Payments`, `Productivity`, `Automation`, `Marketing`, `Support`, `Developer` (filters on the library page) |
+| `category` | One of `Messaging`, `E-commerce`, `CRM`, `Payments`, `Productivity`, `AI`, `Developer` (filters on the library page) |
 | `blurb`, `description`, `capabilities` | Tile text, page lead, capability list |
 | `color` | Background of the monogram tile (no third-party logos are used) |
 | `popular` | Shows the integration under **Most popular** |
 
-`marqueeBrands` is the list of names scrolling on the home page; they are rendered as text wordmarks. The native integrations of the Customer Platform are HubSpot, Google Sheets, Shopify, Razorpay and Creem, plus the public REST API and outgoing webhooks ([Integrations](doc:admin/integrations)).
+The file lists exactly the integrations the Customer Platform has: **WhatsApp Cloud API**, **Shopify**, **HubSpot**, **Google Sheets**, **Razorpay**, **Creem**, the AI providers **Gemini**, **OpenAI** and **Claude**, and **Webhooks & REST API** ([Integrations](doc:admin/integrations)). Only add an entry for something the platform really connects to. If you remove one, add a redirect for its old URL in `next.config.ts`, as the package does for the retired pages ([Website Overview](doc:web/overview#links-from-the-platform-back-to-the-website)).
+
+`marqueeBrands` is the list of names scrolling on the home page; they are rendered as text wordmarks.
 
 ## Blog posts — `content/blog.ts`
 
-A post has `slug`, `title`, `category` (`Playbooks`, `Product`, `WhatsApp API` or `Customer stories`), `date` (ISO, for example `2026-11-24`), `readTime`, `excerpt`, `author` (`name`, `role`) and `body`. The body is a list of blocks:
+A post has `slug`, `title`, `category` (`Playbooks`, `Product` or `WhatsApp API`), `date` (ISO, for example `2026-11-24`), `readTime`, `excerpt`, `author` (`name`, `role`) and `body`. The body is a list of blocks:
 
 | Block | Renders |
 |---|---|
@@ -133,14 +133,13 @@ A post has `slug`, `title`, `category` (`Playbooks`, `Product`, `WhatsApp API` o
 
 Every post needs a cover image at `public/blog/<slug>.svg` (the index card and the post header both load it). The category filter on `/resources/blog` is built from the categories in use.
 
-## Testimonials, stories and company pages
+## Home, use cases and company pages
 
 | What | Where |
 |---|---|
-| Home testimonials (`quote`, `name`, `role`) | `testimonials` in `content/home.ts` |
-| Home stats and FAQs | `homeStats`, `homeFaqs` in `content/home.ts` |
-| Solution quotes | `quote` on each entry in `content/solutions.ts` |
-| Customer stories (`company`, `industry`, `headline`, `summary`, `metrics`, `quote`, `person`, `role`, `color`) | `customerStories` in `content/resources.ts` |
+| Home product facts (four short `value` / `label` pairs) and FAQs | `homeStats`, `homeFaqs` in `content/home.ts` |
+| "What teams use OmniConnect for" cards on the home page (`team`, `title`, `body`) | `teamUseCases` in `content/home.ts` |
+| **Use cases** page `/resources/customers` (`industry`, `headline`, `summary`, `builtWith`, `color`) | `industryUseCases` in `content/resources.ts` |
 | Chatbot library cards (`name`, `category`, `description`, `blocks`, `icon`) | `chatbotTemplates` in `content/resources.ts` |
 | Ebooks | `ebooks` in `content/resources.ts` (cards link to `/contact-sales`) |
 | Careers | `openRoles`, `careerPerks` in `content/resources.ts` |

@@ -166,7 +166,7 @@ cd /var/www/omniconnect-api/current && sudo -u www-data php8.3 artisan queue:fai
 
 ## Scheduler not running
 
-**Symptoms:** scheduled campaigns never start, conversations are never marked expired, chatbot delays never resume, scheduled reports are not sent, payment statuses are not reconciled.
+**Symptoms:** scheduled campaigns never start, conversations are never marked expired or auto-solved, chatbot delays never resume, scheduled reports are not sent, payment statuses are not reconciled.
 
 ```bash title="Server"
 cat /etc/cron.d/omniconnect
@@ -184,9 +184,9 @@ cd /var/www/omniconnect-api/current && sudo -u www-data php8.3 artisan schedule:
 
 ## AI features not working
 
-**Symptoms:** AI actions show *AI is not configured on the server.*, *AI copywriter is not configured on the server.* or *The AI agent is not configured.*; the template compliance check never reports issues; the flow generator returns nothing.
+**Symptoms:** the AI actions are missing: no reply suggestions or summary in the inbox, no AI copy or compliance check in the template editor and campaign wizard, no AI flow generation for chatbots.
 
-**Cause:** no AI key is set in the API `.env`. Without a key, OmniConnect switches the AI features off instead of failing.
+**Cause:** no AI key is set in the API `.env`. The platform asks the API which AI features work (`features.ai_enabled` on `GET /api/v1/auth/me` and `GET /api/v1/auth/config`, and `GET /api/v1/ai/status`) and hides the ones that would fail. A direct API call without a key answers `501` *AI is not configured on the server.*
 
 **Fix:** set a provider and key, then run `artisan optimize`:
 
@@ -219,6 +219,10 @@ Plans and their limits come from the seeded subscription plans. If every workspa
 | Symptom | Fix |
 |---|---|
 | No e-mails (codes, invitations, reports) | `MAIL_MAILER=log` writes them to the log only. Configure SMTP; see [E-mail (SMTP)](doc:providers/email-smtp). Look for *OTP mail failed* in the log. |
+| Sign-up asks for a code that never arrives | The sign-up code step is on (`SIGNUP_EMAIL_OTP=true`, or empty with a real mailer) but mail is not delivered. Fix SMTP, or set `SIGNUP_EMAIL_OTP=false` and run `artisan optimize`. |
+| No Google, Facebook or Apple button on `/signin` | The platform's `NEXT_PUBLIC_GOOGLE_CLIENT_ID`, `NEXT_PUBLIC_FACEBOOK_APP_ID` or `NEXT_PUBLIC_APPLE_CLIENT_ID` is empty in the build. Set it and rebuild. See [Environment Configuration](doc:installation/environment-configuration#customer-platform-omniconnect-front). |
+| Google sign-in popup says the origin is not allowed | Add the platform address (for example `https://app.yourdomain.com`) to **Authorised JavaScript origins** of the Google OAuth client. See [Google Sign-In & Sheets](doc:providers/google). |
+| Facebook sign-in shows *URL blocked* | Add `https://app.yourdomain.com/signin` to **Valid OAuth Redirect URIs** under Facebook Login in your Meta app. See [Meta App & WhatsApp Cloud API](doc:providers/meta-app). |
 | `500` after a deploy with *No application encryption key* | `APP_KEY` is empty. Restore the original key from your `.env` backup. Never generate a new one on a live installation. |
 | Uploaded images return `404` | The `public/storage` link is missing in the active release: `sudo ln -sfn ../storage/app/public /var/www/omniconnect-api/current/public/storage` |
 | `413 Request Entity Too Large` on uploads | Nginx allows `client_max_body_size 32m`. Raise it, and PHP's `upload_max_filesize` / `post_max_size`, for bigger files. |

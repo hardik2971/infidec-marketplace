@@ -18,15 +18,16 @@ Two people set providers up:
 | **WhatsApp webhook** | Inbound messages, delivery and read receipts, template approvals, quality and account alerts, calls, groups | **Required** | Meta app dashboard + server env (`WHATSAPP_WEBHOOK_VERIFY_TOKEN`) |
 | **Embedded Signup** | The one-click **Connect with Meta** button | Optional (without it, workspaces paste IDs and a token by hand) | Meta app dashboard + platform env (`NEXT_PUBLIC_META_*`) |
 | **WhatsApp Business Calling** | Browser voice calls with customers | Optional | Per workspace on the **Calls** page; platform env `NEXT_PUBLIC_TURN_*` for a TURN relay |
-| **AI model** (Google Gemini, OpenAI or Anthropic Claude) | Reply suggestions, AI agent, conversation summaries, copywriter, compliance check, chatbot generation, knowledge base | Optional (AI features are unavailable without a key) | Server env (`AI_PROVIDER`, `OPENAI_*`, `ANTHROPIC_*`) |
+| **AI model** (Google Gemini, OpenAI or Anthropic Claude) | Reply suggestions, AI agent, conversation summaries, copywriter, compliance check, chatbot generation, knowledge base | Optional (without a key the platform hides the AI features) | Server env (`AI_PROVIDER`, `OPENAI_*`, `ANTHROPIC_*`) |
 | **NVIDIA image generation** | The `POST /ai/generate-image` endpoint | Optional | Server env (`NVIDIA_*`) |
 | **Razorpay** (SaaS billing) | Charging workspaces for their OmniConnect plan in India (INR) | Required if you sell plans in India | Server env (`RAZORPAY_*`) |
 | **Creem** (SaaS billing) | Charging workspaces outside India (USD/EUR) | Optional | Server env (`CREEM_*`) |
 | **Razorpay / Creem** (merchant payments) | Payment links and QR codes a workspace sends to *its* customers | Optional | Per workspace in **Commerce → Payments** |
-| **Google** | Google Sheets connector; Google ID-token sign-in on the API | Optional | Server env (`GOOGLE_*`) + per workspace in **Connectors → Integrations** |
+| **Google** | Google Sheets connector (rows from rules and chatbots); the Google sign-in button | Optional | Server env (`GOOGLE_*`) + platform env (`NEXT_PUBLIC_GOOGLE_CLIENT_ID`) + per workspace in **Connectors → Integrations** |
+| **Facebook / Apple sign-in** | The Facebook and Apple buttons on `/signin` and `/signup` | Optional | Server env (`FACEBOOK_*`, `APPLE_CLIENT_ID`) + platform env (`NEXT_PUBLIC_FACEBOOK_APP_ID`, `NEXT_PUBLIC_APPLE_*`) |
 | **HubSpot** | Two-way contact sync, workflow action "send WhatsApp template", timeline events | Optional | Server env (`HUBSPOT_*`) + per workspace in **Connectors → Integrations** |
-| **Shopify** | Order updates, abandoned carts, COD confirmation, Shopify billing | Optional | Server env (`SHOPIFY_*`) + per workspace in **Commerce → Storefront** |
-| **SMTP e-mail** | Sign-in and 2FA codes, invitations, scheduled reports, chat exports | **Required** in production | Server env (`MAIL_*`) |
+| **Shopify** | Order updates, abandoned carts, COD confirmation, Shopify billing | Optional | Server env (`SHOPIFY_*`) + per workspace in **Commerce → Shopify store** |
+| **SMTP e-mail** | Sign-in, sign-up, password reset and 2FA codes, invitations, scheduled reports, chat exports | **Required** in production | Server env (`MAIL_*`) |
 | **Web Push (VAPID)** | Browser notifications for team members | Optional | Server env (`VAPID_*`) + platform env (`NEXT_PUBLIC_VAPID_PUBLIC_KEY`) |
 | **FCM / APNs** | Push to a mobile app you build yourself | Optional | Server env (`FCM_*`, `APNS_*`) |
 
@@ -47,8 +48,8 @@ The WhatsApp access token a workspace connects is stored with Laravel's `encrypt
 | Google | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_SHEETS_REDIRECT_URI` |
 | HubSpot | `HUBSPOT_CLIENT_ID`, `HUBSPOT_CLIENT_SECRET`, `HUBSPOT_REDIRECT_URI`, `HUBSPOT_WEBHOOK_URL`, `HUBSPOT_WORKFLOW_ACTION_URL`, `HUBSPOT_TIMELINE_EVENT_TYPE` |
 | Shopify | `SHOPIFY_API_KEY`, `SHOPIFY_API_SECRET`, `SHOPIFY_API_VERSION` (default `2025-07`), `SHOPIFY_SCOPES`, `SHOPIFY_REDIRECT_URI`, `SHOPIFY_WEBHOOK_URL`, `SHOPIFY_APP_STORE_URL`, `SHOPIFY_DEFAULT_COUNTRY` |
-| Social sign-in (API only) | `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET` (fall back to `META_APP_ID`/`META_APP_SECRET`), `APPLE_CLIENT_ID` |
-| E-mail | `MAIL_MAILER`, `MAIL_SCHEME`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME` |
+| Social sign-in | `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET` (fall back to `META_APP_ID`/`META_APP_SECRET`), `APPLE_CLIENT_ID` |
+| E-mail | `MAIL_MAILER`, `MAIL_SCHEME`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME`, `SIGNUP_EMAIL_OTP` |
 | Push | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`, `PUSH_ACTION_SECRET`, `LANDING_PUSH_ADMIN_SECRET`, `FCM_CREDENTIALS`, `FCM_PROJECT_ID`, `FCM_CLIENT_EMAIL`, `FCM_PRIVATE_KEY`, `APNS_KEY_ID`, `APNS_TEAM_ID`, `APNS_PRIVATE_KEY`, `APNS_BUNDLE_ID`, `APNS_PRODUCTION` |
 
 ### Customer Platform (`omniconnect-front`)
@@ -56,6 +57,7 @@ The WhatsApp access token a workspace connects is stored with Laravel's `encrypt
 | Variable | Used for |
 |---|---|
 | `NEXT_PUBLIC_META_APP_ID`, `NEXT_PUBLIC_META_CONFIG_ID`, `NEXT_PUBLIC_META_GRAPH_VERSION` | Shows the **Connect with Meta** (Embedded Signup) button |
+| `NEXT_PUBLIC_GOOGLE_CLIENT_ID`, `NEXT_PUBLIC_FACEBOOK_APP_ID`, `NEXT_PUBLIC_APPLE_CLIENT_ID`, `NEXT_PUBLIC_APPLE_REDIRECT_URI` | Show the Google, Facebook and Apple sign-in buttons; each button appears only when its ID is set |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | Enables **Turn on for this device** under browser notifications |
 | `NEXT_PUBLIC_TURN_URL`, `NEXT_PUBLIC_TURN_USERNAME`, `NEXT_PUBLIC_TURN_PASSWORD` | TURN relay for browser calls |
 
@@ -85,6 +87,7 @@ Every external service calls the API on its public domain. With `APP_URL=https:/
 | `https://api.yourdomain.com/api/v1/connectors/razorpay/webhook` | A workspace's own Razorpay account (payment links, QR) |
 | `https://api.yourdomain.com/api/v1/connectors/creem/webhook` | A workspace's own Creem account |
 | `https://api.yourdomain.com/api/v1/connectors/google/callback` | Google OAuth (Sheets) |
+| `https://api.yourdomain.com/api/v1/auth/apple/callback` | Apple (Sign in with Apple Return URL, only if you use the Apple button) |
 | `https://api.yourdomain.com/api/v1/connectors/hubspot/callback`, `/webhook`, `/workflow-action` | HubSpot |
 | `https://api.yourdomain.com/api/v1/connectors/shopify/install`, `/callback`, `/webhook`, `/compliance/...` | Shopify |
 
@@ -94,7 +97,7 @@ All of them must be reachable over HTTPS with a valid certificate. See [Domains,
 
 :::steps
 ### E-mail first
-Configure SMTP so sign-in codes, two-step verification and invitations work. See [E-mail (SMTP)](doc:providers/email-smtp).
+Configure SMTP so sign-in, sign-up and password reset codes, two-step verification and invitations work. See [E-mail (SMTP)](doc:providers/email-smtp).
 
 ### Meta app and webhook
 Create the Meta app, set `META_*`, then register the webhook. See [Meta App & WhatsApp Cloud API](doc:providers/meta-app) and [WhatsApp Webhook](doc:providers/whatsapp-webhook).

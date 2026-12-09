@@ -36,23 +36,15 @@ Unread rows have a coloured bar on the left and a bold title. Each row shows an 
 |---|---|
 | **Chat assigned to you** | The new assignee |
 | **Chat assigned to your team** | Members of the assigned team |
-| New message in a conversation | Team members, according to their preferences (for example *New message in an unassigned chat*) |
-| **Incoming WhatsApp call** | The assigned agent, or otherwise every owner, administrator and operator |
+| **New chat from …** / **New message from …** | The assignee; for an unassigned chat, the members of its team, or otherwise every active member. Follow-up messages in an unassigned chat that a chatbot is handling don't notify anyone. |
+| **Incoming WhatsApp call** | The assigned agent, or otherwise every **available** owner, administrator and operator ([WhatsApp Calling](doc:admin/calling#incoming-calls)) |
 | Template approved or rejected | Owners, administrators and template managers |
 | Inbox materials with a notification step | The users chosen in the material |
 | System notices about the workspace | The workspace owner |
 
-The preference list in **Settings → Notifications** names the alert types you can switch on or off per channel (**In app**, **Email**, **Browser**):
+Notifications about a conversation (new chats, messages, assignments and calls) link to it as `/inbox?c=<id>`, so clicking one in the bell, the centre or a push notification opens that chat directly in the [Team Inbox](doc:admin/team-inbox). Opening the conversation marks its notifications read.
 
-- New message in an unassigned chat
-- A conversation is assigned to me
-- Someone mentions me in a note
-- A campaign finishes sending
-- A new order or payment arrives
-- I miss a WhatsApp call
-- A template is approved or rejected
-
-There is also **Play a sound** for in-app alerts.
+Each member chooses in **Settings → Notifications** whether alerts reach the bell, whether they are pushed (with or without sound) per chat event, and which alert types are muted. Those choices are applied on the server. See [Notification Preferences & Push](doc:admin/notification-settings).
 
 ## Realtime pop-ups
 
@@ -93,7 +85,7 @@ A push notification can be marked read straight from the notification's action b
 
 - Operators: keep the **Unread** tab open next to the inbox during busy hours, or rely on the sidebar badges.
 - Clear old notifications from time to time with **Clear all**; it only affects your own list.
-- If you never receive e-mail alerts, ask the installer to check [E-mail (SMTP)](doc:providers/email-smtp).
+- Muted an alert type by mistake? Switch it back on under **Alert types** in [Notification Preferences & Push](doc:admin/notification-settings).
 
 ## Related
 

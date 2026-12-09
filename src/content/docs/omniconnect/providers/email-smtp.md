@@ -1,9 +1,9 @@
 ---
 title: E-mail (SMTP)
-description: Configure the MAIL_* settings so OmniConnect can send sign-in codes, two-step verification, invitations and reports, using Gmail or any SMTP provider, and test delivery.
+description: Configure the MAIL_* settings so OmniConnect can send sign-in, sign-up and password reset codes, invitations and reports through Gmail or any SMTP provider.
 ---
 
-OmniConnect sends e-mail for sign-in codes, two-step verification, team invitations, scheduled reports and data exports. The API uses Laravel's mailer with the `MAIL_*` variables in its `.env`. You, the platform operator, set this up once for all workspaces.
+OmniConnect sends e-mail for sign-in and sign-up codes, password reset codes, two-step verification, team invitations, scheduled reports and data exports. The API uses Laravel's mailer with the `MAIL_*` variables in its `.env`. You, the platform operator, set this up once for all workspaces.
 
 :::warning Required in production
 Out of the box `MAIL_MAILER=log`: e-mails are not sent but written to `storage/logs/laravel.log`. That is handy on localhost, but on a live server nobody would receive sign-in codes, two-step verification codes or invitations. Configure SMTP before you invite real users.
@@ -16,14 +16,41 @@ Out of the box `MAIL_MAILER=log`: e-mails are not sent but written to `storage/l
 | Sign-in code | *Your sign-in code* | A user signs in with a one-time code instead of a password |
 | Two-step verification code | *Your two-step verification code* | Sign-in for a user or workspace with e-mail two-step verification |
 | Two-step setup confirmation | *Confirm two-step verification* | A user turns on two-step verification under **Settings → Security** |
-| E-mail verification | *Verify your email* | E-mail verification codes requested through the API |
-| Password reset | *Reset your password* | Password reset codes |
-| Team invitation | Invitation to join the workspace | An owner or administrator invites a member under **Settings → Members** (also on resend) |
+| Sign-up code | *Verify your email* | A new user signs up and the sign-up code step is on (see [below](#the-sign-up-code)) |
+| Password reset code | *Reset your password* | A user clicks **Forgot password?** on the sign-in page and enters their e-mail |
+| Team invitation | *(inviter) invited you to (workspace)*, with an **Accept invitation** button | An owner or administrator invites a member under **Settings → Members**, and on **Resend invitation**. The link opens `/accept-invite?token=…` and expires after 7 days |
+| Added to a workspace | *You were added to (workspace)* | An administrator adds a member directly with a password |
+| Password reset by an administrator | *(APP_NAME) — your password was reset* | An administrator resets a member's password; the e-mail contains the temporary password |
 | Scheduled reports | Account, inbox and WhatsApp calls reports | Schedules under **Settings → Scheduled reports** and analytics report schedules (sent by the scheduler) |
 | Chat export | *Your WhatsApp Chat Backup is Ready – (file name)* | A backup/export requested with an e-mail address under **Settings → Backups** |
 | Shopify data request | Export of the shop's data | Shopify's mandatory customer data request webhook |
 
-Codes are 6 digits, valid for **10 minutes**, limited to 5 attempts, and can be re-sent after 30 seconds. If sending fails, the user sees *We could not send the code. Please try again.* and the error is logged as *OTP mail failed*.
+Codes are 6 digits, valid for **10 minutes**, limited to 5 attempts, and can be re-sent after 30 seconds. If sending fails, the user sees *We could not send the code. Please try again.* and the error is logged as *OTP mail failed*. The code e-mails use the `resources/views/mail/otp.blade.php` template; invitations and the other account notices are built in `app/Mail/InvitationMail.php`.
+
+### The sign-up code
+
+When it is on, **Create your workspace** shows **Continue** instead of **Create workspace**: OmniConnect e-mails a 6-digit code to the work e-mail and creates the account only after the **Verification code** is entered. `SIGNUP_EMAIL_OTP` in the API `.env` decides:
+
+| `SIGNUP_EMAIL_OTP` | Sign-up code step |
+|---|---|
+| `true` | Always on |
+| `false` | Off; the account is created straight away |
+| empty (default) | On when `MAIL_MAILER` is a real mailer such as `smtp`; off with `log` or `array` |
+
+So a fresh install with `MAIL_MAILER=log` lets people sign up without a code, and switching to SMTP turns the code on automatically. Google, Facebook and Apple sign-up skip this step, because the provider has already confirmed the address.
+
+### The password reset code
+
+:::steps
+### Request a code
+On `/signin` the user clicks **Forgot password?**, enters their **Email** and receives a 6-digit code (*Reset your password*). For privacy the page says the same thing whether or not the account exists.
+
+### Choose a new password
+They enter the **6-digit code**, a **New password** and **Confirm new password** (at least 8 characters with a letter and a number).
+
+### Signed in
+OmniConnect updates the password, signs out every session and signs the user straight back in with the new password. If two-step verification is on, they continue to the code step.
+:::
 
 ## Settings
 
@@ -127,6 +154,7 @@ No output means the SMTP server accepted the message. An exception names the pro
 | TLS or certificate errors | Port 465 needs `MAIL_SCHEME=smtps`; port 587 needs it empty or `smtp`. |
 | Mail arrives in spam | Authenticate the domain (SPF, DKIM, DMARC) and send from that domain. |
 | Reports and exports never arrive, codes do | The queue worker or the scheduler is not running. See [Queue, Scheduler & Realtime](doc:installation/queue-scheduler-realtime). |
+| Sign-up waits for a code that never arrives | Fix SMTP first, or set `SIGNUP_EMAIL_OTP=false` to skip the sign-up code. |
 | Changes have no effect | Run `php8.3 artisan optimize` and restart `omniconnect-queue`. |
 
 ## Related

@@ -76,11 +76,12 @@ Campaign sending runs on the queue worker in chunks (`CAMPAIGN_CHUNK_SIZE`, defa
 | Account | Required? | Used for |
 |---|---|---|
 | **Meta for Developers** app with WhatsApp, and a **Meta Business** account | Required | Embedded Signup, the WhatsApp Cloud API and the webhook. See [Meta App & WhatsApp Cloud API](doc:providers/meta-app). |
-| **SMTP e-mail** | Required for real users | Sign-in codes, two-step verification, password resets, invitations, reports. See [E-mail (SMTP)](doc:providers/email-smtp). |
+| **SMTP e-mail** | Required for real users | Sign-in and sign-up codes, two-step verification, password reset codes, invitations, reports. See [E-mail (SMTP)](doc:providers/email-smtp). |
 | **AI provider** (Anthropic, or OpenAI / Google Gemini / another OpenAI-compatible API) | Optional | All AI features. See [AI Providers](doc:providers/ai). |
 | **Razorpay** and/or **Creem** | Optional | Selling your subscriptions. Businesses connect their own accounts for commerce. See [Payments](doc:providers/payments). |
-| **Google Cloud** OAuth client | Optional | Google Sheets integration. See [Google Sign-In & Sheets](doc:providers/google). |
+| **Google Cloud** OAuth client | Optional | Google Sheets integration and the optional Google sign-in button. See [Google Sign-In & Sheets](doc:providers/google). |
 | **HubSpot** developer and **Shopify** Partner accounts | Optional | The HubSpot and Shopify integration apps. See [HubSpot & Shopify Apps](doc:providers/hubspot-shopify). |
+| **Apple Developer** account | Optional | The Sign in with Apple button (a Services ID). Facebook sign-in uses your Meta app. See [Environment Configuration](doc:installation/environment-configuration). |
 | **Firebase** project on the Blaze plan | Optional | Hosting the two Next.js apps |
 | **TURN** relay | Optional | Reliable browser calls behind strict networks. See [WhatsApp Business Calling](doc:providers/calling). |
 

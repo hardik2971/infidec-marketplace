@@ -103,14 +103,14 @@ Route::middleware(['auth:sanctum', 'business', 'business.required'])
 - Public routes (auth, OTP, webhooks, the public connector API, short links, landing notifications, plans) skip Sanctum and use their own checks.
 - Laravel's own health check answers at `/up`.
 
-The route files in `routes/api/` cover: `2fa`, `account-report-schedules`, `ai`, `analytics_inbox`, `analytics_whatsapp-calls`, `auth`, `backups`, `billing`, `bot`, `broadcasting`, `calling`, `campaign-simulation`, `campaigns`, `chatbot-templates`, `checkout`, `connectors_api`, `connectors_creem`, `connectors_google`, `connectors_hubspot`, `connectors_razorpay`, `connectors_shopify`, `connectors_webhooks`, `contacts`, `conversations`, `dashboard`, `drips`, `feature-flags`, `groups`, `inbox-settings`, `landing-notifications`, `materials`, `message-templates`, `notifications`, `order-automations`, `orders`, `payments_creem`, `payments_razorpay`, `products`, `public`, `r`, `rules`, `sequences`, `settings_whatsapp-business-account`, `subscriptions`, `tags`, `teams`, `uploads`, `users`, `webhooks` and `whatsapp-flows`.
+The route files in `routes/api/` cover: `2fa`, `account-report-schedules`, `ai`, `analytics_inbox`, `analytics_whatsapp-calls`, `auth`, `backups`, `billing`, `bot`, `broadcasting`, `calling`, `campaign-simulation`, `campaigns`, `chatbot-templates`, `checkout`, `connectors_api`, `connectors_creem`, `connectors_google`, `connectors_hubspot`, `connectors_razorpay`, `connectors_shopify`, `connectors_webhooks`, `contacts`, `conversations`, `dashboard`, `drips`, `feature-flags`, `groups`, `inbox-settings`, `landing-notifications`, `materials`, `message-templates`, `notifications`, `onboarding`, `order-automations`, `orders`, `payments_creem`, `payments_razorpay`, `products`, `public`, `r`, `rules`, `sequences`, `settings_whatsapp-business-account`, `subscriptions`, `tags`, `teams`, `uploads`, `users`, `webhooks` and `whatsapp-flows`.
 
 ## Main services
 
 | Folder in `app/Services` | Responsibility |
 |---|---|
 | `WhatsApp/` | `WhatsAppCloudService` (send text, template, media, interactive, reactions, mark read, media upload/download through the Meta Graph API), `WabaService` (channel, Embedded Signup, profile, catalog), `TemplateService`, `WebhookProcessor` |
-| `Inbox/` | Conversations, outbound messages, message formatting, uploads, business hours |
+| `Inbox/`, `Settings/` | Conversations, outbound messages, message formatting, uploads, business hours; workspace inbox rules (auto-assign, open-chat cap, auto-solve, welcome message) |
 | `Calling/` | WhatsApp Business Calling: call state, SDP offer/answer, permission requests |
 | `Groups/` | WhatsApp groups, participants, invite links, join requests |
 | `Contacts/` | Contacts, imports, segments |
@@ -118,7 +118,7 @@ The route files in `routes/api/` cover: `2fa`, `account-report-schedules`, `ai`,
 | `Sequences/`, `Rules/`, `Bot/` | Sequences, automation rules (rule engine, built-in rules, unresponsive follow-ups), chatbot engine and builder |
 | `WhatsAppFlows/` | Flow JSON builder and Meta Flows client |
 | `AI/` | `ClaudeClient` (provider switch Anthropic / OpenAI-compatible), AI agent, copywriter, flow generation, image generation |
-| `Commerce/`, `Payments/`, `Shopify/` | Catalog checkout, orders, Razorpay and Creem payment requests and reconciliation, Shopify orders and abandoned carts |
+| `Commerce/`, `Payments/`, `Shopify/` | Catalog checkout, products and WhatsApp catalog sync, orders (including manual orders), Razorpay and Creem payment requests and reconciliation, Shopify orders and abandoned carts |
 | `Connectors/` | Public API tokens, scopes, usage and limits, outgoing webhooks, HubSpot, Google Sheets |
 | `Subscriptions/`, `Billing/` | Plans, entitlements and plan limits, Razorpay / Creem / Shopify billing, invoices, Meta charge estimates |
 | `Notifications/`, `Landing/` | In-app notifications, Web Push, FCM, APNs; website push notifications |
@@ -129,7 +129,7 @@ The route files in `routes/api/` cover: `2fa`, `account-report-schedules`, `ai`,
 | Command | Purpose |
 |---|---|
 | `php artisan serve --port=8000` | Run the API locally |
-| `php artisan migrate --seed` | Create the schema and seed plans, template catalog, built-in rules |
+| `php artisan migrate --seed` | Create the schema and seed plans, template catalog, built-in rules (after an update, `php artisan migrate` adds new migrations) |
 | `php artisan queue:work` | Process queued jobs and broadcasts |
 | `php artisan schedule:work` | Run the scheduler in the foreground (development) |
 | `php artisan reverb:start` | Start the websocket server |

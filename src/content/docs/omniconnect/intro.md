@@ -12,7 +12,7 @@ OmniConnect is a **web product**. The package contains the API, the Customer Pla
 :::
 
 :::note Version
-This guide covers **OmniConnect v1.0.0**, released 8 December 2026. See the [Changelog](doc:changelog).
+This guide covers **OmniConnect v1.0.1**, released 9 December 2026. See the [Changelog](doc:changelog).
 :::
 
 ## What is included
@@ -55,7 +55,7 @@ External services involve **additional costs that are not covered by the purchas
 
 AI coding assistants were used to help write and refactor parts of the source code and this documentation. All code was reviewed, tested and integrated by the author.
 
-The **in-app AI features** (reply suggestions, conversation summaries, the campaign copywriter, the compliance check, AI-generated WhatsApp Flows and the knowledge-base AI agent) call the AI provider **you** configure: Anthropic, or any OpenAI-compatible API such as OpenAI or Google Gemini. When no AI key is set, these features report that AI is not configured and the rest of OmniConnect works normally. See [AI Providers](doc:providers/ai).
+The **in-app AI features** (reply suggestions, conversation summaries, the campaign copywriter, the compliance check, AI-generated WhatsApp Flows and the knowledge-base AI agent) call the AI provider **you** configure: Anthropic, or any OpenAI-compatible API such as OpenAI or Google Gemini. When no AI key is set, the platform hides these features and the rest of OmniConnect works normally. See [AI Providers](doc:providers/ai).
 
 ## How OmniConnect is put together
 
@@ -64,25 +64,25 @@ The **in-app AI features** (reply suggestions, conversation summaries, the campa
 - **Customer Platform.** A Next.js app. It shows each user only the modules their roles allow, and redirects the rest to an access-denied page.
 - **Marketing Website.** A separate Next.js app with links to sign-up and sign-in on the platform. Its lead forms can post to your own webhook. See [Website Overview](doc:web/overview).
 - **Realtime.** **Laravel Reverb** (Pusher protocol) pushes inbox, notification and call events on a private channel per workspace (`business.{id}`), so new messages, delivery ticks and incoming calls appear without a refresh. See [Realtime Events](doc:api/realtime).
-- **Queues and scheduler.** Campaign sending, outgoing webhooks and e-mail reports run as **queued jobs** on the `database` queue (`php artisan queue:work`). A **scheduler** (`php artisan schedule:run` every minute) dispatches scheduled campaigns, closes 24-hour reply windows, runs chatbot timers, reconciles payments and sends scheduled reports. See [Architecture, Queues & Scheduler](doc:api/architecture).
+- **Queues and scheduler.** Campaign sending, outgoing webhooks and e-mail reports run as **queued jobs** on the `database` queue (`php artisan queue:work`). A **scheduler** (`php artisan schedule:run` every minute) dispatches scheduled campaigns, closes 24-hour reply windows, auto-solves silent chats, runs chatbot timers, reconciles payments and sends scheduled reports. See [Architecture, Queues & Scheduler](doc:api/architecture).
 - **WhatsApp.** Each business connects its own WhatsApp Business number through **Meta Embedded Signup**. Meta delivers incoming messages and status updates to the API webhook at `/api/v1/webhooks/whatsapp`. See [Meta App & WhatsApp Cloud API](doc:providers/meta-app).
 
 ![Customer Platform dashboard](/docs/omniconnect/images/platform-dashboard.webp "The Customer Platform dashboard: live inbox, KPIs, message volume and latest activity")
 
 ## Key features
 
-- **Team inbox** with assignment to agents and teams, tags, internal notes, canned responses, the 24-hour reply window, template sending and AI reply suggestions and summaries.
+- **Team inbox** with assignment to agents and teams (manual, round robin or least busy), auto-solve for silent chats, tags, internal notes, canned responses, the 24-hour reply window, template sending and AI reply suggestions and summaries.
 - **WhatsApp groups** and **WhatsApp Business Calling** in the browser (WebRTC audio), with a call log and call analytics.
-- **Contacts** with custom attributes, segments, tags, CSV import and export, and blocked contacts.
+- **Contacts** with custom attributes, segments, tags, CSV and Excel (.xlsx) import, CSV export, and blocked contacts.
 - **Message templates**: a library of ready-made templates plus a builder with a live WhatsApp preview, submitted to Meta for approval.
 - **Broadcast campaigns** with a five-step wizard (basics, audience, message, schedule, review), scheduling, delivery reports and resend of failed messages.
 - **Automation**: automation rules, a visual **chatbot builder** with starter templates, drips, sequences and **WhatsApp Flows**.
 - **AI assistant**: reply suggestions, conversation summaries, a campaign copywriter, a compliance check, flow generation and a knowledge base for the AI agent.
-- **Commerce**: catalog and storefront, orders, checkout settings, **payment links and QR codes** via Razorpay or Creem, transactions, order automations, **Shopify orders and abandoned carts**.
+- **Commerce**: catalog and storefront (with **Sync to WhatsApp** for the WhatsApp catalog), orders including manual orders, checkout settings, **payment links and QR codes** via Razorpay or Creem, transactions, order automations, **Shopify orders and abandoned carts**.
 - **Connectors**: HubSpot, Google Sheets and Shopify integrations, a public REST API with scoped tokens and logs, and outgoing webhooks with delivery logs.
 - **Analytics** for the inbox and WhatsApp calls, plus **scheduled e-mail reports**.
 - **Subscriptions and billing**: a 14-day trial on sign-up, monthly and yearly plans paid through Razorpay or Creem, invoices with GST details and plan limits.
-- **Team and security**: ten roles, teams, two-step verification, sign-in with an e-mail code, notification preferences with browser push, workspace backups and restore, and WhatsApp chat import.
+- **Team and security**: ten roles, teams, two-step verification with recovery codes, sign-in with an e-mail code, password reset by e-mail code, optional Google, Facebook and Apple sign-in, notification preferences with browser push, workspace backups and restore, and WhatsApp chat import.
 - **Global search** (<kbd>Ctrl</kbd> + <kbd>K</kbd>) and a light and dark theme.
 
 ## The recommended path

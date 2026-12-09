@@ -1,6 +1,6 @@
 ---
 title: Team Inbox
-description: Work every WhatsApp conversation as a team: folders and filters, statuses, assignment, tags, notes, replies, templates, AI help, the 24-hour window and calls.
+description: Work every WhatsApp conversation as a team: new chats, folders, statuses, assignment, tags, notes, replies, reactions, templates, AI help, the 24-hour window and calls.
 ---
 
 The **Team inbox** (`/inbox`) is one shared WhatsApp inbox for your whole team. Every customer message lands here in real time; teammates see replies, notes, status changes and assignments the moment they happen. It is where operators spend their day.
@@ -19,9 +19,11 @@ The inbox has three columns:
 | **Chat** (middle) | The selected conversation: header actions, messages and the composer |
 | **Details panel** (right) | Contact, assignment, tags, AI summary, internal notes and conversation facts. Toggle it with the panel icon in the chat header. |
 
-On a phone the list and the chat take the full screen in turn (use the back arrow to return to the list) and the details panel opens as a **Contact details** sheet. The URL carries the open conversation (`/inbox?c=<id>`), so you can share or bookmark a chat.
+On a phone the list and the chat take the full screen in turn (use the back arrow to return to the list) and the details panel opens as a **Contact details** sheet. The URL carries the open conversation (`/inbox?c=<id>`), so you can share or bookmark a chat. Notifications about a conversation (in the bell, the [notification centre](doc:admin/notifications) and push notifications) use the same link and open the chat directly.
 
 ## The conversation list
+
+The top of the list has the **Inbox** title, the **New chat** button ([Start a new chat](#start-a-new-chat)) and the **Unread only** switch.
 
 ### Folders and filters
 
@@ -44,6 +46,23 @@ Each folder tab shows a live count. The list loads 25 conversations at a time an
 - The last message preview (*You:* for your own replies; media show as *Photo*, *Voice message*, *Document*, *Template message* and so on).
 - A green counter with the number of unread messages.
 - The assignee's name and up to two tags.
+
+## Start a new chat
+
+WhatsApp only lets a business open a conversation with an approved template. **New chat** walks you through it.
+
+:::steps
+### Open the dialog
+Click **New chat** at the top of the conversation list. *Choose who to message. You'll pick an approved template next, since WhatsApp requires one to start a conversation.*
+
+### Pick who to message
+On **Existing contact**, search by name, number or e-mail and click **Template** on the contact's row. Blocked contacts are greyed out. To message someone who is not a contact yet, switch to **New number**, enter the **Country code** and **WhatsApp number** (or the full number with `+`), optionally a **Name** for the new contact, and click **Choose template**.
+
+### Send the template
+*Send a template* lists your approved templates. Pick one, fill in its variables, check the preview and click **Send and start chat**. The conversation opens with the template as its first message (*Template sent, chat started*).
+:::
+
+**Open chat** on a contact's row opens (or creates) their conversation without sending anything. Use it when the contact wrote to you in the last 24 hours, so you can reply with free text. When no WhatsApp number is connected, the dialog shows a notice linking to **Settings → WhatsApp channel** and the template buttons are disabled.
 
 ## Conversation statuses
 
@@ -81,7 +100,7 @@ The **Assignment** section of the details panel has two selectors:
 
 The new owner (or every member of the team) gets a notification (*Chat assigned to you* / *Chat assigned to your team*), and an activity line records the change in the thread. When a member is removed from the workspace or loses inbox access, their conversations are handed back to the chatbot.
 
-Automatic assignment of new conversations (manual, round robin or least busy), the maximum open chats per member, auto-solve after silence and whether operators see unassigned chats are set in [Inbox Settings & Materials](doc:admin/inbox-settings).
+Automatic assignment of new conversations (off, round robin or fewest open chats), the maximum open chats per member and auto-solve after hours of silence are set in [Inbox Settings & Materials](doc:admin/inbox-settings).
 
 ### Chatbot hand-over
 
@@ -102,7 +121,7 @@ The **⋮** (**More actions**) menu in the chat header:
 | **Block contact** / **Unblock contact** | Blocks or unblocks the number |
 
 :::warning Blocking
-A blocked contact cannot message you, cannot be messaged from the inbox and is skipped by campaigns. The list of blocked numbers, with **Unblock**, is in **Settings → Blocked contacts**.
+A blocked contact cannot message you, cannot be messaged from the inbox and is skipped by campaigns. The list of blocked numbers, with **Block number** and **Unblock**, is on **Contacts → Blocked** and in **Settings → Blocked contacts** ([Contacts](doc:admin/contacts#blocking)).
 :::
 
 ## Tags and internal notes
@@ -119,7 +138,7 @@ The composer offers:
 | Smiley | Opens a quick emoji picker |
 | Paperclip (**Attach a file**) | Uploads and sends an image, video, audio file or document (PDF, Word, Excel, CSV, TXT) |
 | Document icon (**Send a template**) | Opens the template picker |
-| Sparkles (**Suggest a reply with AI**) | Drafts a reply into the composer |
+| Sparkles (**Suggest a reply with AI**) | Drafts a reply into the composer. Shown only when AI is set up. |
 | **Send** | Sends the text |
 
 WhatsApp's size limits apply to attachments:
@@ -145,7 +164,7 @@ Type `/` at the start of the composer to search your saved replies by title or s
 
 ### AI reply suggestions
 
-Click the sparkles button and OmniConnect drafts a reply from the conversation (and your [knowledge base](doc:admin/knowledge-base) when one is set up). The draft goes into the composer; nothing is sent until you press **Send**. AI features need an AI provider configured on the API ([AI Providers](doc:providers/ai)) and count against your plan's AI allowance.
+Click the sparkles button and OmniConnect drafts a reply from the conversation (and your [knowledge base](doc:admin/knowledge-base) when one is set up). The draft goes into the composer; nothing is sent until you press **Send**. AI features need an AI provider configured on the API ([AI Providers](doc:providers/ai)) and count against your plan's AI allowance. When no provider is configured, the sparkles button and the **AI summary** section are hidden.
 
 ## The 24-hour customer service window
 
@@ -153,7 +172,7 @@ Click the sparkles button and OmniConnect drafts a reply from the conversation (
 You can send free-form messages (text, media, quoted replies) only within **24 hours of the customer's last message**. After that, WhatsApp accepts only an **approved template**. Each new customer message reopens the window for another 24 hours.
 :::
 
-When the window is closed, the composer is replaced by *The 24-hour reply window has closed. Send an approved template to restart the conversation.* and a **Send template** button. The **Conversation** section of the details panel shows **Reply window: Open** or **Closed** and when the customer last wrote. A brand-new conversation that you start from a contact (**Message** on the contact) has no open window, so it also starts with a template.
+When the window is closed, the composer is replaced by *The 24-hour reply window has closed. Send an approved template to restart the conversation.* and a **Send template** button. The **Conversation** section of the details panel shows **Reply window: Open** or **Closed** and when the customer last wrote. A brand-new conversation that you start from a contact (**Message** on the contact) or with **New chat** has no open window, so it also starts with a template.
 
 ## Message statuses and retries
 
@@ -174,15 +193,18 @@ Messages sent by a chatbot carry a bot label with the bot's name; messages from 
 ### Reactions and pins
 
 - When a customer reacts to a message with an emoji, the reaction appears on the bubble.
+- To react yourself, hover a message, point at the smiley (**React to message**) and pick 👍 ❤️ 😂 😮 😢 or 🙏. The reaction is sent to the customer on WhatsApp and shows on the bubble. Click your emoji again to remove it, or pick another to change it. Failed messages can't be reacted to.
 - Hover a message and click the pin icon to pin it for 7 days; pinned messages show a **Pinned** label. Click again to unpin. Activity lines cannot be pinned.
 
 ## Realtime and typing
 
-The inbox is live over websockets (Laravel Reverb): new messages, status ticks, assignments, tags and status changes appear for everyone without refreshing. When a typing event arrives for the open conversation, the header shows *typing…* and a typing bubble appears at the bottom of the thread. If the realtime connection is down, the inbox still works; refresh to see the latest state. See [Queue, Scheduler & Realtime](doc:installation/queue-scheduler-realtime).
+The inbox is live over websockets (Laravel Reverb): new messages, status ticks, reactions, assignments, tags and status changes appear for everyone without refreshing.
+
+While you type a reply, your teammates who have the same conversation open see *Name is typing a reply…* in the header and a typing bubble at the bottom of the thread. If you switch on **Show customers when I'm typing** in your inbox preferences ([Inbox Settings & Materials](doc:admin/inbox-settings#your-inbox-preferences)), the customer also sees WhatsApp's typing indicator, but only while their 24-hour window is open. WhatsApp does not tell businesses when a customer is typing. If the realtime connection is down, the inbox still works; refresh to see the latest state. See [Queue, Scheduler & Realtime](doc:installation/queue-scheduler-realtime).
 
 ## AI summary
 
-In the details panel, **Summarise this conversation** asks the AI for a short summary of the chat so far. Once a summary exists, the refresh button regenerates it after new messages. If it fails you see *Couldn't summarise right now.*
+When AI is set up, the details panel has an **AI summary** section. **Summarise this conversation** asks the AI for a short summary of the chat so far. Once a summary exists, the refresh button regenerates it after new messages. If it fails you see *Couldn't summarise right now.*
 
 ## Calls from a conversation
 

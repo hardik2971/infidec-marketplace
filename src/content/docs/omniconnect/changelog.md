@@ -1,9 +1,72 @@
 ---
 title: Changelog
-description: Release history of OmniConnect, with every module shipped in the first release of the API, the Customer Platform and the Marketing Website.
+description: Release history of OmniConnect: the 1.0.1 fixes and new features, and every module shipped in the first release of the API, platform and website.
 ---
 
 OmniConnect follows semantic versioning. Each release lists what changed in the **API** (`omniconnect-api`), the **Customer Platform** (`omniconnect-front`) and the **Marketing Website** (`omniconnect-website`), and what to do when you update an existing installation.
+
+## v1.0.1 — 9 December 2026
+
+A fix-and-finish release. Every screen of the Customer Platform now sends what the API accepts and shows what it returns, the warnings and workarounds in these docs are gone, and several features that were API-only are now in the platform.
+
+**Fixed**
+
+- **Contacts**: **Add a contact** saves tags, source and campaign consent; the segment builder's *has*, *has no value*, *is set* and *is not set* operators, attribute rules, preview and save work; dropdown options show only for the Dropdown attribute type ([Contacts](doc:admin/contacts), [Attributes & Segments](doc:admin/segments-attributes)).
+- **Campaigns**: the wizard supports all four audiences (all contacts, a contact list, tags, a segment), creates the campaign and then sends it or schedules it; the daily-limit card and the **Sending** / **Completed** tabs work ([Broadcast Campaigns](doc:admin/campaigns)).
+- **Dashboard**: the live inbox card, the messages-by-day chart and the 7 / 30 / 90-day range ([Dashboard](doc:admin/dashboard)).
+- **Templates**: **Save draft** works without a connected number, and a notice links to Settings › WhatsApp channel when none is connected ([Message Templates](doc:admin/message-templates)).
+- **Drips & sequences**: saving, pause and resume, and the text, template, image, video and sticker sequence steps ([Drips & Sequences](doc:admin/drips-sequences)).
+- **Automation rules**: every trigger, condition and action is in the editor; built-in rules show When / Then and only their reply and on/off can be changed ([Automation Rules](doc:admin/automation-rules)).
+- **Chatbot builder**: all 22 step types are in the palette, new steps are placed clear of others and connected automatically, and button and list options branch per option ([Chatbots & Chatbot Builder](doc:admin/chatbots)).
+- **AI**: every AI feature works when a provider is configured and is hidden when none is (`features.ai_enabled`, `GET /auth/config`, `GET /ai/status`) ([AI Assistant & Copywriter](doc:admin/ai-assistant)).
+- **Commerce**: order automations, order statuses (pending, processing, completed, cancelled) and payment statuses (unpaid, paid, refunded); payment links and QR codes can be created, listed, cancelled and sent in chat ([Orders & Checkout](doc:admin/orders-checkout), [Payment Links, QR & Transactions](doc:admin/payments)).
+- **Analytics**: inbox and calls analytics, filters by operator, team, agent and date range (including Today), and CSV export by type ([Analytics & Reports](doc:admin/analytics)).
+- **Settings**: inbox and chatbot settings are saved on the server; notification preferences (bell, push, sound, per-event options, muted types) are applied by the server; the business-hours time zone list includes current names such as Asia/Kolkata and defaults to the business or browser time zone; profile (`GET` / `PATCH /users/me`) works for every role ([Inbox Settings](doc:admin/inbox-settings), [Notification Settings](doc:admin/notification-settings)).
+- **Billing**: Switch plan shows the real plans, prices, cycles and currencies; a switch takes effect at the end of the current period, with no proration; payment rows are dated ([Billing, Plans & Limits](doc:admin/billing)).
+- **Backups**: choose the modules to export, restore from a `.zip` file, and the chat import fields ([Backups & Data Export](doc:admin/data-backups)).
+- **Members & teams**: the team member picker, and the default **General** team now includes the Owner ([Team, Teams & Roles](doc:admin/team-roles)).
+- **Stability**: each section of the platform has its own error screen with **Try again**, and navigating away recovers.
+- **Links**: the platform links to `/legal/terms`, `/legal/privacy` and `/contact-sales`; old platform paths (`/login`, `/register`, `/invitation`) and old website paths (`/terms`, `/privacy`, `/contact`) redirect.
+- **`.env.example`**: `DB_PORT=3306` and `OPENAI_MODEL=gpt-4o-mini` ([Environment Configuration](doc:installation/environment-configuration)).
+
+**New**
+
+- **Inbox**: **New chat** (pick a contact or enter a number, then send a template), sending reactions from the hover picker, the typing indicator, and notification links that open `/inbox?c=<id>` ([Team Inbox](doc:admin/team-inbox)).
+- **Inbox settings**: auto-assign (off, round robin or least busy), maximum open chats per member, auto-solve after N silent hours (the `inbox:auto-resolve` command runs every 15 minutes), sign replies with my name, and the welcome message from the built-in Welcome Message rule ([Inbox Settings](doc:admin/inbox-settings)).
+- **WhatsApp calls card** in notification settings: **Available to take calls** and **Ringtone for incoming calls**. Incoming calls ring only available owners, administrators and operators ([Notification Settings](doc:admin/notification-settings)).
+- **Contacts**: **Block number** and unblock on the **Blocked** tab; import from `.csv` or `.xlsx`, up to 10,000 rows, with a four-card review ([Import & Export Contacts](doc:admin/contact-import)).
+- **Groups**: a **New group** button ([WhatsApp Groups](doc:admin/groups)). **Calls**: search the call list ([WhatsApp Calling](doc:admin/calling)).
+- **Templates**: drafts can be submitted for review later ([Message Templates](doc:admin/message-templates)).
+- **Campaigns**: **Unschedule** (back to draft), link clicks in the report, and deep links `/campaigns/new?type=drip&drip_id=` and `?segment_id=` ([Broadcast Campaigns](doc:admin/campaigns)).
+- **Sequences**: enrol contacts manually (`POST /sequences/{id}/enroll`) ([Drips & Sequences](doc:admin/drips-sequences)).
+- **Chatbots**: new bots, templates, imports and AI-generated flows start as **Draft**; going Live is refused with a list of problems when the flow is incomplete (422 `CHATBOT_NOT_READY`); `POST /bot/flows` always creates a draft; new **Google Sheet** step ([Chatbots & Chatbot Builder](doc:admin/chatbots)).
+- **Google Sheets**: the rule action **Add a row to Google Sheets** (`append-google-sheet`) and the bot step append rows; the connector card checks a spreadsheet, picks a tab and shows a preview ([Integrations](doc:admin/integrations), [Google](doc:providers/google)).
+- **Knowledge base**: active entries feed the AI agent, with an on/off switch per entry ([Knowledge Base](doc:admin/knowledge-base)).
+- **Catalog**: products store a sale price, stock, catalog content ID and active flag, the currency defaults to the store currency, and **Sync to WhatsApp** pushes products to the WhatsApp catalog (`POST /products/catalog-sync`) ([Catalog & Storefront](doc:admin/catalog-storefront)).
+- **Storefront** page with WhatsApp links, a QR code and a share message, with no Shopify needed (`GET /checkout/storefront`).
+- **Orders**: **New order** for manual orders (`POST /orders`) ([Orders & Checkout](doc:admin/orders-checkout)).
+- **Payments**: the buyer page `/pay/complete` after a Creem or Razorpay payment, backed by public status endpoints; the Creem connect form asks for currency, tax mode and tax category ([Payment Links, QR & Transactions](doc:admin/payments), [Payments (Razorpay & Creem)](doc:providers/payments)).
+- **Shopify**: the **Commerce › Shopify store** page, connection completed on `/shopify/finish`, a separate **Install from Shopify App Store** button, the add-on returning to `/commerce/shopify`, and an **Abandoned carts** page with stats, recovery settings and the carts table ([Shopify & Abandoned Carts](doc:admin/shopify)).
+- **Members**: **Resend invitation** (`POST /users/{id}/resend-invitation`) and **Disable access** / **Enable access**; invitations open `/accept-invite?token=` and existing users accept with the token only ([Team, Teams & Roles](doc:admin/team-roles)).
+- **Two-factor authentication**: a QR code at setup, 10 recovery codes (shown and downloadable once, regenerable, accepted at sign-in), and turning 2FA off with a code or a recovery code ([Profile & Security (2FA)](doc:admin/security)).
+- **Sign-in**: **Forgot password** with an e-mailed code; a sign-up e-mail code step (`SIGNUP_EMAIL_OTP`); Google, Facebook and Apple sign-in buttons when their `NEXT_PUBLIC_*` variables are set; onboarding progress is stored and only Owners who haven't finished it are sent there; the website's `plan` / `cycle` sign-up parameters carry through to onboarding and billing ([Sign Up, Sign In & Onboarding](doc:admin/getting-started)).
+- **Scheduled reports**: a send time (HH:MM), plus a time zone on account schedules ([Analytics & Reports](doc:admin/analytics)).
+- **API tokens**: grouped scopes, status tabs (active, expired, revoked, all), search and pagination; `GET /connectors/api/tokens` is paginated and lists active tokens by default ([API Access & Tokens](doc:admin/api-access), [Public Connector API](doc:api/public-api)).
+- **Webhooks**: a name, a signing secret you can regenerate, and **Send test delivery** (`POST /connectors/webhooks/{id}/test`) ([Outgoing Webhooks](doc:admin/webhooks)).
+- **Tests**: the API suite now has 239 tests ([Testing & Quality](doc:api/testing)).
+
+**Marketing Website**
+
+- The integrations list shows only the real integrations: WhatsApp Cloud API, Shopify, HubSpot, Google Sheets, Razorpay, Creem, Gemini, OpenAI, Claude, and Webhooks & REST API.
+- Pricing is one Pro plan, monthly or yearly, in USD, INR or EUR, matching the platform's plan catalogue.
+- Sample testimonials, statistics, SLA and CSAT copy were removed; `/resources/customers` is now **Use cases**; old paths redirect ([Website Overview](doc:web/overview), [Website Content](doc:web/content)).
+
+**Upgrade notes**
+
+- Eight additive migrations: webhook name, 2FA recovery codes, report send time, the default-team owner fix, the `inbox_settings` table, commerce product, order and store-currency fields, knowledge base entry `is_active`, and `onboarding_completed_at` (existing workspaces are marked as onboarded). Run `php artisan migrate --force` ([Data Model](doc:api/data-model), [Database](doc:installation/database)).
+- Optional new variables: `SIGNUP_EMAIL_OTP` in the API `.env`, and `NEXT_PUBLIC_GOOGLE_CLIENT_ID`, `NEXT_PUBLIC_FACEBOOK_APP_ID`, `NEXT_PUBLIC_APPLE_CLIENT_ID` and `NEXT_PUBLIC_APPLE_REDIRECT_URI` in the Customer Platform ([Environment Configuration](doc:installation/environment-configuration)).
+- Make sure the scheduler runs, so that `inbox:auto-resolve` can solve silent chats ([Queue, Scheduler & Realtime](doc:installation/queue-scheduler-realtime)).
+- Per-tab analytics report schedules are now weekly, with a send time and time zone.
 
 ## v1.0.0 — 8 December 2026
 
@@ -60,7 +123,7 @@ OmniConnect 1.0.0 contains no mobile app. The API already supports mobile push (
 
 ## Updating an existing installation
 
-Future releases will be listed above with their upgrade notes. The general procedure:
+Each release above lists its own upgrade notes. The general procedure:
 
 1. Back up the MySQL database and your `storage/` folder ([Updates, Backups & Monitoring](doc:installation/backups)), and commit your own changes in Git.
 2. Merge the new release into your copy, keeping your `.env`, `.env.local` / `.env.production.local` files, `firebase.json`, `.firebaserc` and brand assets.

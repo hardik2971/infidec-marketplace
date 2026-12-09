@@ -17,12 +17,13 @@ Every service below has its own price list, and providers change prices often an
 | **Domain name** | HTTPS addresses for the API, platform and website, and webhook URLs for Meta and the gateways | You | **No**, Meta's webhook needs a public HTTPS address |
 | **Meta app** (Meta for Developers) | Embedded Signup and the WhatsApp webhook | Free | **No** |
 | **WhatsApp messages and calls** (Meta) | Sending templates, business-initiated calls | **Each business**, on its own WhatsApp Business Account | Yes, but no business can message customers without it |
-| **AI provider** (Anthropic, OpenAI, Google Gemini or another OpenAI-compatible API) | Reply suggestions, summaries, copywriter, compliance check, flow generation, AI agent | You | Yes, AI features are then switched off |
+| **AI provider** (Anthropic, OpenAI, Google Gemini or another OpenAI-compatible API) | Reply suggestions, summaries, copywriter, compliance check, flow generation, AI agent | You | Yes, AI features are then hidden |
 | **Razorpay / Creem** (your own account) | Selling OmniConnect subscriptions to businesses | You (fees per payment received) | Yes, if you bill businesses yourself |
 | **Razorpay / Creem** (merchant accounts) | Payment links, QR codes and checkout inside each business's chats | **Each business** (fees per payment) | Yes, commerce payments are optional |
-| **SMTP e-mail** | Sign-in codes, two-step verification codes, password resets, invitations and scheduled reports | You | Technically yes (e-mails are only written to the log), but not for real users |
+| **SMTP e-mail** | Sign-up e-mail codes, password-reset codes, invitations, scheduled reports and chat exports | You | Technically yes (e-mails are only written to the log and the sign-up code step is skipped unless `SIGNUP_EMAIL_OTP` is on), but not for real users |
 | **Firebase Hosting** (Blaze plan) | Hosting the two Next.js apps with server rendering | You | Yes, you can run them with Node.js on your own server instead |
-| **Google Cloud OAuth client** | Google Sheets integration | Free to create | Yes, optional integration |
+| **Google Cloud OAuth client** | Google Sheets integration and the Google sign-in button | Free to create | Yes, optional |
+| **Facebook / Apple sign-in** | The Facebook and Apple sign-in buttons | Facebook is free (it can reuse your Meta app); Apple needs an Apple Developer account | Yes, the buttons only appear when configured |
 | **HubSpot developer account** | HubSpot integration app | Free to create | Yes, optional integration |
 | **Shopify Partner account** | Shopify app for orders and abandoned carts | Free to create | Yes, optional integration |
 | **TURN relay** | Browser WhatsApp calls behind strict networks | You | Yes, calls then use STUN only |
@@ -93,14 +94,14 @@ Any SMTP server works. A Google Workspace or Microsoft 365 mailbox is fine to st
 
 If you publish the Customer Platform and the Marketing Website on **Firebase Hosting**, the server-rendered pages run in Cloud Functions, which requires the **Blaze (pay-as-you-go)** plan. There is a generous free quota; above it you pay per invocation, compute time and GB transferred. Cloud Build and Artifact Registry, used during deployment, may add small charges. Set a **budget alert** in Google Cloud. See [Deploy the Platform & Website](doc:installation/frontend-hosting).
 
-A Google Cloud OAuth client for the Google Sheets integration is free.
+A Google Cloud OAuth client for the Google Sheets integration and Google sign-in is free.
 
 ## Integrations
 
 | Service | Cost to you |
 |---|---|
 | **HubSpot** developer account and app | Free to create. Each business uses its own HubSpot account and plan. |
-| **Shopify** Partner account and app | Free to create. Each store pays its own Shopify plan. The Shopify add-on for a store is billed through Shopify. |
+| **Shopify** Partner account and app | Free to create. Each store pays its own Shopify plan. The optional Shopify automations add-on (US$4.99 a month per store) is billed through Shopify. |
 | **Google Sheets** | Free. Each business connects its own Google account. |
 
 See [HubSpot & Shopify Apps](doc:providers/hubspot-shopify) and [Google Sign-In & Sheets](doc:providers/google).

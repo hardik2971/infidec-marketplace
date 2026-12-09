@@ -40,8 +40,9 @@ On success `data` holds the token and the session context:
   "data": {
     "token": "12|AbCdEf…",
     "user": { "id": "…", "name": "…", "email": "owner@example.com" },
-    "business": { "id": "…", "name": "Acme Store" },
+    "business": { "id": "…", "name": "Acme Store", "onboarding_completed": true },
     "roles": ["owner"],
+    "features": { "ai_enabled": true, "ai_image_enabled": false, "signup_email_otp": true },
     "requires_2fa": false,
     "requires_account_selection": false,
     "accounts": [{ "business_id": "…", "business_code": "AB12CD34", "name": "Acme Store", "roles": ["owner"] }]
@@ -58,7 +59,7 @@ curl -X POST https://api.yourdomain.com/api/v1/auth/verify-2fa \
   -d '{"challenge":"<challenge>","code":"123456"}'
 ```
 
-`POST /auth/resend-2fa-email` sends a new e-mail code.
+`POST /auth/resend-2fa-email` sends a new e-mail code. If the code can't be received, send one of the workspace's single-use **recovery codes** instead, as `recovery_code` (or in `code`; a value like `k3f9q-x7m2p` is recognised as a recovery code).
 
 ### Send the token on every request
 ```http
@@ -66,10 +67,23 @@ Authorization: Bearer 12|AbCdEf…
 ```
 
 ### Sign out
-`POST /auth/logout` deletes the current token. `GET /auth/me` returns `{ user, business, roles, accounts }` for the current token.
+`POST /auth/logout` deletes the current token. `GET /auth/me` returns `{ user, business, roles, features, accounts }` for the current token.
 :::
 
-Other sign-in routes: `POST /auth/register` (creates a user and a workspace with a 14-day trial), `POST /auth/login-otp-request` + `POST /auth/verify-otp-login` (e-mail code), `POST /auth/google`, `/auth/facebook`, `/auth/apple`, `GET /auth/invitation` + `POST /auth/invitation/accept`, `POST /auth/reset-password` and `PUT /auth/change-password`.
+`features` tells a client what the server can do before it calls an endpoint: `ai_enabled` (an AI provider is configured), `ai_image_enabled` and `signup_email_otp`. The same object is public at **`GET /auth/config`** (no token, 60 requests per minute), so a sign-up screen can read it first. `business.onboarding_completed` is `false` until the workspace finishes onboarding.
+
+Other sign-in routes:
+
+| Route | Does |
+|---|---|
+| `POST /auth/register` | Creates a user and a workspace with a 14-day trial and a default **General** team with the owner in it. When `signup_email_otp` is on, first call `POST /otp/send` with `{ "email", "purpose": "email_verification" }` and send the 6-digit code as `otp`; without it, register answers `422` on `otp` |
+| `POST /auth/login-otp-request` + `POST /auth/verify-otp-login` | Sign in with an e-mail code |
+| `POST /auth/google`, `/auth/facebook`, `/auth/apple` | Social sign-in |
+| `GET /auth/invitation` + `POST /auth/invitation/accept` | Read and accept an invitation by its `token` (the e-mail links to `/accept-invite?token=…` in the platform). A user who already has an account accepts with the token only; a disabled account stays disabled (`403`) |
+| `POST /otp/send` with `purpose: "password_reset"`, then `POST /auth/reset-password` | **Forgot password**: send a code, then post `email`, `otp`, `password` and `password_confirmation`. `/otp/send` answers the same whether or not the account exists. A reset signs out every session |
+| `PUT /auth/change-password` | Change the password with `current_password` |
+
+`signup_email_otp` follows `SIGNUP_EMAIL_OTP` in the API `.env`. When that is unset, it is on only if a real mailer is configured (`MAIL_MAILER` other than `log` or `array`).
 
 ### Account selection
 
@@ -138,8 +152,8 @@ Most resources also offer `GET /<resource>/names`, a lightweight ID and name lis
 | `402` | The free trial has ended and there is no active subscription | `data.code = "SUBSCRIPTION_REQUIRED"` |
 | `403` | The role does not allow the action, the account or membership is disabled, or the plan blocks it | `You do not have permission to perform this action.`, `PLAN_LIMIT_REACHED`, `PLAN_UPGRADE_REQUIRED` |
 | `404` | Unknown record or route | `Record not found.` / `Endpoint not found.` |
-| `409` | No workspace selected, WhatsApp not connected, or a duplicate record | `Select a business account first.` |
-| `422` | Validation failed | See below |
+| `409` | No workspace selected, WhatsApp not connected (or no catalog connected for a catalog sync), or a duplicate record | `Select a business account first.` |
+| `422` | Validation failed, or a chatbot that isn't ready was set live | See below |
 | `429` | Too many requests (route throttle) or the AI provider is rate-limited | `Too Many Attempts.` |
 | `500` | Unexpected error (details only in the log when `APP_DEBUG=false`) | `Something went wrong. Please try again.` |
 | `502` / `503` | An external service failed or is not configured (Meta, AI, payments …) | Names what is missing |
@@ -166,11 +180,27 @@ Most resources also offer `GET /<resource>/names`, a lightweight ID and name lis
 
 Handle `data.code` rather than the message text. See [Security, Tenancy, Roles & Plan Limits](doc:api/security).
 
+### Chatbot not ready
+
+`POST /bot/flows` always creates a chatbot as a **Draft** (`is_active: false`), whatever the body says. Turning it live with `PATCH /bot/flows/{id}` and `{"is_active": true}` is refused while the flow can't run (no steps, no step connected to Start, or a step missing its settings):
+
+```json
+{
+  "success": false,
+  "message": "This chatbot can't go live yet. Connect a step to Start. The \"Ask email\" step needs the question text.",
+  "data": { "code": "CHATBOT_NOT_READY", "problems": ["Connect a step to Start.", "The \"Ask email\" step needs the question text."] }
+}
+```
+
+The status is `422`. A chatbot that is already live can still be edited or turned off.
+
 ### Throttled routes
 
 | Route | Limit per minute |
 |---|---|
 | `/auth/*` sign-in routes, `/otp/*` | 10 |
+| `GET /auth/config` | 60 |
+| Payment `public-status` (the buyer's `/pay/complete` page) | 30 |
 | `/2fa/*` changes | 20 |
 | Send message `POST …/messages`, typing, `/broadcasting/auth`, short links `/r/{code}` | 120 |
 | Batch send `POST …/messages/batch`, `POST /calling/initiate` | 30 |
@@ -184,31 +214,32 @@ All paths are relative to `/api/v1`. Unless noted, they need a bearer token and 
 
 | Group | Purpose |
 |---|---|
-| `/auth`, `/otp`, `/2fa` | Sign-in, registration, social sign-in, invitations, password reset, e-mail codes, workspace 2FA (public except `me`, `logout`, `select-account`, `change-password` and `/2fa`) |
-| `/users`, `/teams` | Members, invitations, roles, ownership transfer, profile pictures; teams and team members |
+| `/auth`, `/otp`, `/2fa` | Sign-in, registration, server features (`/auth/config`), social sign-in, invitations, password reset, e-mail codes, workspace 2FA and recovery codes (public except `me`, `logout`, `select-account`, `change-password` and `/2fa`) |
+| `/onboarding` | First-run onboarding state; mark it complete |
+| `/users`, `/teams` | Own profile (`/users/me`), members, invitations and resend, roles, enable/disable, ownership transfer, profile pictures; teams and team members |
 | `/dashboard` | Dashboard overview |
 | `/conversations`, `/messages` | Team inbox: list, summary, assign, tags, pin, block, read/unread, transcript, AI summary, typing, start a call; send, batch send, retry, react, pin messages, media |
-| `/conversation-notes`, `/conversation-tags`, `/blocked-contacts` | Internal notes, conversation tags, blocked numbers |
+| `/conversation-notes`, `/conversation-tags`, `/blocked-contacts` | Internal notes, conversation tags, blocked numbers (list, block a number, unblock) |
 | `/groups` | WhatsApp groups, messages, participants, invite links, join requests |
 | `/calling` | Calling settings, permissions, readiness, call log, initiate, answer, end |
 | `/notifications`, `/notification-preferences`, `/push` | Notification centre, preferences, Web Push and mobile push subscriptions |
 | `/contacts`, `/attribute-keys`, `/contact-sources`, `/tags`, `/segments` | Contacts, import (validate + import), export, bulk delete, attributes, sources, tags, segments and preview |
 | `/message-templates`, `/template-catalog` | Templates: create, import, sync with Meta; ready-made catalog |
-| `/campaigns`, `/campaign-simulation` | Broadcast campaigns, audience counts, schedule, send now, recipients, resend failed, export; dry-run simulations |
-| `/drips`, `/sequences` | Drip campaigns and sequences |
-| `/bot`, `/chatbot-templates` | Chatbot flows (save graph, duplicate, import, media, trigger), chatbot settings, webhook test; templates |
+| `/campaigns`, `/campaign-simulation` | Broadcast campaigns, audience counts, schedule, unschedule, send now, recipients, resend failed, export; dry-run simulations |
+| `/drips`, `/sequences` | Drip campaigns and sequences, enrolling contacts by hand |
+| `/bot`, `/chatbot-templates` | Chatbot flows (create as Draft, save graph, go live, duplicate, import, media, trigger), chatbot settings, webhook test; templates |
 | `/rules` | Automation rules: toggle, duplicate |
 | `/whatsapp-flows` | WhatsApp Flows: create, sync, publish |
-| `/ai` | Copywriter, compliance check, flow generation, image generation, AI agent knowledge, ask, suggest reply |
-| `/knowledge-bases` | Knowledge bases, categories and entries (including from messages) |
-| `/team-inbox-settings`, `/business-hours`, `/canned-responses`, `/text-materials`, `/media-materials`, `/contact-attribute-materials`, `/user-assignment-materials`, `/team-assignment-materials`, `/notification-materials` | Inbox settings and reusable materials |
-| `/products`, `/orders`, `/checkout`, `/order-automations` | Catalog products, orders (status, payment request, refund, COD collected), checkout settings and address flow, order notifications |
-| `/payments/razorpay`, `/payments/creem` | Payment links and QR codes, transactions, refunds |
-| `/connectors/razorpay`, `/connectors/creem` | Connect the merchant's own payment accounts; their webhooks (public) |
+| `/ai` | Status, copywriter, compliance check, flow generation, image generation, AI agent knowledge, ask, suggest reply |
+| `/knowledge-bases` | Knowledge bases, categories and entries (including from messages); entries switch on and off |
+| `/inbox-settings`, `/team-inbox-settings`, `/business-hours`, `/canned-responses`, `/text-materials`, `/media-materials`, `/contact-attribute-materials`, `/user-assignment-materials`, `/team-assignment-materials`, `/notification-materials` | Workspace inbox rules, personal inbox settings, business hours and reusable materials |
+| `/products`, `/orders`, `/checkout`, `/order-automations` | Catalog products and WhatsApp catalog sync, orders (manual orders, status, payment request, refund, COD collected), checkout settings, storefront and address flow, order notifications |
+| `/payments/razorpay`, `/payments/creem` | Payment links and QR codes, sending them in chat, transactions, refunds |
+| `/connectors/razorpay`, `/connectors/creem` | Connect the merchant's own payment accounts; their webhooks and the buyer's payment status (public) |
 | `/connectors/shopify` | Install/OAuth, orders, abandoned checkouts, settings, templates, add-on billing, webhooks and GDPR compliance endpoints (public, HMAC-signed) |
 | `/connectors/google`, `/connectors/hubspot` | OAuth connections, Google Sheets operations, HubSpot sync, webhook and workflow action |
-| `/connectors/api` | Public API tokens, scopes, logs, usage, limits |
-| `/connectors/webhooks` | Outgoing webhooks, events, numbers, delivery logs |
+| `/connectors/api` | Public API tokens (paginated, filtered by status), scopes, logs, usage, limits |
+| `/connectors/webhooks` | Outgoing webhooks, events, numbers, test delivery, delivery logs |
 | `/analytics/inbox`, `/analytics/whatsapp-calls`, `/account-report-schedules` | Analytics, CSV export and scheduled e-mail reports |
 | `/settings/whatsapp-business-account` | WhatsApp channel: Embedded Signup, manual connect, status, profile and picture, catalog connection, disconnect |
 | `/subscriptions`, `/billing` | Plans (public), current plan, entitlements, usage, subscribe, change, cancel, invoices, provider webhooks (public); billing details and Meta charge estimates |
@@ -220,6 +251,66 @@ All paths are relative to `/api/v1`. Unless noted, they need a bearer token and 
 | `/r/{code}` | Tracked short-link redirect (public) |
 | `/public/*` | Public connector API with scoped tokens |
 | `/broadcasting/auth` | Private channel authorisation for Reverb |
+
+## Selected endpoints
+
+The routes below are the ones clients most often need beyond plain list, create, update and delete. Roles are the minimum; Owner and Administrator always pass.
+
+### Account, members and security
+
+| Endpoint | Body | Does |
+|---|---|---|
+| `GET /auth/config` (public) | | `{ ai_enabled, ai_image_enabled, signup_email_otp }` |
+| `GET /onboarding` | | `{ onboarding_completed, onboarding_completed_at }`. The platform sends an owner here until it is `true` |
+| `POST /onboarding/complete` (Administrator) | | Marks onboarding done; repeat calls keep the first time |
+| `GET /users/me`, `PATCH /users/me` (any role) | `name`, `phone`, `country_code` | Your own profile. Password: `PUT /auth/change-password`; photo: `POST`/`DELETE /users/profile-picture` |
+| `POST /users/{id}/resend-invitation` (Administrator) | | New invitation token and e-mail for a pending member |
+| `GET /2fa/status` | | `enabled`, `method` and `recovery_codes_remaining` |
+| `POST /2fa/setup-totp` (Administrator) | | The secret, the `otpauth_url` and `qr_code` (an SVG data URI to show as an image) |
+| `POST /2fa/verify-totp`, `POST /2fa/verify-email-otp` (Administrator) | `code` (for e-mail, optional when it was already checked with `POST /2fa/preverify-email`) | Turns 2FA on and returns 10 single-use `recovery_codes`, shown once |
+| `POST /2fa/recovery-codes` (Administrator) | `code` (current code or a recovery code) | Replaces the recovery codes and returns the new set |
+| `POST /2fa/disable` (Administrator) | `code` (current code or a recovery code) | Turns 2FA off and deletes the recovery codes |
+
+Two-factor authentication is set **per workspace**, not per member: when it is on, everyone signing in to that workspace is asked for the code.
+
+### Inbox and contacts
+
+| Endpoint | Body | Does |
+|---|---|---|
+| `GET /inbox-settings`, `PUT /inbox-settings` (Administrator) | `auto_assign_mode` (`off`, `round_robin`, `least_busy`), `max_open_per_agent` (0 = no cap), `auto_resolve_hours` (0 = off, up to 720), `welcome_enabled`, `welcome_message` | Workspace inbox rules. The welcome message is the built-in **Welcome Message** automation rule (`welcome_rule_id`) |
+| `POST /blocked-contacts` (Operator, Contact manager) | `phone` with country code, or `country_code` + `contact_no`; optional `name` | Blocks a number, creating the contact if it is new (without running welcome automations) and blocking it on WhatsApp when a number is connected |
+| `DELETE /blocked-contacts/{id}` | | Unblocks by contact ID (`DELETE /blocked-contacts/{waId}` also works) |
+| `GET /ai/status` | | `configured`, `image_configured` and a `features` map (`campaign_copy`, `compliance_check`, `generate_flow`, `agent`, `suggest_reply`, `conversation_summary`, `generate_image`) |
+| `PATCH /knowledge-bases/entries/{entryId}` | `is_active` | Switches an entry on or off. Only active entries feed the AI agent; lists show `active_entries_count` |
+
+### Campaigns, sequences and chatbots
+
+| Endpoint | Body | Does |
+|---|---|---|
+| `POST /campaigns/{id}/unschedule` (Broadcast manager) | | Moves a scheduled campaign back to **Draft** and clears its send time. Fails if sending has started |
+| `POST /sequences/{id}/enroll` (Automation or Broadcast manager) | `contact_ids` (1–500) | Starts the sequence for these contacts now, on their latest conversation (one is opened if needed). Returns `enrolled` and `skipped` with a reason each. The sequence must be active and have an enabled step |
+| `POST /bot/flows` | | Creates a **Draft** chatbot |
+| `PATCH /bot/flows/{id}` | `is_active: true` | Goes live, or `422 CHATBOT_NOT_READY` with `problems` |
+
+### Commerce and payments
+
+| Endpoint | Body | Does |
+|---|---|---|
+| `POST /orders` | `contact_id`, `items` (`product_id`, `quantity`), optional `shipping_amount`, `shipping_address`, `note`, `status`, `payment_status` (`unpaid`, `paid`), `payment_method` (`online`, `cod`), `notify` | Adds an order by hand from catalog products (all in one currency); with `notify` the customer gets the "order placed" message |
+| `POST /products/catalog-sync` | optional `ids` (up to 500) | Pushes products to the connected WhatsApp (Meta) catalog. Returns `synced`, `failed` and `errors`; `409` when no WhatsApp account or catalog is connected |
+| `GET /checkout/storefront` | | The workspace's `chat_link` (`wa.me/<number>`), `catalog_link` (`wa.me/c/<number>`, when a catalog is connected), `share_link`, `share_text`, a `qr_svg` data URI, product counts and the store `currency`. Works without Shopify |
+| `POST /payments/razorpay/requests/{id}/send`, `POST /payments/creem/requests/{id}/send` | `conversation_id` or `contact_id` | Sends a payment link in chat; with a contact it goes to their latest conversation |
+| `GET /connectors/razorpay/requests/{id}/public-status`, `GET /connectors/creem/requests/{id}/public-status` (public) | | What the buyer's `/pay/complete` page shows: `result` (`paid`, `pending`, `failed`), `amount`, `currency`, `description`, `merchant`, `paid_at`. Read from the workspace's records, which the verified provider webhook updates |
+
+Products also take `sale_price` (not above `price`), `stock` (sets availability when given), `retailer_id` and `is_active`. A new product without a `currency` uses the store currency. Order statuses are `pending`, `processing`, `completed` and `cancelled`; payment statuses are `unpaid`, `paid` and `refunded`.
+
+### Connectors
+
+| Endpoint | Body | Does |
+|---|---|---|
+| `GET /connectors/api/tokens` | `status` (`active` by default, `expired`, `revoked`, `all`), `search`, `page`, `per_page` | Paginated tokens with `usage_count`, plus `counts` per status ([Public Connector API](doc:api/public-api)) |
+| `POST /connectors/webhooks`, `PATCH /connectors/webhooks/{id}` (Developer) | adds an optional `name` | Webhook endpoints can be named; the list search matches the name or URL |
+| `POST /connectors/webhooks/{id}/test` (Developer) | | Sends one signed `test` event now, whatever the endpoint's status or events, logs it like any delivery and returns the log row with `success` |
 
 ## Examples
 

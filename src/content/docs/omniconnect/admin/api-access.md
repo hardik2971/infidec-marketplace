@@ -13,12 +13,15 @@ The Connectors area has five tabs: **API access**, **API logs**, **Webhooks**, *
 
 | Element | What it shows |
 |---|---|
-| **Requests today** | Calls made with this workspace's tokens today |
-| **Requests this month** | Calls this month, with the monthly quota included in your plan |
-| **Rate limit per minute** | The short-window rate limit that applies to your tokens |
-| **Active tokens** | How many tokens exist |
+| **Requests this month** | Calls made with this workspace's tokens this month, *of* the monthly quota included in your plan |
+| **Failed requests this month** | Calls that failed this month, with how many of them were rate-limited |
+| **Rate limit** | The general rate limit that applies to your tokens, *requests per 10 seconds* |
+| **Active tokens** | How many tokens are active (not revoked and not expired) |
 | **Base URL** | `https://api.yourdomain.com/api/v1/public`, with **Copy URL** |
-| Token table | **Token** (name and prefix), **Scopes**, **Last used**, **Expires** and **Revoke** |
+| Status tabs | **Active** (the default), **Expired**, **Revoked** and **All**, each with its count |
+| Token table | **Token** (name and prefix), **Scopes** (the first three, then *+N*), **Status**, **Last used** (with the number of calls), **Expires** (or the revocation date) and **Revoke** |
+
+The table shows 20 tokens per page. **Search tokens** finds a token by its name or prefix within the selected tab.
 
 Every request sends the token in the `Authorization` header:
 
@@ -31,16 +34,16 @@ curl https://api.yourdomain.com/api/v1/public/contacts \
 
 :::steps
 ### Open the form
-Click **New token**.
+Click **New token**. The **New API token** dialog opens.
 
 ### Name it
 Enter a **Token name** that says where it is used, for example *CRM sync*.
 
 ### Choose scopes
-Pick one or more **Scopes** (table below). Give each system only what it needs.
+**Scopes** are grouped (**Contacts**, **Messages**, **Conversations**, **Templates**, **Campaigns**, **Segments**, **Analytics**, **Media**, **Operators**), each scope with a short description. Tick the ones you need, or use **Select all** / **Clear** on a group. Give each system only what it needs.
 
 ### Set an expiry (optional)
-**Expires (optional)** takes a date in the future. Leave it empty for a token that never expires.
+**Expires on (optional)** takes a date from tomorrow onwards. Leave it empty for a token that never expires.
 
 ### Copy the token
 Click **Create token**. The dialog **Copy your token now** shows the full value once. Click **Copy token**, store it in a secret manager, then **I've saved it**.
@@ -77,7 +80,19 @@ A call to an endpoint whose scope the token lacks is refused with `403 INSUFFICI
 
 ## Revoke a token
 
-Click **Revoke** on the token row and confirm **Revoke token**. Anything using the token stops working immediately and receives `401 TOKEN_REVOKED`.
+Click **Revoke** on the token row and confirm **Revoke token**. Anything using the token stops working immediately and receives `401 TOKEN_REVOKED`. The token moves to the **Revoked** tab, where it stays for your records. Tokens past their expiry date move to **Expired**.
+
+### Listing tokens through the API
+
+The platform reads the list from `GET /api/v1/connectors/api/tokens` (signed-in Owner, Administrator or Developer). It is paginated and returns **active tokens by default**:
+
+| Query parameter | Values |
+|---|---|
+| `status` | `active` (default), `expired`, `revoked` or `all` |
+| `search` | Part of a token's name or prefix |
+| `page`, `per_page` | Page number; page size 1–100 (default 20) |
+
+The response carries the usual pagination block plus `counts`, the number of tokens per status. The full token value is never returned.
 
 | Error code | Status | Meaning |
 |---|---|---|

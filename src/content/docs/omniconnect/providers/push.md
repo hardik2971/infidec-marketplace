@@ -11,7 +11,7 @@ OmniConnect alerts team members about new messages, chats assigned to them or th
 | **FCM HTTP v1** | An Android app you build | `FCM_*` on the API |
 | **APNs** (token auth) | An iOS app you build | `APNS_*` on the API |
 
-**Each transport is skipped when it is not configured** (a debug log line, no error), and any one of them is enough. The package includes no mobile app; FCM and APNs are there for a mobile app you build against the API. Users choose which events notify them under **Settings → Notifications**; see [Notification Preferences & Push](doc:admin/notification-settings).
+**Each transport is skipped when it is not configured** (a debug log line, no error), and any one of them is enough. The package includes no mobile app; FCM and APNs are there for a mobile app you build against the API. Users choose which events notify them, and switch **Push notifications** on or off, under **Settings → Notifications**; the API applies those choices before it sends a push. See [Notification Preferences & Push](doc:admin/notification-settings).
 
 ![Notifications](/docs/omniconnect/images/platform-notifications.webp "The Notifications centre; push delivers the same alerts outside the tab")
 

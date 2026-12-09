@@ -42,7 +42,7 @@ DB_USERNAME=omniconnect
 DB_PASSWORD=choose-a-strong-password
 ```
 
-The `DB_PORT` in `.env.example` is a placeholder. Use `3306` unless your MySQL listens elsewhere. See [Environment Configuration](doc:installation/environment-configuration#api-database).
+The template already sets `DB_PORT=3306`; change it only if your MySQL listens elsewhere. See [Environment Configuration](doc:installation/environment-configuration#api-database).
 
 ### Check the connection
 ```bash title="omniconnect-api"
@@ -59,14 +59,14 @@ php artisan migrate          # locally
 php artisan migrate --force  # in production (no confirmation prompt)
 ```
 
-The migrations live in `database/migrations/` (49 files). Application tables use **UUID** primary keys, and every workspace table has a `business_id` column that ties the row to one workspace.
+The migrations live in `database/migrations/` (57 files). Application tables use **UUID** primary keys, and every workspace table has a `business_id` column that ties the row to one workspace.
 
 | Area | Main tables |
 |---|---|
 | Accounts and workspaces | `users`, `businesses`, `business_user` (membership with `roles`), `personal_access_tokens`, `otps`, `password_reset_tokens`, `sessions` |
 | Laravel infrastructure | `jobs`, `job_batches`, `failed_jobs`, `cache`, `cache_locks` |
 | Inbox and contacts | `contacts`, `tags`, `teams`, `segments`, `attribute_keys`, `contact_sources`, `conversations`, `messages`, `conversation_notes`, `media_uploads`, `notifications`, `push_subscriptions` |
-| Inbox settings and materials | `business_hours`, `team_inbox_settings`, `canned_responses`, `text_materials`, `media_materials`, the assignment materials, `knowledge_bases`, `knowledge_base_entries` |
+| Inbox settings and materials | `business_hours`, `inbox_settings`, `team_inbox_settings`, `canned_responses`, `text_materials`, `media_materials`, the assignment materials, `knowledge_bases`, `knowledge_base_entries` |
 | WhatsApp | `message_templates`, `template_catalog`, `groups` and group tables, `calls`, `whatsapp_flows` and flow tables, `whatsapp_webhook_events` |
 | Campaigns and automation | `campaigns`, `campaign_contacts`, `drips`, `sequences`, `tracked_links`, `bot_flows`, `bot_nodes`, `bot_edges`, `chatbot_settings`, `chatbot_templates`, `rules`, `ai_agent_knowledge` |
 | Commerce | `products`, `orders`, `order_items`, catalog checkout and order-automation settings, Razorpay and Creem connections, payment requests and payments, Shopify connections, orders, abandoned checkouts and settings |
@@ -74,6 +74,21 @@ The migrations live in `database/migrations/` (49 files). Application tables use
 | Billing and platform | `subscription_plans`, `subscriptions`, `subscription_payments`, `billing_details`, `feature_flags`, `landing_page_notifications`, `account_report_schedules` |
 
 See [Data Model (MySQL)](doc:api/data-model) for the details.
+
+### Updating an existing installation
+
+Version 1.0.1 adds eight migrations (the files dated `2026_12_08_…`). `php artisan migrate --force` applies them and keeps your data:
+
+| Migration | Change |
+|---|---|
+| `add_name_to_connector_webhooks_table` | A `name` for each outgoing webhook |
+| `add_two_factor_recovery_codes_to_businesses_table` | Stores the two-step verification recovery codes |
+| `add_send_time_to_report_schedules` | `send_time` and `timezone` on scheduled account reports |
+| `add_owner_to_empty_default_teams` | Adds the owner to a default **General** team that has no members |
+| `create_inbox_settings_table` | The `inbox_settings` table: auto-assign mode, max open chats per member, auto-solve hours |
+| `add_commerce_product_order_and_store_currency_fields` | Product sale price, stock, retailer ID, active flag and catalog sync status; order source and shipping amount; the store currency |
+| `add_is_active_to_knowledge_base_entries_table` | An on/off switch per knowledge base entry |
+| `add_onboarding_completed_at_to_businesses_table` | Records when the owner finished onboarding |
 
 ## Run the seeders
 

@@ -150,9 +150,30 @@ The Key ID must start with `rzp_test_` or `rzp_live_`. Payments are verified wit
 ### Get the key and secret
 In the workspace's own Creem dashboard copy an **API key** and create a webhook for `https://api.yourdomain.com/api/v1/connectors/creem/webhook` (shown in the platform with a copy button) with the events `checkout.completed`, `refund.created` and `dispute.created`. Copy the webhook's signing secret.
 
+### Fill in the form
+In **Commerce → Payments** switch to Creem (or click **Connect Creem** in **Connectors → Integrations**) and fill in:
+
+| Field | What it does |
+|---|---|
+| **API key**, **Webhook secret** | The key and the webhook's signing secret |
+| **Currency** | **USD** or **EUR**. Every payment request on this account uses it. |
+| **Tax** | **Prices include tax** (the customer pays exactly the requested amount) or **Tax is added on top** (Creem adds the customer's sales tax at checkout) |
+| **What you sell** | One or more tax categories: **Digital goods or services**, **Software (SaaS)**, **E-books**. When several are chosen, each payment request asks for its **Type of sale**. |
+
 ### Connect
-In **Commerce → Payments** switch to Creem (or click **Connect Creem** in **Connectors → Integrations**), fill in **API key** and **Webhook secret**, and click **Connect Creem**.
+Click **Connect Creem**.
 :::
+
+### Where buyers land after paying
+
+The buyer sees a receipt page on the platform, `https://app.yourdomain.com/pay/complete`, built from `FRONTEND_URL` in the API `.env`. Set `FRONTEND_URL` to your platform's address, or buyers are sent to the wrong host.
+
+| Gateway | How the buyer gets there |
+|---|---|
+| **Razorpay** (payment links) | Each link is created with `callback_url` set to `{FRONTEND_URL}/pay/complete?provider=razorpay&request=<request id>` (`callback_method` `get`) |
+| **Creem** | The checkout's success URL is the API's `{APP_URL}/api/v1/connectors/creem/return`. It verifies Creem's signed redirect with the workspace's API key, records the payment if the checkout is completed, and redirects to `{FRONTEND_URL}/pay/complete?provider=creem&status=…&request=<request id>` |
+
+The page needs no sign-in. It reads the status from the public endpoints `GET /api/v1/connectors/razorpay/requests/{id}/public-status` and `GET /api/v1/connectors/creem/requests/{id}/public-status` (rate-limited), which report what OmniConnect's records say (updated by the verified webhook), never what the redirect claims. It shows **Payment received**, **Confirming your payment** (and keeps checking) or **Payment not completed**. Razorpay QR codes have no redirect.
 
 ### Switching or disconnecting
 
@@ -172,6 +193,7 @@ Workspaces that connect a Shopify store can also be billed through Shopify (an a
 | Subscription stays pending after paying | The SaaS webhook is missing, points at the wrong URL, or its secret differs from `RAZORPAY_WEBHOOK_SECRET` / `CREEM_WEBHOOK_SECRET`. Check the delivery log in the gateway dashboard. |
 | Plan cannot be bought through Razorpay | `RAZORPAY_PLAN_*` empty when the seeder ran. Set it and run the seeder again. |
 | Workspace payment links never turn *paid* | The workspace webhook was created in a different Razorpay mode (test vs live) than the keys, or its secret differs from **Webhook secret**. |
+| Buyers land on a wrong address after paying | `FRONTEND_URL` in the API `.env` does not point to the platform. Fix it and run `php8.3 artisan optimize`. |
 
 ## Related
 

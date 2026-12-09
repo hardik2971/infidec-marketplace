@@ -1,37 +1,41 @@
 ---
 title: Automation Rules
-description: Create "when this happens, do that" rules that greet, route, tag and follow up with WhatsApp customers automatically, including the built-in welcome and away rules.
+description: Create "when this happens, do that" rules that reply, route, start bots, update contacts and append rows to Google Sheets, plus the built-in welcome and away rules.
 ---
 
-**Automation rules** react to what customers do. Each rule has a **When** (the trigger) and a **Then** (one or more actions): for example *when a new contact messages for the first time, send a welcome message and add the tag `lead`*. Rules run on the server the moment the event happens, day and night.
+**Automation rules** react to what customers do. Each rule has a **When** (a trigger, optionally narrowed by conditions) and a **Then** (one action): for example *when a customer sends a message containing "price", assign the chat to the Sales team*. Rules run on the server the moment the event happens, day and night.
 
 Rules live under **Automations → Rules** (`/automations`). The Automations module opens for the **Owner**, **Administrator** and **Automation manager** roles.
 
-![Automation rules](/docs/omniconnect/images/platform-automations.webp "Automation rules: on/off switch, trigger, actions, run count and last run for every rule")
+![Automation rules](/docs/omniconnect/images/platform-automations.webp "Automation rules: on/off switch, trigger, action, run count and last run for every rule")
 
 ## The rules list
 
 | Column | Meaning |
 |---|---|
 | **On** | Switch to turn the rule on or off instantly |
-| **Rule** | The rule's name |
-| **When** | The trigger in plain words |
-| **Then** | Up to three of the rule's actions |
+| **Rule** | The rule's name, with a **Built-in** badge for the built-in rules |
+| **When** | The trigger in plain words, with its conditions underneath (for example *Message contains “price” or “quote”*) |
+| **Then** | The action, with its detail (the message text, template, chatbot, sequence or sheet) |
 | **Runs** | How many times the rule has fired |
 | **Last run** | When it last fired, or *Never* |
 
-Click a row to edit the rule. The row menu has **Edit**, **Duplicate** and **Delete**. A duplicate is named *Copy of …* and keeps the original's on/off state.
+Click a row to edit the rule. The row menu has **Edit**, **Duplicate** and **Delete** (not for built-in rules). A duplicate is named *Copy of …*, keeps the original's on/off state and is always an ordinary rule.
+
+A rule whose action isn't fully set up can't be turned on: the switch answers *Finish setting up “…” first:* and says what is missing (for example *Choose a template.*).
 
 ## Built-in rules
 
 Every workspace gets two ready-made rules, both **off** until you turn them on:
 
-| Rule | Fires when | Default reply |
+| Rule | When | Then (default reply) |
 |---|---|---|
-| **Welcome Message** | A contact starts a chat **inside** your working hours and no keyword rule replied | *Hi! Thanks for reaching out. An agent will be with you shortly.* |
-| **Out of Office** | A contact starts a chat **outside** your working hours and no keyword rule replied | *Thanks for your message! We're currently outside our working hours…* |
+| **Welcome Message** | A customer sends a message, and it's the contact's first message, during working hours, and no keyword rule replied | Send a message: *Hi! Thanks for reaching out. An agent will be with you shortly.* |
+| **Out of Office** | A customer sends a message, and it's the contact's first message, outside working hours, and no keyword rule replied | Send a message: *Thanks for your message! We're currently outside our working hours…* |
 
-Working hours come from **Settings → Inbox & chatbot** ([Inbox Settings & Materials](doc:admin/inbox-settings)). Built-in rules run after your own rules. You can change their reply and switch them on or off, but you cannot rename or delete them (*Built-in rules cannot be deleted. Turn the rule off instead.*).
+Working hours come from **Settings → Inbox & chatbot** ([Inbox Settings & Materials](doc:admin/inbox-settings)), where the welcome message setting also uses the **Welcome Message** rule. Built-in rules run after your own rules.
+
+Opening a built-in rule shows its When and Then like any other rule, with its conditions marked by a lock. *A built-in rule: you can change its reply and turn it on or off.* The name, trigger, conditions and action type are fixed, and built-in rules cannot be deleted (*Built-in rules cannot be deleted. Turn the rule off instead.*).
 
 ## Create a rule
 
@@ -40,101 +44,109 @@ Working hours come from **Settings → Inbox & chatbot** ([Inbox Settings & Mate
 Click **New rule**. The *New rule* dialog opens: *When something happens, OmniConnect does the rest.*
 
 ### Name the rule
-Enter a **Rule name**, for example *Welcome new customers*.
+Enter a **Rule name**, for example *Reply to pricing questions*, and leave the switch **On** (or turn it off to save it paused).
 
 ### Choose the trigger (When)
-Pick what starts the rule (see [Triggers](#triggers)). Some triggers need one more value: keywords for **A message contains a keyword**, and **Minutes without a reply** for **An agent hasn't replied in time** (default 15).
+Pick what starts the rule (see [Triggers](#triggers)). Attribute triggers also need the **Attribute** to watch.
 
-### Add actions (Then)
-The first action is **Send a message**. Change it with the action dropdown and fill in its value. Click **Add action** to add more; they run in order, top to bottom. Remove one with its **×**.
+### Add conditions (optional)
+Under the trigger, **Add condition** narrows when the rule runs. All conditions must be true (*Only if all of these are true*). See [Conditions](#conditions).
+
+### Choose the action (Then)
+Pick the action and fill in its settings (see [Actions](#actions)). If something is missing, the dialog says what (for example *Write the message to send.*) and **Create rule** stays disabled.
 
 ### Save
-Click **Create rule**. New rules are created **on**. Use the **On** switch in the list to pause a rule without deleting it.
+Click **Create rule** (*Rule created*).
 :::
 
 ## Triggers
 
 | Trigger (When) | Fires when |
 |---|---|
-| **A customer sends any message** | Any inbound message arrives |
-| **A message contains a keyword** | The message contains one of the keywords you typed (press <kbd>Enter</kbd> after each) |
-| **A new contact messages for the first time** | A number that has never written before starts a chat |
-| **A conversation is reopened** | A solved conversation is opened again |
-| **A message arrives outside business hours** | A message arrives outside your working hours |
-| **A tag is added to a contact** | A tag is added to the contact |
-| **A WhatsApp order is placed** | A customer places an order from your WhatsApp catalog |
-| **An agent hasn't replied in time** | No team member has replied within the minutes you set |
-
-### Attribute and payment triggers
-
-The rule engine also fires on contact data and payments:
-
-| Engine trigger | Fires when |
-|---|---|
-| `attribute-added` | A contact attribute gets a value for the first time (for example a chatbot **Question** saved the customer's city) |
-| `attribute-changed` | A contact attribute's value changes |
-| `customer-is-unresponsive` | The customer has not answered for a set time |
-| `payment-received` | A payment request is paid ([Payments](doc:admin/payments)) |
-
-Attribute triggers are tied to one attribute key. Combined with a chatbot that saves answers to attributes, they let you react to what a customer told the bot, for example tag every contact whose `plan_interest` is set.
-
-## Actions
-
-| Action (Then) | Value |
-|---|---|
-| **Send a message** | The text to send, for example *Thanks for reaching out! We'll reply shortly.* |
-| **Send a template** | One of your approved [message templates](doc:admin/message-templates) |
-| **Assign to an agent** | A team member, or **Next available agent (round robin)** |
-| **Assign to a team** | One of your teams ([Team, Teams & Roles](doc:admin/team-roles)) |
-| **Add a tag** | One of your tags |
-| **Start a chatbot** | One of your [chatbots](doc:admin/chatbots) |
-| **Change conversation status** | **Open**, **Pending** or **Solved** |
-
-Behind these, the engine supports further actions that other parts of the platform use: update a contact attribute, start a [sequence](doc:admin/drips-sequences), start the [AI agent](doc:admin/ai-assistant), send an internal notification, send your catalog, and send a Razorpay or Creem payment request.
-
-:::warning The 24-hour window
-**Send a message** sends free text, which WhatsApp only delivers within 24 hours of the customer's last message. Triggers that fire on an inbound message are always inside the window. For triggers that can fire later, use **Send a template** instead.
-:::
+| **A customer sends a message** | Any inbound message arrives. Use conditions to react only to keywords, message types, first messages or working hours. |
+| **A contact attribute is set for the first time** | The chosen attribute gets a value for the first time (for example a chatbot **Question** saved the customer's city) |
+| **A contact attribute changes** | The chosen attribute's value changes |
+| **The customer doesn't reply to an agent** | *Runs once when the customer hasn't answered an agent's message for a while. A reply cancels it.* The wait is set on the server (`CUSTOMER_UNRESPONSIVE_DELAY_SECONDS`, 10 minutes by default). |
+| **A payment is received** | A Razorpay or Creem payment request is paid ([Payments](doc:admin/payments)) |
 
 ## Conditions
 
-Under the hood a rule can also carry conditions that must all be true before it fires. The engine understands these condition types:
-
 | Condition | Checks |
 |---|---|
-| Incoming message | The message text (contains, equals and similar) |
-| No keyword match | No keyword rule already replied to this message |
-| Message type | Text, image, document and other message types |
-| Contact initiates chat | The customer, not your team, started the conversation |
-| Timestamp | Inside or outside working hours, or before/after a specific time |
-| Contact | Fields of the contact |
-| Contact attribute | The value of a contact attribute |
+| **Message contains keywords** | The message against keywords you type (press <kbd>Enter</kbd> after each), matched by **Contains**, **Exact match** or **Close match (typos)** |
+| **Message is of type** | text, image, video, audio, document, sticker, location or interactive |
+| **It's the contact's first message** | The customer, not your team, started the conversation |
+| **Time of day** | **During** or **Outside** working hours, or a specific time: between, outside, after or before |
+| **Contact attribute** | An attribute that **is**, **is not**, **contains**, **doesn't contain**, **is set** or **is empty** |
+| **No keyword rule replied** | *Runs only when no other keyword rule answered the message. Good for a fallback reply.* |
 
-The built-in rules use *Contact initiates chat*, *Timestamp (working hours)* and *No keyword match*. These conditions are shown read-only.
+The message conditions apply to **A customer sends a message**; for the other triggers you can add **Contact attribute** conditions.
+
+## Actions
+
+| Action (Then) | Settings |
+|---|---|
+| **Send a message** | **Text** (personalise with `{{name}}`, `{{phone}}` or a contact attribute), or an **Image**, **Video** or **Document** from your materials |
+| **Send a template** | One of your approved [message templates](doc:admin/message-templates), with a value for each variable |
+| **Start a chatbot** | One of your [chatbots](doc:admin/chatbots) |
+| **Hand over to the AI agent** | The [AI agent](doc:admin/ai-assistant) replies from your knowledge base and hands the chat to your team when it can't help |
+| **Assign the chat** | A teammate or a team, with **Reassign chats that are already assigned** (on by default; it stops a running chatbot) |
+| **Update a contact attribute** | The attribute and its new value |
+| **Start a sequence** | An active [sequence](doc:admin/drips-sequences) |
+| **Notify teammates** | A notification recipient list from your materials, optionally **Only while the chat is unassigned** |
+| **Send a library template's text** | A template from the template library, sent as a normal message inside the 24-hour window |
+| **Send a Razorpay payment request** / **Send a Creem payment request** | **Amount**, **Request type** (Payment link or QR code), **Description**, an optional **Message** and **Expires after (minutes)** ([Payments](doc:admin/payments)) |
+| **Add a row to Google Sheets** | See below |
+
+For **A payment is received**, texts can also use `{{amount}}`, `{{currency}}` and `{{payment_id}}`.
+
+### Add a row to Google Sheets
+
+The **Add a row to Google Sheets** action (`append-google-sheet`) appends one row to a spreadsheet every time the rule fires, for example to log every new lead or payment.
+
+:::steps
+### Connect Google
+Connect your Google account under **Connectors → Integrations** ([Integrations](doc:admin/integrations)). Until then the action warns *Google isn't connected yet.* with a **Connect Google** link.
+
+### Point at the sheet
+Paste the **Spreadsheet link or ID** and the **Sheet (tab) name** (default `Sheet1`). The connected Google account needs edit access to the spreadsheet.
+
+### Define the columns
+Each column has a header and a value. The defaults are **Name** = `{{name}}` and **Phone** = `{{phone}}`; values can use contact fields and attributes, `{{message}}` and `{{date}}`. **Add column** adds more. The headers are written as the first row of an empty sheet.
+:::
+
+:::warning The 24-hour window
+**Send a message** sends free text or media, which WhatsApp only delivers within 24 hours of the customer's last message. **A customer sends a message** always fires inside the window. For triggers that can fire later (attribute changes, payments, unresponsive customers), use **Send a template** instead.
+:::
 
 ## Examples
 
 ### Away message outside business hours
 
-- **When:** A message arrives outside business hours
+- **When:** A customer sends a message, only if **Time of day** is *Outside working hours*
 - **Then:** Send a message: *Thanks! We're closed right now and will reply first thing tomorrow.*
 
 (Or simply turn on the built-in **Out of Office** rule.)
 
 ### Route sales questions
 
-- **When:** A message contains a keyword: `price`, `quote`, `plans`
-- **Then:** Assign to a team: *Sales* → Add a tag: `sales-lead`
+- **When:** A customer sends a message, only if **Message contains keywords** `price`, `quote`, `plans`
+- **Then:** Assign the chat: team *Sales*
 
 ### Start a bot for first-time contacts
 
-- **When:** A new contact messages for the first time
+- **When:** A customer sends a message, only if **It's the contact's first message**
 - **Then:** Start a chatbot: *Welcome Bot*
 
-### Escalate slow replies
+### Log paid orders to a sheet
 
-- **When:** An agent hasn't replied in time, **Minutes without a reply** `30`
-- **Then:** Assign to an agent: *Next available agent (round robin)*
+- **When:** A payment is received
+- **Then:** Add a row to Google Sheets: columns *Name* `{{name}}`, *Phone* `{{phone}}`, *Amount* `{{amount}}`, *Date* `{{date}}`
+
+### Nudge silent customers
+
+- **When:** The customer doesn't reply to an agent
+- **Then:** Send a template: a short follow-up template
 
 ## Limits
 

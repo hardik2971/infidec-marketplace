@@ -1,12 +1,12 @@
 ---
 title: Catalog & Storefront
-description: Connect your Meta commerce catalog to WhatsApp, manage your product list, and set up the Shopify storefront that sends order updates to customers.
+description: Connect your Meta catalog to WhatsApp, manage products and sync them to the catalog, and share your WhatsApp storefront with links and a QR code.
 ---
 
 OmniConnect lets customers browse products and order **inside WhatsApp**. Two pages set this up:
 
-- **Commerce → Catalog** (`/commerce/catalog`): connect your Meta commerce catalog to your WhatsApp number and manage your product list.
-- **Commerce → Storefront** (`/commerce/storefront`): connect a Shopify store and choose which messages it sends on WhatsApp.
+- **Commerce → Catalog** (`/commerce/catalog`): connect your Meta commerce catalog to your WhatsApp number, manage your product list and sync it to the catalog.
+- **Commerce → Storefront** (`/commerce/storefront`): your WhatsApp shop's catalog link, chat link, QR code and share message. No Shopify store is needed.
 
 The Commerce module opens for the **Owner**, **Administrator** and **Automation manager** roles. Connecting or disconnecting the Meta catalog is limited to the Owner and Administrator.
 
@@ -15,27 +15,27 @@ The Commerce module opens for the **Owner**, **Administrator** and **Automation 
 ## How WhatsApp commerce works
 
 ```text
-Meta catalog ──connected to──► your WhatsApp number
-                                   │
-Customer browses the catalog in WhatsApp, adds items to the cart and sends it
-                                   │
-                                   ▼
+Products in OmniConnect ──Sync to WhatsApp──► Meta catalog ──connected to──► your WhatsApp number
+                                                                     │
+Customer opens the catalog in WhatsApp, adds items to the cart and sends it
+                                                                     │
+                                                                     ▼
 OmniConnect receives the order ─► Orders, checkout, payment, order updates
 ```
 
-Products shown to customers inside WhatsApp come from a **Meta commerce catalog** that you manage in Meta Commerce Manager. OmniConnect connects that catalog to your WhatsApp number, turns on the catalog and cart in WhatsApp, and processes the orders customers send. See [Orders & Checkout](doc:admin/orders-checkout).
+Products shown to customers inside WhatsApp come from a **Meta commerce catalog**. OmniConnect connects that catalog to your WhatsApp number, turns on the catalog and cart in WhatsApp, can push your OmniConnect products into it, and processes the orders customers send. See [Orders & Checkout](doc:admin/orders-checkout).
 
 ## Connect your WhatsApp catalog
 
 :::steps
 ### Create the catalog in Meta
-In Meta Commerce Manager, create a catalog (or use your existing one) and add your products. Make sure the catalog belongs to the same Meta Business as your WhatsApp Business Account.
+In Meta Commerce Manager, create a catalog (or use your existing one). Make sure it belongs to the same Meta Business as your WhatsApp Business Account. You can add products there, or add them in OmniConnect and sync them (see below).
 
-### Copy the catalog ID
-In Commerce Manager, open **Catalog settings** and copy the numeric **Catalog ID**.
+### Choose it in OmniConnect
+Go to **Commerce → Catalog**. In the **WhatsApp catalog** card, pick it from **Catalog** (*Catalogs your WhatsApp Business account can use.*). If no list is shown, paste the numeric **Catalog ID** from Commerce Manager's **Catalog settings** instead.
 
-### Connect it in OmniConnect
-Go to **Commerce → Catalog**. In the **WhatsApp catalog** card, paste the ID into **Catalog ID** and click **Connect catalog**. The card switches to **Connected** and shows the catalog name and ID.
+### Connect
+Click **Connect catalog**. The card switches to **Connected** and shows the catalog name, ID and connection date.
 
 ### Check the product sets
 Under **Product sets**, the card lists the catalog's sets with their product counts (for example *Summer collection (24)*). Sets let chatbots and campaigns show a selection instead of the whole catalog. *This catalog has no product sets yet.* means you can create some in Commerce Manager.
@@ -51,13 +51,14 @@ To stop selling in WhatsApp, click **Disconnect** and confirm (*Product messages
 
 ## Products
 
-Below the catalog card, the product list is your own product register in OmniConnect, used when you send products in chats, chatbots and campaigns.
+Below the catalog card, the product list is your own product register in OmniConnect. You use it for manual orders, in chats, chatbots and campaigns, and as the source for your WhatsApp catalog.
 
 | Column | Shows |
 |---|---|
 | **Product** | Image, name and SKU |
 | **Price** | Price, or the sale price next to the struck-through price |
-| **Stock** | Units in stock, or **Out of stock** |
+| **Stock** | Units in stock, **Out of stock**, or *Not tracked* |
+| **WhatsApp catalog** | **Synced**, **Not synced** or **Needs attention** (hover for the reason) |
 | **Status** | Active or inactive |
 
 Click **New product** to add one, or a row's **Edit** / **Delete** in its menu.
@@ -66,43 +67,45 @@ Click **New product** to add one, or a row's **Edit** / **Delete** in its menu.
 |---|---|
 | **Product name** | Required |
 | **Price** | Required; the regular price |
-| **Sale price** | Optional discounted price |
-| **Currency** | Defaults to `USD` |
+| **Sale price** | Optional. *What customers pay instead of the price.* |
+| **Currency** | A list of currencies; defaults to your store currency (set in **Commerce → Checkout**) |
+| **Stock** | Units available. *Leave empty if you don't track stock.* Manual orders reduce it. |
 | **SKU** | Your stock-keeping code |
-| **Stock** | Units available |
-| **Meta retailer ID** | *Links this product to an item in your WhatsApp catalog.* Use the same retailer ID (content ID) as in Commerce Manager. |
-| **Image URL** | A public image link |
+| **Catalog content ID** | *The item's ID in your WhatsApp catalog. Leave empty to use the SKU.* Use the same retailer ID (content ID) as in Commerce Manager to match an existing item. |
+| **Image URL** | A public image link. *Needed to show the product in your WhatsApp catalog.* |
 | **Description** | Product description |
 | **Visible to customers** | Switch the product on or off |
 
-:::tip
-Your WhatsApp catalog and your OmniConnect product list are separate. Edit what customers see in WhatsApp in Meta Commerce Manager; use the retailer ID to keep the two matched.
-:::
+### Sync to WhatsApp
 
-## Storefront (Shopify)
+Once the catalog is connected, click **Sync to WhatsApp** above the list to push every product to your WhatsApp catalog, or use **Sync to WhatsApp** in a row's menu for one product (`POST /api/v1/products/catalog-sync`). For each product, OmniConnect creates or updates the catalog item with the name, description, price, sale price, currency, image, stock and availability. Inactive products are archived in the catalog.
 
-**Commerce → Storefront** is the control panel for a connected **Shopify** store: *How your Shopify store talks to customers on WhatsApp.*
+- A product needs a price and an **Image URL** to sync; otherwise it shows **Needs attention** with the reason.
+- Editing a synced product sets it back to **Not synced** until you sync again.
+- Deleting a product also removes it from the WhatsApp catalog.
 
-![Shopify orders and carts](/docs/omniconnect/images/platform-shopify-orders.webp "Shopify orders synced into OmniConnect")
+The toast reports how many products were synced and how many need attention.
 
-:::steps
-### Connect the store
-In the **Shopify store** card, enter your **Store address** (`your-store.myshopify.com`) and click **Connect Shopify**. Approve the access in Shopify and you are sent back to OmniConnect. Only the Owner and Administrator can connect.
+## Storefront
 
-### Turn on store automations
-In **Store automations**, choose what to send: **Send order updates**, **Recover abandoned carts** (with **First reminder after (minutes)**), **Confirm COD orders** and **Only message shoppers who opted in**. Save.
+**Commerce → Storefront** is *your WhatsApp shop: the catalog link, QR code and share message for your products.* It works with any connected WhatsApp number; Shopify is not involved (`GET /api/v1/checkout/storefront`).
 
-### Activate the add-on
-The **Shopify add-on** card shows the price and status. Click **Activate add-on** and approve the charge in Shopify. The add-on is billed by Shopify.
+The page shows three figures, **Products**, **Active products** and the **WhatsApp catalog** connection, and the **Share your storefront** card:
 
-### Create the templates
-In **Message templates**, click **Create missing templates**. Meta reviews them, usually within minutes.
+| Item | What it is |
+|---|---|
+| **QR code** | Opens your storefront when scanned. **Download QR** saves it as `whatsapp-storefront-qr.svg` for print. |
+| **Catalog link** | `https://wa.me/c/<your number>`: *Opens your WhatsApp catalog directly.* Shown when a catalog is connected. |
+| **Chat link** | `https://wa.me/<your number>`: *Starts a WhatsApp chat with your business.* |
+| **Share message** | Ready-made text with the link |
 
-### Pick the template per event
-In **Automatic messages**, switch each store event on or off and pick its template (or keep **Default template**). Click **Save**.
-:::
+**Share** opens your device's share sheet (or WhatsApp on desktop), and **Copy message** copies the text. Each link has its own copy button.
 
-The full Shopify guide, including abandoned-cart recovery and COD confirmation, is in [Shopify & Abandoned Carts](doc:admin/shopify).
+- Without a WhatsApp number the page shows *Connect a WhatsApp number first* with a **Connect WhatsApp** button.
+- Without a catalog, a notice offers **Set up catalog**; the chat link still lets customers order by message.
+- With a catalog but no active products, a notice offers **Add products**.
+
+Selling through a **Shopify** store is set up separately on **Commerce → Shopify store**. See [Shopify & Abandoned Carts](doc:admin/shopify).
 
 ## Related
 

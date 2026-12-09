@@ -1,6 +1,6 @@
 ---
 title: Meta App & WhatsApp Cloud API
-description: Create the Meta app behind OmniConnect, add the WhatsApp product, copy the App ID and App Secret, verify your business, pass app review and go live.
+description: Create the Meta app behind OmniConnect, copy the App ID and App Secret, verify your business, pass app review, go live and add optional Facebook sign-in.
 ---
 
 Every WhatsApp feature in OmniConnect (inbox, templates, campaigns, chatbots, flows, groups, calling) goes through **Meta's WhatsApp Cloud API**. To use it, you, the platform operator, create **one Meta app**. Each workspace then connects its own WhatsApp Business Account (WABA) and phone number to that app, usually with [Embedded Signup](doc:providers/embedded-signup).
@@ -107,7 +107,7 @@ Select the system user, click **Assign assets**, then:
 - **WhatsApp accounts**: the WABA, with **Manage WhatsApp Business Accounts** (full control).
 
 ### Generate the token
-Click **Generate new token**, choose your app, set **Token expiration** to **Never**, and tick `whatsapp_business_management` and `whatsapp_business_messaging` (add `business_management` if you also manage the catalog). Copy the token; Meta shows it once.
+Click **Generate new token**, choose your app, set **Token expiration** to **Never**, and tick `whatsapp_business_management` and `whatsapp_business_messaging` (add `catalog_management` and `business_management` if the workspace will use **Sync to WhatsApp**). Copy the token; Meta shows it once.
 
 ### Copy the IDs
 In the app dashboard, under **WhatsApp → API Setup**, copy the **WhatsApp Business Account ID** and the **Phone number ID** of the number.
@@ -160,15 +160,16 @@ While the app is in **Development** mode, only people with a role on the app (an
 |---|---|
 | `whatsapp_business_management` | Read and manage the customer's WABA: phone numbers, templates, subscribed apps, calling settings, business profile |
 | `whatsapp_business_messaging` | Send and receive messages, media, calls and group messages |
-| `business_management` | Read the customer's business portfolio assets during signup, and the Commerce catalog |
-| `public_profile`, `email` | Only if you use Facebook sign-in through the API (`POST /auth/facebook`) |
+| `business_management` | Read the customer's business portfolio assets during signup, and the catalogs linked to the WABA (`GET /{waba-id}/product_catalogs`) |
+| `catalog_management` | Only for **Sync to WhatsApp** in **Commerce → Catalog**: OmniConnect creates, updates and removes catalog items with `POST /{catalog-id}/items_batch` |
+| `public_profile`, `email` | Only if you show the Facebook sign-in button (see section 8 below) |
 
 :::steps
 ### Become a Tech Provider
 To onboard businesses you do not own, Meta requires your app to be registered as a **Tech Provider** (or work through a Solution Partner). In the dashboard follow the WhatsApp **Become a Tech Provider** checklist. It asks for business verification, app review and access verification. The exact checklist varies by account and region.
 
 ### Request advanced access
-Go to **App Review → Permissions and features**. Click **Request advanced access** for `whatsapp_business_management`, `whatsapp_business_messaging` and `business_management`.
+Go to **App Review → Permissions and features**. Click **Request advanced access** for `whatsapp_business_management`, `whatsapp_business_messaging` and `business_management`, plus `catalog_management` if your workspaces sync products to their WhatsApp catalog. If you use Embedded Signup, add the same permissions to the Embedded Signup configuration so the token a business gets includes them.
 
 ### Record the screencasts
 For each permission Meta asks how you use it and for a screen recording. Record the flow in the Customer Platform: **Settings → WhatsApp channel → Connect with Meta**, the signup popup, then sending a template from **Campaigns** and replying in the **Team inbox**. Use a test number and a live HTTPS domain.
@@ -185,6 +186,29 @@ When the review is approved, switch the toggle at the top of the dashboard from 
 Meta bills each WABA for template messages it sends. With Embedded Signup the customer adds their own payment method in WhatsApp Manager, so you are not billed for your workspaces' messages. See [Third-Party Service Costs](doc:admin/third-party-costs).
 :::
 
+## 8. Facebook sign-in (optional)
+
+The Customer Platform can show a Facebook button on `/signin` and `/signup`. It uses the Facebook Login redirect flow with the `email` and `public_profile` permissions, and comes back to `/signin`.
+
+:::steps
+### Add Facebook Login
+In the app dashboard add the **Facebook Login** product (on newer dashboards, the use case *Authenticate and request data from users with Facebook Login*).
+
+### Add the redirect URI
+Under **Facebook Login → Settings**, add `https://app.yourdomain.com/signin` to **Valid OAuth Redirect URIs** (and `http://localhost:3001/signin` for local development; Meta may require HTTPS outside localhost).
+
+### Set the app ID in the platform
+```ini title="omniconnect-front/.env.production.local"
+NEXT_PUBLIC_FACEBOOK_APP_ID=123456789012345
+```
+Rebuild the platform. The button appears only when this value is set.
+
+### Check the API values
+The API checks the Facebook token against `FACEBOOK_APP_ID` and `FACEBOOK_APP_SECRET`, or `META_APP_ID` and `META_APP_SECRET` when those are empty. Use the same app as `NEXT_PUBLIC_FACEBOOK_APP_ID`.
+:::
+
+The platform sends the Facebook access token to `POST /api/v1/auth/facebook`. The API verifies that it was issued to your app, reads the name and e-mail, and signs in the matching account or creates a new account and workspace. The person must allow access to their e-mail address; otherwise sign-in stops with *Allow access to your email address to sign in with Facebook.* While the app is in Development mode only people with a role on the app can sign in.
+
 ## Troubleshooting
 
 | Symptom | Cause and fix |
@@ -193,6 +217,9 @@ Meta bills each WABA for template messages it sends. With Embedded Signup the cu
 | *Meta rejected the signup code* | App ID and App Secret are from different apps, or the platform's `NEXT_PUBLIC_META_APP_ID` differs from `META_APP_ID`. |
 | *The access token cannot read this phone number* | Manual connect with a token that has no access to that WABA. Re-assign the WABA to the system user and generate a new token. |
 | *Media uploads to Meta need META_APP_ID to be configured* | Templates with an image, video or document header need `META_APP_ID`. |
+| Facebook sign-in shows *URL blocked* or *redirect_uri is not whitelisted* | Add `https://app.yourdomain.com/signin` (the exact platform address) to **Valid OAuth Redirect URIs**. |
+| *Facebook sign-in could not be verified.* | `NEXT_PUBLIC_FACEBOOK_APP_ID` and the API's `FACEBOOK_APP_ID` (or `META_APP_ID`) belong to different apps, or the secret is wrong. |
+| **Sync to WhatsApp** fails with a permissions error | The workspace's token lacks `catalog_management` for that catalog. Add the permission and reconnect, or regenerate the system user token with it. |
 | Channel shows *disconnected* with an invalid-token message | The token was revoked, expired or the user removed your app. Reconnect from **Settings → WhatsApp channel**. |
 
 ## Related

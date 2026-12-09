@@ -21,7 +21,7 @@ This page is for the developer who installs the website and whoever decides wher
 | **Company** | Required, 2–120 characters |
 | **Phone (with country code)** | Required, 7–20 characters: digits, spaces, `( ) -` and an optional leading `+` |
 | **Team size** | Required: `1-10`, `11-50`, `51-200`, `201-1000` or `1000+` |
-| **Most interested in** | Optional: Team inbox, Campaigns, Chatbots and AI, WhatsApp calling, Click-to-WhatsApp ads, Enterprise plan, API and integrations, Something else |
+| **Most interested in** | Optional: Team inbox, Campaigns, Chatbots and AI, WhatsApp calling, Payments and commerce, Team rollout, API and integrations, Something else |
 | **How can we help?** | Required, 10–2,000 characters |
 | Consent checkbox | Required: "I agree to be contacted by OmniConnect about my enquiry, by email, phone or WhatsApp…" |
 
@@ -35,7 +35,7 @@ After sending, the visitor sees **Message sent** with a note that a specialist w
 | **WhatsApp number** | Same rule as the phone above ("We'll send the meeting link here too.") |
 | **Preferred date** | Required, `YYYY-MM-DD`, today or later |
 | **Preferred time** | Required: Morning (10am – 12pm IST), Afternoon (2pm – 4pm IST) or Evening (5pm – 7pm IST) |
-| **What should we focus on?** | Optional chips: Shared inbox, Broadcasts, Chatbots and AI, Calling, Ads, Instagram, Payments, Integrations |
+| **What should we focus on?** | Optional chips: Shared inbox, Broadcasts, Chatbots and AI, Calling, Automation, Payments, Integrations |
 | **Anything we should know?** | Optional, up to 1,000 characters |
 
 After sending, the visitor sees **Demo requested**. The form does not book a calendar slot by itself: your team confirms the time and sends the invite.

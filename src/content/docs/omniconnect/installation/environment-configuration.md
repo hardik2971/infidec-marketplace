@@ -51,7 +51,7 @@ Never commit `.env`, `.env.local` or `.env.production.local`, and never paste th
 |---|---|---|
 | `DB_CONNECTION` | `mysql` | Keep `mysql`. OmniConnect targets **MySQL 8**. |
 | `DB_HOST` | `127.0.0.1` | MySQL host. On a server with local MySQL keep `127.0.0.1`. |
-| `DB_PORT` | `3306` in `config/database.php` | MySQL port. **The template contains a non-standard placeholder port: set `3306`** (or your server's MySQL port). |
+| `DB_PORT` | `3306` | MySQL port. Change it only if your MySQL server listens on another port. |
 | `DB_DATABASE` | — | Database name, for example `omniconnect`. |
 | `DB_USERNAME` | `root` (template) | Use a dedicated user, not `root`. |
 | `DB_PASSWORD` | — | That user's password. Quote it if it contains `#` or spaces. |
@@ -83,8 +83,9 @@ Charset and collation are `utf8mb4` / `utf8mb4_unicode_ci` by default (`DB_CHARS
 | `MAIL_HOST`, `MAIL_PORT` | `127.0.0.1`, `2525` | Your SMTP server, for example port `587`. |
 | `MAIL_USERNAME`, `MAIL_PASSWORD` | — | SMTP login. |
 | `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME` | `hello@example.com`, `${APP_NAME}` | Sender of every e-mail. Use an address on a domain your SMTP provider is allowed to send for. |
+| `SIGNUP_EMAIL_OTP` | — | `true` makes sign-up confirm the e-mail address with a 6-digit code before the account is created; `false` skips that step. Empty means: on when `MAIL_MAILER` is a real mailer, off when it is `log` or `array`, so a server without mail still lets people sign up. |
 
-E-mails sent: sign-in and verification codes, two-step verification codes, password resets, team invitations, scheduled reports and some connector notices. See [E-mail (SMTP)](doc:providers/email-smtp).
+E-mails sent: sign-in codes, the sign-up verification code, two-step verification codes, password reset codes, team invitations, scheduled reports and some connector notices. See [E-mail (SMTP)](doc:providers/email-smtp).
 
 ## API: Reverb (websockets)
 
@@ -132,13 +133,13 @@ The webhook URL is `https://api.yourdomain.com/api/v1/webhooks/whatsapp`. See [M
 | `ANTHROPIC_API_KEY` | — | Anthropic API key. |
 | `ANTHROPIC_MODEL` | `claude-sonnet-5-5` | Anthropic model name. |
 | `OPENAI_API_KEY` | — | Key for OpenAI or any OpenAI-compatible provider. |
-| `OPENAI_MODEL` | `gpt-4o-mini` in `config/services.php`; the template sets `gemini-3.5-flash-lite` | Model name at that provider. |
+| `OPENAI_MODEL` | `gpt-4o-mini` | Model name at that provider. With `OPENAI_BASE_URL` set, use that provider's model name, for example `gemini-2.5-flash` for Gemini. |
 | `OPENAI_BASE_URL` | — (OpenAI) | Base URL of an OpenAI-compatible API, for example Google Gemini `https://generativelanguage.googleapis.com/v1beta/openai`, Groq `https://api.groq.com/openai/v1`, OpenRouter `https://openrouter.ai/api/v1` or a local Ollama `http://localhost:11434/v1`. |
 | `NVIDIA_API_KEY` | — | Optional AI **image** generation. Without it, image generation answers *AI image generation is not configured on the server.* |
 | `NVIDIA_IMAGE_API_BASE` | `https://ai.api.nvidia.com/v1/genai` | NVIDIA image API base. |
 | `NVIDIA_IMAGE_MODEL` | `black-forest-labs/flux.1-schnell` | Image model. |
 
-With no key for the selected provider, AI features reply that they are not configured; everything else works. See [AI Providers (Gemini, OpenAI, Claude)](doc:providers/ai).
+With no key for the selected provider, the platform hides its AI features; everything else works. See [AI Providers (Gemini, OpenAI, Claude)](doc:providers/ai).
 
 ## API: payments (your subscriptions)
 
@@ -159,7 +160,7 @@ The plan and product IDs are copied into the plans table by the seeder, so run `
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | — | Google Cloud OAuth client for the **Google Sheets** integration. The client ID is also used by the API's Google sign-in endpoint. |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | — | Google Cloud OAuth client for the **Google Sheets** integration. The API also checks Google sign-in tokens against this client ID. |
 | `GOOGLE_SHEETS_REDIRECT_URI` | `{APP_URL}/api/v1/connectors/google/callback` | OAuth redirect URI; add the same value to the OAuth client in Google Cloud. |
 
 See [Google Sign-In & Sheets](doc:providers/google).
@@ -201,10 +202,10 @@ See [HubSpot & Shopify Apps](doc:providers/hubspot-shopify).
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `APPLE_CLIENT_ID` | — | Apple Services ID (comma-separate several) for the API's Apple sign-in endpoint. |
-| `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET` | `META_APP_ID` / `META_APP_SECRET` | App used by the API's Facebook sign-in endpoint. |
+| `APPLE_CLIENT_ID` | — | Apple Services ID (comma-separate several) that the API accepts for Sign in with Apple. |
+| `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET` | `META_APP_ID` / `META_APP_SECRET` | App the API uses to check Facebook Login tokens. |
 
-These endpoints (`/api/v1/auth/google`, `/auth/apple`, `/auth/facebook`) are available for your own clients, such as a mobile app. The Customer Platform signs in with e-mail and password or a 6-digit e-mail code.
+Google sign-in uses `GOOGLE_CLIENT_ID` from the Google section. The API checks each provider token at `/api/v1/auth/google`, `/auth/facebook` and `/auth/apple`. The sign-in buttons on the Customer Platform appear only when the matching `NEXT_PUBLIC_*` client ID is set as well; see the platform table below.
 
 ## API: push notifications
 
@@ -257,6 +258,10 @@ Subscription invoices show these as the issuing company.
 | `NEXT_PUBLIC_META_APP_ID` | — | Meta app ID for Embedded Signup under **Settings → WhatsApp channel**. |
 | `NEXT_PUBLIC_META_CONFIG_ID` | — | Embedded Signup configuration ID. |
 | `NEXT_PUBLIC_META_GRAPH_VERSION` | `v21.0` | Graph version for the Facebook JavaScript SDK used by Embedded Signup. |
+| `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | — | Optional. Google OAuth **Web** client ID; shows the Google button on `/signin` and `/signup`. Use the same client as the API's `GOOGLE_CLIENT_ID` and add the platform address to its **Authorised JavaScript origins**. |
+| `NEXT_PUBLIC_FACEBOOK_APP_ID` | — | Optional. Facebook app ID; shows the Facebook button. Add `https://app.yourdomain.com/signin` to the app's **Valid OAuth Redirect URIs**. The API needs the matching `FACEBOOK_APP_ID`/`FACEBOOK_APP_SECRET` (or `META_APP_ID`/`META_APP_SECRET`). |
+| `NEXT_PUBLIC_APPLE_CLIENT_ID` | — | Optional. Apple Services ID; shows the Apple button. The API needs the same value in `APPLE_CLIENT_ID`. |
+| `NEXT_PUBLIC_APPLE_REDIRECT_URI` | `{NEXT_PUBLIC_API_URL}/auth/apple/callback` | Return URL registered for the Services ID. Set it only if you registered a different one. |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | — | Same as the API's `VAPID_PUBLIC_KEY`, for browser notifications. |
 | `NEXT_PUBLIC_SUPPORT_EMAIL` | `support@omniconnect.app` (template) | Support address shown on the **Help** page. Use your own. |
 | `NEXT_PUBLIC_TURN_URL`, `NEXT_PUBLIC_TURN_USERNAME`, `NEXT_PUBLIC_TURN_PASSWORD` | — | Optional TURN relay for browser WhatsApp calls. All three must be set; otherwise calls use STUN only, which often fails behind strict networks. |

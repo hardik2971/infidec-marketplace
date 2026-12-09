@@ -52,7 +52,7 @@ Under the checks, **Your permissions** shows badges for what your role can do: *
 
 ## Incoming calls
 
-When a customer calls, every signed-in owner, administrator and operator gets:
+When a customer calls, the call rings for every **available** owner, administrator and operator: active members of the workspace with one of those roles who have not switched off **Available to take calls** in [Notification Settings](doc:admin/notification-settings#whatsapp-calls). Each of them gets:
 
 - the **call overlay**: a floating card *Incoming WhatsApp call* with the caller's name, a ringing animation, **Decline** and **Accept**;
 - a notification *Incoming WhatsApp call* in the [notification centre](doc:admin/notifications) (and as a browser push when enabled);
@@ -68,6 +68,8 @@ The overlay offers **Mute** / **Unmute**, **Hold** (*pauses audio both ways*; Wh
 ### End
 Click **Hang up**. The overlay briefly shows the result (**Call ended**, **Not answered**, **Declined** or **Call failed**); dismiss it with ×.
 :::
+
+While a call waits, the browser plays a ringtone unless you turned off **Ringtone for incoming calls** in the same settings card; the call card appears either way. Members who switched off **Available to take calls** are not rung, and the call still reaches their available teammates.
 
 When one agent answers, the others see a message such as *Priya answered the call from Ana* and their overlay closes. If a second call rings while you are on a call, it appears in a smaller **Also calling** card with its own **Decline** and **Accept**.
 
@@ -115,7 +117,7 @@ The table lists every call, newest first, with live updates.
 | **Length** | Talk time |
 | **When** | Start date and time |
 
-Filter with **All calls** / **Incoming** / **Outgoing**, the status selector (**Answered**, **Ended**, **Missed**, **Rejected**, **Failed**, **Ringing**) and **Search by contact**. Calls still in progress have an **End** button, which also ends calls left open by another tab or agent.
+Filter with **All calls** / **Incoming** / **Outgoing** and the status selector (**Answered**, **Ended**, **Missed**, **Rejected**, **Failed**, **Ringing**). **Search by contact** finds calls by the contact's name or number. Calls still in progress have an **End** button, which also ends calls left open by another tab or agent.
 
 | Status | Meaning |
 |---|---|
@@ -145,6 +147,7 @@ Use a recent Chrome, Edge, Firefox or Safari with a headset for the best audio.
 :::cards
 - [WhatsApp Business Calling](doc:providers/calling) Enable calling for the number at Meta.
 - [Team Inbox](doc:admin/team-inbox) Start calls from a conversation.
+- [Notification Settings](doc:admin/notification-settings) Availability for calls and the ringtone.
 - [Notifications](doc:admin/notifications) Incoming call and missed call alerts.
 - [Analytics & Reports](doc:admin/analytics) Call analytics.
 :::

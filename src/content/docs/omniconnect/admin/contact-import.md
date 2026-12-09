@@ -1,17 +1,17 @@
 ---
 title: Import & Export Contacts
-description: Import contacts from a CSV step by step (column matching, default country code, tags, duplicates and invalid numbers) and export your contact list as a CSV.
+description: Import contacts from a CSV or Excel (.xlsx) file: match columns, set a default country code and tags, review repeats and bad rows, then export as CSV.
 ---
 
-The importer (`/contacts/import`, **Contacts → Import**) turns a spreadsheet into WhatsApp contacts in four steps: **Upload**, **Match columns**, **Review** and **Done**. It checks every number before anything is saved, so you see invalid and repeated rows first. Export works the other way and downloads your contacts as a CSV.
+The importer (`/contacts/import`, **Contacts → Import**) turns a CSV or Excel file into WhatsApp contacts in four steps: **Upload**, **Match columns**, **Review** and **Done**. It checks every number before anything is saved, so you see invalid and repeated rows first. Export works the other way and downloads your contacts as a CSV.
 
 Importing and exporting need the **Owner**, **Administrator** or **Contact manager** role.
 
-![Contact import](/docs/omniconnect/images/platform-contact-import.webp "The import wizard: upload a CSV, match columns, review and import")
+![Contact import](/docs/omniconnect/images/platform-contact-import.webp "The import wizard: upload a CSV or Excel file, match columns, review and import")
 
 ## Prepare your file
 
-The importer reads **CSV** files (`.csv`, or `.txt` with comma-separated values). If your list is in Excel (`.xlsx`) or Google Sheets, use **File → Save as / Download → CSV** first.
+The importer reads **CSV** files (`.csv`, or `.txt` with comma-separated values) and **Excel workbooks** (`.xlsx`). From a workbook it reads the first worksheet; formulas are read as their last calculated value. Older `.xls` workbooks are not accepted: save them as `.xlsx` or CSV first. From Google Sheets, use **File → Download** and pick `.xlsx` or CSV.
 
 - The **first row must be the header** (column names). Every row below is one contact.
 - You need **one column with the phone number**. Everything else is optional.
@@ -26,14 +26,14 @@ Rahul Mehta,9876543210,,wholesale,Pune
 ```
 
 :::note Size limit
-One import can hold up to **10,000 rows**. Split larger lists into several files. The number of contacts you can store in total depends on your plan; an import that would go over the limit is refused with a plan-limit message ([Billing, Plans & Limits](doc:admin/billing)).
+One file can hold up to **10,000 rows**. A bigger file is refused on upload (*That file has n rows. Import up to 10,000 rows at a time; split the file and import each part.*), so split larger lists into several files. The number of contacts you can store in total depends on your plan; an import that would go over the limit is refused with a plan-limit message ([Billing, Plans & Limits](doc:admin/billing)).
 :::
 
 ## Import step by step
 
 :::steps
 ### Upload
-Drag the file onto *Drop your CSV here, or click to choose*, or click the area to pick it. A file with no rows below the header is refused (*That file has no rows below the header.*), and so is a file that is not a CSV (*Upload a .csv file. Export it from Excel or Google Sheets first.*).
+Drag the file onto *Drop your CSV or Excel (.xlsx) file here, or click to choose*, or click the area to pick it. Empty rows are ignored. A file with no rows below the header is refused (*That file has no rows below the header.*), and so is any other file type (*Upload a .csv or .xlsx file. Older .xls workbooks: save them as .xlsx or CSV first.*).
 
 ### Match columns
 The table lists each **Column in file** with a **Sample** value from the first row. For each column choose **Import as**:
@@ -59,12 +59,13 @@ Then set:
 Click **Check *n* rows**. If no column is set to WhatsApp number you see *Match one column to WhatsApp number.*
 
 ### Review
-Three counters summarise the check:
+Four cards summarise the check:
 
-| Counter | Meaning |
+| Card | Meaning |
 |---|---|
-| **Ready to import** | Rows with a valid number (and a valid e-mail, when one is given) |
-| **Already in your contacts** | Rows whose number repeats an earlier row in the same file; only the first one is used |
+| **New contacts** | Valid rows whose number is not a contact yet. Each one creates a contact. |
+| **Already in your contacts** | Valid rows whose number is already a contact. The card reads *(will be updated)* or *(left as they are)*, following the **Update contacts that already exist** switch. |
+| **Repeated rows in this file (skipped)** | Rows whose number repeats an earlier row in the same file; only the first one is used |
 | **Can't be imported** | Rows with an invalid phone number or an invalid e-mail |
 
 **Rows that will be skipped** lists the problem rows with the reason, for example *Row 14: Invalid phone number "12345".* or *Row 20: Duplicate of row 3.* (up to 50 are shown). Fix the file and upload it again, or continue: skipped rows are simply left out.

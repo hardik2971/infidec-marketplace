@@ -61,7 +61,7 @@ To rebrand, replace the SVG paths in `LogoMark`, change the word in `Logo` and r
 | `metadataBase` | `site.url` (from `NEXT_PUBLIC_SITE_URL`) |
 | Title | Home: "OmniConnect: WhatsApp Business platform for sales, marketing and support"; other pages: `%s \| OmniConnect` |
 | Description | `site.description` |
-| Keywords | WhatsApp Business API, team inbox, chatbot, marketing, Click to WhatsApp ads, Instagram automation, WhatsApp CRM |
+| Keywords | WhatsApp Business API, WhatsApp team inbox, WhatsApp chatbot, WhatsApp marketing, WhatsApp Business calling, WhatsApp broadcast, WhatsApp CRM |
 | Open Graph | Site name, `type: website`, `locale: en_IN` |
 | Twitter | `summary_large_image` card |
 | Language | `<html lang="en-IN">` |
@@ -77,7 +77,7 @@ Each page then calls `buildMetadata()` from `lib/seo.ts` with its own title, des
 | Where | Types |
 |---|---|
 | Every page (`app/(marketing)/layout.tsx`) | `Organization` (name, legal name, URL, logo, e-mail, social profiles) and `WebSite` |
-| Home and pricing | `SoftwareApplication` with an `Offer` per priced plan (INR) |
+| Home and pricing | `SoftwareApplication` with an `Offer` for the Pro plan per currency (USD, INR, EUR) and billing cycle (monthly, yearly) |
 | Feature pages | `SoftwareApplication` with the feature name and a `featureList` |
 | Inner pages with breadcrumbs (`PageHero`) | `BreadcrumbList` |
 | Pages with an FAQ (home, pricing, features, solutions) | `FAQPage` |

@@ -1,6 +1,6 @@
 ---
 title: Integrations (HubSpot, Google Sheets)
-description: Connect HubSpot and Google Sheets to OmniConnect, sync contacts both ways, send WhatsApp templates from HubSpot workflows and manage the Shopify and payment cards.
+description: Connect HubSpot and Google Sheets, sync contacts both ways, send templates from HubSpot workflows, add sheet rows from rules or bots, and open Shopify and payments.
 ---
 
 **Connectors → Integrations** (`/connectors/integrations`) is where a workspace links the outside tools it already uses: **HubSpot**, **Google Sheets**, **Shopify**, **Razorpay** and **Creem**. Every card shows a status badge (**Connected**, **Disconnected** or **Error**) and, once connected, the connected account, e-mail or shop with the date it was connected.
@@ -10,7 +10,7 @@ The Connectors area opens for the **Owner**, **Administrator** and **Developer**
 ![Integrations](/docs/omniconnect/images/platform-connectors.webp "Connectors → Integrations with the HubSpot, Google Sheets, Shopify, Razorpay and Creem cards")
 
 :::note Set up the provider apps first
-Each card uses an OAuth app that you, the platform operator, register once with the provider and configure in the API `.env`. Until that is done the **Connect** buttons return an error. See [Google Sign-In & Sheets](doc:providers/google), [HubSpot & Shopify Apps](doc:providers/hubspot-shopify) and [Payments (Razorpay & Creem)](doc:providers/payments).
+Each card uses an OAuth app that you, the platform operator, register once with the provider and configure in the API `.env`. Until that is done the HubSpot and Google **Connect** buttons stay disabled, and connecting a Shopify store returns an error. See [Google Sign-In & Sheets](doc:providers/google), [HubSpot & Shopify Apps](doc:providers/hubspot-shopify) and [Payments (Razorpay & Creem)](doc:providers/payments).
 :::
 
 ## The integration cards
@@ -18,12 +18,14 @@ Each card uses an OAuth app that you, the platform operator, register once with 
 | Card | What it does | Button |
 |---|---|---|
 | **HubSpot** | Sync contacts both ways and trigger WhatsApp messages from HubSpot workflows | **Connect HubSpot**, then **Sync contacts now** and **Disconnect** |
-| **Google Sheets** | Connect a Google account so OmniConnect can read and write your spreadsheets | **Connect Google**, then **Check** and **Disconnect** |
-| **Shopify** | Order updates, abandoned cart recovery and COD confirmation for your store | **Connect Shopify** / **Manage store** (opens Commerce → Storefront) |
+| **Google Sheets** | Append chat leads and orders to a spreadsheet, or read rows inside chatbots | **Connect Google**, then **Check**, **Preview** and **Disconnect** |
+| **Shopify** | Order updates, abandoned cart recovery and COD confirmation for your store | **Connect Shopify** / **Manage store** (opens Commerce → Shopify store) |
 | **Razorpay** | Send payment links and QR codes in chats and track every payment | **Connect Razorpay** / **Manage payments** (opens Commerce → Payments) |
 | **Creem** | Collect international card payments with links sent on WhatsApp | **Connect Creem** / **Manage payments** (opens Commerce → Payments) |
 
-The Shopify, Razorpay and Creem cards only show status here; the connection itself is made on the Commerce pages. See [Shopify & Abandoned Carts](doc:admin/shopify) and [Payment Links, QR & Transactions](doc:admin/payments).
+The Shopify, Razorpay and Creem cards only show status here; the connection itself is made on the Commerce pages (**Commerce → Shopify store** and **Commerce → Payments**). See [Shopify & Abandoned Carts](doc:admin/shopify) and [Payment Links, QR & Transactions](doc:admin/payments).
+
+If the platform operator has not set up HubSpot or Google on the server yet, its **Connect** button is disabled (the HubSpot card also says *HubSpot isn't enabled on this OmniConnect server yet*).
 
 ## HubSpot
 
@@ -101,12 +103,26 @@ Click **Disconnect** and confirm. Contacts already synced stay in OmniConnect; a
 ### Connect Google
 Click **Connect Google**. Sign in with the Google account that owns or can edit the spreadsheets and approve access to Google Sheets. Google redirects to `/api/v1/connectors/google/callback` and back to the platform.
 
-### Test a spreadsheet
-In **Test a spreadsheet**, paste the spreadsheet URL (for example `https://docs.google.com/spreadsheets/d/<id>/edit`) or just its ID and click **Check**. OmniConnect reads the spreadsheet and shows its title and the names of its sheets (tabs).
+### Check a spreadsheet
+In **Test a spreadsheet**, paste the spreadsheet URL (for example `https://docs.google.com/spreadsheets/d/<id>/edit`) or just its ID and click **Check**. OmniConnect reads the spreadsheet and shows its title.
 
-### Use the connection
-With the account connected, the API can work with your spreadsheets on the workspace's behalf (see below).
+### Pick a tab and preview it
+Choose a tab in **Sheet** and click **Preview**. The card shows the first 10 rows (columns A to Z) of that tab, with the first row as the header, or *This sheet is empty.*
+
+### Add rows from a rule or a chatbot
+Use the connection in an automation rule or a chatbot step (see below).
 :::
+
+### Append rows from a rule or a bot
+
+| Where | How |
+|---|---|
+| **Automation rule** | Choose the action **Add a row to Google Sheets** ([Automation Rules](doc:admin/automation-rules)). Fill in **Spreadsheet link or ID**, **Sheet (tab) name** and the **Columns**: a header and a value per column. Values can use contact variables, `{{message}}` and `{{date}}`. |
+| **Chatbot step** | Add the **Google Sheet** step (*Append a row to a spreadsheet*, in the Integrations group) in the [chatbot builder](doc:admin/chatbots). Fill in **Spreadsheet** (link or ID), **Sheet (tab)**, an optional **Label** and the **Columns**, whose values can use the variables collected in the flow. |
+
+Each run adds one row at the end of the tab. When the tab is empty, the column names are written as the header row first. The connected Google account needs edit access to the spreadsheet. If Google is not connected, the rule and the step show *Google isn't connected yet* with a **Connect Google** link.
+
+### API operations
 
 The Google connection supports these operations, all for **Owner** and **Administrator**:
 
