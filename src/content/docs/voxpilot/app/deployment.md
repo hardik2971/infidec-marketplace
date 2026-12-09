@@ -3,7 +3,7 @@ title: Release Build & Keystore
 description: Create your upload keystore, add android/key.properties, bump the version, build the signed Android App Bundle and APK, and verify the signature with apksigner.
 ---
 
-Google Play accepts only **Android App Bundles** (`.aab`) signed with **your** upload key. The app ships as package `com.infidec.voxpilot`, version `1.0.2+3`. Change the package name to your own before the first upload ([Change Package Name](doc:app/change-package-name)).
+Google Play accepts only **Android App Bundles** (`.aab`) signed with **your** upload key. The app ships as package `com.infidec.voxpilot`, version `1.0.3+4`. Change the package name to your own before the first upload ([Change Package Name](doc:app/change-package-name)).
 
 ## How release signing works
 
@@ -97,22 +97,17 @@ storeFile=<absolute-path-to>/upload-keystore.jks
 `version:` in `pubspec.yaml` holds both numbers:
 
 ```yaml title="apps/mobile/pubspec.yaml"
-version: 1.0.2+3     # versionName 1.0.2, versionCode 3
+version: 1.0.3+4     # versionName 1.0.3, versionCode 4
 ```
 
 | Part | Becomes | Rule |
 |---|---|---|
-| Before `+` (`1.0.2`) | Android `versionName`, iOS `CFBundleShortVersionString` | What users see. Raise it as you like. |
-| After `+` (`3`) | Android `versionCode`, iOS `CFBundleVersion` | Must **increase for every upload** to Google Play, even to a testing track. Play refuses a version code it has already seen. |
+| Before `+` (`1.0.3`) | Android `versionName`, iOS `CFBundleShortVersionString` | What users see. Raise it as you like. |
+| After `+` (`4`) | Android `versionCode`, iOS `CFBundleVersion` | Must **increase for every upload** to Google Play, even to a testing track. Play refuses a version code it has already seen. |
 
-For the next release use, for example, `1.0.3+4`. You can also override both at build time with `--build-name=1.0.3 --build-number=4`.
+For the next release use, for example, `1.0.4+5`. You can also override both at build time with `--build-name=1.0.4 --build-number=5`.
 
-The app shows its version as text in two places that do **not** read `pubspec.yaml`. Update them together:
-
-| Where | File | Shipped value |
-|---|---|---|
-| More tab footer | `lib/features/more/more_screen.dart` | `'VoxPilot for mobile · v1.0.2'` |
-| **Profile & settings → About → Version** | `lib/features/more/profile_screen.dart` | `'1.0.0'` (not updated in the shipped code; set it to your version) |
+The app reads its version from the build (`package_info_plus`, in `lib/core/app_version.dart`), so the **More** tab footer (*VoxPilot for mobile · v1.0.3 (4)*) and **Profile & settings → About → Version** always show what you built. There is no version text to edit in the code.
 
 ## 4. Before every release
 

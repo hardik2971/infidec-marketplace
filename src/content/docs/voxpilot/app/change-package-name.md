@@ -3,7 +3,7 @@ title: Change Package Name
 description: Replace com.infidec.voxpilot with your own Android application ID and iOS bundle identifier before the first store upload, then clean and rebuild the app.
 ---
 
-The **package name** (Android `applicationId`) and the **bundle identifier** (iOS) uniquely identify the app in Google Play and the App Store. The app ships with these IDs (version `1.0.2+3`):
+The **package name** (Android `applicationId`) and the **bundle identifier** (iOS) uniquely identify the app in Google Play and the App Store. The app ships with these IDs (version `1.0.3+4`):
 
 | Platform | Current value | Example of your own |
 |---|---|---|

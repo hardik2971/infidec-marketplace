@@ -68,6 +68,13 @@ After payment you come back to Billing, which shows **Confirming your payment…
 
 **Cancel subscription** keeps the plan active until the end of the current period, then moves the workspace to the free plan. Unused plan credits stay in your balance.
 
+### Plan changes and team seats
+
+Plan limits are enforced by the API. For team seats this means:
+
+- **You cannot switch to a plan with fewer seats than your active members.** Choosing it shows, for example, *The Starter plan allows 2 team members and this workspace has 3 active. Remove or deactivate 1 member on the Team page first.* Deactivate or remove members on [Team](doc:admin/team-roles#seats), then change the plan.
+- **Plan changes you did not choose** (the subscription was cancelled or not renewed, or the platform administrator changed your plan) never lock anyone out. Everyone keeps access, you get a notification *Your team is over its seat limit*, and you cannot invite or reactivate members until the workspace is within the plan or you upgrade.
+
 ## Credit packs
 
 **Buy credit packs** sells one-time top-ups. Packs can use any configured gateway that can charge the pack's currency. Each pack shows the credits, any bonus and the price per credit. **Bonus credits expire after 90 days.**

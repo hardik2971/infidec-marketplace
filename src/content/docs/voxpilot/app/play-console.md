@@ -3,7 +3,7 @@ title: Google Play Listing & Review
 description: Create your re-branded VoxPilot app in Google Play Console, fill in the store listing, App content and Data safety forms (including camera, photos and files for verification documents), give reviewers a login and release through testing tracks.
 ---
 
-This page walks through publishing your re-branded build on Google Play. The answers below describe what the app (version `1.0.2+3`) actually does; review them for your own business and server setup before you submit.
+This page walks through publishing your re-branded build on Google Play. The answers below describe what the app (version `1.0.3+4`) actually does; review them for your own business and server setup before you submit.
 
 **Before you start:**
 
@@ -107,7 +107,7 @@ Photos are picked with the system photo picker and files with the system documen
 
 :::steps
 ### Create a testing release
-Test and release → Testing → **Internal testing** (or **Closed testing**) → **Create new release**. Upload the `.aab` and name the release after the version, for example `1.0.2 (3)`. Add release notes and start the rollout. On the **Testers** tab create an e-mail list and share the opt-in link.
+Test and release → Testing → **Internal testing** (or **Closed testing**) → **Create new release**. Upload the `.aab` and name the release after the version, for example `1.0.3 (4)`. Add release notes and start the rollout. On the **Testers** tab create an e-mail list and share the opt-in link.
 
 ### Use Play App Signing
 On the first upload accept **Play App Signing** (Google-generated app signing key). Google re-signs the app for users; your `.jks` stays the **upload** key. If you lose the upload key, Google can reset it.
@@ -126,7 +126,7 @@ Production → **Create new release** → *Add from library* → select the test
 
 :::steps
 ### Raise the version
-In `pubspec.yaml` raise both parts, for example `1.0.2+3` → `1.0.3+4`. The number after `+` (version code) must be higher than any bundle you have uploaded, on any track. Update the in-app version texts too ([Release Build & Keystore](doc:app/deployment#3-set-the-version)).
+In `pubspec.yaml` raise both parts, for example `1.0.3+4` → `1.0.4+5`. The number after `+` (version code) must be higher than any bundle you have uploaded, on any track. The app shows the new version automatically ([Release Build & Keystore](doc:app/deployment#3-set-the-version)).
 
 ### Build the bundle
 `flutter build appbundle --release`. On Windows, build from a `subst` drive if the path contains `&` ([Release Build & Keystore](doc:app/deployment#windows-paths-with-or-spaces)).

@@ -9,7 +9,7 @@ The VoxPilot backend is a single TypeScript codebase in `apps/api` that runs as 
 
 | Layer | Technology |
 |---|---|
-| Runtime | Node.js 20.11 or newer, TypeScript |
+| Runtime | Node.js 22 LTS or newer, TypeScript |
 | HTTP | Express 5, Zod validation, Helmet, CORS allowlist, `express-rate-limit`, Pino logging |
 | Database | PostgreSQL 14+ with the `vector` (pgvector) extension, via Drizzle ORM. Embedded PGlite when `DATABASE_URL` is empty |
 | Jobs | PostgreSQL-backed queue (`jobs` table, `FOR UPDATE SKIP LOCKED`) |

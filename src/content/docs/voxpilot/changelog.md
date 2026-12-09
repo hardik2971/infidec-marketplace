@@ -1,7 +1,31 @@
 ---
 title: Changelog
-description: Release history of VoxPilot, from the first multi-tenant release to the flow builder, the Flutter mobile app, the optional Firebase Hosting layout and demo mode, with upgrade steps.
+description: Release history of VoxPilot, from the first multi-tenant release to the flow builder, the Flutter mobile app, the optional Firebase Hosting layout, demo mode and server-enforced team seat limits, with upgrade steps.
 ---
+
+## v1.4.1 — 09 Dec 2026
+
+Team seat limits enforced by the server, and Mobile App 1.0.3.
+
+**Platform**
+
+- **Seat limits are enforced by the API**, not just shown in the browser. Open invitations hold a seat until they are accepted, revoked or expire; re-sending an invitation to the same e-mail does not use another seat ([Team, Roles & Permissions](doc:admin/team-roles#seats)).
+- **Accepting an invitation re-checks the limit.** If the workspace filled up in the meantime, the invitee sees a clear message and no account is created. Simultaneous accepts can never exceed the plan.
+- **Reactivating a member** needs a free seat.
+- **Plan changes respect seats**: a workspace cannot switch itself to a plan with fewer seats than active members. When the platform moves a workspace to a smaller plan (cancellation, non-renewal or a Super Admin change), everyone keeps access, the workspace gets an *over its seat limit* notification and cannot add members until it is back within the plan ([Billing, Plans & Credits](doc:admin/billing-credits#plan-changes-and-team-seats)).
+- The **Team** page shows seat usage (*“4 of 10 seats used · 2 held by open invitations”*) and disables **Invite teammate** and **Reactivate** when no seat is free.
+- 288 automated tests (7 new seat-limit tests).
+
+**Mobile App 1.0.3 (build `1.0.3+4`)**
+
+- **Team** shows seat usage, warns when the team is over its limit and disables **Invite** when no seat is free. The list refreshes right after an invitation is sent.
+- The app reads its version from the build: the **More** footer and **Profile & settings → About → Version** always show the installed version (they were hard-coded before).
+
+**Upgrade notes**
+
+- No database migration and no new `.env` values.
+- Run the usual update: `git pull` then `bash infrastructure/deployment/update-ubuntu.sh` as the PM2 user ([Updating an existing installation](#updating-an-existing-installation)).
+- Workspaces that already have more active members than their plan allows keep everyone; they just cannot add members until they are within the plan.
 
 ## v1.4.0 — 04 Dec 2026
 
@@ -107,6 +131,7 @@ First release of VoxPilot.
 | 26 November 2026 | Optional Firebase Hosting layout; Ubuntu install safe on shared servers |
 | 27 November 2026 | Flutter mobile app for Android and iOS; widget page; home page hero; this documentation |
 | 04 December 2026 | v1.4.0: `DEMO_MODE` demo logins, scrolling popups, 503 for a missing web build, Mobile App 1.0.2 (`com.infidec.voxpilot`), Play Store listing pack |
+| 09 December 2026 | v1.4.1: server-enforced team seat limits, seat usage on the Team page, Mobile App 1.0.3 |
 
 ## Updating an existing installation
 

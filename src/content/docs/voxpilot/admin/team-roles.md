@@ -22,7 +22,7 @@ Click **Send invitation**. The invitee gets an e-mail with a secure link, and th
 
 - Invitations expire after **7 days**. Pending ones are listed under **Pending invitations**, where you can **Revoke** them.
 - E-mails are only delivered when SMTP is configured by the platform administrator ([Email (SMTP)](doc:superadmin/email-smtp)). Without SMTP, copy the link from the window.
-- Each member counts toward the plan's **team members** limit ([Billing, Plans & Credits](doc:admin/billing-credits)).
+- Each member, and each open invitation, counts toward the plan's **team members** limit (see [Seats](#seats)).
 - Nobody can be invited as Owner. Only an owner can make an existing member an owner.
 
 ## Manage members
@@ -33,6 +33,25 @@ The **Members** table shows each member's role, status, join date and last activ
 - **Adjust permissions** (sliders icon) opens the per-member overrides (below). It needs `roles.manage`.
 - **Remove** (person-minus icon) takes access away immediately. Past activity, calls and audit history are kept. A deactivated member can be reactivated.
 - A workspace must keep at least one active owner, so the last owner cannot be demoted or removed.
+
+## Seats
+
+Each plan has a **team members** limit, set by the platform administrator in [Plans & Packages](doc:superadmin/plans-packages) (`-1` = unlimited). Under **Members** the Team page shows the usage, for example *“4 of 10 seats used · 2 held by open invitations”*. The same line appears on the mobile app's **Team** screen.
+
+The API enforces the limit; the buttons only reflect it:
+
+| Action | Rule |
+|---|---|
+| **Send an invitation** | Active members **plus open invitations** must stay within the limit. Re-sending to the same e-mail does not use another seat. |
+| **Accept an invitation** | Checked again when the invitee accepts. If the seats filled up meanwhile, they see *Your … plan allows N team members* and **no account is created**. Several people accepting at once can never exceed the plan. |
+| **Reactivate a member** | Needs a free seat (open invitations count). |
+| **Revoke an invitation** | Frees its seat immediately. |
+
+When no seat is free, **Invite teammate** and **Reactivate** are disabled and a note suggests revoking an unused invitation or upgrading.
+
+:::warning Over the seat limit
+If the workspace has more active members than its plan allows (after the platform moved it to a smaller plan), **nobody loses access**. An amber notice explains how many members to remove, and you cannot invite or reactivate anyone until the workspace is within the plan or you upgrade ([Billing, Plans & Credits](doc:admin/billing-credits#plan-changes-and-team-seats)).
+:::
 
 ## Built-in roles
 

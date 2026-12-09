@@ -1,11 +1,11 @@
 ---
 title: App Features Tour
-description: A screen-by-screen tour of the VoxPilot mobile app 1.0.2: sign-in with demo logins, Home, Calls, Leads, Campaigns (including new campaigns), AI agents, voice library, forms, knowledge uploads, business verification and every other More screen.
+description: A screen-by-screen tour of the VoxPilot mobile app 1.0.3: sign-in with demo logins, Home, Calls, Leads, Campaigns (including new campaigns), AI agents, voice library, forms, knowledge uploads, business verification and every other More screen.
 ---
 
 The mobile app puts the daily work of a VoxPilot workspace in your pocket: watching calls, following up hot leads, running campaigns, and handling the quick admin jobs such as publishing an agent or uploading a verification document. It reads and writes the same data as the [web workspace](doc:admin/overview), so changes appear on both straight away.
 
-This page describes version **1.0.2** (`version: 1.0.2+3`, package `com.infidec.voxpilot`). Screens and buttons only appear when the user's role allows them ([Sign-in & Sessions](doc:app/authentication#roles-and-permissions)); the server enforces the same permissions.
+This page describes version **1.0.3** (`version: 1.0.3+4`, package `com.infidec.voxpilot`). Screens and buttons only appear when the user's role allows them ([Sign-in & Sessions](doc:app/authentication#roles-and-permissions)); the server enforces the same permissions.
 
 ## Start-up and sign-in
 
@@ -139,12 +139,12 @@ The profile card at the top shows your name, e-mail, workspace and role, and ope
 | Insights | **Notifications** | everyone | Alerts and announcements |
 | Workspace | **Phone numbers** | `numbers.view` | Numbers and their inbound agents |
 | Workspace | **Billing & credits** | `billing.view` | Balance, plan usage and ledger |
-| Workspace | **Team** | `members.view` | Members, invitations, **Invite** |
+| Workspace | **Team** | `members.view` | Seat usage, members, invitations, **Invite** |
 | Workspace | **Verification** | `numbers.view` | Business verification (KYC) with document upload |
 | Workspace | **Integrations** | `integrations.view` | Explainer with **Open on website** |
 | Workspace | **Workspace settings** | `tenant.manage` | Explainer with **Open on website** |
 
-The bottom of the screen has **Sign out** and the version (*VoxPilot for mobile · v1.0.2*).
+The bottom of the screen has **Sign out** and the installed version (*VoxPilot for mobile · v1.0.3 (4)*), read from the build.
 
 ### AI Agents
 
@@ -239,7 +239,7 @@ See [Billing, Plans & Credits](doc:admin/billing-credits).
 
 ### Team
 
-Members with their role and last activity, and **Pending invitations** with their expiry. **Invite** (`members.manage`) opens *Invite a teammate*: **Email** and **Role** (Admin, Campaign manager, Agent builder, Analyst, Billing manager or Read-only), then **Send invitation**. Custom roles and removing members are on the website ([Team, Roles & Permissions](doc:admin/team-roles)).
+The title line shows the seats, for example *4 of 10 seats used · 2 held by invitations* (open invitations hold a seat). Below it are the members with their role and last activity, and **Pending invitations** with their expiry. When no seat is free, or the team is over its plan after a downgrade, an amber card explains why and **Invite** is greyed out; tapping it says *No seats left on the … plan* ([Seats](doc:admin/team-roles#seats)). The list refreshes after you send an invitation. **Invite** (`members.manage`) opens *Invite a teammate*: **Email** and **Role** (Admin, Campaign manager, Agent builder, Analyst, Billing manager or Read-only), then **Send invitation**. Custom roles and removing members are on the website ([Team, Roles & Permissions](doc:admin/team-roles)).
 
 ### Business verification (KYC)
 

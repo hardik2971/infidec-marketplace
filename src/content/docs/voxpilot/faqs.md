@@ -12,7 +12,7 @@ A monorepo with five parts: the **API and job worker** (`apps/api`, Node.js, Exp
 No. When `DATABASE_URL` is empty, VoxPilot uses an embedded PostgreSQL (PGlite with pgvector) stored in `./data`. Run `npm install`, `npm run setup`, `npm run db:migrate`, `npm run db:seed` and `npm run dev`, then sign in as `demo@voxpilot.test` / `Demo@1234` ([Localhost Setup](doc:installation/localhost-setup)).
 
 ### What do I need for production?
-Node.js 20 or newer, PostgreSQL 14+ with the `vector` extension, Nginx and PM2 on a Linux server (the included script targets Ubuntu), a domain with SSL and a public HTTPS address for provider webhooks ([Requirements](doc:installation/requirements)).
+Node.js 22 LTS or newer, PostgreSQL 14+ with the `vector` extension, Nginx and PM2 on a Linux server (the included script targets Ubuntu), a domain with SSL and a public HTTPS address for provider webhooks ([Requirements](doc:installation/requirements)).
 
 ### Can I keep using the embedded database in production?
 No. PGlite allows only one process to open the database, so the worker has to run inside the API. Use PostgreSQL and run the API and worker as separate PM2 processes, `voxpilot-api` and `voxpilot-worker` ([Database & Migrations](doc:installation/database)).

@@ -8,14 +8,14 @@ Welcome to the **VoxPilot** documentation. VoxPilot is a ready-to-run SaaS platf
 This guide takes you from the downloaded package to a live platform. You run it on your own computer first (no database or API keys needed), deploy it to an Ubuntu server with the included script, connect telephony and AI providers, then re-brand and publish the Mobile App.
 
 :::note Version
-These docs cover **VoxPilot v1.4.0** (Mobile App build `1.0.2+3`). See the [Changelog](doc:changelog).
+These docs cover **VoxPilot v1.4.1** (Mobile App build `1.0.3+4`). See the [Changelog](doc:changelog).
 :::
 
 ## What is included
 
 | Part | Technology | Folder | What it does |
 |---|---|---|---|
-| **API and worker** | Node.js 20+ (22 recommended), Express 5, TypeScript, Zod, Drizzle ORM | `apps/api/` | REST API (`/api/v1`), call engine, campaign dialler, provider webhooks, durable job queue, post-call AI insights, outgoing webhooks |
+| **API and worker** | Node.js 22 LTS+, Express 5, TypeScript, Zod, Drizzle ORM | `apps/api/` | REST API (`/api/v1`), call engine, campaign dialler, provider webhooks, durable job queue, post-call AI insights, outgoing webhooks |
 | **Database** | PostgreSQL 14+ with `pgvector`, or embedded PGlite for local use and demos | `apps/api/src/db/`, `apps/api/drizzle/` | All tenant data, knowledge-base embeddings and the job queue |
 | **Workspace Platform** | React 19, Vite, Tailwind CSS 4, TanStack Query | `apps/web/` (route `/app`) | Agents, Flow Builder, voices, knowledge, campaigns, contacts, leads, calls, WhatsApp, analytics, numbers, billing, team and settings |
 | **Super Admin console** | Same React app | `apps/web/` (route `/admin`) | Tenants, users, plans, credit packages, providers and keys, phone inventory, SIP trunks, queue, webhooks, plugins, languages and platform settings |
