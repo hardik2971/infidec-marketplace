@@ -1184,8 +1184,8 @@ const booqora: DocsProduct = {
   tagline: "Complete guide for the Booqora rental management & online booking platform",
   description:
     "Install, configure, brand and publish Booqora: Firebase backend with Cloud Functions, the Flutter Web rental platform, the customer online store, the Flutter mobile app and the Next.js marketing website.",
-  version: "1.0.2",
-  updated: "3 December 2026",
+  version: "1.0.3",
+  updated: "8 December 2026",
   colors: { accent: "#6431DD", ink: "#351DB1", soft: "#EFE9FD" },
   logo: "/docs/booqora/logo.png",
   productUrl: "/products/booqora-rental-management-booking-platform",

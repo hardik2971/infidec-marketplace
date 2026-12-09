@@ -71,15 +71,17 @@ android {
 
 If `key.properties` is missing, release builds are signed with the **debug** key. They install fine for testing, but Google Play rejects them.
 
-The project compiles for **Java 17** and uses Flutter's default `compileSdk`, `targetSdk` and `minSdk` (`flutter.minSdkVersion` and so on).
+The project compiles for **Java 17** and sets **compileSdk 36**, **targetSdk 36** and **minSdk 24** explicitly in `android/app/build.gradle.kts`.
 
 ## 4. Set the version
 
 ```yaml title="mobile_app/pubspec.yaml"
-version: 1.0.2+3     # versionName + versionCode
+version: 1.0.3+4     # versionName + versionCode
 ```
 
-Raise the number after `+` for **every** upload, for example `1.0.3+4`. Play refuses a bundle whose version code it has seen before.
+Raise the number after `+` for **every** upload, for example `1.0.4+5`. Play refuses a bundle whose version code it has seen before.
+
+Also update `appVersion` in `lib/features/more/more_page.dart` (shown under *More → App version* and in the About dialog) so it matches, for example `'1.0.4 (5)'`.
 
 ## 5. Build
 

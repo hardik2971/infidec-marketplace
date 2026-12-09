@@ -12,7 +12,7 @@ The Flutter mobile app is provided and configured **for Android only**. iOS is n
 :::
 
 :::note Version
-This guide covers **Booqora v1.0.2** (Mobile App build `1.0.2+3`). See the [Changelog](doc:changelog).
+This guide covers **Booqora v1.0.3** (Mobile App build `1.0.3+4`). See the [Changelog](doc:changelog).
 :::
 
 ## What is included

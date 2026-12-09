@@ -115,7 +115,7 @@ Not with this package. The Mobile App is provided for **Android only**: there is
 Keep the pinned `path_provider_android: 2.2.23` in `dependency_overrides` in `pubspec.yaml`. Version 2.3 crashes release builds on Android 16.
 
 ### Play rejects the bundle or says it is debug-signed
-Create `android/key.properties` pointing at your upload keystore; `build.gradle.kts` signs the release with it. Raise `version:` in `pubspec.yaml` (for example `1.0.2+3` → `1.0.3+4`) for every upload ([Release Build & Keystore](doc:app/deployment)).
+Create `android/key.properties` pointing at your upload keystore; `build.gradle.kts` signs the release with it. Raise `version:` in `pubspec.yaml` (for example `1.0.3+4` → `1.0.4+5`) for every upload ([Release Build & Keystore](doc:app/deployment)).
 
 ### Why can I not publish to production straight away?
 New **personal** Google Play developer accounts must run a closed test with at least 12 testers for 14 days first. Organisation accounts are exempt. Google also needs a working demo account under **App content → App access** ([Google Play Listing & Review](doc:app/play-console)).

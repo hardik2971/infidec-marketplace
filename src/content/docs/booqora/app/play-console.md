@@ -88,7 +88,7 @@ Notes: card and UPI details are entered on Razorpay, Stripe or PayPal screens an
 
 :::steps
 ### Create a testing release
-Test and release → Testing → **Internal testing** (or **Closed testing**) → **Create new release**. Upload the `.aab`, name it `1.0.2 (3)`, add release notes and start the rollout. On the **Testers** tab create an e-mail list and share the opt-in link.
+Test and release → Testing → **Internal testing** (or **Closed testing**) → **Create new release**. Upload the `.aab`, name it `1.0.3 (4)`, add release notes and start the rollout. On the **Testers** tab create an e-mail list and share the opt-in link.
 
 ### Use Play App Signing
 On the first upload accept **Use Google-generated key**. Google re-signs the app for users; your `.jks` stays the **upload** key. If you lose the upload key, Google can reset it.
@@ -105,7 +105,7 @@ Production → **Create new release** → *Add from library* → select the test
 
 ## 6. Updates
 
-Raise `version` in `pubspec.yaml` (for example `1.0.2+3` → `1.0.3+4`), run `flutter build appbundle --release` and upload the new `app-release.aab` to the same track.
+Raise `version` in `pubspec.yaml` (for example `1.0.3+4` → `1.0.4+5`), run `flutter build appbundle --release` and upload the new `app-release.aab` to the same track.
 
 Before going live with real money, switch the server to **live** payment keys and redeploy the functions ([Payment Gateways](doc:admin/payment-gateways)). If you later add Google Sign-In or App Check, register the **App signing key** SHA-256 from *Setup → App integrity* in your Firebase Android app.
 
