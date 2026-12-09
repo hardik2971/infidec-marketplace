@@ -21,8 +21,8 @@ Every visitor uses the same demo workspace and accounts, so products, orders and
 
 ## What the demo will not do
 
-- **Online payments** use test or sandbox keys. Razorpay test cards and UPI test IDs work; no real money moves.
-- **PayPal** is not connected in the demo store. Connecting, updating and disconnecting payment accounts is shown in *Settings → Payment providers* ([Payment Gateways](doc:admin/payment-gateways)).
+- **Online payments** use test or sandbox keys, so no real money moves. To try a card payment, open an order, click **Collect online payment**, choose **Stripe** and pay with the test card `4242 4242 4242 4242` (any future date, any CVC).
+- **PayPal** sandbox is connected too, but PayPal does not support INR (the demo store's currency), so it is correctly shown as unavailable. Connecting, updating and disconnecting payment accounts is shown in *Settings → Payment providers* ([Payment Gateways](doc:admin/payment-gateways)).
 - **Payment providers** in the demo are connected with the demo business's own **test** keys, so no real money is charged. In your installation every business connects its own Razorpay, Stripe or PayPal account ([Payment Gateways](doc:admin/payment-gateways)).
 
 ## Suggested tour (15 minutes)
@@ -99,8 +99,8 @@ Rebuild and deploy the platform ([Build & Deploy to Hosting](doc:installation/ho
 The demo credentials are compiled into the app and shown to every visitor, so anyone can read them and sign in. Use a dedicated demo workspace with sample data only, and passwords you use nowhere else. Never put a real staff or customer login, or the owner of a real workspace, in `demo_login.dart`. Visitors share the demo account and can change or delete its data, and they can see what other visitors entered.
 :::
 
-:::warning Payment keys are shared by the whole project
-Payment keys are Firebase project secrets, so every workspace in the project uses the same keys. If your real business uses **live** keys in the same project, switch the providers off for the demo workspace (**Settings → Payment providers**), or run the public demo in a separate Firebase project with **test mode** keys.
+:::warning Connect only test keys to the demo workspace
+Payment keys belong to each workspace: every business connects its own accounts in **Settings → Payment providers**, and the keys are stored server-only for that workspace. Connect only **test mode** or sandbox keys to the demo workspace, never the **live** keys of a real business, because every visitor can use the demo.
 :::
 
 To switch the cards off again, set `enabled = false` and redeploy.
