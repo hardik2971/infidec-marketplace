@@ -92,6 +92,8 @@ Without a subscription the page shows *You're on a free trial: N days left* (or 
 
 Monthly counters (campaigns, automation triggers, AI replies, API calls) start again on the first day of each calendar month. Features such as advanced analytics export, scheduled reports, the knowledge base, webhooks, the developer API and the integrations are all included.
 
+When the **AI agent replies** run out, the agent hands its chats to your team and the owner is notified; it does not start again in those chats by itself ([the monthly reply limit](doc:admin/ai-assistant#the-monthly-reply-limit)).
+
 ### Plan errors
 
 When a request goes beyond the plan, the API answers with one of these codes. The platform shows the message in a toast.

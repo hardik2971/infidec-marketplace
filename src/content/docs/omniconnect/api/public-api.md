@@ -27,7 +27,7 @@ Tokens are created in the Customer Platform under **Connectors → API access** 
 In the Customer Platform go to **Connectors → API access** and click **Create token**.
 
 ### Name, scopes and expiry
-Enter a **Token name** (unique among the workspace's live tokens), tick the **Scopes** the integration needs, and optionally set **Expires (optional)**. Grant only what the integration uses.
+Enter a **Token name** (unique among the workspace's live tokens), tick the **Scopes** the integration needs, and optionally set an expiry date and **Allowed IP addresses (optional)**. Grant only what the integration uses.
 
 ### Copy the token
 The token (`wa_live_` followed by 43 random characters) is shown **once** under **Copy your token now**. OmniConnect stores only its SHA-256 hash and the first characters as a prefix, so it cannot show it again. Keep it in a secrets manager on your server.
@@ -43,10 +43,10 @@ The response echoes the `token_id`, `business_id` and `scopes`. This call needs 
 To stop an integration, click **Revoke** next to the token. Anything using it stops working immediately (`401 TOKEN_REVOKED`).
 
 :::warning Keep tokens on the server
-A token acts on the whole workspace within its scopes. Never put it in browser JavaScript, a mobile app or a public repository. Create one token per integration so you can revoke them separately.
+A token acts on the whole workspace within its scopes. Never put it in browser JavaScript, a mobile app or a public repository. Create one token per integration so you can revoke them separately, and [limit each token to your servers' IP addresses](doc:admin/api-access#limit-a-token-to-your-ip-addresses).
 :::
 
-The same management is available to signed-in users through the main API: `GET /connectors/api/scopes`, `GET|POST /connectors/api/tokens`, `DELETE /connectors/api/tokens/{id}`, `GET /connectors/api/logs`, `GET /connectors/api/usage` and `GET /connectors/api/limits`.
+The same management is available to signed-in users through the main API: `GET /connectors/api/scopes`, `GET|POST /connectors/api/tokens`, `PATCH|DELETE /connectors/api/tokens/{id}`, `GET /connectors/api/logs`, `GET /connectors/api/usage` and `GET /connectors/api/limits`.
 
 `GET /connectors/api/tokens` is paginated like other lists (`page`, `per_page` up to 100, `search` on the name or prefix) and returns **active** tokens by default. Pass `status=expired`, `revoked` or `all` for the others. Each row has a `usage_count`, and the response adds `counts` with the number of tokens per status (`active`, `expired`, `revoked`, `all`). `GET /connectors/api/logs` rows carry the `token_name`.
 
@@ -155,6 +155,7 @@ Public API errors carry a machine-readable `code` next to `message`:
 | `401` | `TOKEN_REVOKED` | The token was revoked |
 | `401` | `TOKEN_EXPIRED` | The token passed its expiry date |
 | `403` | `INSUFFICIENT_SCOPE` | The token lacks the endpoint's scope |
+| `403` | `IP_NOT_ALLOWED` | The call came from an address outside the token's IP allow-list |
 | `403` | `SUBSCRIPTION_INACTIVE` | The trial expired or the subscription is inactive |
 | `429` | `MONTHLY_API_LIMIT_EXCEEDED` | Monthly quota used up |
 | `429` | `API_RATE_LIMIT_EXCEEDED` | Too many requests in the current window; wait for `Retry-After` |

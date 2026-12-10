@@ -1884,8 +1884,8 @@ const omniconnect: DocsProduct = {
   tagline: "Complete guide for the OmniConnect WhatsApp Business automation, team inbox & commerce SaaS platform",
   description:
     "Install, configure, brand and publish OmniConnect: the Laravel API with queues, scheduler and Reverb websockets on MySQL, the Next.js customer platform, the Next.js marketing website, and the WhatsApp Cloud API, AI, payment and connector integrations.",
-  version: "1.0.1",
-  updated: "9 December 2026",
+  version: "1.0.2",
+  updated: "10 December 2026",
   colors: { accent: "#10A37F", ink: "#087A5B", soft: "#EDFAF4" },
   logo: "/docs/omniconnect/logo.png",
   productUrl: "/products/omniconnect-whatsapp-business-automation-saas",

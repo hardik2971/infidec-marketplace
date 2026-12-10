@@ -70,7 +70,7 @@ OmniConnect calls one AI provider for every AI feature. You choose it with `AI_P
 | **Other OpenAI-compatible APIs** (for example Groq, OpenRouter, or Ollama running locally) | Depends on the service; a local model has no per-token cost |
 | **NVIDIA** image generation (`NVIDIA_API_KEY`, optional) | Per NVIDIA's API terms |
 
-The seeded plan includes **1,000 AI replies per month** per workspace, which limits your exposure. Set a **monthly spending limit** in your AI provider's console as well. See [AI Providers (Gemini, OpenAI, Claude)](doc:providers/ai).
+The seeded plan includes **1,000 AI replies per month** per workspace. The AI agent stops at that number, which limits your exposure; reply suggestions, summaries, the copywriter and **Try it** are not counted. Set a **monthly spending limit** in your AI provider's console as well. See [AI Providers (Gemini, OpenAI, Claude)](doc:providers/ai).
 
 ## Payment gateways
 

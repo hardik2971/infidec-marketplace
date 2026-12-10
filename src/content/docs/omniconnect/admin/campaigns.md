@@ -73,7 +73,7 @@ The **Will receive this campaign** card counts the audience live: the number tha
 - **Send right away**: *Messages start leaving as soon as you launch.*
 - **Schedule for later**: pick **Send at**. The time zone shown is your browser's, and it is saved with the campaign.
 
-**Retry failed messages automatically** (on by default): *Temporary failures (like a phone being offline) are retried for up to 24 hours.*
+**Retry failed messages automatically** (on by default): *Temporary failures (like WhatsApp being busy or unreachable) are retried up to 4 times within 24 hours.* See [Automatic retries](#automatic-retries).
 
 ### Review
 *Ready to launch* summarises **Name**, **Type**, **Audience**, **Template** (or **Drip series**), **Sends** and **Auto retry**. Then:
@@ -145,6 +145,28 @@ The **Recipients** table lists contacts with **Status**, **Sent** and **Read** t
 | Skipped | Not sent (for example the number became blocked or is unusable) |
 
 Replies land in the [Team Inbox](doc:admin/team-inbox) like any other customer message, and open the 24-hour window for free-form answers.
+
+### Automatic retries
+
+When **Retry failed messages automatically** is on, OmniConnect resends messages that failed for a **temporary** reason: WhatsApp could not be reached, was unavailable or was rate-limiting your number.
+
+| Retry | Sent again |
+|---|---|
+| 1 | 15 minutes after the failure |
+| 2 | 1 hour after the first retry fails |
+| 3 | 4 hours after the second retry fails |
+| 4 (last) | 12 hours after the third retry fails |
+
+- **Permanent failures are not retried**: a wrong number, a contact who can't receive the message, or a template or policy error. Fix the cause, then use **Retry**.
+- A broadcast is retried once it has finished sending, so its status goes back to `sending` for a moment and the counts are updated.
+- In a drip campaign, the failed step is sent again and the series continues. Contacts who have opted out are not retried, nor are contacts who replied after the failure when the series stops on a reply.
+- Your WhatsApp number must be connected. Failures older than 24 hours are left alone; **Retry** and **Retry *n* failed** still work for those.
+
+:::note A message can occasionally arrive twice
+If the connection to WhatsApp drops after it accepted a message but before it confirmed, OmniConnect records a failure and the retry sends the message again. Turn automatic retries off for campaigns where a duplicate would be a problem.
+:::
+
+For developers: `auto_retry_enabled` switches retries on, and the optional `auto_retry_until` date (API only) is the last day a retry may go out, in the campaign's time zone. The `campaigns:retry-failed` command does the work every 5 minutes ([Queue, Scheduler & Realtime](doc:installation/queue-scheduler-realtime)).
 
 ## Sending limits
 

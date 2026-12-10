@@ -12,7 +12,7 @@ OmniConnect is a **web product**. The package contains the API, the Customer Pla
 :::
 
 :::note Version
-This guide covers **OmniConnect v1.0.1**, released 9 December 2026. See the [Changelog](doc:changelog).
+This guide covers **OmniConnect v1.0.2**, released 10 December 2026. See the [Changelog](doc:changelog).
 :::
 
 ## What is included

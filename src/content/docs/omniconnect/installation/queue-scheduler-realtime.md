@@ -133,6 +133,7 @@ From `routes/console.php`. Every entry uses `withoutOverlapping()`, so a slow ru
 | `inbox:auto-resolve` | every 15 minutes | Solves open and pending chats that have been silent longer than the workspace's auto-solve setting (**Settings → Inbox & chatbot**). Workspaces with auto-solve off are skipped |
 | `campaigns:dispatch-scheduled` | every minute | Starts scheduled campaigns that are due |
 | `campaigns:reap-stuck` | every 15 minutes | Finalizes or re-dispatches broadcasts stuck in *sending* (idle 15 minutes) |
+| `campaigns:retry-failed` | every 5 minutes | Resends messages that failed for a temporary reason, in campaigns with **Retry failed messages automatically** on (up to 4 retries within 24 hours of a failure) |
 | `drips:reconcile` | every 15 minutes | Closes stranded drip recipients and finalizes their campaigns |
 | `bot:process-delays` | every 15 seconds | Resumes chatbot sessions paused on a Time Delay node that are now due |
 | `bot:process-timers` | every minute | Ends idle chatbot sessions and sends exit notices |

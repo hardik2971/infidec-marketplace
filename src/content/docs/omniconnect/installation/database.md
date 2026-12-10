@@ -77,6 +77,13 @@ See [Data Model (MySQL)](doc:api/data-model) for the details.
 
 ### Updating an existing installation
 
+Version 1.0.2 adds two migrations (the files dated `2026_12_10_…`):
+
+| Migration | Change |
+|---|---|
+| `add_retry_count_to_campaign_deliveries` | Counts the automatic retries of each campaign and drip message |
+| `add_allowed_ips_to_connector_api_tokens_table` | The IP allow-list of each API token |
+
 Version 1.0.1 adds eight migrations (the files dated `2026_12_08_…`). `php artisan migrate --force` applies them and keeps your data:
 
 | Migration | Change |

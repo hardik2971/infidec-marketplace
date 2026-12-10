@@ -1,6 +1,6 @@
 ---
 title: API Access & Tokens
-description: Create scoped API tokens for the OmniConnect public API, watch usage against your plan's quota and rate limits, read the API logs and fetch the OpenAPI document.
+description: Create scoped API tokens for the OmniConnect public API, limit them to your IP addresses, watch usage against your plan's quota and rate limits, read the API logs and fetch the OpenAPI document.
 ---
 
 **Connectors → API access** (`/connectors/api`) lets a workspace connect its own systems, such as a CRM, website or backend, to OmniConnect. Your systems call the **public connector API** with an API token; each token carries **scopes** that decide what it may do. The page opens for the **Owner**, **Administrator** and **Developer** roles.
@@ -19,7 +19,7 @@ The Connectors area has five tabs: **API access**, **API logs**, **Webhooks**, *
 | **Active tokens** | How many tokens are active (not revoked and not expired) |
 | **Base URL** | `https://api.yourdomain.com/api/v1/public`, with **Copy URL** |
 | Status tabs | **Active** (the default), **Expired**, **Revoked** and **All**, each with its count |
-| Token table | **Token** (name and prefix), **Scopes** (the first three, then *+N*), **Status**, **Last used** (with the number of calls), **Expires** (or the revocation date) and **Revoke** |
+| Token table | **Token** (name and prefix), **Scopes** (the first three, then *+N*), **Status**, **Last used** (with the number of calls), **Expires** (or the revocation date), **Allowed IPs** (*Any* or *n allowed*) and the **Allowed IPs** and **Revoke** buttons |
 
 The table shows 20 tokens per page. **Search tokens** finds a token by its name or prefix within the selected tab.
 
@@ -44,6 +44,9 @@ Enter a **Token name** that says where it is used, for example *CRM sync*.
 
 ### Set an expiry (optional)
 **Expires on (optional)** takes a date from tomorrow onwards. Leave it empty for a token that never expires.
+
+### Limit it to your IP addresses (optional)
+In **Allowed IP addresses (optional)**, enter the addresses your servers call from, one per line. Leave it empty to allow any address. You can change this later.
 
 ### Copy the token
 Click **Create token**. The dialog **Copy your token now** shows the full value once. Click **Copy token**, store it in a secret manager, then **I've saved it**.
@@ -78,6 +81,25 @@ OmniConnect stores only a SHA-256 hash of the token plus its prefix (`wa_live_` 
 
 A call to an endpoint whose scope the token lacks is refused with `403 INSUFFICIENT_SCOPE`. The full endpoint list per scope is in [Public Connector API](doc:api/public-api).
 
+## Limit a token to your IP addresses
+
+An IP allow-list makes a leaked token useless outside your own servers. On the token's row click **Allowed IPs**, enter one address or range per line, and click **Save** (*Allowed IPs updated*). Enter nothing to allow any address again.
+
+```text
+203.0.113.10
+203.0.113.0/24
+2001:db8::/32
+```
+
+- Up to **50** entries per token: IPv4 or IPv6 addresses, or CIDR ranges.
+- The change applies to the next request. Calls from any other address are refused with `403 IP_NOT_ALLOWED`.
+- Refused calls appear in the API logs with the caller's IP, at most once a minute per token and address, and don't count towards your monthly quota.
+- Setting a list needs the `ip_whitelisting` feature in your plan. Removing one is always possible.
+
+:::tip Find the right address
+Use the **public** address your server calls from, not its private one. The **IP** column of the [API logs](#api-logs) shows the address OmniConnect sees.
+:::
+
 ## Revoke a token
 
 Click **Revoke** on the token row and confirm **Revoke token**. Anything using the token stops working immediately and receives `401 TOKEN_REVOKED`. The token moves to the **Revoked** tab, where it stays for your records. Tokens past their expiry date move to **Expired**.
@@ -101,6 +123,7 @@ The response carries the usual pagination block plus `counts`, the number of tok
 | `TOKEN_REVOKED` | 401 | The token was revoked |
 | `TOKEN_EXPIRED` | 401 | The token's expiry date has passed |
 | `INSUFFICIENT_SCOPE` | 403 | The token lacks the scope this endpoint needs |
+| `IP_NOT_ALLOWED` | 403 | The call came from an address outside the token's **Allowed IPs** |
 
 ## Usage, quota and rate limits
 

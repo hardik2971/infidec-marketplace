@@ -85,10 +85,10 @@ Encrypted columns can only be read with the `APP_KEY` that wrote them. Changing 
 
 | Table | Key columns |
 |---|---|
-| `campaigns` | `name`, `campaign_type` (`single_send` or drip), `audience_type`, `segment_id`, `tag_ids`, `message_template_id`, `template_variables`, `schedule_type`, `scheduled_at`, `timezone`, `status` (`draft` …), counters `total_recipients`, `sent_count`, `delivered_count`, `read_count`, `failed_count`, `skipped_count`, `auto_retry_enabled` |
-| `campaign_contacts` | One row per recipient: `status`, `skip_reason`, `meta_message_id`, `error_code`, `sent_at`, `delivered_at`, `read_at`, `failed_at` |
+| `campaigns` | `name`, `campaign_type` (`single_send` or drip), `audience_type`, `segment_id`, `tag_ids`, `message_template_id`, `template_variables`, `schedule_type`, `scheduled_at`, `timezone`, `status` (`draft` …), counters `total_recipients`, `sent_count`, `delivered_count`, `read_count`, `failed_count`, `skipped_count`, `auto_retry_enabled`, `auto_retry_until` |
+| `campaign_contacts` | One row per recipient: `status`, `skip_reason`, `meta_message_id`, `error_code`, `retry_count` (automatic retries so far), `sent_at`, `delivered_at`, `read_at`, `failed_at` |
 | `drips`, `drip_messages` | Drip definitions and their ordered template steps (`delay_value`, `delay_unit`, `send_between_start/end`, `days_of_week`) |
-| `drip_recipients`, `drip_recipient_messages` | Per-contact drip progress (`current_step_order`, `next_send_at`, `stop_reason`) and each step's delivery |
+| `drip_recipients`, `drip_recipient_messages` | Per-contact drip progress (`current_step_order`, `next_send_at`, `stop_reason`) and each step's delivery, with its `retry_count` |
 | `sequences`, `sequence_steps` | Sequences with text, template or media steps and delays |
 | `sequence_recipients`, `sequence_recipient_steps` | Per-contact sequence progress and step deliveries |
 
@@ -133,7 +133,7 @@ Encrypted columns can only be read with the `APP_KEY` that wrote them. Changing 
 
 | Table | Key columns |
 |---|---|
-| `connector_api_tokens` | Public API tokens: `name`, `token_prefix`, `token_hash` (SHA-256), `scopes` (JSON), `last_used_at`, `expires_at`, `revoked_at` |
+| `connector_api_tokens` | Public API tokens: `name`, `token_prefix`, `token_hash` (SHA-256), `scopes` (JSON), `allowed_ips` (JSON, null = any address), `last_used_at`, `expires_at`, `revoked_at` |
 | `connector_api_logs` | Audit log per call: `method`, `endpoint`, `status_code`, `ip_address`, `response_time_ms`, `error_message`, `request_body` (truncated), `response_summary` |
 | `connector_api_usages` | Monthly counters per token: `total_calls`, `successful_calls`, `failed_calls`, `rate_limited_calls` |
 | `connector_api_business_limits` | Optional per-business override of the monthly quota and per-group rate limits |
@@ -174,6 +174,15 @@ Encrypted columns can only be read with the `APP_KEY` that wrote them. Changing 
 | `connector_webhooks` | `secret` |
 
 Hashed (not reversible): `users.password` (bcrypt), `otps.code_hash`, `businesses.two_factor_recovery_codes` (SHA-256), `connector_api_tokens.token_hash` (SHA-256) and Sanctum `personal_access_tokens.token`.
+
+## Migrations in version 1.0.2
+
+Two migrations dated `2026_12_10_*` come with version 1.0.2. Both only add columns and indexes.
+
+| Migration | Change |
+|---|---|
+| `…000100_add_retry_count_to_campaign_deliveries` | `retry_count` (default 0) and an index on `status`, `failed_at`, on `campaign_contacts` and `drip_recipient_messages` |
+| `…000200_add_allowed_ips_to_connector_api_tokens_table` | `connector_api_tokens.allowed_ips` (JSON, nullable) |
 
 ## Migrations in version 1.0.1
 

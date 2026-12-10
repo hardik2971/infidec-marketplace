@@ -23,9 +23,9 @@ export const omniconnectProduct: Product = {
   chips: ["Customer Platform", "Marketing Website", "Laravel API", "Team Inbox", "Chatbot Builder", "REST API"],
   summary:
     "Launch your own WhatsApp Business platform: a shared team inbox, broadcast campaigns with approved templates, a visual chatbot builder, automation rules, drips, WhatsApp Flows, browser calling, an AI assistant, in-chat commerce and payments, HubSpot, Google Sheets and Shopify connectors, analytics and subscription billing — multi-tenant and ready to sell as SaaS.",
-  version: "1.0.1",
+  version: "1.0.2",
   releaseDate: "08-12-2026",
-  lastUpdate: "09-12-2026",
+  lastUpdate: "10-12-2026",
   platform: "PHP 8.2+ & Node.js 20+",
   techStack: ["Laravel 12", "MySQL 8", "Laravel Reverb", "Next.js 16", "React 19", "Tailwind CSS 4"],
   integrations: [

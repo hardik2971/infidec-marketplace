@@ -89,7 +89,7 @@ In **Try it**, type a question a customer might ask (for example *Do you ship to
 - Before every reply the agent reads your **AI agent** notes and the active entries from all your knowledge bases (newest first, each tagged with its knowledge base and category), together with the recent conversation, and answers only from that.
 - Only entries with the **AI** switch on are used. Very long answers are shortened and, with many entries, the most recently updated ones are used first.
 - With no notes and no active entries, the agent has nothing to answer from: it does not reply to customers and cannot be started.
-- It replies in WhatsApp formatting and hands the chat back to your team when the customer asks for a person.
+- It replies in WhatsApp formatting and hands the chat back to your team when the customer asks for a person, or when your plan's monthly AI replies are used up ([the monthly reply limit](doc:admin/ai-assistant#the-monthly-reply-limit)).
 - **Suggest a reply with AI** in the inbox uses the same knowledge, so better entries mean better suggestions.
 - The agent needs an AI provider on the server. Without one, **Try it** shows *AI isn't configured* and the other AI actions are hidden; your notes and entries are still saved. See [AI Providers (Gemini, OpenAI, Claude)](doc:providers/ai).
 

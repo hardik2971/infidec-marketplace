@@ -96,9 +96,21 @@ How the agent behaves:
 - If the customer asks for a person (for example *human*, *talk to an agent*, *customer support*), the agent switches itself off for that conversation and leaves it to your team.
 - It does nothing until it has some knowledge: starting it with no notes and no active entries returns *Add knowledge base entries or AI agent notes before starting the AI agent.*
 - Starting the agent for a conversation sends a short greeting based on your knowledge and turns on AI mode. It also ends any chatbot that was running in that conversation.
-- AI agent replies are counted in your plan usage as monthly **AI replies** (`ai_replies_per_month`). See [Billing, Plans & Limits](doc:admin/billing).
+- Its replies count towards your plan's monthly **AI replies**; see below for what happens when they run out.
 
-For developers: `POST /api/v1/ai/agent/ask` (body `{"question": "…"}`) asks the agent a test question, and `POST /api/v1/ai/agent/trigger-conversation` (body `{"conversation_id": "…"}`) starts it for a conversation.
+### The monthly reply limit
+
+Your plan includes a number of AI agent replies per calendar month (1,000 in the seeded plan, `ai_replies_per_month`). **Billing** shows how many are used. When they are used up:
+
+- The agent switches itself off in each chat where a customer writes next. That message goes to your automation rules and your team, so nobody is left waiting for the AI.
+- The workspace owner gets one notification that month: *AI reply limit reached*.
+- Rules and chatbots can't start the agent.
+
+The count starts again on the first day of the next month. Chats that were handed to your team **stay with your team**; start the agent again from a rule or chatbot if you want it back.
+
+Reply suggestions, summaries and **Try it** don't count towards this limit. A workspace whose trial or subscription has ended gets no AI agent replies until it subscribes ([Billing, Plans & Limits](doc:admin/billing)).
+
+For developers: `POST /api/v1/ai/agent/ask` (body `{"question": "…"}`) asks the agent a test question, and `POST /api/v1/ai/agent/trigger-conversation` (body `{"conversation_id": "…"}`) starts it for a conversation. The second one returns `403 PLAN_LIMIT_REACHED` when the monthly replies are used up and `402 SUBSCRIPTION_REQUIRED` when there is no active trial or subscription.
 
 ## Write template copy with AI
 

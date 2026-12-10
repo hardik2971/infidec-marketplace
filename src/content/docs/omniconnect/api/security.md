@@ -83,7 +83,7 @@ They are enforced in two places:
 | Where | Examples |
 |---|---|
 | `EnsureEntitlement` middleware on routes | `scheduled_reports` (report schedules), `advanced_analytics` (analytics export), `knowledge_base` (knowledge base writes), `webhook_endpoints` (new webhook), `integration:google`, `integration:hubspot` (connect) |
-| `EntitlementService::enforceLimit()` / `enforceFeature()` in services | Seats on invite, accept and reactivate (pending invitations count); campaigns per month on send-now and schedule, including the public API; contacts on create and import (only new contacts count); segments and the `dynamic_segments` feature; chatbots (`chatbots_max`) and chatbot node types allowed by the plan; monthly automation rule triggers (`automation_triggers_per_month`) |
+| `EntitlementService::enforceLimit()` / `enforceFeature()` in services | Seats on invite, accept and reactivate (pending invitations count); campaigns per month on send-now and schedule, including the public API; contacts on create and import (only new contacts count); segments and the `dynamic_segments` feature; chatbots (`chatbots_max`) and chatbot node types allowed by the plan; monthly automation rule triggers (`automation_triggers_per_month`); AI agent replies (`ai_replies_per_month`); API token IP allow-lists (`ip_whitelisting`) |
 
 ### Limit error codes
 

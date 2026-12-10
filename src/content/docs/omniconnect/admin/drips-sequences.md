@@ -120,7 +120,7 @@ Starting a sequence for a contact **replaces** any other sequence that contact i
 | The customer replies | Series with **Stop when the contact replies** switched on (the default) stop for that contact as soon as a message comes in |
 | Another sequence starts for the contact | The running sequence stops (*superseded*) |
 | The series is paused | It can't be started for new contacts; a paused sequence holds its running contacts until you resume it |
-| A step fails (for example the template was deleted) | That recipient is marked failed and gets no further steps |
+| A step fails (for example the template was deleted) | That recipient is marked failed and gets no further steps. In a drip campaign with automatic retries on, a step that failed for a temporary reason is sent again and the series continues ([Automatic retries](doc:admin/campaigns#automatic-retries)) |
 
 ### Sending windows and days
 

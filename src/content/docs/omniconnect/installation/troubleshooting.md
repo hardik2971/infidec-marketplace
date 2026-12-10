@@ -140,6 +140,8 @@ Full setup: [WhatsApp Webhook](doc:providers/whatsapp-webhook).
 | *The 24-hour customer service window is closed. Send an approved template message to re-open the conversation.* | The customer has not written to you in the last 24 hours, so WhatsApp only accepts templates | Send an approved template from the inbox; free text works again once the customer replies |
 | Template messages fail or a template cannot be chosen | The template is still pending or was rejected by Meta | Check its status in **Campaigns → Your templates**; edit and resubmit rejected templates |
 | Campaign stays in *sending* | The queue worker is stopped | Start `omniconnect-queue`. `campaigns:reap-stuck` re-dispatches stuck campaigns every 15 minutes. |
+| Failed campaign messages are not retried automatically | The scheduler is not running, the campaign's automatic retries are off, or the failure is permanent (wrong number, rejected template) | Check the cron line and run `php artisan campaigns:retry-failed` once. Use **Retry** on the campaign report for permanent failures after fixing the cause ([Automatic retries](doc:admin/campaigns#automatic-retries)) |
+| The AI agent stopped answering | The monthly AI replies are used up, or the trial or subscription has ended | Check usage in **Billing**. Chats handed to the team stay there until a rule or chatbot starts the agent again ([The monthly reply limit](doc:admin/ai-assistant#the-monthly-reply-limit)) |
 | Messages fail with a Meta error (token, permissions) | The access token expired or lacks permissions | Use a permanent system-user token with `whatsapp_business_messaging` and `whatsapp_business_management` |
 
 :::note The 24-hour window
@@ -210,7 +212,8 @@ Leave `OPENAI_BASE_URL` empty for OpenAI itself. Image generation uses its own k
 |---|---|---|---|
 | `SUBSCRIPTION_REQUIRED` | `402` | The trial ended and there is no active subscription | Choose a plan in **Billing → Switch plan** |
 | `PLAN_UPGRADE_REQUIRED` | `403` | The feature (for example a chatbot node type or WhatsApp Flows) is not in the current plan | Upgrade to a plan that includes it |
-| `PLAN_LIMIT_REACHED` | `403` | A count limit is reached (contacts, segments, campaigns per month, seats, chatbots …). The response includes `limit` and `used`. | Remove unused items or upgrade |
+| `PLAN_LIMIT_REACHED` | `403` | A count limit is reached (contacts, segments, campaigns per month, AI replies, seats, chatbots …). The response includes `limit` and `used`. | Remove unused items or upgrade |
+| `IP_NOT_ALLOWED` | `403` | An API token was used from an address outside its **Allowed IPs** | Find the address in **Connectors → API logs** and add it to the token. If the logs show your proxy's or CDN's address for every caller, restore the real client IP in Nginx (`set_real_ip_from` and `real_ip_header`), because the API uses the address Nginx sees |
 
 Plans and their limits come from the seeded subscription plans. If every workspace hits limits right after install, run `sudo -u www-data php8.3 artisan db:seed --force` so the plans exist. For a demo workspace, `php artisan omniconnect:demo-account` extends the trial. Details: [Billing, Plans & Limits](doc:admin/billing).
 

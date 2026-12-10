@@ -107,6 +107,7 @@ Services raise domain events (`ContactCreated`, `ConversationAssigned`, `Inbound
 | `inbox:auto-resolve` | Every 15 minutes | Solves open and pending chats that have been silent longer than the workspace's **auto-solve** hours (`inbox_settings.auto_resolve_hours`; 0 = off) |
 | `campaigns:dispatch-scheduled` | Every minute | Dispatches scheduled campaigns that are due |
 | `campaigns:reap-stuck` | Every 15 minutes | Finalises or re-dispatches broadcast campaigns stuck in sending (idle for 15 minutes by default) |
+| `campaigns:retry-failed` | Every 5 minutes | Resends temporary failures of broadcast and drip campaigns with automatic retries on: up to 4 retries, after 15 minutes, 1, 4 and 12 hours |
 | `drips:reconcile` | Every 15 minutes | Closes stranded drip recipients and finalises their campaigns |
 | `bot:process-delays` | Every 15 seconds | Resumes chatbot sessions paused on a Time Delay node that are now due (backstop to the delayed job) |
 | `bot:process-timers` | Every minute | Ends chatbot sessions idle longer than the configured timer and sends exit notices |

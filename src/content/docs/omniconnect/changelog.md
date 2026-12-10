@@ -1,9 +1,32 @@
 ---
 title: Changelog
-description: Release history of OmniConnect: the 1.0.1 fixes and new features, and every module shipped in the first release of the API, platform and website.
+description: Release history of OmniConnect: the 1.0.2 and 1.0.1 fixes and new features, and every module shipped in the first release of the API, platform and website.
 ---
 
 OmniConnect follows semantic versioning. Each release lists what changed in the **API** (`omniconnect-api`), the **Customer Platform** (`omniconnect-front`) and the **Marketing Website** (`omniconnect-website`), and what to do when you update an existing installation.
+
+## v1.0.2 — 10 December 2026
+
+Three settings that were stored but not applied now work: automatic campaign retries, the monthly AI reply limit, and IP allow-lists for API tokens.
+
+**Fixed**
+
+- **Campaigns**: **Retry failed messages automatically** now does what it says, for broadcasts and drip campaigns. Temporary failures (WhatsApp busy, unreachable or rate-limiting) are retried up to 4 times, 15 minutes, 1 hour, 4 hours and 12 hours after the last failure. Permanent failures, such as a wrong number or a rejected template, are never resent. The new `campaigns:retry-failed` command runs every 5 minutes ([Broadcast Campaigns](doc:admin/campaigns#automatic-retries)).
+- **AI agent**: the plan's monthly AI replies (`ai_replies_per_month`) are now enforced. When they are used up, the agent hands its chats to your team and the owner is notified once that month. A workspace whose trial or subscription has ended gets no AI agent replies ([AI Assistant & Copywriter](doc:admin/ai-assistant#the-monthly-reply-limit)).
+
+**New**
+
+- **API tokens**: **Allowed IP addresses** limits a token to up to 50 IPv4 or IPv6 addresses or CIDR ranges, set when you create the token or later with **Allowed IPs** on its row. Calls from any other address get `403 IP_NOT_ALLOWED` ([API Access & Tokens](doc:admin/api-access#limit-a-token-to-your-ip-addresses)).
+- **Main API**: `PATCH /connectors/api/tokens/{id}` changes a token's `allowed_ips`, and `POST /connectors/api/tokens` accepts it ([REST API Conventions](doc:api/rest-api)). The OpenAPI document lists the new error code.
+- **Tests**: Creem subscription billing, automatic retries, the AI reply limit and IP allow-lists are covered; the API suite now has 260 tests ([Testing & Quality](doc:api/testing)).
+
+**Upgrade notes**
+
+- Two additive migrations: `retry_count` on `campaign_contacts` and `drip_recipient_messages`, and `allowed_ips` on `connector_api_tokens`. Run `php artisan migrate --force` ([Database](doc:installation/database)).
+- Deploy the API first, then the Customer Platform. No new environment variables. The Marketing Website is unchanged.
+- The scheduler must be running for automatic retries ([Queue, Scheduler & Realtime](doc:installation/queue-scheduler-realtime)).
+- After the update, campaigns with automatic retries on also retry temporary failures from the previous 24 hours.
+- Existing API tokens have no allow-list and keep working from any address.
 
 ## v1.0.1 — 9 December 2026
 

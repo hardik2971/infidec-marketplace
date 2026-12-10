@@ -309,6 +309,8 @@ Products also take `sale_price` (not above `price`), `stock` (sets availability 
 | Endpoint | Body | Does |
 |---|---|---|
 | `GET /connectors/api/tokens` | `status` (`active` by default, `expired`, `revoked`, `all`), `search`, `page`, `per_page` | Paginated tokens with `usage_count`, plus `counts` per status ([Public Connector API](doc:api/public-api)) |
+| `POST /connectors/api/tokens` (Developer) | `name`, `scopes`, optional `expires_at` and `allowed_ips` (up to 50 IPv4/IPv6 addresses or CIDR ranges) | Creates a token; its value is returned once |
+| `PATCH /connectors/api/tokens/{id}` (Developer) | `allowed_ips` (an empty list allows any address) | Replaces the token's IP allow-list. `404` for an unknown or revoked token, `422` for an invalid entry, `403 PLAN_UPGRADE_REQUIRED` when the plan lacks `ip_whitelisting` (clearing is always allowed) |
 | `POST /connectors/webhooks`, `PATCH /connectors/webhooks/{id}` (Developer) | adds an optional `name` | Webhook endpoints can be named; the list search matches the name or URL |
 | `POST /connectors/webhooks/{id}/test` (Developer) | | Sends one signed `test` event now, whatever the endpoint's status or events, logs it like any delivery and returns the log row with `success` |
 
