@@ -47,6 +47,7 @@ Evento ships with real payment gateways and email wired in, set up with **test**
 | Area | In the package | To go live |
 |---|---|---|
 | Payments | **Stripe Checkout**, **PayPal** and **Razorpay** hosted pages with test keys; server-side pricing, verification, webhook and provider refunds. `PAYMENTS_MODE=test` also offers a simulated **Demo card** | Live keys, `PAYMENTS_MODE=live` and live webhooks ([Payment Gateways](doc:admin/payment-gateways)) |
+| Plan renewals | Prepaid periods: reminder 3 days before the end, one-tap renewal, automatic move to the free plan | Optional: provider subscriptions for automatic charges |
 | Host payouts | `connectPayouts` marks hosts as connected instantly; money settles in your gateway account | Stripe Connect (Express accounts and transfers) |
 | Email | SMTP (nodemailer): welcome, booking with QR, receipts, donation, refund and Email campaigns | Your own SMTP account ([Email (SMTP) & Templates](doc:admin/email-smtp)) |
 | AI | A built-in template generator writes event drafts, descriptions, intros and Ask AI answers | Set `GEMINI_API_KEY` and redeploy ([AI Features](doc:app/ai-features)) |

@@ -56,7 +56,7 @@ Manage → **Email & SMS Campaigns** (`/manage/<id>/campaigns`) has **Email** an
 | **Community** | Not available: "Email & SMS campaigns … Available on the Growth plan and above." with **Upgrade Plan** | Not available |
 | **Growth** | 25,000 per month | 5,000 per month |
 | **Enterprise** | 50,000 per month | 10,000 per month |
-| **Revenue Partner** | Unlimited | Unlimited |
+| **Revenue Partner** | Custom | Custom |
 
 Each recipient uses one credit. Allowances reset every calendar month. Bought credits are used after the allowance ([Evento Plans & Credits](doc:guide/plans-credits#credit-packs)).
 

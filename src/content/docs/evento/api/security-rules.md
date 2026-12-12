@@ -28,7 +28,7 @@ firebase deploy --only firestore:rules,firestore:indexes,storage --project your-
 
 | Path | Read | Write |
 |---|---|---|
-| `users/{uid}` | **Everyone** (public profiles; incognito hides location in the app) | Update by the owner only, and never these fields: `attendeePlan`, `hostPlan`, every `…PlanStatus` / `…Period` / `…RenewsAt` / `…CancelReason`, `planRenewsAt`, `credits`, `stats`, `points`, `badges`, `verified`, `verification`, `username`, `email`, `phone`, `stripeConnected`, `payouts`, `swipeUnlimitedUntil`, `swipeDay`, `swipeCount`, `connReqCount`, `connReqMonth`, `usageMonth`, `linkedin`, `createdAt`, `accountStatus`, `suspendedAt`, `suspendReason`, `suspendedBy`, `reactivatedAt`, `adminRole`, `adminMeta`. Create and delete: never (functions) |
+| `users/{uid}` | **Everyone** (public profiles; incognito hides location in the app) | Update by the owner only, and never these fields: `attendeePlan`, `hostPlan`, every `…PlanStatus` / `…Period` / `…RenewsAt` / `…CancelReason` / `…RemindedFor` / `…EndedPlan`, `planRenewsAt`, `planEndedAt`, `introMonth`, `introCount`, `credits`, `stats`, `points`, `badges`, `verified`, `verification`, `username`, `email`, `phone`, `stripeConnected`, `payouts`, `swipeUnlimitedUntil`, `swipeDay`, `swipeCount`, `connReqCount`, `connReqMonth`, `usageMonth`, `linkedin`, `createdAt`, `accountStatus`, `suspendedAt`, `suspendReason`, `suspendedBy`, `reactivatedAt`, `adminRole`, `adminMeta`. Create and delete: never (functions) |
 | `notifications/{id}` | Owner, staff | Owner updates only `read` and `actionState`, or deletes |
 | `connections`, `following`, `followers` | Signed in | Functions |
 | `feed`, `blocked`, and any other sub-collection | Owner, staff | Functions |

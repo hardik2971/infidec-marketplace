@@ -53,6 +53,16 @@ A design and sign-in update for the Evento app and the Admin Panel, plus **real 
 - Sending never blocks a payment or booking. Every attempt is logged in `mailLog`; orders get `emailStatus` / `refundEmailStatus`. Addresses at `example.com` and other reserved test domains are skipped, and `TEST_EMAIL_TO` redirects all mail to one inbox for testing ([Email (SMTP) & Templates](doc:admin/email-smtp)).
 - Secrets in Secret Manager (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PAYPAL_CLIENT_SECRET`, `RAZORPAY_KEY_SECRET`, `MAIL_USERNAME`, `MAIL_PASSWORD`); other settings in `functions/.env` (see `functions/.env.example`). New tools: `tools/payments_smoke.js` and `tools/mail_test.js`.
 
+**Prepaid plans, enforced on the server**
+
+- Evento plans and paid host-plan subscriptions now end on their end date. Every limit (events, attendees, paid tickets, campaigns, connection requests, swipes, AI intros, ticket fee, subscriber-only events) uses the plan in force at that moment.
+- New `lifecycle.js`, run by the `reminders` scheduler: one reminder 3 days before the end (in-app and email), then the move to the free plan, or `expired` for a subscription.
+- **Renew** buttons on Evento Plan, the paywall, My Subscriptions and the host plan page. Renewing extends the current end date.
+- AI intros are now counted: 5 a month on Evento Member, unlimited on Founder Pass, then purchased credits. Plans no longer add intro credits on purchase.
+- Plan cards, the comparison table and paywall texts now list only features that exist in this version.
+- App and Admin Panel wording changed from "Renews" to "Active until" and "Paid until"; nothing says that plans renew automatically.
+- New composite index on `subscriptions` (`status`, `renewsAt`), more protected `users` fields in the rules, and `tools/plans_test.js` ([Renewals and expiry](doc:guide/plans-credits#renewals-and-expiry)).
+
 **Read-only demo staff**
 
 - New `--demo` option in `tools/set_admin.js` sets the claim `demo: true`. Demo staff accounts can open every screen of their role, but every admin callable that changes data refuses them, and the console shows a "Live demo · read-only" banner ([Demo Instructions](doc:admin/demo-instructions)).
@@ -63,7 +73,7 @@ A design and sign-in update for the Evento app and the Admin Panel, plus **real 
 1. Replace `evento_app/` and `evento_admin/` with the new versions, keeping your own `firebase_options.dart`, `google-services.json`, `GoogleService-Info.plist`, package name, `Info.plist` URL schemes and brand files.
 2. In Firebase → **Authentication**: disable Facebook, enable Google and Apple if you want them, and set the **SMS region policy** ([Create the Firebase Project](doc:installation/firebase-project)).
 3. Add your SHA keys and refresh the config files ([Connect the Code](doc:installation/connect-your-project)).
-4. Create the payment and mail secrets, copy `functions/.env.example` to `functions/.env` and fill it in, then run `npm install` in `evento_backend/functions` (new dependencies `nodemailer` and `qrcode`) and deploy the rules and all functions ([Payment Gateways](doc:admin/payment-gateways), [Email (SMTP) & Templates](doc:admin/email-smtp)).
+4. Create the payment and mail secrets, copy `functions/.env.example` to `functions/.env` and fill it in, then run `npm install` in `evento_backend/functions` (new dependencies `nodemailer` and `qrcode`) and deploy the rules, the indexes and all functions ([Payment Gateways](doc:admin/payment-gateways), [Email (SMTP) & Templates](doc:admin/email-smtp)).
 5. Register the `paymentWebhook` URL in the Stripe, PayPal and Razorpay dashboards.
 6. Rebuild and redeploy the web app and the Admin Panel ([Build & Deploy to Hosting](doc:installation/hosting)), and publish new mobile builds.
 

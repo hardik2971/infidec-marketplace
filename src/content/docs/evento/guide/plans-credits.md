@@ -16,28 +16,28 @@ Host-sold subscriptions (a host charging their own members) are a different feat
 | Monthly billing | $0 | $9.99/month | $24.99/month |
 | Connection requests | 5 per month | Unlimited | Unlimited |
 | Ticket platform fee | 10% + $0.99 | 8% + $0.99 | 6% + $0.99 |
-| AI intro credits | None | 5 added on purchase | Unlimited (1,000 added on purchase) |
+| AI intros | Purchased credits only | 5 per month, then purchased credits | Unlimited |
 | Swipes | 10 free a day | 10 free a day + rewind | Unlimited + rewind |
 | Verified badge | | Yes, on purchase | Yes, on purchase |
 
-The plan cards also list Member perks (See who viewed your profile, Pre-event attendee list, Priority RSVP (48h early access), Full directory search) and Founder perks (VIP access & reserved seating, Curated founder matching, Featured directory placement, Founder-only events, Early access to new features).
+Direct messages, the community feed, profiles, the QR business card and people search are free on every plan. Explorer members can get the verified badge through [verification](doc:guide/matching).
 
 ## Host plans
 
 | | **Community** | **Growth** | **Enterprise** | **Revenue Partner** |
 |---|---|---|---|---|
-| Tagline | Free forever | For growing communities | For multi-city organisers | Custom pricing |
+| Tagline | Free forever | For growing communities | For high-volume organisers | Custom pricing |
 | Annual billing | $0 | $39/month ($468 a year) | $159/month ($1,908 a year) | **Book a Demo** |
 | Monthly billing | $0 | $48.75/month | $198.75/month | |
-| Events | 3 per month | Unlimited | Unlimited | Branded series |
+| Events | 3 per month | Unlimited | Unlimited | Unlimited |
 | Attendees per event | 75 | Unlimited | Unlimited | Unlimited |
-| Ticketing | Free events only | Paid & tiered tickets, promo codes | Same | 0% platform ticket fee |
+| Ticketing | Free events only | Paid & tiered tickets, promo codes | Same | Same |
 | Recurring events | No | Yes | Yes | Yes |
 | Host subscription plans | No | Yes | Yes | Yes |
-| Campaign SMS / month | 0 | 5,000 | 10,000 | Unlimited |
-| Campaign emails / month | 0 | 25,000 | 50,000 | Unlimited |
+| Campaign SMS / month | 0 | 5,000 | 10,000 | Custom |
+| Campaign emails / month | 0 | 25,000 | 50,000 | Custom |
 
-Enterprise and Revenue Partner also list T+1 payouts, dedicated managers, API + Zapier, ROI reporting and SLA support.
+Guest lists, QR check-in, event chat, co-host, sponsor and speaker roles, sales analytics and CSV exports are included in every host plan. **Revenue Partner** is a contact option: **Book a Demo** opens an email to your support address, and you agree the terms directly. There is no checkout for it; add agreed SMS or email volumes with **Grant credits** in the Admin Panel ([Plans & Subscriptions](doc:admin/plans)).
 
 ## What is enforced in this version
 
@@ -50,20 +50,22 @@ Enterprise and Revenue Partner also list T+1 payouts, dedicated managers, API + 
 | Paid tickets need connected payouts | `publishEvent` and the wizard |
 | Email and SMS campaigns need Growth; monthly allowances and overage | `sendCampaign` and the Campaigns screen |
 | Host subscription plans need Growth | `syncPlanEvents` and the Set Up Subscription screen |
+| AI intros: none on Explorer, 5 a month on Evento Member, unlimited on Founder Pass; then purchased credits | `aiIntro` |
+| A plan counts only until its end date; after it the free plan's limits apply | `planOf` in `plans.js`, used by every rule above |
 
-:::note Perks that are listed but not enforced
-Profile viewers, the pre-event attendee list, priority RSVP, directory features, VIP seating, founder-only events, custom branding, multi-city, T+1 payouts, API access, the sponsor role and the "1 broadcast per event" Community limit appear in the plan copy and comparison table, but no code restricts or provides them yet. AI intro credits are added and sold but not deducted by any feature. Treat them as a roadmap, or remove them from `plans.dart` and `paywall_copy.dart` before launch.
+:::note Keep the plan copy honest
+The plan cards (`plans.dart`), the comparison table (`compare_plans_screen.dart`) and the paywall texts (`paywall_copy.dart`) list only what this version provides. If you add a perk to them, add the matching check in the Cloud Functions too.
 :::
 
 ## The paywall
 
-![Paywall](/docs/evento/images/app-plans-paywall.webp "Host paywall with plan tabs, the billing switch and the upgrade button")
+![Paywall](/docs/evento/images/app-plans-paywall.webp "Attendee paywall with plan tabs, the billing switch and the renew button")
 
 The paywall opens when a limit is hit (for example **Upgrade to publish**, the campaigns **Upgrade Plan** button or the swipe **Upgrade** button) and from Settings → **Evento Plan**. There are two versions: **EVENTO PREMIUM** for attendees (`/paywall/attendee`) and **EVENTO FOR HOSTS** (`/paywall/host`). Each one:
 
 - opens with a headline that matches the reason, for example "You've reached your monthly 3-event limit" or "Paid ticketing is a Growth feature";
-- has a tab per plan, a **Monthly** / **Annual (20% off)** switch, "Billed $468 annually. Cancel anytime." and the feature list ("Everything in Growth, plus:");
-- ends with the main button, for example **Upgrade to Growth – $468 Annually**, **Current Plan** on your own plan, or **Book a Demo** for Revenue Partner;
+- has a tab per plan, a **Monthly** / **Annual (20% off)** switch, a billing line such as "$468 for 12 months, paid once. No automatic renewal." and the feature list ("Everything in Growth, plus:");
+- ends with the main button, for example **Upgrade to Growth – $468 Annually**, **Renew …** on your own paid plan, or **Book a Demo** for Revenue Partner;
 - offers secondary links such as **Compare all plans**, **Buy intro credits à la carte**, **Get extra swipes à la carte**, **Buy bulk SMS credits** or **Buy bulk email credits**.
 
 **Compare plans** (`/paywall/compare`) shows every feature side by side, with **Attendee plans** and **Host plans** tabs.
@@ -88,18 +90,29 @@ The **Payment** screen shows **Plan Activated!** "Your plan is active. It doesn�
 
 You also receive a receipt email, **"Receipt EV-…: <plan> (<period>)"**, headed "Welcome to <plan>", with the line items, total, order number, payment method and **Payment history** ([Email (SMTP) & Templates](doc:admin/email-smtp)).
 
-**Behind the scenes** the plan is priced on the server and activated by `verifyPayment` once the gateway confirms the money (`testMode: false`, with a `payment` block); the Demo card uses `purchasePlan`, which the server refuses under `PAYMENTS_MODE=live`. Both save an order (`kind: 'plan'`), set `attendeePlan` or `hostPlan` with its period, status `active` and renewal date, add AI intro credits and the verified badge for Member and Founder, and send the "Welcome to <plan>!" notification.
+**Behind the scenes** the plan is priced on the server and activated by `verifyPayment` once the gateway confirms the money (`testMode: false`, with a `payment` block); the Demo card uses `purchasePlan`, which the server refuses under `PAYMENTS_MODE=live`. Both save an order (`kind: 'plan'`), set `attendeePlan` or `hostPlan` with its period, status `active` and end date, add the verified badge for Member and Founder, and send the "Welcome to <plan>!" notification.
 
 ## Change or cancel a plan
 
-![Manage plan](/docs/evento/images/app-manage-plan.webp "Settings, Evento Plan with renewal date and actions")
+![Manage plan](/docs/evento/images/app-manage-plan.webp "Settings, Evento Plan with the plan end date and actions")
 
-Settings → **Evento Plan** (`/settings/plan`) shows **Your Attendee Plan** and **Your Host Plan**: the price, "Renews on <date> for $X", "Your plan includes:" and **Change Plan** / **Upgrade Plan**, **View billing history** and **Cancel Membership** / **Cancel Host Plan**.
+Settings → **Evento Plan** (`/settings/plan`) shows **Your Attendee Plan** and **Your Host Plan**: the price, "Active until <date> · renew any time, we'll remind you 3 days before", "Your plan includes:" and **Renew <plan> · $X**, **Change Plan** / **Upgrade Plan**, **View billing history** and **Cancel Membership** / **Cancel Host Plan**.
 
-Cancelling asks "Are you sure?", then "Sorry to see you go" with a reason (It's too expensive, I don't use the premium features …) and **End Membership**. The result: "We've cancelled your membership. Keep enjoying the <plan> features until <date>." with **Undo cancel request**. `cancelPlan` sets the status to `cancelled` and keeps the plan until the renewal date.
+Cancelling asks "Are you sure?", then "Sorry to see you go" with a reason (It's too expensive, I don't use the premium features …) and **End Membership**. The result: "We've cancelled your membership. Keep enjoying the <plan> features until <date>." with **Undo cancel request**. `cancelPlan` sets the status to `cancelled` and keeps the plan until its end date. A cancelled plan gets no renewal reminder.
 
-:::warning Renewals are not automated
-A gateway payment covers **one** period (a month or a year): it is a one-off charge, not a stored subscription, so nothing is charged again. There is also no scheduled job that moves an expired or cancelled plan back to the free plan at its renewal date. Add one (or switch plans to Stripe Billing subscriptions) if you need automatic renewals.
+## Renewals and expiry
+
+Evento plans are **prepaid**: each payment covers one period (a month or a year) and is never charged again automatically.
+
+| When | What happens |
+|---|---|
+| Any time before the end date | **Renew** on Settings → Evento Plan or on the paywall buys another period. It is added to the current end date, so no paid days are lost |
+| 3 days before the end date | One reminder in the app and by email, which opens the plan page. Cancelled plans are skipped |
+| The end date passes | The free plan's limits apply immediately, because the server works out the plan from its end date on every check |
+| Within 15 minutes after that | The `reminders` scheduler (`lifecycle.js`) moves the account to Explorer or Community and tells the person. Their events, orders and connections are kept |
+
+:::note Plans without an end date
+A paid plan with no `…PlanRenewsAt` never expires. Only your own scripts can create one; purchases and admin comps always set an end date. To charge renewals automatically, you would need to add provider subscriptions (for example Stripe Billing).
 :::
 
 ## Credit packs

@@ -28,15 +28,15 @@ Switch tabs with the pills, or deep link with `/plans?tab=members|hostPlans|subs
 
 | Tab | Rows | Columns | Filters |
 |---|---|---|---|
-| **Evento members** | Every user with a paid attendee or host plan (counted once even if they have both) | Member, Attendee plan, Host plan, AI intros, Renews | Status (Active, Cancelled), Plan (Evento Member, Founder Pass, Growth (host), Enterprise (host)) |
+| **Evento members** | Every user with a paid attendee or host plan (counted once even if they have both) | Member, Attendee plan, Host plan, AI intros, Paid until | Status (Active, Cancelled), Plan (Evento Member, Founder Pass, Growth (host), Enterprise (host)) |
 | **Host plans** | Plans hosts sell | Plan (title, kind, number of events), Host, Price (/mo and /yr), Subscribers, Revenue, Status | Status |
-| **Subscriptions** | People subscribed to host plans | Subscriber, Plan (with host), Billing (price and period), Status, Started, Renews | Status |
+| **Subscriptions** | People subscribed to host plans | Subscriber, Plan (with host), Billing (price and period), Status, Started, Paid until | Status |
 
 Each tab has its own search ("Search member name or email", "Search plan or host", "Search plan or subscriber"). Click a row to open its drawer.
 
 ## Member drawer: comp a plan or grant credits
 
-The **Plan & credits** drawer shows the person (click to open their profile), their **Plans** (attendee plan and renewal, host plan and renewal), **Credit balances**, and a "Last comp" banner if staff gave them a plan before. Admins see two buttons.
+The **Plan & credits** drawer shows the person (click to open their profile), their **Plans** (attendee plan and host plan, each with **Paid until**), **Credit balances**, and a "Last comp" banner if staff gave them a plan before. Admins see two buttons.
 
 ### Comp / extend plan
 
@@ -54,7 +54,7 @@ The dialog "Comp or extend a plan" explains: "Gives *name* a plan at no charge (
 The reason is required, for example "Speaker at Peach AI Summit — 3 months on us".
 :::
 
-Behind the scenes `adminCompPlan` writes the plan fields on the user (`attendeePlan` or `hostPlan`, status `active`, period and the new renewal date) without creating an order. For a new plan (not an extension) it also adds the plan's AI intro allowance to the user's credits (1,000 for the unlimited plan), and a paid attendee plan turns on the verified badge, as a purchase would. The user is notified "Evento gifted you *plan* — Your plan is active until *date*." Picking the free plan clears the status and renewal (audit `plan.downgrade`); anything else is audited as `plan.comp`.
+Behind the scenes `adminCompPlan` writes the plan fields on the user (`attendeePlan` or `hostPlan`, status `active`, period and the new end date) without creating an order. The plan's monthly AI intros come with it. The user gets the usual reminder 3 days before a comp ends. A paid attendee plan turns on the verified badge, as a purchase would. The user is notified "Evento gifted you *plan* — Your plan is active until *date*." Picking the free plan clears the status and end date (audit `plan.downgrade`); anything else is audited as `plan.comp`.
 
 The plan prices shown in the dialog are fixed labels in `plans_page.dart`. If you change pricing in `evento_app/lib/core/config/plans.dart` and `functions/src/plans.js`, update these labels too.
 
@@ -68,7 +68,7 @@ Shows Monthly, Annual, Subscribers and Revenue, the **Host** (opens Hosts & Payo
 
 ## Subscription drawer: cancel
 
-The drawer shows the plan title, status, price, period and start date, **People** (subscriber and host, each opening their page) and **Billing** (renews or ends, period, order ID, subscription ID).
+The drawer shows the plan title, status, price, period and start date, **People** (subscriber and host, each opening their page) and **Billing** (end date, period, order ID, subscription ID).
 
 Admins see **Cancel subscription** on active subscriptions. The dialog explains: "Same as the subscriber cancelling in the app: it stops renewing, access continues until *date*, and the plan's subscriber count drops. Both the subscriber and the host are notified. Test mode — no refund is issued." Cancelling never refunds, even for a subscription paid through a gateway. **Reason (shared with the host)** is required.
 

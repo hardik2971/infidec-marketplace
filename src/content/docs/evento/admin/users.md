@@ -31,7 +31,7 @@ Click a row to open `/users/<uid>` (`adminGetUser`).
 - **Suspension banner**: "Suspended *time ago* — *reason*".
 - **Stats**: Events hosted, Attended, Tickets, Connections, Followers, Points.
 - **Account**: Email, Phone, Sign-in providers, Email verified, Account created, Last sign-in, Last active, User ID (from Firebase Auth).
-- **Plan & credits**: Attendee plan and Renews, Host plan and Host renews, Payouts (*Connected (test)* or *Not connected*), Credits.
+- **Plan & credits**: Attendee plan and Paid until, Host plan and Host paid until, Payouts (*Connected (test)* or *Not connected*), Credits.
 - **Hosted events** (up to 20; click to open the event).
 - **Recent orders** (up to 20; click to open the order) with **All orders**, which opens `/orders?uid=<uid>`.
 - **Reports against**: reports whose target is this user, or "No reports filed".

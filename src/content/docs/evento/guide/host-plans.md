@@ -51,7 +51,7 @@ Events can also be linked from the wizard's **Event Tickets** step ([Create an E
 | **Free for Plan Subscribers** | Paid tickets cost $0 for active subscribers ("Subscriber Perk" line at checkout) |
 | Visibility **Subscribers** | The event is listed with a Subscribers Only chip |
 
-A subscription counts as active while its status is `active`, or `cancelled` but before its renewal date.
+A subscription counts as active while its status is `active`, or `cancelled`, **and** its paid period has not ended. Free subscriptions stay active until they are cancelled.
 
 ## Manage a plan
 
@@ -70,7 +70,7 @@ The public plan page (`/plan/<id>`) shows the title, host, "WHAT'S INCLUDED", **
 
 :::steps
 ### Choose the period
-Monthly or Annual, then **Subscribe Now** ("By continuing, you agree to the Terms of Use and Privacy Policy. Subscriptions renew automatically unless cancelled at least 24 hours before the renewal date.").
+Monthly or Annual, then **Subscribe Now** ("By continuing, you agree to the Terms of Use and Privacy Policy. Each payment covers one period and doesn't renew automatically; we'll remind you before it ends.").
 
 ### Pay
 The **Payment** checkout (`/checkout`) with the same gateway tiles as tickets: **Card** (Stripe), **PayPal**, **UPI** (Razorpay, when it can charge USD) and, while the server runs `PAYMENTS_MODE=test`, **Demo card**. **Continue to pay $X** calls `createPayment` (`purpose: 'hostPlan'`) and opens the gateway's hosted page. A **free** plan (price $0) needs no payment: it subscribes straight away through `subscribeHostPlan`.
@@ -79,14 +79,14 @@ The **Payment** checkout (`/checkout`) with the same gateway tiles as tickets: *
 After a gateway payment the **Payment** screen shows **Subscription Confirmed!** "You’re subscribed. This payment covers one period and doesn’t renew automatically." with the amount, payment method, order and **Access until**. (The Demo card and free plans show "You're subscribed to <plan>. You'll receive notifications when the host adds new events to the subscription.") Paid subscriptions are followed by a receipt email headed "You’re subscribed to <plan>".
 :::
 
-The subscription is created by `verifyPayment` once the gateway confirms the money, or by `subscribeHostPlan` for free plans and the Demo card (paid plans are refused there under `PAYMENTS_MODE=live`). Both refuse inactive plans, your own plan and duplicate subscriptions. It saves an order (`kind: 'subscription'`) and a `subscriptions/<id>` document with the period, price and renewal date, adds one to the plan's subscriber count and revenue and to the host's subscribers stat, and notifies the host ("<name> subscribed to <plan>"). At 100, 500 and 1,000 subscribers the host also gets a milestone notification.
+The subscription is created by `verifyPayment` once the gateway confirms the money, or by `subscribeHostPlan` for free plans and the Demo card (paid plans are refused there under `PAYMENTS_MODE=live`). Both refuse inactive plans, your own plan and a second free subscription. Buying a paid plan you already have **renews** it: the same subscription is extended from its current end date. It saves an order (`kind: 'subscription'`) and a `subscriptions/<id>` document with the period, price and end date, adds one to the plan's subscriber count and revenue and to the host's subscribers stat, and notifies the host ("<name> subscribed to <plan>"). At 100, 500 and 1,000 subscribers the host also gets a milestone notification.
 
 ## Cancel a subscription (attendee)
 
-Profile menu → **My Subscriptions** (`/subscriptions`) lists your plans under **Event Plans** and **Sponsor Plans**. Open one (**Manage My Subscription**) to see **Renews on** or **Access until** and **Billing**, then **Unsubscribe**: "You'll still have full access to this plan until the next billing period on <date>." with an optional reason and **Stay Subscribed**. `unsubscribeHostPlan` marks it cancelled and lowers the counts.
+Profile menu → **My Subscriptions** (`/subscriptions`) lists your plans under **Event Plans** and **Sponsor Plans**. Open one (**Manage My Subscription**) to see **Active until** or **Ends on**, **Paid** and **Renew** (paid plans), then **Unsubscribe**: "You'll still have full access to this plan until the next billing period on <date>." with an optional reason and **Stay Subscribed**. `unsubscribeHostPlan` marks it cancelled and lowers the counts.
 
 :::note Renewals and payouts
-A gateway payment covers one month or one year and is not charged again: nothing renews automatically, even though the plan page mentions renewal. The money is collected into your platform's Stripe, PayPal or Razorpay account. Host payouts are still in test mode, so the host's revenue is tracked in Evento but not transferred until you add Stripe Connect ([Payments](doc:app/payments)).
+A payment covers one month or one year and is not charged again. The subscriber gets one reminder, in the app and by email, 3 days before the end date. When the period ends without a renewal, the subscription becomes `expired`, subscriber-only events and free tickets lock again, and the host's subscriber count goes down. The money is collected into your platform's Stripe, PayPal or Razorpay account. Host payouts are still in test mode, so the host's revenue is tracked in Evento but not transferred until you add Stripe Connect ([Payments](doc:app/payments)).
 :::
 
 :::note Sponsor plans

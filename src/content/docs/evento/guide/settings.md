@@ -100,7 +100,7 @@ The support e-mail, terms and privacy URLs come from `lib/core/config/app_config
 
 ## Evento Plan and subscriptions
 
-- **Evento Plan** shows your attendee and host plans with renewal dates, **Change Plan** and cancel buttons ([Evento Plans & Credits](doc:guide/plans-credits#change-or-cancel-a-plan)).
+- **Evento Plan** shows your attendee and host plans with their end dates, **Renew**, **Change Plan** and cancel buttons ([Evento Plans & Credits](doc:guide/plans-credits#change-or-cancel-a-plan)).
 - **My Subscription Plans** and **My Subscriptions** cover host-sold plans ([Host Plans](doc:guide/host-plans)).
 
 ## Delete Account

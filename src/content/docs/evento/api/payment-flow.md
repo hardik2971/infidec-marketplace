@@ -203,10 +203,10 @@ Monthly billing is the annual-equivalent monthly price × 1.25 (annual saves 20%
 
 | Core (direct callable) | Writes |
 |---|---|
-| `purchasePlanCore` (`purchasePlan`) | `plan` order; `attendeePlan` or `hostPlan`, `…Status: 'active'`, `…Period`, `…RenewsAt`; AI intro credits (Member 5, Founder 1,000); paid attendee plans set `verified` |
-| `cancelPlan` / `undoCancelPlan` | `…Status: 'cancelled'` / `'active'`; access continues until the renewal date |
+| `purchasePlanCore` (`purchasePlan`) | `plan` order; `attendeePlan` or `hostPlan`, `…Status: 'active'`, `…Period`, `…RenewsAt` (a renewal extends the current end date); paid attendee plans set `verified` |
+| `cancelPlan` / `undoCancelPlan` | `…Status: 'cancelled'` / `'active'`; access continues until the end date |
 | `buyCreditsCore` (`buyCredits`) | `credits` order; `credits.aiIntros`, `swipes`, `sms` or `email` +pack size, or `swipeUnlimitedUntil` +1 or 12 months |
-| `subscribeCore` (`subscribeHostPlan`) | `subscription` order (`hostIds: [host]`), `subscriptions` document, plan `subscriberCount` and `revenue`, host `stats.subscribers`. A free host plan is subscribed directly, without a payment |
+| `subscribeCore` (`subscribeHostPlan`) | `subscription` order (`hostIds: [host]`), `subscriptions` document, plan `subscriberCount` and `revenue`, host `stats.subscribers`. A free host plan is subscribed directly, without a payment. Buying a live paid plan again extends the same document |
 | `unsubscribeHostPlan` | Subscription `cancelled`; counters reduced; access until `renewsAt` |
 
 With `PAYMENTS_MODE=live`, the direct callables `purchasePlan`, `buyCredits`, `donate` and paid `subscribeHostPlan` refuse with *"Choose a payment method to continue."*
@@ -214,7 +214,7 @@ With `PAYMENTS_MODE=live`, the direct callables `purchasePlan`, `buyCredits`, `d
 Credit packs: AI intros 5/15/40/100 ($4.99–$49.99), swipes 10/25/50 ($4.99–$16.99), SMS 1k–50k ($19–$549), e-mail 10k–500k ($9–$299), unlimited swipes $19.99/month or $99.99/year. Growth includes 5,000 SMS and 25,000 e-mails a month, Enterprise 10,000 and 50,000.
 
 :::note One payment, one period
-A gateway payment covers one period. `…RenewsAt` and `renewsAt` are stored and cancelled plans keep access until then, but nothing charges a renewal or expires a plan when the date passes. The receipt says so: *"It doesn't renew automatically — you'll be reminded to renew."* Recurring billing (for example Stripe Billing subscriptions) is not built.
+A gateway payment covers one period. `…RenewsAt` and `renewsAt` hold the end of the paid period. `planOf()` and `subscriptionLive()` in `plans.js` compare them with the current time on every check, so access stops on time. `lifecycle.js`, run by the `reminders` scheduler every 15 minutes, sends one reminder 3 days before the end, then moves ended plans to the free tier and marks ended paid subscriptions `expired`. Nothing is charged automatically. Recurring billing (for example Stripe Billing subscriptions) is not built.
 :::
 
 ## Networking points
@@ -236,7 +236,7 @@ Held orders and guests added by the host never earn points. `node tools/reconcil
 |---|---|---|
 | Host payouts | `connectPayouts` marks the host connected in test mode; money stays in the platform's provider account | Stripe Connect (Express accounts, transfers or `transfer_data.destination` with `application_fee_amount`) |
 | Approval events | Simulated held payment | Manual capture: authorise in `createPayment`, capture or void in `reviewRsvp` |
-| Renewals | One payment per period | Provider subscriptions and a renewal webhook |
+| Automatic renewals | Prepaid periods, renewed by the user after a reminder | Provider subscriptions and a renewal webhook |
 | Partial refunds | Full refunds only | Pass an `amount` to `G.refund[provider]` (the gateway functions accept one) |
 
 To configure the providers, see [Payment Gateways](doc:admin/payment-gateways). To test the whole flow, run `node tools/payments_smoke.js` ([Test & Maintenance Tools](doc:api/tools)).

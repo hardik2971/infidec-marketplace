@@ -39,6 +39,7 @@ The service-account key gives full admin access to your project. Keep `secret/` 
 | `seed.js` | `node tools/seed.js [--clean]` | Smaller legacy dataset (`seed: true`) used by the tests | Yes; same pattern |
 | `set_admin.js` | see below | Auth custom claims, `users.adminRole`, `adminAudit` | Yes |
 | `live_test.js` | `node tools/live_test.js [--clean]` | Bookings, chats, posts on its own test event | Yes; test data tagged `liveTest` |
+| `plans_test.js` | `node tools/plans_test.js` | Two throwaway accounts, one event, one host plan; removed at the end. Its lifecycle step also processes plans that are due | Staging or demo project |
 | `admin_smoke.js` | `node tools/admin_smoke.js` | Throwaway accounts and fixtures it removes again | Yes |
 | `admin_tour.js` | `node tools/admin_tour.js [baseUrl]` | Screenshots; fixtures tagged `adminTour` | Yes |
 | `admin_cleanup.js` | `node tools/admin_cleanup.js [--apply]` | Leftovers of the two admin scripts | Yes; dry run by default |
@@ -88,6 +89,10 @@ Signs in as the `seed.js` accounts (`qa.tester`, `maya.host`, `jordan.lee`, so r
 
 Results are printed as PASS/FAIL and saved to `tools/live_test_results.json`. `--clean` removes the test event and everything tagged `liveTest: true`. Its bookings use the simulated checkout (`bookEvent` without a gateway), so it needs `PAYMENTS_MODE=test` and nothing is charged. The real gateways are tested by `payments_smoke.js`.
 
+## `plans_test.js`: prepaid plans
+
+Creates two throwaway accounts (`plans.test.a@example.com`, `plans.test.b@example.com`) and runs 12 checks against your deployed functions: an expired Growth plan cannot publish paid tickets and a running one can; AI intros follow the plan's monthly allowance, then purchased credits; renewing extends the plan from its end date; the reminder is sent once; an ended plan returns to the free tier; and an ended paid host-plan subscription becomes `expired`. It needs `PAYMENTS_MODE=test`, removes everything it creates and saves `tools/plans_test_results.json`.
+
 ## `payments_smoke.js`: payment gateways (test mode)
 
 Runs against your deployed backend as `qa.tester@example.com` (from `seed.js`) on the demo event `demo_evt_health_nyc` (from `seed_demo.js`):
@@ -104,7 +109,7 @@ Runs against your deployed backend as `qa.tester@example.com` (from `seed.js`) o
 
 ## `mail_test.js`: email templates
 
-Sends **one real message of each template** (welcome, booking, receipt, donation, refund, campaign) through your SMTP account, redirected to your own sender address (`TEST_EMAIL_TO` is set to `MAIL_FROM_ADDRESS`), so nobody else receives anything. It loads `functions/src/mail.js` directly, so it tests the same templates and the same port and TLS handling as the deployed functions. `--dry` only renders HTML previews to `docs/qa/payments/mail_*.html`. See [Email (SMTP) & Templates](doc:admin/email-smtp).
+Sends **one real message of each template** (welcome, booking, receipt, plan notice, donation, refund, campaign) through your SMTP account, redirected to your own sender address (`TEST_EMAIL_TO` is set to `MAIL_FROM_ADDRESS`), so nobody else receives anything. It loads `functions/src/mail.js` directly, so it tests the same templates and the same port and TLS handling as the deployed functions. `--dry` only renders HTML previews to `docs/qa/payments/mail_*.html`. See [Email (SMTP) & Templates](doc:admin/email-smtp).
 
 ## `admin_smoke.js` and `admin_tour.js`: Admin Panel tests
 

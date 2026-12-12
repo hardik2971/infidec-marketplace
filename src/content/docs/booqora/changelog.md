@@ -3,7 +3,7 @@ title: Changelog
 description: Release history of Booqora.
 ---
 
-## v1.0.3 — 8 December 2026
+## v1.0.3 — 12 December 2026
 
 Mobile App build `1.0.3+4`.
 

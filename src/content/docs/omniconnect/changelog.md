@@ -91,7 +91,7 @@ A fix-and-finish release. Every screen of the Customer Platform now sends what t
 - Make sure the scheduler runs, so that `inbox:auto-resolve` can solve silent chats ([Queue, Scheduler & Realtime](doc:installation/queue-scheduler-realtime)).
 - Per-tab analytics report schedules are now weekly, with a send time and time zone.
 
-## v1.0.0 — 8 December 2026
+## v1.0.0 — 12 December 2026
 
 First release of OmniConnect: a multi-tenant WhatsApp Business automation SaaS made of a Laravel API, the Customer Platform and the Marketing Website.
 

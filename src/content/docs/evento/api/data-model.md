@@ -12,7 +12,7 @@ Evento stores everything in Cloud Firestore. The app's models are in `evento_app
 - **User snippets.** Orders, RSVPs, chats, connections, matches and posts carry a copy of the person: `{ uid, name, photoUrl, username, verified }` (`snippet()` in `common.js`).
 - **Money** is in **USD**, rounded to cents (`round2`). `quoteOrder` returns `currency: 'USD'`.
 - **Deterministic IDs** are used where a document must be unique: `usernames/{name}`, `rsvps/{uid}`, `promoCodes/{CODE}`, `feedback/{uid}`, `chats/dm_{a}_{b}`, `chats/event_{eventId}`, `chats/match_{a}_{b}` (the two uids sorted).
-- **Indexes.** `firestore.indexes.json` holds 37 composite indexes (13 on `events`, 7 on `orders`, 4 on `adminAudit`, and others) plus field overrides on `rsvps.uid`, `rsvps.status` and `campaigns.createdAt` for collection-group queries. Deploy them with the rules.
+- **Indexes.** `firestore.indexes.json` holds 38 composite indexes (13 on `events`, 7 on `orders`, 4 on `adminAudit`, and others) plus field overrides on `rsvps.uid`, `rsvps.status` and `campaigns.createdAt` for collection-group queries. Deploy them with the rules.
 
 ## `users/{uid}`
 
@@ -22,8 +22,8 @@ Created by **`bootstrapUser`** on first sign-in; the client can never create or 
 |---|---|---|
 | Profile | `firstName`, `lastName`, `nameLower`, `username`, `photoUrl`, `coverUrl`, `photos`, `about`, `jobTitle`, `company`, `college`, `city`, `lat`, `lng`, `incognito`, `birthday`, `gender`, `links`, `interests`, `hobbies`, `objectives`, `vibes`, `peopleTypes`, `matchProfile`, `matchProfileDone`, `onboarded`, `accountType`, `notificationPrefs`, `appIcon` | Client (`username` through `setUsername`) |
 | Contact | `email`, `phone` | `bootstrapUser`, `updateContact` |
-| Plans | `attendeePlan` (`explorer`, `member`, `founder`), `hostPlan` (`community`, `growth`, `enterprise`), `…PlanStatus`, `…PlanPeriod`, `…PlanRenewsAt`, `…PlanCancelReason`, `planRenewsAt` | `purchasePlan`, `cancelPlan`, `adminCompPlan` |
-| Credits and limits | `credits` (`aiIntros`, `swipes`, `sms`, `email`, `smsUsed`, `emailUsed`), `usageMonth`, `swipeUnlimitedUntil`, `swipeDay`, `swipeCount`, `connReqMonth`, `connReqCount` | Functions |
+| Plans | `attendeePlan` (`explorer`, `member`, `founder`), `hostPlan` (`community`, `growth`, `enterprise`), `…PlanStatus`, `…PlanPeriod`, `…PlanRenewsAt` (end of the paid period), `…PlanCancelReason`, `…PlanRemindedFor`, `…PlanEndedPlan`, `planEndedAt`, `planRenewsAt` | `purchasePlan`, `cancelPlan`, `adminCompPlan`, `reminders` |
+| Credits and limits | `credits` (`aiIntros`, `swipes`, `sms`, `email`, `smsUsed`, `emailUsed`), `usageMonth`, `swipeUnlimitedUntil`, `swipeDay`, `swipeCount`, `connReqMonth`, `connReqCount`, `introMonth`, `introCount` | Functions |
 | Stats | `stats` (`connections`, `followers`, `following`, `hosted`, `attended`, `views`, `subscribers`), `points`, `badges` | Functions and triggers |
 | Trust | `verified`, `verification`, `stripeConnected`, `payouts` (`mode`, `connectedAt`, `adminStatus`, `reviewedAt`, `disabledReason`…) | `submitVerification`, `connectPayouts`, admin callables |
 | Admin | `accountStatus`, `suspendedAt`, `suspendReason`, `suspendedBy`, `reactivatedAt`, `adminRole`, `adminMeta` | Admin callables, `tools/set_admin.js` |
@@ -112,7 +112,7 @@ One document per hosted checkout, written **only by `payments.js`**. The payer c
 
 ## `mailLog/{id}`
 
-Every email attempt from `mail.js`: `template` (`welcome`, `booking`, `receipt_plan`, `receipt_credits`, `receipt_subscription`, `donation`, `refund`, `campaign`), `to` (masked, e.g. `jo***@gmail.com`), `uid`, `status` (as `emailStatus` above), `error`, `ref` (`orders/<id>`), `at`. No security rule matches it, so only the server can read or write it. See [Email (SMTP) & Templates](doc:admin/email-smtp).
+Every email attempt from `mail.js`: `template` (`welcome`, `booking`, `receipt_plan`, `receipt_credits`, `receipt_subscription`, `plan_notice`, `donation`, `refund`, `campaign`), `to` (masked, e.g. `jo***@gmail.com`), `uid`, `status` (as `emailStatus` above), `error`, `ref` (`orders/<id>`), `at`. No security rule matches it, so only the server can read or write it. See [Email (SMTP) & Templates](doc:admin/email-smtp).
 
 ## Social and messaging
 
@@ -138,7 +138,7 @@ Every email attempt from `mail.js`: `template` (`welcome`, `booking`, `receipt_p
 | Path | Fields | Written by |
 |---|---|---|
 | `hostPlans/{planId}` | `hostId`, `host`, `kind`, `title`, `description`, `monthlyPrice`, `annualPrice`, `annualDiscountPct`, `showDiscountAs`, `benefits`, `eventIds`, `status` (`active`, `archived`), `subscriberCount`, `revenue` | Host's client; counters by `subscribeHostPlan` and the cancel path |
-| `subscriptions/{id}` | `planId`, `hostId`, `userId`, `user`, `planTitle`, `kind`, `period`, `price`, `status` (`active`, `cancelled`), `startedAt`, `renewsAt`, `orderId`, `cancelledAt`, `cancelReason`, `cancelledBy` | `subscribeHostPlan`, `unsubscribeHostPlan`, `adminCancelSubscription` |
+| `subscriptions/{id}` | `planId`, `hostId`, `userId`, `user`, `planTitle`, `kind`, `period`, `price`, `status` (`active`, `cancelled`, `expired`), `startedAt`, `renewsAt`, `orderId`, `cancelledAt`, `cancelReason`, `cancelledBy` | `subscribeHostPlan`, `unsubscribeHostPlan`, `adminCancelSubscription`, `reminders` |
 | `orgs/{orgId}` | `name`, `nameLower`, `handle`, `about`, `category`, `city`, `logoUrl`, `coverUrl`, `links`, `ownerId`, `adminIds`, `memberIds`, `followerCount`, `eventCount`, `attendeeCount`, `verified`, `status` (`active`, `suspended`), `suspendReason` | `createOrg`; org admins edit content; members, counters and status by functions |
 | `orgs/{id}/followers/{uid}` | `at` | `followOrg` |
 | `orgs/{id}/proposals/{id}` | `orgId`, `eventId`, `eventTitle`, `eventImage`, `proposer`, `message`, `status` (`pending`, `accepted`, `declined`), `reviewedBy`, `reviewedAt` | `proposeOrgEvent`, `reviewOrgProposal` |

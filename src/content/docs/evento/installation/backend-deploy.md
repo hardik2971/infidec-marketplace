@@ -1,6 +1,6 @@
 ---
 title: Deploy Functions, Rules & Indexes
-description: Install the Cloud Functions dependencies and deploy Evento's Firestore rules, 40 indexes, Storage rules and 126 functions (including the payment and email functions and their secrets) to your project, in batches to avoid the deploy quota.
+description: Install the Cloud Functions dependencies and deploy Evento's Firestore rules, 38 indexes, Storage rules and 126 functions (including the payment and email functions and their secrets) to your project, in batches to avoid the deploy quota.
 ---
 
 With the project connected, deploy the backend from `evento_backend/`. Everything here is declared in `evento_backend/firebase.json`.
@@ -30,7 +30,7 @@ firebase deploy --only firestore:rules,firestore:indexes,storage --project your-
 | File | What it does |
 |---|---|
 | `firestore.rules` | Server-owned data: clients cannot write orders, tickets, RSVPs, plans, credits, connections, memberships or counters. Users edit only their own profile fields; hosts edit their own events (but not admin fields such as `featured`); chat members post messages unless the chat is locked; staff with the `admin` claim can read `adminAudit`, `broadcasts`, `verifications` and `adminInvites`. See [Security Rules](doc:api/security-rules) |
-| `firestore.indexes.json` | **40** composite indexes for the event, feed, order, ticket, chat and admin queries |
+| `firestore.indexes.json` | **38** composite indexes for the event, feed, order, ticket, chat and admin queries |
 | `storage.rules` | Signed-in users upload images and videos under 25 MB to their own areas (`users/`, `posts/`, `events/`, `chats/`, `orgs/`); media is readable by link, chat media only by signed-in users, and `verification/` uploads only by staff |
 
 Deploy the rules **before** you open the app. Without them, Firestore's production-mode default denies every request. Indexes take a few minutes to build; until they are ready, some lists show an empty state or an index error in the browser console.

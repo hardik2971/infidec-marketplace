@@ -80,13 +80,13 @@ Inputs are the fields of the `data` object the client sends. Every callable trim
 
 | Function | Auth | Key inputs | What it does |
 |---|---|---|---|
-| `purchasePlan` | Signed in | `audience` (`attendee`, `host`), `planId`, `period` (`monthly`, `annual`), `paymentMethod` | **Simulated checkout, only while `PAYMENTS_MODE=test`** (real purchases use `createPayment` with `purpose: 'plan'`). `plan` order, plan fields and renewal date on the profile; Member adds 5 AI intro credits, Founder 1,000; paid attendee plans set `verified`; receipt email |
-| `cancelPlan` | Signed in | `audience`, `reason` | Status `cancelled`; access continues until the renewal date (`accessUntil`) |
+| `purchasePlan` | Signed in | `audience` (`attendee`, `host`), `planId`, `period` (`monthly`, `annual`), `paymentMethod` | **Simulated checkout, only while `PAYMENTS_MODE=test`** (real purchases use `createPayment` with `purpose: 'plan'`). `plan` order, plan fields and end date on the profile; buying the same plan again extends it from its current end date; paid attendee plans set `verified`; receipt email |
+| `cancelPlan` | Signed in | `audience`, `reason` | Status `cancelled`; access continues until the end date (`accessUntil`); no renewal reminder is sent |
 | `undoCancelPlan` | Signed in | `audience` | Status back to `active` |
 | `buyCredits` | Signed in | `packId`, `paymentMethod` | **Simulated checkout, only while `PAYMENTS_MODE=test`** (real purchases: `purpose: 'credits'`). `credits` order and the credits (`aiIntros`, `swipes`, `sms`, `email`), or unlimited swipes for 1 or 12 months; receipt email |
 | `connectPayouts` | Signed in | – | **Still test mode**, even with Stripe configured for checkout: sets `stripeConnected: true`, `payouts.mode: 'test'`. Collected money settles in your own gateway account; real host payouts need Stripe Connect, which is not built |
 | `syncPlanEvents` | Plan owner | `planId` | Growth+ only. Links the plan's `eventIds` to the events' `subscriptionPlanIds` (or unlinks an archived plan) |
-| `subscribeHostPlan` | Signed in | `planId`, `period`, `paymentMethod` | Free plans always; paid plans only as a simulated checkout while `PAYMENTS_MODE=test` (real purchases: `purpose: 'hostPlan'`). `subscription` order, `subscriptions` document, plan `subscriberCount` and `revenue`, host `stats.subscribers`; milestone notification at 100, 500 and 1,000 subscribers. Not your own plan, not twice; receipt email for paid plans |
+| `subscribeHostPlan` | Signed in | `planId`, `period`, `paymentMethod` | Free plans always; paid plans only as a simulated checkout while `PAYMENTS_MODE=test` (real purchases: `purpose: 'hostPlan'`). `subscription` order, `subscriptions` document, plan `subscriberCount` and `revenue`, host `stats.subscribers`; milestone notification at 100, 500 and 1,000 subscribers. Not your own plan; a live paid plan is renewed (extended), a free one is refused twice; receipt email for paid plans |
 | `unsubscribeHostPlan` | Subscriber | `subscriptionId`, `reason` | Cancels; access continues until `renewsAt` |
 | `planAnalytics` | Plan owner | `planId` | Subscribers, MRR, revenue, churn, monthly/annual split and daily series |
 | `createOrg` | Signed in | `name`, `about`, `category`, `city`, `logoUrl` | Creates `orgs/{id}` with you as owner, admin and member |
@@ -106,7 +106,7 @@ Inputs are the fields of the `data` object the client sends. Every callable trim
 | `rewindSwipe` | Signed in | – | Undoes the last swipe. Not on Explorer unless unlimited (`reason: rewind`) |
 | `rateIntro` | Match member | `matchId`, `rating` (1–5) | Stores your rating of the intro |
 | `submitVerification` | Signed in | `method` (`linkedin`, `selfie`, `id`), `url` | **Auto-approves** a well-formed LinkedIn URL or an uploaded `https://` file, writes `verifications` and sets `verified` |
-| `aiIntro` | Signed in | `targetId` | AI intro text and match reasons |
+| `aiIntro` | Signed in | `targetId` | AI intro text and match reasons. Evento Member gets 5 a month and Founder Pass is unlimited; otherwise it uses one `credits.aiIntros`. Refused with `resource-exhausted` (`reason: intros`) when none are left, and refunded if generation fails |
 | `sendSync` | Signed in | `toId`, `mode` (`in_person`, `virtual`), `proposals` (1–3, future times), `note`, `matchId` | Creates `syncs/{id}` (virtual gets a Jitsi link), a `sync_invite` message and a notification |
 | `respondSync` | Sync member | `syncId`, `action` (`accept`, `decline`, `cancel`, `reschedule`), `choice`, `proposals`, `mode` | Updates the sync, posts a system message and notifies the other person |
 | `unmatch` | Match member | `matchId` | Deletes the match and removes you from the match chat |
@@ -130,7 +130,7 @@ Real payments use the providers' hosted pages: Stripe Checkout, PayPal Orders v2
 | `secrets.js` | `defineSecret` for `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PAYPAL_CLIENT_SECRET`, `RAZORPAY_KEY_SECRET`, `MAIL_USERNAME`, `MAIL_PASSWORD`, and the lists `PAY`, `MAIL` and `PAY_MAIL` |
 | `gateways.js` | Provider clients over REST (no SDKs): create, status, cancel and refund for Stripe, PayPal and Razorpay; webhook signature checks; fixed FX rates (`PAYMENTS_FX_<FROM>_<TO>`) |
 | `refunds.js` | `refundOrderPayment` and `refundOrders`: full, idempotent provider refunds (key `evrefund_<orderId>`) for orders with `testMode: false`. Simulated orders are refunded in Firestore only |
-| `mail.js` | SMTP over nodemailer and the HTML templates (welcome, booking with QR, receipt, donation, refund, campaign). Never throws; every attempt is logged to `mailLog`. See [Email (SMTP) & Templates](doc:admin/email-smtp) |
+| `mail.js` | SMTP over nodemailer and the HTML templates (welcome, booking with QR, receipt, plan notice, donation, refund, campaign). Never throws; every attempt is logged to `mailLog`. See [Email (SMTP) & Templates](doc:admin/email-smtp) |
 | `plans.js`, `ai.js`, `matching_core.js` | Prices and limits, AI generation, match scoring |
 
 ## `triggers.js`: triggers and the scheduler
@@ -144,7 +144,7 @@ Real payments use the providers' hosted pages: Stripe Checkout, PayPal Orders v2
 | `onCommentCreated` / `onCommentDeleted` | `posts/{id}/comments/{id}` | `commentCount` ±1; notifies the author on a comment |
 | `onEventWritten` | `events/{eventId}` written | Adds the city of a published event to `meta/cities` |
 | `onUserWritten` | `users/{uid}` written | Awards badges in a transaction (`first_host`, `super_host`, `first_event`, `regular`, `connector`, `networker`, `verified`, `rising_star`) and sends one notification per badge |
-| `reminders` | Every 15 minutes (UTC) | Network Sync reminders ~30 minutes before, "starts in 1 hour" reminders to `going` RSVPs (once, `reminderSent`), and sends scheduled campaigns that are due (email campaigns over SMTP) |
+| `reminders` | Every 15 minutes (UTC) | Plan lifecycle (`lifecycle.js`): renewal reminders 3 days before a plan or paid host-plan subscription ends, then the move to the free plan or `expired`. Network Sync reminders ~30 minutes before, "starts in 1 hour" reminders to `going` RSVPs (once, `reminderSent`), and sends scheduled campaigns that are due (email campaigns over SMTP) |
 
 ## Secrets per function
 

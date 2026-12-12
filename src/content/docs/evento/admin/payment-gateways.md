@@ -51,7 +51,8 @@ What is still simulated in this release:
 
 - **Events that need approval.** The request screen uses the Demo card checkout and holds the payment in Firestore; the card is never authorised (manual capture is not built). With `PAYMENTS_MODE=live`, paid tickets on approval events cannot be booked.
 - **Host payouts.** `connectPayouts` only marks the host as connected (`payouts.mode: 'test'`). Ticket money settles in **your** Stripe, PayPal or Razorpay account; paying hosts out (Stripe Connect) is a separate project. See [Hosts & Payouts](doc:admin/hosts).
-- **Renewals.** Plans and host-plan subscriptions are one payment for one period. Nothing renews or charges automatically.
+
+Plans and host-plan subscriptions are **prepaid**: one payment covers one period. The person is reminded 3 days before it ends and renews with a new payment; otherwise the plan ends on time. Nothing is charged automatically ([Renewals and expiry](doc:guide/plans-credits#renewals-and-expiry)).
 
 ## Before you start
 

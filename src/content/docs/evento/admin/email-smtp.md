@@ -3,7 +3,7 @@ title: Email (SMTP) & Templates
 description: How Evento sends welcome, ticket, receipt, donation, refund and campaign emails over SMTP from Cloud Functions, how to configure Gmail or another provider, and how to test and troubleshoot delivery.
 ---
 
-Evento sends its emails from **Cloud Functions** over **SMTP** with nodemailer (`evento_backend/functions/src/mail.js`). Six branded templates in the Dusk style cover sign-up, tickets, receipts, donations, refunds and host campaigns. The SMTP login is kept in **Secret Manager**, and every attempt is written to the `mailLog` collection. Sending never blocks a booking, a payment or a refund: if email fails, the purchase still succeeds and the failure is logged.
+Evento sends its emails from **Cloud Functions** over **SMTP** with nodemailer (`evento_backend/functions/src/mail.js`). Seven branded templates in the Dusk style cover sign-up, tickets, receipts, plan reminders, donations, refunds and host campaigns. The SMTP login is kept in **Secret Manager**, and every attempt is written to the `mailLog` collection. Sending never blocks a booking, a payment or a refund: if email fails, the purchase still succeeds and the failure is logged.
 
 ![Booking email](/docs/evento/images/email-booking.webp "Booking confirmation with a ticket card per seat and the receipt")
 ![Receipt email](/docs/evento/images/email-receipt.webp "Plan receipt")
@@ -99,6 +99,7 @@ All templates share one layout: a dark header with the logo and "Evento", a lila
 | **Welcome** (*Welcome to Evento 🎉*) | First sign-in, when `bootstrapUser` creates the profile | Yes, **General** |
 | **Booking** (*Your tickets: …* / *RSVP confirmed: …*) | A paid booking (`bookEvent`, or `verifyPayment` after a gateway payment) or a free RSVP (`setRsvp`). One card per ticket with a QR code (`evento:ticket:<id>`, attached inline) and a link to the ticket; paid orders include the receipt | Free RSVPs follow **Events You Attend**; paid tickets are always sent |
 | **Receipt** (*Receipt EV-…: …*) | Evento plan, credit pack or paid host-plan subscription. Headings such as *Welcome to Growth*, *Credits added*, *You're subscribed to …* | Always sent |
+| **Plan notice** (*Your Growth plan ends on …*) | From the `reminders` job: 3 days before a prepaid plan or paid host-plan subscription ends, and when it has ended. Includes a button to renew | Always sent |
 | **Donation** (*Thank you for supporting …*) | A donation on a fundraiser | Always sent |
 | **Refund** (*Refund for order EV-…*) | A paid order refunded by the attendee, the host, an event cancellation or an admin | Always sent |
 | **Campaign** | A host's campaign on the **Email** channel, sent now or by the `reminders` job when scheduled | Yes, **Events You Attend** |
@@ -116,7 +117,7 @@ Not sent by Evento:
 - Email verification and password reset: Firebase Authentication sends those (**Authentication → Templates** in the Firebase console).
 - Event reminders and Network Sync reminders: in-app only.
 
-To change wording or colours, edit the `T` object (`welcome`, `booking`, `receipt`, `donation`, `refund`, `campaign`) and `layout()` in `mail.js`. The footer link text `evento-infidec.web.app` is hard-coded in `layout()`; change it to your domain. Then redeploy.
+To change wording or colours, edit the `T` object (`welcome`, `booking`, `receipt`, `planNotice`, `donation`, `refund`, `campaign`) and `layout()` in `mail.js`. The footer link text `evento-infidec.web.app` is hard-coded in `layout()`; change it to your domain. Then redeploy.
 
 ## Who is skipped
 
@@ -131,7 +132,7 @@ To change wording or colours, edit the `T` object (`welcome`, `booking`, `receip
 
 Set `TEST_EMAIL_TO=you@yourdomain.com` in `functions/.env` and redeploy. Every email then goes to that inbox, including mail for `example.com` accounts, with the subject tagged `[TEST → original@address]`, and the status is `sent-test-override`. Remove it before going live, or real users will get nothing.
 
-`tools/mail_test.js` sends one of each template (welcome, booking, receipt, donation, refund, campaign) straight from `mail.js` to the sender's own inbox:
+`tools/mail_test.js` sends one of each template (welcome, booking, receipt, plan notice, donation, refund, campaign) straight from `mail.js` to the sender's own inbox:
 
 ```bash title="Terminal"
 node tools/mail_test.js          # sends six emails to MAIL_FROM_ADDRESS
@@ -146,7 +147,7 @@ Every attempt adds a document to **`mailLog`**:
 
 | Field | Value |
 |---|---|
-| `template` | `welcome`, `booking`, `receipt_plan`, `receipt_credits`, `receipt_subscription`, `donation`, `refund`, `campaign` |
+| `template` | `welcome`, `booking`, `receipt_plan`, `receipt_credits`, `receipt_subscription`, `plan_notice`, `donation`, `refund`, `campaign` |
 | `to` | Masked address, for example `le***@gmail.com` |
 | `uid` | Recipient's user ID, when known |
 | `status` | `sent`, `sent-test-override`, `skipped-example`, `skipped-prefs`, `no-address`, `not-configured` or `failed` |
