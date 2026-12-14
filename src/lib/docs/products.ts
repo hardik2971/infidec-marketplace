@@ -1548,7 +1548,7 @@ const voxpilot: DocsProduct = {
     {
       key: "app",
       title: "Mobile App",
-      description: "Configure, re-brand and publish the Flutter workspace app for Android and iOS (com.infidec.voxpilot, version 1.0.2).",
+      description: "Configure, re-brand and publish the Flutter workspace app for Android and iOS (com.infidec.voxpilot, version 1.0.3).",
       icon: "Smartphone",
       badge: "Android & iOS",
       tab: true,
