@@ -297,7 +297,7 @@ export const booqoraContent: ProductContent = {
     },
     {
       q: "Were AI tools used to build Booqora?",
-      a: "AI coding assistants helped write and refactor parts of the source code and the documentation. All code was reviewed, tested and integrated by the author.",
+      a: "AI coding assistants helped write and refactor parts of the source code and the documentation, and helped lay out the preview images, which are built from real screenshots of the app. All code was reviewed, tested and integrated by the author.",
     },
     {
       q: "Which types of rental business is it for?",

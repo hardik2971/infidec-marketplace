@@ -77,4 +77,4 @@ Firebase, Razorpay, Stripe, PayPal, your SMTP provider and Google Play are exter
 
 ## Use of AI tools
 
-AI coding assistants helped write and refactor parts of the source code and this documentation. The author reviewed, tested and integrated all of it. Booqora itself does not call any paid AI API: **Ask Bora**, the built-in assistant, is rule-based and answers from your own workspace data in the app; it needs no AI API key. See [Introduction](doc:intro#use-of-ai-tools).
+AI coding assistants helped write and refactor parts of the source code and this documentation, and helped lay out the preview images, which are built from real screenshots of the app. The author reviewed, tested and integrated all of the code. Booqora itself does not call any paid AI API: **Ask Bora**, the built-in assistant, is rule-based and answers from your own workspace data in the app; it needs no AI API key. See [Introduction](doc:intro#use-of-ai-tools).

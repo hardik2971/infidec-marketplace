@@ -16,7 +16,7 @@ description: How to get help with Booqora, what support covers and how to report
 |---|---|
 | E-mail | [contact@infidec.com](mailto:contact@infidec.com) |
 | Phone / WhatsApp | [+91 81289 74378](https://wa.me/918128974378) |
-| Contact form | [infidec.com contact page](https://infidec.com/contact-us?product=booqora) |
+| Contact form | [marketplace.infidec.com contact page](https://marketplace.infidec.com/contact-us?product=booqora) |
 | Hours | Monday – Friday, 9:00 AM – 6:00 PM IST |
 
 We reply within **1–2 business days**.
@@ -52,4 +52,4 @@ Do not send passwords, service-account keys, payment or SMTP secrets, `functions
 
 ## Installation service
 
-Prefer us to do it for you? Our team can create the Firebase project, deploy the backend, publish the Rental Platform and the Marketing Website on your domain, re-brand and build the Mobile App and publish it on Google Play. See [Installation](https://infidec.com/installation).
+Prefer us to do it for you? Our team can create the Firebase project, deploy the backend, publish the Rental Platform and the Marketing Website on your domain, re-brand and build the Mobile App and publish it on Google Play. See [Installation](https://marketplace.infidec.com/installation).

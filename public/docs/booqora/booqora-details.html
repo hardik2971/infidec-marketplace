@@ -6,6 +6,20 @@
   configured for <strong>Android only</strong>. iOS is not set up and not supported. The package also includes the
   Rental Platform and Online Store (Flutter Web), the Firebase backend and the marketing website (Next.js).</p>
 
+<p><strong>Please note: third-party services have their own costs, which are not included in the purchase
+    price.</strong> Booqora relies on external services that you sign up for in your own name and that bill you
+  directly: <strong>Firebase</strong> (Blaze pay-as-you-go plan usage), the payment gateways <strong>Razorpay</strong>,
+  <strong>Stripe</strong> and <strong>PayPal</strong> (their transaction fees) and your <strong>SMTP e-mail
+    provider</strong>. The same applies to a Google Play developer account, domain names and any Google Maps or SMS
+  gateway you add. See <a href="#third-party-services-and-costs">Third-party services and costs</a> below and the
+  <a href="https://marketplace.infidec.com/docs/booqora/docs/admin/third-party-costs" rel="nofollow">Third-Party Service
+    Costs</a> chapter of the documentation.</p>
+
+<p><strong>Use of AI tools:</strong> AI coding assistants were used to help write and refactor parts of the source
+  code and the documentation, and to help lay out the preview images, which are built from real screenshots of the
+  app. All code was reviewed, tested and integrated by the author. The in-app assistant Bora is rule-based and needs
+  no AI API key.</p>
+
 <p><strong>Booqora</strong> is a ready-to-launch rental management platform with full source code. One purchase
   includes the <strong>Rental Platform</strong> (Flutter Web) for your team, a branded <strong>customer Online
     Store</strong> with customer accounts, an <strong>Android app</strong> built in Flutter with the same live data, and
@@ -353,8 +367,9 @@ Demo@12345</pre>
     the Online Store in the browser.</li>
   <li>Firebase, Razorpay, Stripe, PayPal and the SMTP provider are third-party services. They charge you directly, so
     using them incurs external costs on your side.</li>
-  <li>AI coding assistants were used to help write and refactor parts of the source code and the documentation. All
-    code was reviewed, tested and integrated by the author.</li>
+  <li>AI coding assistants were used to help write and refactor parts of the source code and the documentation, and to
+    help lay out the preview images, which are built from real screenshots of the app. All code was reviewed, tested
+    and integrated by the author.</li>
 </ul>
 
 <h2 id="changelog">Changelog</h2>
@@ -365,6 +380,8 @@ Demo@12345</pre>
   in Settings → Payment providers, so customer payments go directly to that business.
 - Platform-wide payment secrets removed; only the SMTP secrets remain.
 - Subscription plans, the trial and seat limits removed. No limit on team members.
+- Firestore rules: a pending team invite can only be changed by an admin of the
+  workspace that sent it, and can never be moved to another workspace.
 </pre>
 
 <h3>Version 1.0.2 – 3 December 2026</h3>

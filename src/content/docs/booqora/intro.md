@@ -51,7 +51,7 @@ External services such as Google Maps, SMS gateways and payment gateways involve
 
 ## Use of AI tools
 
-AI coding assistants were used to help write and refactor parts of the source code and this documentation. All code was reviewed, tested and integrated by the author. The in-app assistant **Bora** is rule-based: it calls no AI API and needs no AI API key.
+AI coding assistants were used to help write and refactor parts of the source code and this documentation, and to help lay out the preview images, which are built from real screenshots of the app. All code was reviewed, tested and integrated by the author. The in-app assistant **Bora** is rule-based: it calls no AI API and needs no AI API key.
 
 ## How Booqora is put together
 
