@@ -14,7 +14,7 @@ The same build also serves the public **Online Store** (`/s/<store-slug>`) and t
 | Who | How they get access | Sign-in method |
 |---|---|---|
 | **Owner** | Signs up at `/signup` and creates a workspace at `/welcome` | E-mail and password |
-| **Admin** | Invited by an owner or admin from **Settings → Team**, then signs up with the invited e-mail | E-mail and password |
+| **Admin** | Invited by an owner or admin from **Settings → Team**, then signs up with the invited e-mail, verifies it and accepts | E-mail and password |
 | **Member** | Invited the same way with the *member* role | E-mail and password |
 | **Store customer** | Books as a guest (the Online Store starts an anonymous session in the background), or creates an optional store account at `/s/<slug>/account` to see **My orders**. Never gets access to the platform's workspace data ([Customer Accounts](doc:store/customer-accounts)) | None, or e-mail and password |
 

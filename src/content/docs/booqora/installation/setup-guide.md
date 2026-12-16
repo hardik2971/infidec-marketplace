@@ -38,7 +38,7 @@ The platform has its own checklist too: the **Setup progress** card in the sideb
 **Online store.** Set the brand colour, which collections and products appear, pickup or delivery, the checkout payment mode (none, full amount, down payment or deposit only), terms and conditions, and SEO title and description. Open your store link and place a test booking. See [Online Store Overview](doc:store/overview).
 
 ### 10. Your team
-**Settings → Team → Invite team member.** Add staff as **Admin** or **Member**. They sign up with the invited e-mail and accept the invitation. See [Team, Roles & Security](doc:admin/team-security).
+**Settings → Team → Invite team member.** Add staff as **Admin** or **Member**. They sign up with the invited e-mail, verify it and accept the invitation. See [Team, Roles & Security](doc:admin/team-security).
 :::
 
 ## Before you announce the store

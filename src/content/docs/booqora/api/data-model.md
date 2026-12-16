@@ -42,7 +42,7 @@ The public directory the Online Store reads by address. Fields: `workspaceId`, `
 
 ### `invites/{email}`
 
-Document ID is the invitee's e-mail in lower case. Fields: `workspaceId`, `workspaceName`, `role` (`admin` or `member`), `invitedBy`, `createdAt`.
+Document ID is the invitee's e-mail in lower case. Fields: `workspaceId`, `workspaceName`, `role` (`admin` or `member`), `invitedBy`, `createdAt`. The invitee can read and accept it only with a verified e-mail address.
 
 ### `paymentAccounts/{wid}` (server only)
 

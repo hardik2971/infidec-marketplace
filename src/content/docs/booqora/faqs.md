@@ -43,7 +43,7 @@ Yes, in three places: `setGlobalOptions({ region })` in `functions/index.js`, an
 E-mail and password, with password reset. Enable **Email/Password** in Firebase Authentication. The Mobile App uses the same accounts.
 
 ### How do I invite my staff?
-From **Settings → Team**. There is no limit on the number of team members ([Team, Roles & Security](doc:admin/team-security)).
+From **Settings → Team**. They sign up with the invited e-mail, verify it and accept the invitation. There is no limit on the number of team members ([Team, Roles & Security](doc:admin/team-security)).
 
 ### Can I change the wording or language of the platform?
 **Settings → Translations** lets each workspace override the default English text. Clearing the overrides restores the defaults ([Documents & Translations](doc:admin/documents-translations)).

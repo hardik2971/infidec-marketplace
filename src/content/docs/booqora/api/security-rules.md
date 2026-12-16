@@ -19,6 +19,7 @@ Every tenant document is under `workspaces/{wid}/…`. Access depends on one doc
 | `isMember(wid)` | Signed in and the membership document **exists** |
 | `canWrite(wid)` | Like `isMember`, but checked with `existsAfter`, so it is also true inside the batch that creates the workspace and its first member |
 | `isAdmin(wid)` | Member with `role` `owner` or `admin` |
+| `hasVerifiedEmail()` | Signed in with an e-mail address that is **verified** (`request.auth.token.email_verified == true`). Every rule that matches an invite by e-mail uses it |
 
 Anonymous Online Store visitors and signed-in store customers ([Customer Accounts](doc:store/customer-accounts)) are never members, so they get only the public access described below. Store customers see their own data only through the `storeAccount` Cloud Function.
 
@@ -28,7 +29,7 @@ Anonymous Online Store visitors and signed-in store customers ([Customer Account
 |---|---|---|
 | `users/{uid}` | Only that user | Create and update by that user; **never deleted** from the client |
 | `publicStores/{slug}` | **Everyone** (the Online Store looks up stores by slug) | Create by a member, or by the owner in the workspace-creation batch; update by a member without changing `workspaceId`; delete by an admin |
-| `invites/{email}` | Get by the invitee (matching e-mail) or a member; list by members | Create by an admin of the invite's workspace; update only by an admin of the workspace that owns the pending invite, and `workspaceId` cannot change; role must be `admin` or `member`; delete by the invitee or an admin |
+| `invites/{email}` | Get by the invitee (matching, **verified** e-mail) or a member; list by members | Create by an admin of the invite's workspace; update only by an admin of the workspace that owns the pending invite, and `workspaceId` cannot change; role must be `admin` or `member`; delete by the invitee (verified e-mail) or an admin |
 | `paymentAccounts/{wid}` | **Nobody** (`allow read, write: if false`) | **Nobody** from a client. Only the `paymentAccount` and payment Cloud Functions (Admin SDK) read and write each workspace's own provider keys |
 
 ## The workspace document
@@ -43,11 +44,11 @@ Anonymous Online Store visitors and signed-in store customers ([Customer Account
 ### Members
 
 - **Read:** members of the workspace, or the user reading their own membership.
-- **Create:** only for yourself (`uid == memberId`), and only as either the **owner** in the same batch that creates the workspace, or with the **role from a matching invite** (`invites/{your e-mail}` pointing to this workspace).
+- **Create:** only for yourself (`uid == memberId`), and only as either the **owner** in the same batch that creates the workspace, or with the **role from a matching invite** (`invites/{your e-mail}` pointing to this workspace, and your e-mail address is verified).
 - **Update:** admins, or the member changing only their own `name` and `updatedAt`.
 - **Delete:** admins, but never the owner.
 
-So nobody can add themselves to a workspace without an invite, and nobody can promote themselves.
+So nobody can add themselves to a workspace without an invite, and nobody can promote themselves. Registering someone else's invited address is not enough either: without opening the verification link sent to that mailbox, the account can neither see nor accept the invite.
 
 ### Catalogue (products, collections, bundles)
 

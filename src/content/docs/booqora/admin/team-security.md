@@ -35,8 +35,11 @@ Choose **Member** or **Admin** and click **Send invite**.
 ### The invite is stored
 An `invites/<email>` document is created with the workspace ID, workspace name, role and who invited them. No email is sent by this step: tell the person to sign up or sign in with that exact address.
 
+### They verify their email
+Signing up sends a verification email. Until the address is verified, the onboarding page shows "Invited to join a team? Verify your email first" with the buttons **I've verified my email** and **Resend email**. The security rules enforce this: an unverified account can neither see nor accept an invite, so nobody can take over an invitation by registering the address first. Firebase Authentication sends this email itself (no SMTP setup needed); you can edit its text in the Firebase console under **Authentication → Templates**.
+
 ### They accept
-When they sign in, Booqora finds the invite. The onboarding page shows "You've been invited to join <workspace>" with the role and an **Accept invitation** button. Accepting adds them as a member and deletes the invite.
+Once the address is verified, Booqora finds the invite. The onboarding page shows "You've been invited to join <workspace>" with the role and an **Accept invitation** button. Accepting adds them as a member and deletes the invite.
 :::
 
 Pending invites are listed under **Pending invites** with the role, who invited them and when. Admins can **Revoke** an invite.

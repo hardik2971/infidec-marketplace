@@ -3,7 +3,7 @@ title: Changelog
 description: Release history of Booqora.
 ---
 
-## v1.0.3 — 12 December 2026
+## v1.0.3 — 16 December 2026
 
 Mobile App build `1.0.3+4`.
 
@@ -11,6 +11,8 @@ Mobile App build `1.0.3+4`.
 - **No more platform-wide payment secrets.** `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `STRIPE_SECRET_KEY`, `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` and the `RAZORPAY_CURRENCY`, `PAYPAL_ENV`, `PAYPAL_CURRENCY` options are gone; only the three SMTP secrets remain ([Secrets & Environment](doc:installation/environment-configuration)). Every provider charges in the store currency.
 - **Firestore rules**: new `paymentAccounts/{wid}` match that denies all client access ([Security Rules](doc:api/security-rules)).
 - **Firestore rules**: a pending team invite (`invites/{email}`) can only be updated by an admin of the workspace that sent it, and its `workspaceId` can no longer change, so another workspace cannot take over someone else's invitation ([Security Rules](doc:api/security-rules)). Inviting an e-mail that already has a pending invitation from another workspace now shows a clear message.
+- **Team invites need a verified e-mail address.** The Firestore rules now require `email_verified` wherever an invite is matched by e-mail (reading, accepting and deleting it), so registering an invited address first no longer gives access to the workspace. Sign-up sends a verification e-mail, and the onboarding page of the Rental Platform and the Mobile App asks invited users to verify before they can see and accept the invitation ([Team, Roles & Security](doc:admin/team-security)).
+- **Onboarding**: creating or joining a workspace no longer sometimes stays on the onboarding page until it is reloaded.
 - **Subscription plans removed.** The Starter / Pro / Business plans, prices, the 14-day trial, the trial banner and the seat limits were removed from the Rental Platform, the Mobile App and the Marketing Website (including the `/pricing` page). *Settings → Account and billing* is now *Settings → Account* ([Account](doc:admin/account)). There is no limit on team members.
 
 :::warning Updating from v1.0.2

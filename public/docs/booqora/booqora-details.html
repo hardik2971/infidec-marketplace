@@ -1,6 +1,6 @@
 <h2 id="overview">Booqora | Rental Management and Online Booking Platform</h2>
 
-<p><em>Version 1.0.3 – Updated 12 December 2026 – Mobile app build 1.0.3+4</em></p>
+<p><em>Version 1.0.3 – Updated 16 December 2026 – Mobile app build 1.0.3+4</em></p>
 
 <p><strong>Please note: the mobile app is provided for Android only.</strong> The Flutter mobile app is provided and
   configured for <strong>Android only</strong>. iOS is not set up and not supported. The package also includes the
@@ -15,7 +15,8 @@
   <a href="https://marketplace.infidec.com/docs/booqora/docs/admin/third-party-costs" rel="nofollow">Third-Party Service
     Costs</a> chapter of the documentation.</p>
 
-<p><strong>Use of AI tools:</strong> AI coding assistants were used to help write and refactor parts of the source
+<h2 id="ai-disclosure">AI disclosure</h2>
+<p><strong>AI tools were used to create this item.</strong> AI coding assistants were used to help write and refactor parts of the source
   code and the documentation, and to help lay out the preview images, which are built from real screenshots of the
   app. All code was reviewed, tested and integrated by the author. The in-app assistant Bora is rule-based and needs
   no AI API key.</p>
@@ -374,7 +375,7 @@ Demo@12345</pre>
 
 <h2 id="changelog">Changelog</h2>
 
-<h3>Version 1.0.3 – 12 December 2026</h3>
+<h3>Version 1.0.3 – 16 December 2026</h3>
 <pre>- Mobile app build 1.0.3+4.
 - Each business connects its own Razorpay, Stripe and PayPal accounts
   in Settings → Payment providers, so customer payments go directly to that business.
@@ -382,6 +383,8 @@ Demo@12345</pre>
 - Subscription plans, the trial and seat limits removed. No limit on team members.
 - Firestore rules: a pending team invite can only be changed by an admin of the
   workspace that sent it, and can never be moved to another workspace.
+- Team invites can only be read and accepted with a verified e-mail address. Sign-up
+  sends a verification e-mail and the apps ask invited users to verify first.
 </pre>
 
 <h3>Version 1.0.2 – 3 December 2026</h3>

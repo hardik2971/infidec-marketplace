@@ -56,7 +56,7 @@ The defaults are: timezone `Asia/Kolkata`, date format `dd-MM-yyyy`, metric unit
 
 ## 3. Invite your team
 
-Go to **Settings → Team → Invite team member**, enter an e-mail and choose **Admin** or **Member**. This writes `invites/{email}`. When that person signs up (or signs in) with the same e-mail, the `/welcome` page shows *You've been invited to join …* with an **Accept invitation** button, so they join your workspace instead of creating a new one. See [Team, Roles & Security](doc:admin/team-security).
+Go to **Settings → Team → Invite team member**, enter an e-mail and choose **Admin** or **Member**. This writes `invites/{email}`. When that person signs up (or signs in) with the same e-mail, the `/welcome` page asks them to verify the address first. After they open the link in the verification e-mail, it shows *You've been invited to join …* with an **Accept invitation** button, so they join your workspace instead of creating a new one. See [Team, Roles & Security](doc:admin/team-security).
 
 ## Owners, admins and members
 
