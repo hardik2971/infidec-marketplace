@@ -23,9 +23,9 @@ export const voxpilotProduct: Product = {
   chips: ["Workspace Platform", "Super Admin", "Mobile App", "Website", "Voice Widget", "REST API"],
   summary:
     "Launch your own AI calling SaaS: build human-sounding voice agents and visual call flows, run compliant outbound campaigns and inbound lines, qualify leads automatically, book appointments and manage everything in a built-in CRM — with analytics, credits billing, a Super Admin console and a Flutter app for Android and iOS.",
-  version: "1.4.1",
+  version: "1.4.2",
   releaseDate: "24-11-2026",
-  lastUpdate: "09-12-2026",
+  lastUpdate: "17-12-2026",
   platform: "Node.js 22+",
   techStack: ["React 19", "Node.js", "Express 5", "PostgreSQL + pgvector", "Drizzle ORM", "Flutter"],
   integrations: [
@@ -183,6 +183,7 @@ export const voxpilotContent: ProductContent = {
 
   revenue: [
     { title: "Subscription Plans", text: "Sell monthly or yearly plans with included credits, agent, number and seat limits." },
+    { title: "Account Deletion", text: "Users delete their own account on the web or in the app, as Google Play requires; a workspace left with no members is erased after 30 days." },
     { title: "Calling Credits", text: "Sell credit packages — 1 credit ≈ 1 call minute — with your own margin on telephony and AI." },
     { title: "Phone Numbers", text: "Resell local and toll-free numbers to workspaces." },
     { title: "Done-For-You Agents", text: "Offer agent building, flows and campaign setup as a service." },

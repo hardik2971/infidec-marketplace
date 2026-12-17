@@ -3,7 +3,7 @@ title: Release Build & Keystore
 description: Create your upload keystore, add android/key.properties, bump the version, build the signed Android App Bundle and APK, and verify the signature with apksigner.
 ---
 
-Google Play accepts only **Android App Bundles** (`.aab`) signed with **your** upload key. The app ships as package `com.infidec.voxpilot`, version `1.0.3+4`. Change the package name to your own before the first upload ([Change Package Name](doc:app/change-package-name)).
+Google Play accepts only **Android App Bundles** (`.aab`) signed with **your** upload key. The app ships as package `com.infidec.voxpilot`, version `1.0.4+5`. Change the package name to your own before the first upload ([Change Package Name](doc:app/change-package-name)).
 
 ## How release signing works
 
@@ -97,17 +97,17 @@ storeFile=<absolute-path-to>/upload-keystore.jks
 `version:` in `pubspec.yaml` holds both numbers:
 
 ```yaml title="apps/mobile/pubspec.yaml"
-version: 1.0.3+4     # versionName 1.0.3, versionCode 4
+version: 1.0.4+5     # versionName 1.0.4, versionCode 5
 ```
 
 | Part | Becomes | Rule |
 |---|---|---|
-| Before `+` (`1.0.3`) | Android `versionName`, iOS `CFBundleShortVersionString` | What users see. Raise it as you like. |
+| Before `+` (`1.0.4`) | Android `versionName`, iOS `CFBundleShortVersionString` | What users see. Raise it as you like. |
 | After `+` (`4`) | Android `versionCode`, iOS `CFBundleVersion` | Must **increase for every upload** to Google Play, even to a testing track. Play refuses a version code it has already seen. |
 
 For the next release use, for example, `1.0.4+5`. You can also override both at build time with `--build-name=1.0.4 --build-number=5`.
 
-The app reads its version from the build (`package_info_plus`, in `lib/core/app_version.dart`), so the **More** tab footer (*VoxPilot for mobile · v1.0.3 (4)*) and **Profile & settings → About → Version** always show what you built. There is no version text to edit in the code.
+The app reads its version from the build (`package_info_plus`, in `lib/core/app_version.dart`), so the **More** tab footer (*VoxPilot for mobile · v1.0.4 (5)*) and **Profile & settings → About → Version** always show what you built. There is no version text to edit in the code.
 
 ## 4. Before every release
 

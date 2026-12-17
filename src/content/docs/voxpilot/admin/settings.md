@@ -89,6 +89,17 @@ This tab is about **your own account**, in every workspace:
 - **Profile**: change your **Full name**. The **Email** shows whether it is verified.
 - **Change password**: enter the current password and a new one with at least 8 characters, an uppercase letter, a lowercase letter and a number, then **Update password**.
 - **Active sessions**: every device signed in to your account, with browser, operating system, IP and last activity. **Sign out all devices** revokes every session, including the current one.
+- **Delete account**: **Delete my account…** permanently deletes your own account. It first shows what happens to each of your workspaces, then asks for your password and the word `DELETE`. See [Delete your account](#delete-your-account).
+
+### Delete your account
+
+| Your situation in a workspace | What happens |
+|---|---|
+| Other members remain and someone else is an owner (or you are not an owner) | You leave it. The workspace and the records you created stay; they are no longer linked to you, and the other members get a notification. |
+| You are the **only owner** and other members remain | Deletion is refused until you make another member an owner ([Team, Roles & Permissions](doc:admin/team-roles)) or remove the other members. |
+| You are the **only member** | The workspace is **closed** at once (calls, campaigns and the website widget stop, the subscription is cancelled) and **erased with all its data and files after 30 days**. Export what you need first. |
+
+Your sign-in, sessions and personal notifications are removed straight away and you get a confirmation e-mail. Within the 30 days the Super Admin can reopen a closed workspace ([Tenants](doc:superadmin/tenants#tenant-statuses)). The same option is in the mobile app under **Profile & settings → Delete account**, and the public page `/delete-account` explains it without signing in (use its address as the deletion link in Google Play's Data safety form). Super Admin accounts cannot be deleted here.
 
 ## Workspaces
 

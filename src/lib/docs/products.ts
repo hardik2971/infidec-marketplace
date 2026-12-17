@@ -1396,8 +1396,8 @@ const voxpilot: DocsProduct = {
   tagline: "Complete guide for the VoxPilot AI voice calling agents, lead generation & CRM SaaS platform",
   description:
     "Install, configure, brand and publish VoxPilot: the Node.js API and job worker on PostgreSQL, the React workspace platform and Super Admin console, the marketing website, telephony and AI providers, and the Flutter mobile app for Android and iOS.",
-  version: "1.4.1",
-  updated: "9 December 2026",
+  version: "1.4.2",
+  updated: "17 December 2026",
   colors: { accent: "#7C3AED", ink: "#5B21B6", soft: "#F3EEFF" },
   logo: "/docs/voxpilot/logo.png",
   productUrl: "/products/voxpilot-ai-voice-calling-agents-crm-saas",
@@ -1548,7 +1548,7 @@ const voxpilot: DocsProduct = {
     {
       key: "app",
       title: "Mobile App",
-      description: "Configure, re-brand and publish the Flutter workspace app for Android and iOS (com.infidec.voxpilot, version 1.0.3).",
+      description: "Configure, re-brand and publish the Flutter workspace app for Android and iOS (com.infidec.voxpilot, version 1.0.4).",
       icon: "Smartphone",
       badge: "Android & iOS",
       tab: true,

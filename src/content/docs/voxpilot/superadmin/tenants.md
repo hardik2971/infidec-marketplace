@@ -28,7 +28,7 @@ Search by **name or slug**, filter by **status** and **plan**, and page through 
 | `active` | Paying or free customer in good standing | Works normally |
 | `past_due` | A payment failed | Works, with a banner: "Update billing to keep calling." |
 | `suspended` | Stopped by you | API calls are refused with "This workspace is suspended. Contact support or review billing." Only billing, the current-workspace endpoint and notifications stay open |
-| `closed` | Account closed | Same block as suspended |
+| `closed` | Account closed | Same block as suspended. When the last member deleted their account, the detail page shows **Will be erased on …**: after 30 days the maintenance job erases the workspace with all its data and files, and its phone numbers return to the pool. Set the status back to **Active** before then to keep it; that cancels the erase. |
 
 ![Tenant detail](/docs/voxpilot/images/admin-tenant-detail.webp "Tenant detail with KPIs, plan and subscription, members, credit ledger and payments")
 

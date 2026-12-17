@@ -1,8 +1,30 @@
 ---
 title: Changelog
-description: Release history of VoxPilot, from the first multi-tenant release to the flow builder, the Flutter mobile app, the optional Firebase Hosting layout, demo mode and server-enforced team seat limits, with upgrade steps.
+description: Release history of VoxPilot, from the first multi-tenant release to the flow builder, the Flutter mobile app, the optional Firebase Hosting layout, demo mode, server-enforced team seat limits and self-service account deletion, with upgrade steps.
 ---
 
+## v1.4.2 — 17 Dec 2026
+
+Self-service account deletion on the web and in the app, and Mobile App 1.0.4.
+
+**Platform**
+
+- **Delete my account** in Settings → Profile & security. A summary shows what happens to each workspace, then the password and the word `DELETE` confirm it ([Delete your account](doc:admin/settings#delete-your-account)).
+- A workspace whose **only member** deletes their account is closed at once and **erased with all its data and files after 30 days** (local disk, the platform bucket and the workspace's own bucket). Its phone numbers return to the pool. The Super Admin sees **Will be erased on …** and can reopen it before then ([Tenants](doc:superadmin/tenants#tenant-statuses)).
+- The only owner of a workspace with other members must make someone else an owner first. Other members just leave; their records stay with the workspace.
+- New public page `/delete-account` (footer link) to give Google Play as the account-deletion link. The Privacy Policy points to it.
+- The Ubuntu update script waits up to 30 seconds for the API to start before checking its health.
+- 301 automated tests (7 new account-deletion tests).
+
+**Mobile App 1.0.4 (build `1.0.4+5`)**
+
+- **Profile & settings → Delete account**, with the same summary, password and `DELETE` confirmation.
+
+**Upgrade notes**
+
+- One database migration (`0006_account_deletion`: two new columns on workspaces). `update-ubuntu.sh` applies it.
+- No new `.env` values.
+- In Google Play Console → **Data safety → Data deletion**, answer that users can delete their account in the app and give `https://your-domain/delete-account` as the web link.
 ## v1.4.1 — 09 Dec 2026
 
 Team seat limits enforced by the server, and Mobile App 1.0.3.
@@ -133,6 +155,7 @@ First release of VoxPilot.
 | 27 November 2026 | Flutter mobile app for Android and iOS; widget page; home page hero; this documentation |
 | 04 December 2026 | v1.4.0: `DEMO_MODE` demo logins, scrolling popups, 503 for a missing web build, Mobile App 1.0.2 (`com.infidec.voxpilot`), Play Store listing pack |
 | 09 December 2026 | v1.4.1: server-enforced team seat limits, seat usage on the Team page, Mobile App 1.0.3 |
+| 17 December 2026 | v1.4.2: delete my account (web and app), closed workspaces erased after 30 days, `/delete-account` page, Mobile App 1.0.4 |
 
 ## Updating an existing installation
 
