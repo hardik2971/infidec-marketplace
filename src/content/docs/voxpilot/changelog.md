@@ -14,7 +14,8 @@ Team seat limits enforced by the server, and Mobile App 1.0.3.
 - **Reactivating a member** needs a free seat.
 - **Plan changes respect seats**: a workspace cannot switch itself to a plan with fewer seats than active members. When the platform moves a workspace to a smaller plan (cancellation, non-renewal or a Super Admin change), everyone keeps access, the workspace gets an *over its seat limit* notification and cannot add members until it is back within the plan ([Billing, Plans & Credits](doc:admin/billing-credits#plan-changes-and-team-seats)).
 - The **Team** page shows seat usage (*“4 of 10 seats used · 2 held by open invitations”*) and disables **Invite teammate** and **Reactivate** when no seat is free.
-- 288 automated tests (7 new seat-limit tests).
+- **Editing one field keeps everything else.** Changing a contact's tag, stage or notes keeps its name; editing a campaign keeps its schedule, limits and goal, and a running campaign's settings can be saved; changing one compliance setting keeps the allowed countries, calling hours and terms; plan, credit-package and automation edits keep their other fields.
+- 294 automated tests (7 new seat-limit tests, 6 new partial-edit tests).
 
 **Mobile App 1.0.3 (build `1.0.3+4`)**
 
