@@ -3,6 +3,24 @@ title: Changelog
 description: Release history of Booqora.
 ---
 
+## v1.0.4 — 23 December 2026
+
+Mobile App build `1.0.4+6`.
+
+- **Optional subscription plans.** The platform owner creates free and paid plans with monthly and yearly prices and limits on products, team members, the online store and online payments. Plan fees are paid through the owner's own Stripe or Razorpay account, separate from each business's booking payments. Subscriptions are off in the package ([Subscription Plans](doc:admin/subscription-plans)).
+- **Limits enforced on the server.** Product and team counters in `usage/{workspaceId}` are checked by the Firestore rules; `onlineOrder`, `paymentConfig` and `createPayment` check the online store and online payments. A workspace whose plan has ended becomes read-only; nothing is deleted.
+- **Platform admin** (`/platform`), for the platform owner only: Income, Plans, Workspaces (plan, status, dates, payment method, payments and billing history; complimentary access, trials, end access) and Billing settings. The role is granted only by `functions/scripts/set-platform-admin.mjs`.
+- **Settings → Plan & billing** for workspace owners: plan, usage, checkout, cancel and invoices, plus banners for trials, failed payments and read-only workspaces. Hidden for the platform owner.
+- **New Cloud Functions**: `billing`, `platformBilling`, `stripeBillingWebhook`, `razorpayBillingWebhook`, `billingDaily`, `onWorkspaceCreated` and `onBillingChanged`.
+- **Mobile App** shows the plan status and follows the plan counters. It has no in-app purchases.
+- **Marketing Website**: new `/pricing` page that reads the plans live.
+- Verification and password-reset e-mails are sent by Firebase Authentication directly.
+- App pages are never cached by Firebase Hosting, so each deploy shows at once.
+
+:::warning Updating from v1.0.3
+Deploy the Firestore rules, the functions and the platform together (`firebase deploy --only firestore:rules,functions,hosting --project your-firebase-project-id`), and release Mobile App `1.0.4+6` at the same time: older app versions cannot add or delete products under the new rules. Subscriptions stay off until you switch them on; when you do, existing workspaces get complimentary access.
+:::
+
 ## v1.0.3 — 16 December 2026
 
 Mobile App build `1.0.3+4`.

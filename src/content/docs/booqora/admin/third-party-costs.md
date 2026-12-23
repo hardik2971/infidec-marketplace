@@ -15,6 +15,7 @@ The figures below are typical list prices at the time of writing and are only a 
 |---|---|---|
 | **Firebase (Blaze plan)** | Backend, database, logins, file storage, hosting, Cloud Functions | **No**, Booqora runs on Firebase |
 | **Payment gateway** (Razorpay, Stripe, PayPal) | Online payments in the Online Store, the platform and the app | Yes, staff can still record cash, card, bank and UPI payments by hand |
+| **Stripe or Razorpay for plan fees** | Only if you switch on [Subscription Plans](doc:admin/subscription-plans) and charge rental businesses | Yes, plans are off in the package |
 | **SMTP e-mail** (e.g. Gmail / Google Workspace) | Booking confirmations, payment receipts, sending documents | Technically yes, but no e-mails are sent |
 | **Domain name** | Your own platform, store and website addresses | Yes, the free `*.web.app` addresses work, but a domain is recommended |
 | **Google Play developer account** | Publishing the Android app | Only if you skip Android |
@@ -52,6 +53,8 @@ Gateways charge **per successful transaction**, not per month. Typical rates:
 | **PayPal** | A percentage plus a fixed fee, higher for cross-border payments | Charged to the business that connects its own PayPal account; charges in the store currency when PayPal supports it |
 
 Booqora itself adds no fee. See [Payment Gateways](doc:admin/payment-gateways).
+
+If you switch on [Subscription Plans](doc:admin/subscription-plans), Stripe or Razorpay also charge their usual fee on every plan payment, paid from the platform owner's account.
 
 ## SMTP e-mail
 

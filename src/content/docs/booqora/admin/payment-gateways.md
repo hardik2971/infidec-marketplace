@@ -43,6 +43,10 @@ Paste the keys and click **Test and save**. The `paymentAccount` Cloud Function 
 Once connected, the card shows **Connected · Test mode** or **Connected · Live**. Use **Offer to customers** to switch the provider on or off at checkout, and choose what customers pay in [Checkout & Fulfilment](doc:store/checkout).
 :::
 
+:::note Subscription plan fees
+These are the keys for **customer** payments. If you charge rental businesses a plan fee, the platform owner connects a separate Stripe or Razorpay account in **Platform admin → Billing settings** ([Subscription Plans](doc:admin/subscription-plans)).
+:::
+
 **Update keys** replaces the saved keys (for example when you move from test to live). **Disconnect** deletes them from the server; customers can no longer pay with that provider. Each change is written to the workspace activity log ("Stripe account connected").
 
 ## Allow your domain for redirects

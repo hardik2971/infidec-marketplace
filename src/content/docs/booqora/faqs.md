@@ -15,7 +15,7 @@ No. Everything runs on Firebase: Hosting serves the platform and the website, an
 Many. Every person who signs up on the Rental Platform creates their own **workspace** with its own products, orders, customers, settings and Online Store. You can run it for your own rental business or offer it to other rental businesses.
 
 ### Does Booqora include subscription plans or billing of workspaces?
-No. Booqora has no subscription plans, trial or seat limits, and nothing in the platform, the app or the website asks for a subscription payment. Every workspace has all features ([Account](doc:admin/account)).
+Yes, from v1.0.4, as an option that is off in the package. The platform owner creates free and paid plans, and each rental business pays its plan fee through the owner's Stripe or Razorpay account. Limits on products, team members, the online store and online payments are enforced by the Firestore rules and Cloud Functions. While plans are off, every workspace has all features ([Subscription Plans](doc:admin/subscription-plans)).
 
 ## Installation & Firebase
 

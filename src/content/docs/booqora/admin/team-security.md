@@ -21,7 +21,7 @@ Only the **owner** can change another person's role (Admin or Member) or remove 
 
 ![Team settings](/docs/booqora/images/platform-settings-team.webp "Team summary, the members table and pending invites")
 
-The header shows "Team — N active" and a summary card with the number of team members and pending invites. **There is no limit on the number of team members**: Booqora has no plans or seats.
+The header shows "Team — N active" and a summary card with the number of team members and pending invites. There is no limit on the number of team members unless the platform owner has switched on [Subscription Plans](doc:admin/subscription-plans); then the workspace's plan sets the number of seats, and an invite needs a free seat.
 
 ### Inviting someone
 

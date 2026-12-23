@@ -67,7 +67,7 @@ Go to **Settings → Team → Invite team member**, enter an e-mail and choose *
 | **Member** | Work with all workspace data; cannot manage the team |
 
 :::note Several businesses on one installation
-Because every sign-up can create a workspace, one installation can host many rental businesses, each fully isolated by the security rules. Each business connects its **own** Razorpay, Stripe or PayPal account, so its customers' payments go directly to that business ([Payment Gateways](doc:admin/payment-gateways)). There are no plans, trial or seat limits ([Account](doc:admin/account)). If you want a private installation for a single business, keep the sign-up link off your public pages and invite staff instead.
+Because every sign-up can create a workspace, one installation can host many rental businesses, each fully isolated by the security rules. Each business connects its **own** Razorpay, Stripe or PayPal account, so its customers' payments go directly to that business ([Payment Gateways](doc:admin/payment-gateways)). There are no plans, trial or seat limits unless you switch on [Subscription Plans](doc:admin/subscription-plans). If you want a private installation for a single business, keep the sign-up link off your public pages and invite staff instead.
 :::
 
 **Next:** [Custom Domains & SSL →](doc:installation/domains)
