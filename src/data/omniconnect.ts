@@ -1,5 +1,5 @@
 /**
- * OmniConnect — WhatsApp Business automation, team inbox, campaigns, chatbots & commerce SaaS (Laravel + Next.js).
+ * OmniConnect — omnichannel team inbox, calls, campaigns, chatbots, AI, CRM & commerce SaaS (Laravel + Next.js).
  * Product card data + product-page content. Documentation: /docs/omniconnect
  */
 import type { Product } from "./products";
@@ -22,7 +22,7 @@ export const omniconnectProduct: Product = {
   tagline: "WhatsApp Business Automation SaaS",
   chips: ["Customer Platform", "Marketing Website", "Laravel API", "Team Inbox", "Chatbot Builder", "REST API"],
   summary:
-    "Launch your own WhatsApp Business platform: a shared team inbox, broadcast campaigns with approved templates, a visual chatbot builder, automation rules, drips, WhatsApp Flows, browser calling, an AI assistant, in-chat commerce and payments, HubSpot, Google Sheets and Shopify connectors, analytics and subscription billing — multi-tenant and ready to sell as SaaS.",
+    "Launch your own customer conversation platform: one team inbox for WhatsApp, Instagram, Messenger, Telegram, SMS, e-mail and website chat, WhatsApp and phone calls with AI voice bots, campaigns on every channel, Meta ads and social posts, chatbots, AI agents and Copilot, CRM pipelines and bookings, in-chat commerce, integrations, analytics and subscription billing — multi-tenant and ready to sell as SaaS.",
   version: "1.0.0",
   releaseDate: "08-12-2026",
   lastUpdate: "24-12-2026",
@@ -40,7 +40,7 @@ export const omniconnectProduct: Product = {
     "Scoped REST API & Outgoing Webhooks",
     "SMTP, Web Push, FCM & APNs",
   ],
-  image: "/images/omniconnect-banner-v2-923x470.png",
+  image: "/images/omniconnect-banner-v3-923x470.png",
   bannerArt: true,
 };
 
@@ -52,9 +52,9 @@ export const omniconnectContent: ProductContent = {
   changelogUrl: "/docs/omniconnect/docs/changelog",
 
   overview: [
-    "OmniConnect is a complete multi-tenant SaaS for running WhatsApp Business at scale. Teams answer every customer from one shared inbox, send approved broadcast campaigns, automate replies with a no-code chatbot builder and rules, take calls in the browser and sell inside the chat — while you run it as your own branded platform and charge monthly or annual subscriptions.",
-    "The package includes the Customer Platform (Next.js) with the team inbox, contacts and segments, message templates, campaigns, chatbots, automation rules, drips and sequences, WhatsApp Flows, groups, calling, AI assistant and knowledge base, commerce, connectors, analytics, billing and settings; a Marketing Website (Next.js) with pricing, feature, solution and integration pages and lead forms; and a Laravel 12 API with queues, a scheduler, Reverb websockets, a scoped public REST API and signed outgoing webhooks.",
-    "Workspaces connect their own WhatsApp number through Meta Embedded Signup. AI features run on Google Gemini, OpenAI or Claude. Payment links and QR codes use each workspace's Razorpay or Creem account, and Shopify, HubSpot and Google Sheets connectors keep orders and contacts in sync. Ten granular roles, teams, two-factor sign-in, plan limits and a 14-day trial are built in.",
+    "OmniConnect is a complete multi-tenant SaaS for customer conversations. Teams answer WhatsApp, Instagram, Messenger, Telegram, SMS, e-mail and website chat from one shared inbox, take calls, send campaigns on every channel, automate replies with chatbots and AI agents, track deals in a CRM and sell inside the chat, while you run it as your own branded platform and charge monthly or yearly subscriptions.",
+    "The package includes the Customer Platform (Next.js) with the team inbox, WhatsApp and phone calls, voice bots and voice campaigns, contacts, ad leads, sales pipelines, calendar and booking links, templates, campaigns, Meta ads, social posts, Comment to DM, chatbots, automation rules, drips, WhatsApp Flows, AI agents, Copilot and knowledge base, commerce, integrations, analytics, billing, support desk and settings; a Marketing Website (Next.js) with pricing, feature, solution and integration pages and lead forms; and a Laravel 12 API with queues, a scheduler, Reverb websockets, a scoped public REST API, signed outgoing webhooks and 739 automated tests.",
+    "Workspaces connect WhatsApp through Meta Embedded Signup, and Instagram and Messenger with one Facebook sign-in. Calls and SMS run on Twilio or Exotel numbers. AI features run on OpenAI, Anthropic, Gemini or any OpenAI-compatible provider. Payment links and QR codes use each workspace's Razorpay or Creem account, and Shopify, WooCommerce, HubSpot, Salesforce, Zoho, Google Sheets and Google Calendar integrations keep orders, contacts and bookings in sync. Starter, Pro and Enterprise plans with limits checked on the server, ten roles, two-factor sign-in, a 14-day trial and English, Hindi and Spanish interfaces are built in.",
   ],
 
   demos: [
@@ -66,38 +66,46 @@ export const omniconnectContent: ProductContent = {
     { label: "Customer Platform Demo", href: "https://omniconnect-infidec-platform.web.app/signin" },
   ],
   demoNote:
-    "Sign in to the Customer Platform with the demo login, or click the demo access card on the sign-in page. The demo workspace has no WhatsApp number connected, so messages are not sent, but every module can be explored.",
-  credentials: [{ panel: "Customer Platform (owner)", email: "demo@omniconnect.app", password: "Demo@12345" }],
+    "Sign in to the Customer Platform with the demo login, or click the demo access card on the sign-in page. The Lumen Living sample workspace has no channels connected, so messages and calls are not sent, but every module can be explored. The demo is shared by all visitors and is reset every night.",
+  credentials: [{ panel: "Customer Platform (owner)", email: "demo@omniconnect.test", password: "Demo@12345" }],
 
   showcase: [
     {
       id: "features",
       label: "Platform",
-      title: "One platform for every WhatsApp conversation",
-      intro: "Inbox, campaigns, automation, AI and commerce on one live backend.",
+      title: "One platform for every customer conversation",
+      intro: "Seven channels, calls, CRM, campaigns, automation, AI and commerce on one live backend.",
       images: [
-        sc("01-hero", 1221, "OmniConnect customer platform with the team inbox, dashboard, campaigns, chatbots, AI assistant and commerce"),
+        sc("01-hero", 1136, "OmniConnect team inbox for WhatsApp, Instagram, Messenger, Telegram, SMS, e-mail and website chat, with the dashboard and the official WhatsApp Cloud API"),
         sc("02-use-cases", 876, "Made for D2C and e-commerce, real estate, education, healthcare, travel, financial services, local services and agencies"),
-        sc("03-ecosystem", 1685, "Customer Platform, Marketing Website, Laravel API with Reverb and the WhatsApp Cloud API with AI, payments and connectors"),
-        sc("04-how-it-works", 1078, "From capturing a lead to engaging, automating, selling and measuring on WhatsApp"),
+        sc("03-ecosystem", 1330, "Customer Platform, Marketing Website and Laravel API, connected to Meta, Telegram, Twilio, Exotel, AI providers, payments, stores and CRMs"),
+        sc("04-how-it-works", 1054, "From capturing a lead to engaging, automating, selling and measuring, across every channel"),
       ],
     },
     {
       id: "platform",
       label: "Customer Platform",
-      title: "Everything a WhatsApp team needs",
+      title: "Everything a customer team needs",
       intro: "Every module from the live product, shown with demo data.",
       images: [
-        sc("05-team-inbox", 1319, "Team inbox with assignment, tags, notes, canned responses, AI reply suggestions and the 24-hour window"),
-        sc("06-campaigns-templates", 1319, "Message templates with live preview and broadcast campaigns with delivery and read stats"),
-        sc("07-chatbot-builder", 1300, "Visual no-code chatbot builder with templates, AI flow generation and human handover"),
-        sc("08-automation-ai", 1300, "Automation rules, drips and sequences, WhatsApp Flows and the AI knowledge base"),
-        sc("09-commerce-payments", 1256, "Catalog, orders, checkout, payment links and QR codes with Razorpay or Creem, and Shopify cart recovery"),
-        sc("10-connectors-api", 1235, "HubSpot, Google Sheets and Shopify connectors, scoped API tokens and signed outgoing webhooks"),
-        sc("11-analytics", 1236, "Inbox, operator and WhatsApp calls analytics with scheduled e-mail reports"),
-        sc("12-settings-billing", 1235, "WhatsApp channel, team and roles, two-factor security, plans, usage and billing"),
-        sc("13-website", 1236, "OmniConnect marketing website with pricing, features, integrations and book-a-demo pages"),
-        sc("14-all-platform-screens", 2559, "All OmniConnect customer platform screens"),
+        sc("05-team-inbox", 1254, "Team inbox with assignment, tags, notes, canned responses, AI reply suggestions and the 24-hour window"),
+        sc("06-omnichannel", 1239, "Seven channels in one inbox: WhatsApp, Instagram, Messenger, Telegram, SMS, e-mail inbox and website chat widget"),
+        sc("07-calls-voice", 1209, "WhatsApp calls in the browser, written-out calls, Twilio and Exotel phone numbers, AI voice bots and voice campaigns"),
+        sc("08-crm-sales", 1219, "Contacts with lifecycle stages, Meta ad leads, sales pipelines and deals, calendar and booking links"),
+        sc("09-campaigns-templates", 1219, "Message templates with live preview and broadcast campaigns with delivery and read stats"),
+        sc("10-marketing-social", 1265, "Campaigns on every channel with a fallback channel, e-mail templates, Meta ads, social posts and Comment to DM"),
+        sc("11-chatbot-builder", 1199, "Visual no-code chatbot builder with templates, AI flow generation and human handover"),
+        sc("12-automation-ai", 1254, "Automation rules, drips and sequences, WhatsApp Flows and the AI knowledge base"),
+        sc("13-ai-agents-copilot", 1255, "AI agents that answer from your knowledge base and a Copilot that acts only after you confirm, on OpenAI, Anthropic or Gemini"),
+        sc("14-commerce-payments", 1199, "Catalog, orders, checkout, payment links and QR codes with Razorpay or Creem, and cart recovery"),
+        sc("15-connectors-api", 1239, "HubSpot, Salesforce, Zoho, Shopify, WooCommerce, Google Sheets and Google Calendar integrations, API tokens and signed webhooks"),
+        sc("16-analytics", 1199, "Inbox, operator and WhatsApp calls analytics with scheduled e-mail reports"),
+        sc("17-settings-billing", 1219, "Starter, Pro and Enterprise plans with Razorpay or Creem, ten roles, two-factor sign-in, support desk and interface languages"),
+        sc("18-website", 1199, "OmniConnect marketing website with pricing, features, integrations and book-a-demo pages"),
+        sc("19-screens-1", 2000, "Inbox, calls and CRM screens: dashboard, team inbox, channels, WhatsApp calls, voice bots, contacts, contact profile and sales pipelines"),
+        sc("19-screens-2", 2000, "Calendar, campaigns and chatbot screens: calendar, booking links, message templates, campaigns, campaign report, social posts, chatbots and chatbot builder"),
+        sc("19-screens-3", 2000, "Automation, AI and commerce screens: automation rules, WhatsApp Flows, AI agents, Copilot, knowledge base, catalog, all orders and payment links"),
+        sc("19-screens-4", 2000, "Integrations, analytics and admin screens: discount codes, integrations, webhooks, inbox analytics, plans and billing, team and roles, help tickets and security"),
       ],
     },
     {
@@ -105,45 +113,45 @@ export const omniconnectContent: ProductContent = {
       label: "Tech Stack & Requirements",
       title: "Modern, typed and self-hosted",
       images: [
-        sc("15-tech-stack", 1238, "OmniConnect tech stack: Laravel 12, PHP, MySQL 8, Reverb, Sanctum, Next.js 16, React 19, Tailwind CSS 4, WhatsApp Cloud API, Gemini, OpenAI, Claude, Razorpay, Creem, Shopify, HubSpot and Google"),
-        sc("16-what-you-get", 768, "Everything included in the OmniConnect package and what you need to launch"),
+        sc("20-tech-stack", 1073, "OmniConnect tech stack: Laravel 12, PHP 8.2+, MySQL 8, Reverb, Next.js 16, React 19, TypeScript, Tailwind CSS 4, Node.js 22, WhatsApp, Instagram, Messenger, Telegram, Twilio, Exotel, OpenAI, Anthropic, Gemini, Razorpay, Creem, Shopify, WooCommerce, HubSpot, Salesforce, Zoho and Google"),
+        sc("21-what-you-get", 867, "Everything included in the OmniConnect package and what you need to launch"),
       ],
     },
   ],
 
   why: [
-    { title: "One Shared WhatsApp Inbox", text: "Assignment, teams, tags, notes, canned responses and realtime updates so no customer waits." },
-    { title: "Campaigns That Convert", text: "Approved templates, segments, scheduling and per-recipient delivery and read reports." },
-    { title: "No-Code Automation", text: "A visual chatbot builder, rules, drips, sequences and WhatsApp Flows with human handover." },
-    { title: "AI Built In", text: "Reply suggestions, conversation summaries, copywriting, compliance checks and a knowledge base on Gemini, OpenAI or Claude." },
-    { title: "Sell Inside the Chat", text: "Catalog with WhatsApp catalog sync, orders, checkout, payment links and QR codes, order updates and Shopify cart recovery." },
-    { title: "SaaS-Ready From Day One", text: "Multi-tenant workspaces, ten roles, plans, usage limits, trials and subscription billing." },
+    { title: "Seven Channels, One Inbox", text: "WhatsApp, Instagram, Messenger, Telegram, SMS, e-mail and website chat with assignment, teams, tags, notes and realtime updates." },
+    { title: "Calls & Voice Bots", text: "WhatsApp calls in the browser, written out afterwards; Twilio and Exotel numbers with AI voice bots and voice campaigns." },
+    { title: "CRM Built In", text: "Lifecycle stages, Meta ad leads, sales pipelines and deals, a calendar and public booking links." },
+    { title: "Marketing on Every Channel", text: "Campaigns with a fallback channel, e-mail templates, Meta ads, social posts and Comment to DM." },
+    { title: "Automation & AI Agents", text: "Chatbot builder, rules, drips, WhatsApp Flows, AI agents on your knowledge base and a Copilot that acts only after you confirm." },
+    { title: "SaaS-Ready From Day One", text: "Starter, Pro and Enterprise plans enforced on the server, ten roles, 2FA, Razorpay and Creem billing and a support desk." },
   ],
 
   problems: [
-    { problem: "Customer chats scattered across personal phones", solution: "One shared inbox on the official WhatsApp Cloud API with assignment and teams." },
-    { problem: "Promotions sent from phones get numbers banned", solution: "Approved templates, opt-in contacts and campaign limits keep sending compliant." },
-    { problem: "The same questions answered all day", solution: "Chatbots, canned responses and AI reply suggestions from your knowledge base." },
-    { problem: "Abandoned carts and unpaid orders", solution: "Automatic reminders, payment links and order status updates on WhatsApp." },
-    { problem: "No view of team performance", solution: "Inbox, operator and calls analytics with scheduled e-mail reports." },
-    { problem: "Building a WhatsApp SaaS from scratch is slow", solution: "Production-ready inbox, campaigns, automation, billing and connectors out of the box." },
+    { problem: "Customer chats scattered across phones and apps", solution: "One shared inbox for WhatsApp, Instagram, Messenger, Telegram, SMS, e-mail and website chat." },
+    { problem: "Promotions sent from phones get numbers banned", solution: "Approved templates, opt-in contacts and campaign limits on the official WhatsApp Cloud API." },
+    { problem: "The same questions answered all day", solution: "Chatbots, canned responses and AI agents that answer from your knowledge base." },
+    { problem: "Missed calls and lost leads", solution: "Browser calls, voice bots, ad leads and sales pipelines keep every opportunity in view." },
+    { problem: "Abandoned carts and unpaid orders", solution: "Cart recovery for Shopify and WooCommerce, payment links and order updates in the chat." },
+    { problem: "Building a messaging SaaS from scratch is slow", solution: "Production-ready inbox, calls, CRM, campaigns, AI, billing and integrations out of the box." },
   ],
 
   ecosystem: [
-    { title: "Customer Platform (Next.js)", text: "Inbox, contacts, campaigns, chatbots, automation, AI, commerce, analytics and billing" },
+    { title: "Customer Platform (Next.js)", text: "Inbox, calls, contacts, CRM, campaigns, chatbots, AI agents, commerce, analytics, billing and support desk" },
     { title: "Marketing Website (Next.js)", text: "Features, solutions, integrations, pricing, blog and lead forms" },
     { title: "Laravel API", text: "MySQL, Sanctum, queues, scheduler, Reverb websockets and a scoped public API" },
-    { title: "WhatsApp Cloud API", text: "Embedded Signup, templates, Flows, groups, catalog and Business Calling" },
-    { title: "AI & Payments", text: "Gemini • OpenAI • Claude • Razorpay • Creem" },
-    { title: "Connectors", text: "Shopify • HubSpot • Google Sheets • Webhooks" },
+    { title: "Channels & Calls", text: "WhatsApp Cloud API • Instagram • Messenger • Telegram • Twilio • Exotel • SMTP/IMAP" },
+    { title: "AI & Payments", text: "OpenAI • Anthropic • Gemini • OpenAI-compatible • Razorpay • Creem" },
+    { title: "Integrations", text: "Shopify • WooCommerce • HubSpot • Salesforce • Zoho • Google Sheets & Calendar • Webhooks" },
   ],
 
   requirements: [
-    { title: "Built In:", text: "Laravel 12 (PHP 8.2+), MySQL 8, Laravel Reverb, Next.js 16, React 19, TypeScript, Tailwind CSS 4" },
-    { title: "Server Required:", text: "Ubuntu server with Nginx, PHP-FPM, MySQL 8 and SSL for the API; Firebase Hosting or Node.js for the two web apps" },
+    { title: "Built In:", text: "Laravel 12 (PHP 8.2+), MySQL 8, Laravel Reverb, Next.js 16, React 19, TypeScript, Tailwind CSS 4, Node.js 22" },
+    { title: "Server Required:", text: "Ubuntu server with Nginx, PHP-FPM (8.3 recommended), MySQL 8 and SSL for the API; Node.js 22 with PM2 and Nginx (templates included) or another Node.js host for the two web apps" },
     {
       title: "Third-Party Accounts Required:",
-      text: "A Meta developer app with the WhatsApp Cloud API and an SMTP mailbox. Optional: Google Gemini, OpenAI or Anthropic, Razorpay or Creem, Google Cloud, HubSpot, Shopify Partners and Firebase.",
+      text: "A Meta developer app (WhatsApp, Instagram, Messenger) and an SMTP mailbox. Optional: a Telegram bot, Twilio or Exotel, OpenAI, Anthropic, Gemini or another OpenAI-compatible provider, Razorpay or Creem, Shopify, WooCommerce, HubSpot, Salesforce, Zoho, Google Cloud and Firebase (push).",
     },
   ],
 
@@ -151,18 +159,19 @@ export const omniconnectContent: ProductContent = {
     "Customer Platform (Next.js)",
     "Marketing Website (Next.js)",
     "Laravel API with Queues, Scheduler & Reverb",
-    "MySQL Migrations, Seeders & Demo Account Command",
+    "MySQL Migrations, Seeders & 739 Automated Tests",
+    "Sample-Data Command with Optional Nightly Reset",
     "Public REST API, OpenAPI & Outgoing Webhooks",
-    "Ubuntu Deploy Script, Nginx, systemd & Firebase Configs",
-    "Complete Online Documentation",
+    "Nginx, PM2, systemd & Cron Templates",
+    "Offline & Online Documentation",
     "Lifetime Product Updates",
   ],
 
   revenue: [
-    { title: "Subscription Plans", text: "Sell monthly or annual plans with a free trial, paid through Razorpay or Creem." },
-    { title: "Usage Limits", text: "Cap seats, contacts, campaigns, segments, chatbots, webhooks and API access per plan." },
-    { title: "Done-For-You Setup", text: "Offer number onboarding, template approval, chatbot building and campaign setup as services." },
-    { title: "Commerce Add-ons", text: "Charge for Shopify cart recovery, order automations and payment links." },
+    { title: "Subscription Plans", text: "Sell Starter, Pro and Enterprise plans monthly or yearly with a 14-day trial, paid through Razorpay or Creem." },
+    { title: "Usage Limits", text: "Cap seats, contacts, campaign messages, AI replies, automation runs, chatbots and channels per plan." },
+    { title: "Done-For-You Setup", text: "Offer channel onboarding, template approval, chatbot and voice-bot building and campaign setup as services." },
+    { title: "Commerce Add-ons", text: "Charge for cart recovery, order automations, payment links and store integrations." },
     { title: "White-Label & Agencies", text: "Rebrand the platform and give each client their own workspace." },
     { title: "Custom Integrations", text: "Build paid integrations on the scoped REST API and outgoing webhooks." },
   ],
@@ -170,27 +179,31 @@ export const omniconnectContent: ProductContent = {
   faqs: [
     {
       q: "What do I get when I buy OmniConnect?",
-      a: "The complete source code of the Customer Platform and the Marketing Website (Next.js), the Laravel API with queues, scheduler, Reverb websockets, migrations, seeders and tests, plus deploy scripts, Nginx, systemd and Firebase configs, online documentation and lifetime updates.",
+      a: "The complete source code of the Customer Platform and the Marketing Website (Next.js) and the Laravel API with queues, scheduler, Reverb websockets, migrations, seeders and 739 tests, plus a sample-data command, Nginx, PM2, systemd and cron templates, offline and online documentation and lifetime updates.",
     },
     {
-      q: "Does it use the official WhatsApp API?",
-      a: "Yes. OmniConnect uses the official WhatsApp Cloud API from Meta. Each workspace connects its own number with Embedded Signup, and webhooks are verified with your app secret.",
+      q: "Which channels are supported?",
+      a: "WhatsApp (official Cloud API with Embedded Signup), Instagram and Messenger (one Facebook sign-in), Telegram, SMS through Twilio or Exotel, an e-mail inbox over IMAP and SMTP, and a website chat widget. All of them arrive in the same team inbox.",
     },
     {
-      q: "Who pays for WhatsApp messages?",
-      a: "Meta bills conversations and template messages to the WhatsApp Business account that sends them. These charges are not included in the purchase price.",
+      q: "Can my team take calls?",
+      a: "Yes. WhatsApp calls are answered and placed in the browser and can be written out afterwards. Twilio and Exotel numbers add phone calls and SMS; AI voice bots and voice campaigns run on Twilio numbers.",
+    },
+    {
+      q: "Who pays for messages and calls?",
+      a: "Meta bills WhatsApp conversations and template messages to the WhatsApp Business account that sends them, and Twilio or Exotel bill SMS and call minutes. These charges are not included in the purchase price.",
     },
     {
       q: "Which AI providers are supported?",
-      a: "Google Gemini (with a free tier), OpenAI or any OpenAI-compatible endpoint, and Anthropic Claude. AI features stay hidden until a key is configured.",
+      a: "OpenAI, Anthropic and Google Gemini, plus any OpenAI-compatible endpoint such as OpenRouter. AI agents, Copilot and the other AI features stay hidden until a key is configured.",
     },
     {
       q: "Can I sell OmniConnect as my own SaaS?",
-      a: "Yes. It is multi-tenant with plans, a free trial, usage limits and subscription billing through Razorpay or Creem. You can rebrand the platform and the website.",
+      a: "Yes. It is multi-tenant with Starter, Pro and Enterprise plans, a 14-day trial, limits checked on the server and subscription billing through Razorpay (INR) or Creem (USD, EUR). You can rebrand the platform and the website.",
     },
     {
       q: "What server do I need?",
-      a: "An Ubuntu server with Nginx, PHP 8.2+ (8.3 recommended), MySQL 8 and SSL runs the API, queue worker, scheduler and websockets. The two Next.js apps run on Firebase Hosting or any Node.js server.",
+      a: "An Ubuntu server with Nginx, PHP 8.2+ (8.3 recommended), MySQL 8 and SSL runs the API, queue worker, scheduler and websockets. The two Next.js apps need Node.js 22; run them with PM2 and Nginx on the same server or on another Node.js host.",
     },
     {
       q: "Is a mobile app included?",
