@@ -73,8 +73,28 @@ Click **New product** to add one, or a row's **Edit** / **Delete** in its menu.
 | **SKU** | Your stock-keeping code |
 | **Catalog content ID** | *The item's ID in your WhatsApp catalog. Leave empty to use the SKU.* Use the same retailer ID (content ID) as in Commerce Manager to match an existing item. |
 | **Image URL** | A public image link. *Needed to show the product in your WhatsApp catalog.* |
+| **Product page** | *Optional. A link to the product in your online store.* |
 | **Description** | Product description |
 | **Visible to customers** | Switch the product on or off |
+
+### Find products
+
+Above the list:
+
+- Switch between the **list view** and the **grid view** (product cards with image, price and a *Hidden*, *Out of stock* or *n left* badge).
+- Filter by stock: **In stock**, **Low stock** (5 or fewer left), **Out of stock** or **Not tracked**.
+- When a store is connected, filter by where products come from: **From Shopify** or **From WooCommerce**.
+
+Click a product to see its details: price, sale price, stock, where it comes from (*Added here* or the store), catalog content ID, WhatsApp catalog status, date added, description and a link to the product page.
+
+### Products from a connected store
+
+When a **Shopify** or **WooCommerce** store is connected, its products are copied into this list, so your team can send them in chats, chatbots and campaigns and sync them to WhatsApp.
+
+- Their name, price and stock come from the store. Change them in the store.
+- In OmniConnect you can only change the **Catalog content ID** and **Visible to customers**. These products can't be deleted here.
+- Shopify products are copied with **Copy products now** on **Commerce → Shopify store** and again every night ([Shopify Store & Orders](doc:admin/shopify#products)). WooCommerce products are copied when the store syncs ([Integrations](doc:admin/integrations#woocommerce)).
+- When a WooCommerce store is disconnected, its copied products stay and become editable.
 
 ### Sync to WhatsApp
 
@@ -105,13 +125,14 @@ The page shows three figures, **Products**, **Active products** and the **WhatsA
 - Without a catalog, a notice offers **Set up catalog**; the chat link still lets customers order by message.
 - With a catalog but no active products, a notice offers **Add products**.
 
-Selling through a **Shopify** store is set up separately on **Commerce → Shopify store**. See [Shopify & Abandoned Carts](doc:admin/shopify).
+Selling through a **Shopify** store is set up separately on **Commerce → Shopify store**. See [Shopify Store & Orders](doc:admin/shopify).
 
 ## Related
 
 :::cards
 - [Orders & Checkout](doc:admin/orders-checkout) What happens when a customer sends a cart.
-- [Shopify & Abandoned Carts](doc:admin/shopify) Order updates and cart recovery for Shopify stores.
+- [Shopify Store & Orders](doc:admin/shopify) Products, orders and order updates for Shopify stores.
+- [Discount Codes](doc:admin/discounts) Promo codes for WhatsApp orders and connected stores.
 - [Payment Links, QR & Transactions](doc:admin/payments) Collect payment for orders.
 - [Order Automations](doc:admin/order-automations) Automatic order status messages.
 :::

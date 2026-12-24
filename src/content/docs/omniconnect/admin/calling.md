@@ -1,15 +1,19 @@
 ---
 title: WhatsApp Calling
-description: Answer and place WhatsApp voice calls in the browser: calling settings, readiness checks, the call overlay, call permission requests, the call log and microphone tips.
+description: Answer and place WhatsApp voice calls in the browser: calling settings, readiness checks, the call overlay, call permission requests, written-out calls, the call log and microphone tips.
 ---
 
 OmniConnect supports **WhatsApp Business Calling**: customers can call your business number from WhatsApp, and your team answers in the browser with a headset; agents can also call customers. The audio runs over WebRTC directly in the Customer Platform, so no phone or extra app is needed.
 
-The **Calls** page (`/calling`, sidebar **Conversations → Calls**) holds the call log, the readiness check and the calling settings. Calls can be made and answered by the **Owner**, **Administrator** and **Operator** roles; calling settings can be saved by owners and administrators only.
+The **WhatsApp calls** page (`/calling`, sidebar **Conversations → Calls → WhatsApp calls**) holds the call log, the readiness check and the calling settings. Calls can be made and answered by the **Owner**, **Administrator** and **Operator** roles; calling settings can be saved by owners and administrators only. Members whose channel access does not include the WhatsApp channel cannot place WhatsApp calls.
 
 Meta-side setup (enabling calling on the number, the `calls` webhook field, messaging tier requirements) is covered in [WhatsApp Business Calling](doc:providers/calling).
 
-![WhatsApp calls](/docs/omniconnect/images/platform-calling.webp "The Calls page: call log, readiness checks and calling settings")
+:::note WhatsApp calls and phone calls
+This page is about calls **inside WhatsApp**, through your WhatsApp number at Meta, with an agent talking in the browser. The other tabs of the **Calls** menu are about **ordinary phone calls** through your own Twilio or Exotel account: AI voice bots, voice campaigns and click-to-call from your own phone. See [Phone Calls & Numbers](doc:admin/phone-calls) and [Voice Bots & Voice Campaigns](doc:admin/voice-bots).
+:::
+
+![WhatsApp calls](/docs/omniconnect/images/platform-calling.webp "Calls → WhatsApp calls: call log, readiness checks and calling settings")
 
 ## Set up calling
 
@@ -21,7 +25,7 @@ Calling uses the WhatsApp number connected in [WhatsApp Channel](doc:admin/chann
 Follow [WhatsApp Business Calling](doc:providers/calling) to enable calling for the number and subscribe the app to the `calls` webhook field.
 
 ### Turn calling on in OmniConnect
-On **Calls**, in the **Calling settings** card, switch on **Accept WhatsApp calls** and save. The setting is pushed to the number's calling settings at Meta.
+On **Calls → WhatsApp calls**, in the **Calling settings** card, switch on **Accept WhatsApp calls** and save. The setting is pushed to the number's calling settings at Meta.
 
 ### Check readiness
 The **Calling readiness** card should show a **ready** badge with every check ticked.
@@ -49,6 +53,9 @@ Under the checks, **Your permissions** shows badges for what your role can do: *
 | **Accept WhatsApp calls** | On / off | Enables or disables calling on the WhatsApp number |
 | **Call button in chats** | **Show** / **Hide** | Whether customers see the call icon in your WhatsApp chat |
 | **Ask customers for call-back permission** | **Yes** / **No** | Lets WhatsApp ask customers who call you whether you may call them back |
+| **Write out calls** | On / off | Turns what both sides said into text after each answered call. Shown only when the server has a transcription key; see [Written-out calls](#written-out-calls) |
+
+The first three settings are sent to Meta, and the card reads them back from Meta.
 
 ## Incoming calls
 
@@ -56,7 +63,7 @@ When a customer calls, the call rings for every **available** owner, administrat
 
 - the **call overlay**: a floating card *Incoming WhatsApp call* with the caller's name, a ringing animation, **Decline** and **Accept**;
 - a notification *Incoming WhatsApp call* in the [notification centre](doc:admin/notifications) (and as a browser push when enabled);
-- a live banner at the top of the **Calls** page with **Answer** and **Decline**.
+- a live banner at the top of the **WhatsApp calls** page with **Answer** and **Decline**.
 
 :::steps
 ### Accept
@@ -82,7 +89,7 @@ The browser tab owns the audio. Closing or reloading it during a call ends your 
 You can call a customer in two ways:
 
 - From a conversation in the [Team Inbox](doc:admin/team-inbox): **⋮ → Call on WhatsApp**.
-- From **Calls → Start a call**: enter a **Phone number** (for example `+15550102030`) **or contact ID** and click **Call**.
+- From **Calls → WhatsApp calls → Start a call**: enter a **Phone number** (for example `+15550102030`) **or contact ID** and click **Call**.
 
 The overlay shows *Starting call…*, then *Calling…* / *Ringing…* until the customer answers. **Cancel** stops a call that has not been answered yet. Only one call at a time per browser: *Finish the current call first.*
 
@@ -117,7 +124,9 @@ The table lists every call, newest first, with live updates.
 | **Length** | Talk time |
 | **When** | Start date and time |
 
-Filter with **All calls** / **Incoming** / **Outgoing** and the status selector (**Answered**, **Ended**, **Missed**, **Rejected**, **Failed**, **Ringing**). **Search by contact** finds calls by the contact's name or number. Calls still in progress have an **End** button, which also ends calls left open by another tab or agent.
+Filter with **All calls** / **Incoming** / **Outgoing**, the status selector (**Answered**, **Ended**, **Missed**, **Rejected**, **Failed**, **Ringing**) and the date range. **Search by contact** finds calls by the contact's name or number. **Export** downloads the list as a CSV file (`calls.csv`, at most 10,000 calls) with the same filters; numbers are masked for members who see masked numbers. Calls still in progress have an **End** button, which also ends calls left open by another tab or agent.
+
+Click a row to open the call details: **Direction**, **Status**, **Agent**, **Started**, **Answered**, **Ended**, **Length**, **How it ended** (*Your team ended it*, *The customer ended it*, *Declined*, *No answer* or *The call failed*), Meta's **Call ID** with a copy button, any error, and **What was said** for written-out calls. **Open chat** jumps to the customer's conversation in the Team Inbox.
 
 | Status | Meaning |
 |---|---|
@@ -129,6 +138,26 @@ Filter with **All calls** / **Incoming** / **Outgoing** and the status selector 
 | `failed` | Could not be connected |
 
 Call volumes, answer rates and durations per agent are in **Analytics → WhatsApp calls** ([Analytics & Reports](doc:admin/analytics)).
+
+## Written-out calls
+
+With **Write out calls** switched on, OmniConnect turns each answered WhatsApp call into text: who said what, with the time in the call.
+
+1. While the call is answered, the browser of the agent on the call records both sides separately (recording pauses while the call is on hold). The overlay shows *This call is being written out. Tell the customer at the start.*
+2. When the call ends, the browser sends the two sound files to your server, which passes them to OpenAI's transcription service.
+3. The sound files are deleted right after, whether the transcription worked or not. Only the text is kept.
+4. The call details show *The call is being written out. This takes a minute or two.*, then the conversation under **What was said**.
+
+Things to know:
+
+- WhatsApp calls are **never recorded as audio** in OmniConnect; only the text is kept.
+- Only the agent who took the call can send its sound, and only within 6 hours of the answer. A call is written out once.
+- If the tab is closed before the call ends, nothing is sent and the call has no text.
+- The setting appears only when the server has a transcription key: `OPENAI_TRANSCRIPTION_KEY`, or `OPENAI_API_KEY` when it is an OpenAI key. See [WhatsApp Business Calling](doc:providers/calling#written-out-calls).
+
+:::warning Tell your customers
+The sound is sent to OpenAI. Many countries require that you tell callers when a call is recorded or transcribed. Say it at the start of the call.
+:::
 
 ## Microphone and browser
 
@@ -150,4 +179,5 @@ Use a recent Chrome, Edge, Firefox or Safari with a headset for the best audio.
 - [Notification Settings](doc:admin/notification-settings) Availability for calls and the ringtone.
 - [Notifications](doc:admin/notifications) Incoming call and missed call alerts.
 - [Analytics & Reports](doc:admin/analytics) Call analytics.
+- [Phone Calls & Numbers](doc:admin/phone-calls) Ordinary phone calls through Twilio or Exotel.
 :::

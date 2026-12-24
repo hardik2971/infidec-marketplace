@@ -19,7 +19,38 @@ Every new workspace gets a **14-day trial**. To continue, a billing manager (or 
 - If Creem is not configured (`CREEM_API_KEY` empty), **Razorpay** is always used.
 - Otherwise, **Razorpay** for workspaces whose billing country is India (or whose phone number starts with `+91`), and **Creem** for everyone else.
 
-The plan catalogue has one plan, **Pro**, sold **Monthly** or **Yearly**. Its list prices are defined in `app/Services/Subscriptions/PlanCatalog.php` (₹1,000 / ₹10,000, US$10.99 / US$109, €9.99 / €99 before tax). The gateway IDs you create below are linked to it by the plan seeder.
+## Plan tiers and prices
+
+The plans are defined in one file, `config/plans.php`, with three tiers, cheapest first: **Starter**, **Pro** and **Enterprise**. Each is sold **Monthly** or **Yearly** (`annual`). Trials and workspaces without a paid plan are on **Pro**. What each tier includes is described in [Billing, Plans & Limits](doc:admin/billing).
+
+A tier is on sale through a gateway only when **both** its price and that gateway's plan or product ID are set:
+
+| Customer | Gateway | Needs |
+|---|---|---|
+| India | Razorpay | An INR price and a Razorpay plan ID (`RAZORPAY_PLAN_<TIER>_<CYCLE>`) |
+| Everyone else | Creem | A USD or EUR price and a Creem product ID (`CREEM_PRODUCT_<TIER>_<CYCLE>_<USD or EUR>`) |
+
+Prices come from the API `.env`, in the currency's **main unit** and **before tax** (`499` = ₹499, `9.99` = $9.99). The keys are `PLAN_<TIER>_<CYCLE>_<CURRENCY>`, where `<TIER>` is `STARTER`, `PRO` or `ENTERPRISE`, `<CYCLE>` is `MONTHLY` or `ANNUAL`, and `<CURRENCY>` is `INR`, `USD` or `EUR`.
+
+```bash title="/var/www/omniconnect-api/shared/.env"
+# Prices (empty = not on sale; the plans page shows "Contact us")
+PLAN_STARTER_MONTHLY_INR=499
+PLAN_STARTER_MONTHLY_USD=5.99
+PLAN_STARTER_ANNUAL_INR=4990
+PLAN_PRO_MONTHLY_INR=          # empty = 1000 for Pro
+PLAN_ENTERPRISE_MONTHLY_USD=
+# Shown under "Contact us": a mailto: link or a page URL (empty = text only)
+PLAN_CONTACT_URL=mailto:sales@example.com
+```
+
+The figures above are examples. Choose your own prices.
+
+- **Pro** has default prices when its keys are empty: ₹1,000 / ₹10,000, US$10.99 / US$109 and €9.99 / €99 (monthly / yearly).
+- **Starter** and **Enterprise** have no default price. Until you set one, they are not sold: the plans page shows **Contact us** and checkout refuses them with *The Starter plan isn't on sale yet. Contact us to get it.*
+- Create each plan or product in the gateway **first, with the same price**, then put its ID in the `.env`.
+- The limits and features of Starter and Enterprise in `config/plans.php` are proposals. Review them before you sell these tiers.
+
+The gateway IDs you create below are linked to the tiers by the plan seeder (step 3).
 
 ![Billing](/docs/omniconnect/images/platform-billing.webp "Billing → Your plan: the workspace's subscription and usage")
 
@@ -32,8 +63,8 @@ Sign in at [dashboard.razorpay.com](https://dashboard.razorpay.com) and complete
 ### Generate API keys
 Go to **Account & Settings → API Keys** (older dashboards: **Settings → API Keys**) and click **Generate Key**. Copy the **Key Id** (`rzp_test_…` or `rzp_live_…`) and **Key Secret**. Test and live mode have separate keys; switch mode with the toggle at the top.
 
-### Create the two plans
-Go to **Subscriptions → Plans → Create Plan**. Create a **monthly** plan (billing frequency every 1 month) and a **yearly** plan (every 12 months) in INR, with the amount you charge. Copy each **Plan ID** (`plan_…`).
+### Create the plans
+Go to **Subscriptions → Plans → Create Plan**. For each tier you sell, create a **monthly** plan (billing frequency every 1 month) and a **yearly** plan (every 12 months) in INR, with the same amount as its `PLAN_<TIER>_<CYCLE>_INR` price. Copy each **Plan ID** (`plan_…`).
 
 ### Add the webhook
 Go to **Account & Settings → Webhooks → Add New Webhook**. Enter the URL `https://api.yourdomain.com/api/v1/subscriptions/webhook`, choose a **Secret**, and tick these events: `subscription.authenticated`, `subscription.activated`, `subscription.charged`, `subscription.pending`, `subscription.halted`, `subscription.paused`, `subscription.resumed`, `subscription.cancelled`, `subscription.completed` and `payment.failed`. Save.
@@ -43,9 +74,15 @@ Go to **Account & Settings → Webhooks → Add New Webhook**. Enter the URL `ht
 RAZORPAY_KEY_ID=rzp_live_...
 RAZORPAY_KEY_SECRET=your-key-secret
 RAZORPAY_WEBHOOK_SECRET=the-secret-you-typed-in-the-webhook
-RAZORPAY_PLAN_MONTHLY=plan_...
-RAZORPAY_PLAN_ANNUAL=plan_...
+RAZORPAY_PLAN_STARTER_MONTHLY=plan_...
+RAZORPAY_PLAN_STARTER_ANNUAL=plan_...
+RAZORPAY_PLAN_PRO_MONTHLY=plan_...
+RAZORPAY_PLAN_PRO_ANNUAL=plan_...
+RAZORPAY_PLAN_ENTERPRISE_MONTHLY=plan_...
+RAZORPAY_PLAN_ENTERPRISE_ANNUAL=plan_...
 ```
+
+For **Pro**, the older keys `RAZORPAY_PLAN_MONTHLY` and `RAZORPAY_PLAN_ANNUAL` are used when `RAZORPAY_PLAN_PRO_MONTHLY` / `RAZORPAY_PLAN_PRO_ANNUAL` are empty. Leave the keys of a tier you don't sell empty.
 
 ## 2. Creem for SaaS billing (optional)
 
@@ -54,7 +91,7 @@ RAZORPAY_PLAN_ANNUAL=plan_...
 Sign up at [creem.io](https://www.creem.io) and complete the store's verification. Use **Test mode** (toggle in the dashboard) while setting up.
 
 ### Create the products
-Go to **Products → Create product** and create **subscription** products: monthly and yearly, in **USD**, and optionally in **EUR** (four products in total). Copy each product ID (`prod_…`).
+Go to **Products → Create product** and create **subscription** products for each tier you sell: monthly and yearly, in **USD**, and optionally in **EUR**, each with the same amount as its `PLAN_<TIER>_<CYCLE>_<USD or EUR>` price. Copy each product ID (`prod_…`).
 
 ### Create an API key
 Go to **Developers → API keys** and copy the key. Test keys start with `creem_test_` and are sent automatically to Creem's test API (`test-api.creem.io`); live keys go to `api.creem.io`.
@@ -66,17 +103,21 @@ Go to **Developers → Webhooks**, add the endpoint `https://api.yourdomain.com/
 ```bash title="/var/www/omniconnect-api/shared/.env"
 CREEM_API_KEY=creem_...
 CREEM_WEBHOOK_SECRET=whsec_...
-CREEM_PRODUCT_MONTHLY_USD=prod_...
-CREEM_PRODUCT_ANNUAL_USD=prod_...
-CREEM_PRODUCT_MONTHLY_EUR=prod_...   # optional
-CREEM_PRODUCT_ANNUAL_EUR=prod_...    # optional
+CREEM_PRODUCT_PRO_MONTHLY_USD=prod_...
+CREEM_PRODUCT_PRO_ANNUAL_USD=prod_...
+CREEM_PRODUCT_PRO_MONTHLY_EUR=prod_...   # optional
+CREEM_PRODUCT_PRO_ANNUAL_EUR=prod_...    # optional
+# The same four keys exist for STARTER and ENTERPRISE, for example:
+CREEM_PRODUCT_STARTER_MONTHLY_USD=prod_...
 ```
+
+For **Pro**, the older keys `CREEM_PRODUCT_MONTHLY_USD`, `CREEM_PRODUCT_ANNUAL_USD`, `CREEM_PRODUCT_MONTHLY_EUR` and `CREEM_PRODUCT_ANNUAL_EUR` are used when the matching `CREEM_PRODUCT_PRO_…` key is empty.
 
 After a Creem checkout the customer returns to `https://app.yourdomain.com/billing/callback` (built from `FRONTEND_URL`). A currency with no product configured is refused with *This plan is not available in EUR yet.*
 
 ## 3. Load the plan IDs into the database
 
-The plan and product IDs are copied into the `subscription_plans` table by the plan seeder. Run it after setting or changing any `RAZORPAY_PLAN_*` or `CREEM_PRODUCT_*` value:
+The app reads the plans from the `subscription_plans` table, which the plan seeder fills from `config/plans.php` and the `.env`: prices, plan and product IDs, limits and features. Refresh the config cache and run the seeder after changing **anything** there, including any `PLAN_*`, `RAZORPAY_PLAN_*` or `CREEM_PRODUCT_*` value:
 
 ```bash
 cd /var/www/omniconnect-api/current
@@ -84,7 +125,7 @@ sudo -u www-data -H php8.3 artisan optimize
 sudo -u www-data -H php8.3 artisan db:seed --class="Database\Seeders\Growth\SubscriptionPlanSeeder" --force
 ```
 
-A plan without a Razorpay plan ID cannot be sold through Razorpay; a plan without a Creem product in a currency cannot be sold in that currency.
+A plan without a Razorpay plan ID cannot be sold through Razorpay; a plan without a Creem product in a currency cannot be sold in that currency. A tier without a price shows **Contact us** on the plans page. Database migrations only add missing plan rows and keys; they never change a stored price, gateway ID or limit, so the seeder is the way to apply your changes.
 
 :::tip Test the whole loop
 Use test keys and test plans first. Subscribe from a test workspace, pay with the gateway's test card, and check that **Billing → Your plan** shows the plan as active and an invoice appears under **Billing → Charges**. Then switch every value to live keys and live IDs and run the seeder again.
@@ -103,9 +144,9 @@ COMPANY_STATE=Gujarat
 COMPANY_ZIP=380001
 COMPANY_COUNTRY=India
 COMPANY_GSTIN=24ABCDE1234F1Z5
-COMPANY_EMAIL=billing@yourdomain.com
+COMPANY_EMAIL=billing@example.com
 COMPANY_PHONE=+91...
-COMPANY_WEBSITE=https://www.yourdomain.com
+COMPANY_WEBSITE=https://www.example.com
 GST_RATE=18
 GST_SAC_CODE=9973
 GST_INCLUSIVE=true
@@ -192,6 +233,7 @@ Workspaces that connect a Shopify store can also be billed through Shopify (an a
 | Subscribing fails with a "not configured" error | `RAZORPAY_KEY_ID`/`RAZORPAY_KEY_SECRET` (or `CREEM_API_KEY`) are empty or config is cached. |
 | Subscription stays pending after paying | The SaaS webhook is missing, points at the wrong URL, or its secret differs from `RAZORPAY_WEBHOOK_SECRET` / `CREEM_WEBHOOK_SECRET`. Check the delivery log in the gateway dashboard. |
 | Plan cannot be bought through Razorpay | `RAZORPAY_PLAN_*` empty when the seeder ran. Set it and run the seeder again. |
+| A tier shows **Contact us** | Its price (`PLAN_<TIER>_<CYCLE>_<CURRENCY>`) is empty. Set the price and the matching gateway ID (without the ID it still can't be bought through that gateway), refresh the config cache and run the seeder. |
 | Workspace payment links never turn *paid* | The workspace webhook was created in a different Razorpay mode (test vs live) than the keys, or its secret differs from **Webhook secret**. |
 | Buyers land on a wrong address after paying | `FRONTEND_URL` in the API `.env` does not point to the platform. Fix it and run `php8.3 artisan optimize`. |
 

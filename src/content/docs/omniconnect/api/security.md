@@ -48,24 +48,32 @@ Turning 2FA on issues **10 single-use recovery codes** (format `xxxxx-xxxxx`). T
 
 ## Roles
 
-Each membership (`business_user.roles`) holds one or more roles. The API checks them with the `role:` middleware; the Customer Platform uses the same roles to show or hide modules (`omniconnect-front/src/lib/rbac.ts`).
+Each membership (`business_user.roles`) holds one or more roles. The API checks them with the `role:` middleware; the Customer Platform uses the same roles to show or hide modules (`platform/src/lib/rbac.ts`).
 
 | Role | Opens in the Customer Platform | Typical API gates |
 |---|---|---|
 | `owner` | Everything | Passes every gate; cannot be assigned or removed, only transferred |
-| `administrator` | Everything | Passes every gate; required for users (including resending invitations), teams, backups, WhatsApp channel settings, 2FA, feature flags, Google/HubSpot/Shopify connections, calling settings, business hours, workspace inbox rules (`PUT /inbox-settings`), finishing onboarding |
-| `broadcast_manager` | Campaigns, templates | `/campaigns`, drips, sequences, campaign simulation, contact export |
-| `template_manager` | Templates | `/message-templates` writes, WhatsApp Flows |
-| `contact_manager` | Contacts | Contact, attribute, source and segment writes, tags |
-| `operator` | Inbox (also groups, calling, notifications) | `/conversations`, `/messages`, `/groups`, answering and placing calls, tags, knowledge base, blocking and unblocking numbers |
+| `administrator` | Everything | Passes every gate; required for users (including resending invitations), teams, backups, workspace settings, channels and connected accounts, website chat widgets, AI provider keys, phone lines, Meta ad accounts, booking staff and links, 2FA, feature flags, Google/HubSpot/Shopify/WooCommerce connections, calling settings, business hours, workspace inbox rules (`PUT /inbox-settings`), finishing onboarding |
+| `broadcast_manager` | Campaigns, templates | `/campaigns`, drips, sequences, campaign simulation, contact export, Meta ads, social posts, voice campaigns, e-mail templates, discount codes |
+| `template_manager` | Templates | `/message-templates` writes, WhatsApp Flows, e-mail templates |
+| `contact_manager` | Contacts, CRM (pipelines, calendar, ad leads) | Contact, attribute, source and segment writes, tags, pipelines and deals, appointments, ad leads |
+| `operator` | Inbox (also groups, calls, notifications), CRM | `/conversations`, `/messages`, `/groups`, answering and placing WhatsApp and phone calls, tags, deals and appointments, ad leads, materials, discount codes, blocking and unblocking numbers |
 | `developer` | Connectors | `/connectors/api` (tokens), `/connectors/webhooks`, campaign simulation |
-| `dashboard_viewer` | Dashboard, analytics | `/dashboard`, `/analytics/*`, call log |
+| `dashboard_viewer` | Dashboard, analytics | `/dashboard`, `/analytics/*`, call logs |
 | `billing_manager` | Billing | `/subscriptions`, `/billing` |
-| `automation_manager` | Automation, commerce | Drips, sequences, WhatsApp Flows, knowledge base, materials |
+| `automation_manager` | Automation, commerce | Chatbots (`/bot`), rules, AI agents and knowledge bases, Comment to DM, voice bots, drips, sequences, WhatsApp Flows, materials, products, orders, checkout, order automations, WooCommerce |
 
 ![Team members and roles](/docs/omniconnect/images/platform-settings-team.webp "Settings → Team: members with their roles; the API enforces the same roles")
 
-Every role can read and edit its own profile (`GET`/`PATCH /users/me`) and change its own password. A request without a matching role gets `403 You do not have permission to perform this action.` Some groups (for example chatbots, rules, AI, orders and products) have no API role gate and are limited to the matching modules in the Customer Platform. See [Team, Teams & Roles](doc:admin/team-roles) for managing members.
+Every role can read and edit its own profile (`GET`/`PATCH /users/me`), change its own password, open and answer its own support tickets (`/support-tickets`) and use the AI copilot (`/copilot`), whose answers only cover areas the member's roles can see. A request without a matching role gets `403 You do not have permission to perform this action.` See [Team, Teams & Roles](doc:admin/team-roles) for managing members.
+
+### Channel access
+
+A membership can also be limited to some channels (`business_user.channel_access`): the WhatsApp number (`whatsapp`), website chat (`webchat`) and individual channel connections (a Telegram bot, an SMS number, a Facebook Page, an Instagram account). Not set (`null`) means every channel; owners and administrators always have every channel. Conversation lists, threads and call notifications only include chats the member may open; a chat outside the member's channels answers `404`, as if it did not exist. For the same reason the shared realtime channel carries ids only ([Realtime Events (Reverb)](doc:api/realtime)).
+
+### Support agents
+
+`SUPPORT_AGENTS` in the API `.env` lists the sign-in e-mails of **your own** support team. Those users get the **Support desk** routes (`/support-desk/tickets`, `support.agent` middleware), which read the tickets of **every** workspace. Add someone only after they have their own account with a verified e-mail. Another help desk can post answers to `POST /support-desk/tickets/{id}/reply` with the `x-support-desk-secret` header (`SUPPORT_DESK_SECRET`); without `SUPPORT_DESK_SECRET` set the route answers `404`, and a wrong secret `401`.
 
 ### Phone number masking
 
@@ -73,17 +81,31 @@ When **phone number masking** is enabled for the workspace, restricted roles see
 
 ## Plan entitlements and limits
 
-Every workspace has a 14-day trial from sign-up with all features. After that, access depends on an active subscription (`active` or `authenticated`) and the plan's `entitlements` JSON in `subscription_plans`:
+Every workspace has a 14-day trial from sign-up on the **Pro** tier. After that, access depends on an active subscription (`active` or `authenticated`). There are three tiers, defined in `config/plans.php` and written to `subscription_plans` by the plan seeder: **Starter**, **Pro** and **Enterprise**. Each plan row carries an `entitlements` JSON:
 
-- `features`: on/off switches such as `catalog`, `team_inbox_multi_operator`, `auto_routing`, `chatbot_builder`, `whatsapp_flows`, `knowledge_base`, `developer_api`, `webhooks`, `ai_agent`, `advanced_analytics`, `scheduled_reports`, `phone_number_masking`, `ip_whitelisting`, `granular_roles`, `premium_templates`, `conversion_tracking`, `campaign_analytics`, `dynamic_segments`.
-- `limits`: numbers (null = unlimited) such as `campaigns_per_month`, `automation_triggers_per_month`, `seats_included`, `api_calls_per_month`, `webhook_endpoints`, `ai_replies_per_month`, `chatbots_max`, `contacts_max`, `segments_max`, `integrations_max`.
+- `features`: on/off switches: `catalog`, `team_inbox_multi_operator`, `auto_routing`, `chatbot_builder`, `whatsapp_flows`, `knowledge_base`, `developer_api`, `webhooks`, `ai_agent`, `advanced_analytics`, `scheduled_reports`, `phone_number_masking`, `ip_whitelisting`, `granular_roles`, `premium_templates`, `conversion_tracking`, `campaign_analytics`, `dynamic_segments`, `voice`, `call_recordings`, `meta_ads`, `comment_to_dm`, `own_ai_keys`, `multi_channel_campaigns`, `crm_integrations`. Pro and Enterprise have all of them; Starter has only the ones `config/plans.php` switches on.
+- `limits`: numbers (null = unlimited, 0 = none): `contacts_max`, `seats_included`, `campaigns_per_month`, `campaign_messages_per_month`, `automation_triggers_per_month`, `ai_replies_per_month`, `chatbots_max`, `knowledge_bases_max`, `segments_max`, `channels_max`, `integrations_max`, `api_keys_max`, `api_calls_per_month`, `webhook_endpoints`, `phone_lines_max`, `voice_minutes_per_month`. Monthly limits reset on the 1st of the month.
+- `channel_types` (which channels can be connected) and `chatbot_nodes_excluded` (chatbot steps the tier may not use).
+
+| Limit | Starter | Pro | Enterprise |
+|---|---|---|---|
+| Contacts | 5,000 | Unlimited | Unlimited |
+| Team members (owner included) | 3 | Unlimited | Unlimited |
+| Automation runs a month | 1,000 | 5,000 | 25,000 |
+| AI replies a month | 200 | 1,000 | 5,000 |
+| Developer API calls a month | none | 20,000,000 | 50,000,000 |
+| Channels | WhatsApp, website chat, Telegram | All | All |
+
+Starter's other limits (30 campaigns, 5,000 campaign messages, 5 chatbots, 1 knowledge base, 10 segments, 2 extra channels and 2 integrations; no API keys, webhooks or phone lines) are in `config/plans.php`, which marks them as proposals to review before you sell that tier. See [Billing, Plans & Limits](doc:admin/billing).
 
 They are enforced in two places:
 
 | Where | Examples |
 |---|---|
-| `EnsureEntitlement` middleware on routes | `scheduled_reports` (report schedules), `advanced_analytics` (analytics export), `knowledge_base` (knowledge base writes), `webhook_endpoints` (new webhook), `integration:google`, `integration:hubspot` (connect) |
-| `EntitlementService::enforceLimit()` / `enforceFeature()` in services | Seats on invite, accept and reactivate (pending invitations count); campaigns per month on send-now and schedule, including the public API; contacts on create and import (only new contacts count); segments and the `dynamic_segments` feature; chatbots (`chatbots_max`) and chatbot node types allowed by the plan; monthly automation rule triggers (`automation_triggers_per_month`); AI agent replies (`ai_replies_per_month`); API token IP allow-lists (`ip_whitelisting`) |
+| `EnsureEntitlement` middleware on routes | `access` (an active trial or subscription, on writes such as ads, social posts, lead forms, channel connections and the copilot), `scheduled_reports`, `advanced_analytics`, `knowledge_base`, `knowledge_bases_max`, `webhooks`, `webhook_endpoints`, `meta_ads`, `comment_to_dm`, `crm_integrations`, `own_ai_keys`, `voice`, `phone_lines_max`, `voice_minutes_per_month`, `integration:google`, `integration:hubspot`, `integration:woocommerce` |
+| `EntitlementService` checks in services | Seats on invite, accept and reactivate (pending invitations count); campaigns and campaign messages, including the public API; contacts on create and import (only new contacts count); segments and the `dynamic_segments` feature; chatbots and the chatbot steps allowed by the tier; channels and channel types; integrations; API keys; monthly automation runs; AI agent replies (chat and phone) and Comment to DM AI checks; API token IP allow-lists (`ip_whitelisting`) |
+
+A downgrade is refused while the workspace uses more than the smaller tier allows for a standing limit (contacts, seats, chatbots, knowledge bases, segments, channels, integrations, API keys, webhook endpoints, phone lines).
 
 ### Limit error codes
 
@@ -109,11 +131,14 @@ See [Billing, Plans & Limits](doc:admin/billing) for plans and upgrades.
 Secrets are stored with Laravel's `encrypted` cast (AES-256 with `APP_KEY`) and excluded from JSON output with `$hidden`:
 
 - `businesses.access_token` (WhatsApp Cloud API token) and `businesses.two_factor_secret`
-- the merchant's Razorpay and Creem keys and webhook secrets
-- Google, HubSpot and Shopify OAuth access and refresh tokens
+- channel credentials (`channel_connections.credentials`: Telegram bot tokens, Twilio and Exotel keys, mailbox passwords, Page tokens) and phone line credentials (`phone_lines.credentials`)
+- call recording links (`phone_calls.recording_url`)
+- a workspace's own AI provider keys (`ai_provider_keys.api_key`; only the last four characters are shown)
+- the merchant's Razorpay, Creem and WooCommerce keys and webhook secrets
+- Google, HubSpot, Shopify, Meta, Salesforce and Zoho OAuth access and refresh tokens (`connected_accounts` and the connection tables)
 - outgoing webhook signing secrets (`connector_webhooks.secret`)
 
-One-way hashes: user passwords (bcrypt), OTP codes, 2FA recovery codes (SHA-256, hidden from JSON), Sanctum tokens and public API tokens (SHA-256; only a short prefix is kept for display).
+One-way hashes: user passwords (bcrypt), OTP codes, 2FA recovery codes (SHA-256, hidden from JSON), Sanctum tokens, website chat visitor tokens and public API tokens (SHA-256; only a short prefix is kept for display).
 
 ## Webhook signature verification
 
@@ -123,6 +148,11 @@ Every inbound webhook is verified against the raw request body before anything i
 |---|---|---|
 | Meta (WhatsApp) | `GET /api/v1/webhooks/whatsapp` | `hub.verify_token` must equal `WHATSAPP_WEBHOOK_VERIFY_TOKEN` (503 when not set) |
 | Meta (WhatsApp) | `POST /api/v1/webhooks/whatsapp` | `X-Hub-Signature-256` = `sha256=` HMAC-SHA256 of the body with `META_APP_SECRET`; `401` on mismatch. Without `META_APP_SECRET` the endpoint refuses with `503` outside `APP_ENV=local`. Re-delivered payloads are ignored by a unique payload hash |
+| Meta (Messenger, Instagram) | `GET`/`POST /api/v1/webhooks/meta` | The same verify token, and `X-Hub-Signature-256` with `META_APP_SECRET`; `503` when the secret is not set |
+| Telegram | `POST /api/v1/webhooks/channels/{id}` | `X-Telegram-Bot-Api-Secret-Token` must equal the secret OmniConnect registered with the bot |
+| Twilio (SMS and phone numbers) | `POST /api/v1/webhooks/channels/{id}`, `/api/v1/webhooks/phone/{line}/…` | `X-Twilio-Signature` with the number's auth token; voice-flow audio files are fetched through short-lived signed URLs |
+| Exotel (SMS and phone numbers) | `/api/v1/webhooks/channels/{id}/exotel/{token}`, `/api/v1/webhooks/exotel/{line}/{token}/{step}` | Exotel does not sign requests, so each address carries a long random token per number |
+| WooCommerce | `POST /api/v1/connectors/woocommerce/webhook/{id}` | `X-WC-Webhook-Signature` with the store's webhook secret |
 | Razorpay | merchant and subscription webhooks | `X-Razorpay-Signature` with the webhook secret |
 | Creem | merchant and billing webhooks | `creem-signature` HMAC-SHA256 |
 | Shopify | order and GDPR compliance webhooks | `X-Shopify-Hmac-Sha256` with `SHOPIFY_API_SECRET`; replayed webhook IDs are ignored |
@@ -135,6 +165,8 @@ Webhooks that OmniConnect sends to your systems carry `X-OmniConnect-Event`, `X-
 ## CORS
 
 `config/cors.php` allows browser calls to `api/*`, `sanctum/csrf-cookie` and `broadcasting/auth` only from `FRONTEND_URL` (Customer Platform) and `WEBSITE_URL` (Marketing Website), with any method and header and no credentials (the API uses bearer tokens, not cookies). Set both to your real HTTPS origins in production. Server-to-server calls, such as the public connector API, are not affected by CORS.
+
+The website chat widget routes (`/api/v1/widget/{key}/*`) are the exception: they answer any origin (`WidgetCors`), and the widget itself checks the page's `Origin` against the widget's allowed domains (empty = any website). Each visitor gets its own token, sent as `X-Visitor-Token` and stored only as a SHA-256 hash.
 
 ## Rate limiting
 
@@ -149,9 +181,13 @@ Webhooks that OmniConnect sends to your systems carry `X-OmniConnect-Event`, `X-
 | Batch send, outgoing calls | 30 per minute |
 | Uploads, push mark-read action | 60 per minute |
 | Marketing Website push subscriptions | 60 per minute per IP |
+| Website chat widget | 240 config reads, 600 message reads, 120 sends, 30 uploads and 20 new sessions per minute |
+| Public booking pages (`/booking/{slug}`) | 60 reads and 10 bookings per minute |
+| Support tickets | 10 new tickets and 20 replies per minute |
+| AI copilot | 15 questions per minute |
 | Public connector API | Monthly quota and per-group window from the plan (see [Public Connector API](doc:api/public-api)) |
 
-Throttled requests get `429` (with `Retry-After` where available). Limits use the cache store (`CACHE_STORE=database` by default).
+Signed-in users get one counter per route (`ThrottlePerRoute`), so a burst on one screen never blocks another; signed-out requests share one counter per address. Throttled requests get `429` (with `Retry-After` where available). Limits use the cache store (`CACHE_STORE=database` by default).
 
 ## Production hardening checklist
 
@@ -163,10 +199,10 @@ Throttled requests get `429` (with `Retry-After` where available). Limits use th
 Terminate TLS in Nginx, redirect HTTP to HTTPS, send HSTS, and set `APP_URL`, `FRONTEND_URL` and `WEBSITE_URL` to the `https://` origins. Point Nginx's root at `public/` and deny dotfiles so `.env` is never served.
 
 ### Lock down secrets
-Keep `.env` readable only by the web user, never commit it, and back up `APP_KEY` with the database: without it encrypted tokens cannot be read. Use long random values for `REVERB_APP_SECRET`, `WHATSAPP_WEBHOOK_VERIFY_TOKEN`, `PUSH_ACTION_SECRET` and `LANDING_PUSH_ADMIN_SECRET`.
+Keep `.env` readable only by the web user, never commit it, and back up `APP_KEY` with the database: without it encrypted tokens cannot be read. Use long random values for `REVERB_APP_SECRET`, `WHATSAPP_WEBHOOK_VERIFY_TOKEN`, `PUSH_ACTION_SECRET`, `LANDING_PUSH_ADMIN_SECRET` and `SUPPORT_DESK_SECRET`. Keep `SUPPORT_AGENTS` to your own support staff.
 
 ### Verify webhooks
-Set `META_APP_SECRET` (required for the WhatsApp webhook outside local), and the Razorpay, Creem, Shopify and HubSpot secrets for the integrations you use.
+Set `META_APP_SECRET` (required for the WhatsApp webhook outside local), and the Razorpay, Creem, Shopify and HubSpot secrets for the integrations you use. Channel and WooCommerce webhook secrets are created per connection by OmniConnect.
 
 ### Restrict the database and Reverb
 MySQL listens on localhost or a private network only, with a dedicated user for the `omniconnect` database. Reverb listens on `127.0.0.1` behind Nginx (`/app`, `/apps`).

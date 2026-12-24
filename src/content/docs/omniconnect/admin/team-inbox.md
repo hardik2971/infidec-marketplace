@@ -1,13 +1,15 @@
 ---
 title: Team Inbox
-description: Work every WhatsApp conversation as a team: new chats, folders, statuses, assignment, tags, notes, replies, reactions, templates, AI help, the 24-hour window and calls.
+description: Work every conversation as a team in one inbox (WhatsApp, website chat, Telegram, SMS, Messenger, Instagram and e-mail): new chats, folders, channel tabs, statuses, assignment, tags, notes, replies, templates, AI help, reply windows and calls.
 ---
 
-The **Team inbox** (`/inbox`) is one shared WhatsApp inbox for your whole team. Every customer message lands here in real time; teammates see replies, notes, status changes and assignments the moment they happen. It is where operators spend their day.
+The **Team inbox** (`/inbox`) is one shared inbox for your whole team. Messages from every connected channel land here in real time: WhatsApp, website chat, Telegram, SMS, Messenger, Instagram and e-mail ([Channels](doc:admin/channels)). Teammates see replies, notes, status changes and assignments the moment they happen. It is where operators spend their day.
 
-The inbox opens for the **Owner**, **Administrator** and **Operator** roles. The sidebar item shows a badge with the number of unread conversations.
+The inbox opens for the **Owner**, **Administrator** and **Operator** roles. The sidebar item shows a badge with the number of unread conversations. A member can be limited to some channels; they then see only those chats ([Channels](doc:admin/channels#who-can-work-on-which-channel)).
 
 ![Team inbox](/docs/omniconnect/images/platform-inbox.webp "The team inbox: conversation list, open chat and contact details panel")
+
+![Omnichannel inbox](/docs/omniconnect/images/platform-inbox-omnichannel.webp "Chats from several channels in one list, with the channel tabs")
 
 ## Layout
 
@@ -34,13 +36,16 @@ The top of the list has the **Inbox** title, the **New chat** button ([Start a n
 | **Unassigned** | Conversations nobody owns yet |
 | **Unread only** | Show only conversations with unread customer messages |
 | **Name or number** search | Matches the contact's name or phone number (try the last digits) |
+| Assignee filter | On **All** only: **Anyone** or one member |
 | Status filter | **Any status**, **Open** (selected by default), **Pending**, **Solved** or **Blocked** |
+| Channel tabs | **All channels** and one tab per channel you may work on, with the number of unread chats. Shown once there is more than one channel. |
 
 Each folder tab shows a live count. The list loads 25 conversations at a time and loads more as you scroll.
 
 ### What a row shows
 
 - The contact's avatar, name (or number) and the time of the last message.
+- A small channel icon for chats that are not on WhatsApp.
 - A bot badge on the avatar while a **chatbot** is handling the conversation.
 - A pin icon for **pinned** conversations and a star for **favourites**.
 - The last message preview (*You:* for your own replies; media show as *Photo*, *Voice message*, *Document*, *Template message* and so on).
@@ -49,7 +54,7 @@ Each folder tab shows a live count. The list loads 25 conversations at a time an
 
 ## Start a new chat
 
-WhatsApp only lets a business open a conversation with an approved template. **New chat** walks you through it.
+On WhatsApp, a business can open a conversation only with an approved template. **New chat** walks you through it, and also starts chats on your other channels ([below](#on-another-channel)).
 
 :::steps
 ### Open the dialog
@@ -63,6 +68,19 @@ On **Existing contact**, search by name, number or e-mail and click **Template**
 :::
 
 **Open chat** on a contact's row opens (or creates) their conversation without sending anything. Use it when the contact wrote to you in the last 24 hours, so you can reply with free text. When no WhatsApp number is connected, the dialog shows a notice linking to **Settings → WhatsApp channel** and the template buttons are disabled.
+
+### On another channel
+
+When more than one channel is connected, the dialog starts with a **Channel** selector listing WhatsApp and every connected account you may work on (for example *SMS: Support line*).
+
+| Channel | Who you can reach | First message |
+|---|---|---|
+| WhatsApp | Any contact or number | An approved template |
+| SMS | Any contact with a phone number, or a new number | Free text |
+| Email | Any contact with an e-mail address, or a typed address | Free text, with an optional subject |
+| Telegram, Messenger, Instagram | *Only people who wrote to this account before* | Free text (Messenger and Instagram: within 24 hours of their last message) |
+
+A switched-off channel can't start chats: *Turn it on in Settings, Channels.* A member without access to any channel sees *No channels to start a chat on.*
 
 ## Conversation statuses
 
@@ -116,7 +134,7 @@ The **⋮** (**More actions**) menu in the chat header:
 | **Add to favourites** / **Remove from favourites** | Stars the conversation |
 | **Pin conversation** / **Unpin conversation** | Pins it in the list |
 | **Mark as unread** | Puts the unread marker back so you or a teammate come back to it |
-| **Call on WhatsApp** | Starts a browser voice call (see [Calls](#calls-from-a-conversation)) |
+| **Call on WhatsApp** | Starts a browser voice call (see [Calls](#calls-from-a-conversation)). WhatsApp chats only. |
 | **Download transcript** | Downloads a `.txt` transcript of the conversation, with times in the workspace time zone |
 | **Block contact** / **Unblock contact** | Blocks or unblocks the number |
 
@@ -137,11 +155,15 @@ The composer offers:
 |---|---|
 | Smiley | Opens a quick emoji picker |
 | Paperclip (**Attach a file**) | Uploads and sends an image, video, audio file or document (PDF, Word, Excel, CSV, TXT) |
-| Document icon (**Send a template**) | Opens the template picker |
+| **+** menu | **Template** (WhatsApp only), **Product**, **WhatsApp catalog** (WhatsApp only), **Discount code** and **Form** (WhatsApp Flows, WhatsApp only). E-mail chats also get **Email template** and **New subject** ([Email Inbox](doc:admin/email-inbox#answer-an-e-mail)). |
+| Lightning (**Canned responses**) | Opens the list of saved replies for this channel |
+| Magic wand (**Change the tone with AI**) | Shown once you have typed something: rewrites your draft **More professional**, **Friendlier**, **Shorter** or **More understanding**. Only when AI is set up. |
 | Sparkles (**Suggest a reply with AI**) | Drafts a reply into the composer. Shown only when AI is set up. |
 | **Send** | Sends the text |
 
-WhatsApp's size limits apply to attachments:
+The composer adapts to the chat's channel: WhatsApp-only items are hidden on other channels, and texts longer than a channel allows are split ([Channels](doc:admin/channels#what-differs-between-channels)).
+
+On WhatsApp, these size limits apply to attachments:
 
 | Type | Maximum | Formats |
 |---|---|---|
@@ -156,7 +178,7 @@ Hover a message and click **Reply**. A *Replying to:* bar appears above the comp
 
 ### Canned responses
 
-Type `/` at the start of the composer to search your saved replies by title or shortcut (for example `/thanks`). Click one to insert its text, then edit and send. Canned responses are created in **Settings → Canned responses**; a response can use `{{name}}` for the contact's name. See [Inbox Settings & Materials](doc:admin/inbox-settings).
+Type `/` at the start of the composer to search your saved replies by title or shortcut (for example `/thanks`), or click the lightning button. Click one to insert its text, then edit and send. Only responses kept for this chat's channel (and those for every channel) are offered; a response with a file attaches it too. Canned responses are created in **Settings → Canned responses**; they can use `{{name}}`, `{{first_name}}`, `{{phone}}`, `{{email}}` and `{{business_name}}`. See [Inbox Settings & Materials](doc:admin/inbox-settings#canned-responses).
 
 ### Templates
 
@@ -174,9 +196,13 @@ You can send free-form messages (text, media, quoted replies) only within **24 h
 
 When the window is closed, the composer is replaced by *The 24-hour reply window has closed. Send an approved template to restart the conversation.* and a **Send template** button. The **Conversation** section of the details panel shows **Reply window: Open** or **Closed** and when the customer last wrote. A brand-new conversation that you start from a contact (**Message** on the contact) or with **New chat** has no open window, so it also starts with a template.
 
+### Other channels
+
+Messenger and Instagram have the same 24-hour rule but no templates: once the window has closed, the composer says *The 24-hour reply window has closed. (Channel) lets you answer again when the customer writes.* Website chat, Telegram, SMS and e-mail have no reply window; you can answer at any time.
+
 ## Message statuses and retries
 
-Your outgoing messages show WhatsApp's delivery status in the bottom-right corner of the bubble:
+Your outgoing messages show the delivery status the channel reports in the bottom-right corner of the bubble (WhatsApp shown here; e-mail and some channels report fewer steps):
 
 | Icon | Status |
 |---|---|
@@ -212,7 +238,13 @@ When AI is set up, the details panel has an **AI summary** section. **Summarise 
 
 ## Contact details panel
 
-The top of the panel shows the contact's name, number, conversation status and source, plus **Open contact** to edit the full contact record. The bottom **Conversation** section shows when it **Started**, the **Last customer message** and the **Reply window** state.
+The top of the panel shows the contact's name, number, conversation status and source, plus **Open contact** to edit the full contact record. Below the assignment come:
+
+- **AI replies** (when AI is set up): switch it on to let the AI agent answer new messages in this chat, and choose which AI agent. *The AI agent answers this customer. It stops when someone on your team replies.* See [AI Assistant](doc:admin/ai-assistant).
+- **Open deals** and **Orders**: the contact's open pipeline deals, orders and abandoned carts, when there are any.
+- **Tags**, **AI summary** and **Internal notes**.
+
+The bottom **Conversation** section shows when it **Started**, the **Last customer message**, the **Channel** and the **Reply window** state. Website chats show **Last on your site** and the **Page** the visitor was on instead of the reply window.
 
 When phone-number masking is switched on for the workspace (the business's `phone_masking_enabled` flag on the API), roles other than owner and administrator get masked numbers in transcripts and contact exports, unless the exception for the team inbox (`phone_masking_except_team_inbox`) is also on.
 
@@ -228,6 +260,7 @@ When phone-number masking is switched on for the workspace (the business's `phon
 ## Related
 
 :::cards
+- [Channels](doc:admin/channels) Connect every channel that feeds the inbox.
 - [Inbox Settings & Materials](doc:admin/inbox-settings) Auto-assignment, canned responses, business hours and quick materials.
 - [Message Templates](doc:admin/message-templates) Templates for re-opening conversations and campaigns.
 - [WhatsApp Calling](doc:admin/calling) Voice calls in the browser.

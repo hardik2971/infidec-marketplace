@@ -8,8 +8,8 @@ OmniConnect runs on three host names. Pick them before you deploy, because every
 | Host (recommended) | Serves | Hosted on |
 |---|---|---|
 | `api.yourdomain.com` | The **API**, webhooks and Reverb websockets | Your Ubuntu server (Nginx + PHP-FPM) |
-| `app.yourdomain.com` | The **Customer Platform** | Firebase Hosting, or Nginx + Node.js |
-| `www.yourdomain.com` (and `yourdomain.com`) | The **Marketing Website** | Firebase Hosting, or Nginx + Node.js |
+| `app.yourdomain.com` | The **Customer Platform** | Nginx + Node.js (PM2) on your server, or another Node.js host |
+| `www.yourdomain.com` (and `yourdomain.com`) | The **Marketing Website** | Nginx + Node.js (PM2) on your server, or another Node.js host |
 
 All three must use **HTTPS**. Meta only calls `https://` webhooks, browsers block `ws://` from an `https://` page, and the platform's sign-in cookies are marked `Secure` on HTTPS.
 
@@ -19,8 +19,8 @@ All three must use **HTTPS**. Meta only calls `https://` webhooks, browsers bloc
 |---|---|---|---|
 | `A` | `api` | Your server's public IPv4 address | Always |
 | `AAAA` | `api` | Your server's IPv6 address | Only if the server has one |
-| `A` | `app`, `www`, `@` | Your server's IPv4 address | Option B (apps on your own server) |
-| As shown by Firebase | `app`, `www`, `@` | The records Firebase gives you | Option A (Firebase Hosting) |
+| `A` | `app`, `www`, `@` | Your server's IPv4 address | Option A (apps on your own server) |
+| As shown by Firebase | `app`, `www`, `@` | The records Firebase gives you | Option B (Firebase Hosting) |
 
 Check that a record has propagated before requesting a certificate:
 
@@ -34,7 +34,7 @@ The package uses Certbot's **webroot** method: Nginx serves `/.well-known/acme-c
 
 :::steps
 ### Install the HTTP-only site
-`deploy/nginx/omniconnect-api.http.conf` answers the challenge and redirects everything else to HTTPS. Replace `__API_HOST__` with your host.
+`deployment/nginx/omniconnect-api.http.conf` answers the challenge and redirects everything else to HTTPS. Replace `__API_HOST__` with your host.
 ```nginx title="/etc/nginx/sites-available/omniconnect-api"
 # OmniConnect API — HTTP only. Installed first so certbot can answer the ACME challenge.
 server {
@@ -54,12 +54,12 @@ sudo nginx -t && sudo systemctl reload nginx
 ### Request the certificate
 ```bash title="Server"
 sudo certbot certonly --webroot -w /var/www/certbot -d api.yourdomain.com \
-  --non-interactive --agree-tos -m you@yourdomain.com --keep-until-expiring
+  --non-interactive --agree-tos -m you@example.com --keep-until-expiring
 ```
 The certificate is saved to `/etc/letsencrypt/live/api.yourdomain.com/`.
 
 ### Install the full site
-Replace the file with `deploy/nginx/omniconnect-api.conf` (host filled in), which adds the `443` server, PHP-FPM and the Reverb `/app` and `/apps` proxies. The full file is on [Ubuntu Server Deployment (API)](doc:installation/ubuntu-server#nginx-server-block).
+Replace the file with `deployment/nginx/omniconnect-api.conf` (host filled in), which adds the `443` server, PHP-FPM and the Reverb `/app` and `/apps` proxies. The full file is on [Ubuntu Server Deployment (API)](doc:installation/ubuntu-server#nginx-server-block).
 ```bash title="Server"
 sudo nginx -t && sudo systemctl reload nginx
 curl -I https://api.yourdomain.com/api/v1/health
@@ -74,11 +74,7 @@ sudo certbot renew --dry-run
 ```
 :::
 
-:::tip The deploy script does this for you
-`node deploy/deploy-api.mjs --setup` installs the HTTP site, runs `certbot certonly --webroot`, installs the full site and tests each step with `nginx -t`. It registers the certificate without an e-mail address, so you get no expiry warnings; run `sudo certbot update_account -m you@yourdomain.com` afterwards if you want them.
-:::
-
-For **Option B** (apps on your own server) repeat the same three steps for `app.yourdomain.com` and `www.yourdomain.com`, with their own site files that proxy to ports `3001` and `3000` (see [Deploy the Platform & Website](doc:installation/frontend-hosting#option-b-your-own-nodejs-server)).
+For **Option A** (apps on your own server) the package includes `deployment/nginx/omniconnect-web.conf`, which proxies the platform host to port `3001` and the website host to port `3000`. Install it and run `sudo certbot --nginx -d app.yourdomain.com -d yourdomain.com` (see [Deploy the Platform & Website](doc:installation/frontend-hosting#option-a-your-own-server-with-pm2)).
 
 ## Firebase Hosting custom domains
 
@@ -111,6 +107,8 @@ After the domains are live, make sure every setting uses the final HTTPS address
 | `SHOPIFY_REDIRECT_URI` | `https://api.yourdomain.com/api/v1/connectors/shopify/callback` |
 | `HUBSPOT_WEBHOOK_URL`, `SHOPIFY_WEBHOOK_URL` | `https://api.yourdomain.com/api/v1/connectors/hubspot/webhook`, `…/connectors/shopify/webhook` |
 
+Salesforce, Zoho, Google Calendar and the Meta **Connect with Facebook** flow return to the platform at `https://app.yourdomain.com/connect/<name>`, built from `FRONTEND_URL`.
+
 Apply the changes:
 
 ```bash title="Server"
@@ -119,7 +117,7 @@ sudo -u www-data php8.3 artisan optimize
 sudo systemctl restart omniconnect-queue omniconnect-reverb
 ```
 
-### Customer Platform (`omniconnect-front/.env.production.local`)
+### Customer Platform (`platform/.env.production.local`)
 
 | Key | Value |
 |---|---|
@@ -128,7 +126,7 @@ sudo systemctl restart omniconnect-queue omniconnect-reverb
 | `NEXT_PUBLIC_WEBSITE_URL` | `https://www.yourdomain.com` |
 | `NEXT_PUBLIC_APPLE_REDIRECT_URI` | Only if you use Sign in with Apple with a Return URL other than `https://api.yourdomain.com/api/v1/auth/apple/callback` |
 
-### Marketing Website (`omniconnect-website/.env.production.local`)
+### Marketing Website (`website/.env.production.local`)
 
 | Key | Value |
 |---|---|
@@ -142,11 +140,14 @@ Delete each app's `.next` folder and rebuild and redeploy both apps after changi
 | Console | What to update |
 |---|---|
 | **Meta app → WhatsApp → Configuration** | Callback URL `https://api.yourdomain.com/api/v1/webhooks/whatsapp` with your `WHATSAPP_WEBHOOK_VERIFY_TOKEN`. See [WhatsApp Webhook](doc:providers/whatsapp-webhook). |
+| **Meta app → Webhooks (Page, Instagram)** | Callback URL `https://api.yourdomain.com/api/v1/webhooks/meta` with the same verify token; OAuth redirect `https://app.yourdomain.com/connect/meta`. See [Channels](doc:admin/channels). |
 | **Meta app → Settings / Facebook Login for Business** | Add `app.yourdomain.com` to the app domains and the allowed domains for Embedded Signup. See [Embedded Signup & Phone Numbers](doc:providers/embedded-signup). |
 | **Meta app → Facebook Login → Settings** | Only if you show the Facebook sign-in button: add `https://app.yourdomain.com/signin` to **Valid OAuth Redirect URIs**. See [Meta App & WhatsApp Cloud API](doc:providers/meta-app). |
 | **Google Cloud → OAuth client** | Authorised JavaScript origin `https://app.yourdomain.com` (for the Google sign-in button); redirect URI `https://api.yourdomain.com/api/v1/connectors/google/callback` (for Google Sheets). See [Google Sign-In & Sheets](doc:providers/google). |
 | **Apple Developer → Services ID** | Only if you show the Apple sign-in button: domain `app.yourdomain.com` and Return URL `https://api.yourdomain.com/api/v1/auth/apple/callback`. |
 | **HubSpot and Shopify apps** | Redirect and webhook URLs on the API host. See [HubSpot & Shopify Apps](doc:providers/hubspot-shopify). |
+| **Salesforce and Zoho apps** | Redirects `https://app.yourdomain.com/connect/salesforce` and `https://app.yourdomain.com/connect/zoho`. |
+| **Google Cloud (Calendar)** | Redirect `https://app.yourdomain.com/connect/google-calendar`. |
 | **Razorpay / Creem dashboards** | Subscription webhooks `https://api.yourdomain.com/api/v1/subscriptions/webhook` (Razorpay) and `…/subscriptions/creem-webhook` (Creem). See [Payments (Razorpay & Creem)](doc:providers/payments). |
 
 ## Related

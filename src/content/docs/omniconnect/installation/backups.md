@@ -7,57 +7,7 @@ This page is for the person who runs the OmniConnect server. It covers four rout
 
 ## Updating to a new version
 
-Each OmniConnect release is installed into a new folder under `/var/www/omniconnect-api/releases/` and switched live with the `current` symlink. Your `.env` and `storage/` live in `shared/` and are never overwritten.
-
-:::steps
-### Read the changelog
-Check the [Changelog](doc:changelog) for new environment variables, new providers or manual steps.
-
-### Back up the database first
-Run the backup command from [Database backups](#database-backups) below. Migrations change the schema; a fresh dump is your way back.
-
-### Release the API
-With the included script, from the project root on your computer:
-```bash title="Your computer"
-node deploy/deploy-api.mjs
-```
-It uploads the code, runs `composer install --no-dev`, `artisan migrate --force` and `artisan optimize`, switches `current`, reloads PHP-FPM, restarts the queue worker and Reverb, keeps the 3 newest releases and prints the status.
-
-By hand, repeat the steps of [Manual first release](doc:installation/ubuntu-server#manual-first-release) into a new release folder, then:
-```bash title="Server"
-cd /var/www/omniconnect-api/current
-sudo -u www-data php8.3 artisan migrate --force
-sudo -u www-data php8.3 artisan db:seed --force      # idempotent reference data
-sudo -u www-data php8.3 artisan optimize
-sudo systemctl reload php8.3-fpm
-sudo systemctl restart omniconnect-queue omniconnect-reverb
-sudo -u www-data php8.3 artisan queue:restart
-```
-
-### Redeploy the web apps
-Rebuild and redeploy the Customer Platform and the Marketing Website (see [Deploy the Platform & Website](doc:installation/frontend-hosting)). Delete each `.next` folder first if any `NEXT_PUBLIC_*` value changed.
-
-### Check
-```bash title="Your computer"
-node deploy/deploy-api.mjs --status
-```
-or open `https://api.yourdomain.com/api/v1/health` and sign in to the platform.
-:::
-
-### Rolling back the API
-
-The previous releases are still on disk. Point `current` back at one and restart:
-
-```bash title="Server"
-ls -1dt /var/www/omniconnect-api/releases/*
-sudo ln -sfn /var/www/omniconnect-api/releases/<previous> /var/www/omniconnect-api/current
-sudo systemctl reload php8.3-fpm
-sudo systemctl restart omniconnect-queue omniconnect-reverb
-```
-
-:::warning Rollback and migrations
-Switching the code back does not undo database migrations. If the new release added columns or tables the old code does not expect, restore the database dump you made before updating.
-:::
+Installing a new version (back up, replace the files, `composer install`, migrate, optimize, restart the services and rebuild the two web apps) and rolling back are described step by step on [Updating to a New Version](doc:installation/updating). Always take the database and storage backups below first.
 
 ## Database backups
 
@@ -160,8 +110,6 @@ systemctl status omniconnect-queue --no-pager
 readlink /var/www/omniconnect-api/current          # active release
 ```
 
-`node deploy/deploy-api.mjs --status` shows the same, plus the health code and the last lines of today's log.
-
 ### Logs
 
 | What | Where |
@@ -208,7 +156,8 @@ Media uploads, logs and backups grow over time. Check with `df -h` and `du -sh /
 ## Related
 
 :::cards
-- [Ubuntu Server Deployment (API)](doc:installation/ubuntu-server) the release layout and deploy script.
+- [Ubuntu Server Deployment (API)](doc:installation/ubuntu-server) the release layout.
+- [Updating to a New Version](doc:installation/updating) install a new release safely.
 - [Queue, Scheduler & Realtime](doc:installation/queue-scheduler-realtime) the background services you are monitoring.
 - [Backups & Data Export](doc:admin/data-backups) the in-app backup tool, for workspace owners.
 - [Troubleshooting](doc:installation/troubleshooting) fixes for common production problems.

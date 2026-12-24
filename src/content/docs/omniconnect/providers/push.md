@@ -43,23 +43,23 @@ Browser subscriptions are tied to the public key. If you replace the keys later,
 ```bash title="/var/www/omniconnect-api/shared/.env"
 VAPID_PUBLIC_KEY=BNx...
 VAPID_PRIVATE_KEY=k3P...
-VAPID_SUBJECT=mailto:support@yourdomain.com
+VAPID_SUBJECT=mailto:support@example.com
 PUSH_ACTION_SECRET=a-long-random-string
 ```
 
 | Variable | What it does |
 |---|---|
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | Sign every push request. Web Push is off until both are set |
-| `VAPID_SUBJECT` | Contact the push services can reach you on: a `mailto:` address or your website URL. Default `mailto:support@omniconnect.app`; change it to your own |
+| `VAPID_SUBJECT` | Contact the push services can reach you on: a `mailto:` address or your website URL. Default `mailto:support@example.com`; change it to your own |
 | `PUSH_ACTION_SECRET` | Signs the token behind the **mark as read** action on a notification (`POST /api/v1/push/actions/mark-read`). Empty = `APP_KEY` is used |
 
 ### Set the platform variable
 
-```bash title="omniconnect-front/.env.production.local"
+```bash title="platform/.env.production.local"
 NEXT_PUBLIC_VAPID_PUBLIC_KEY=BNx...
 ```
 
-It must be **the same public key** as `VAPID_PUBLIC_KEY`. Delete `.next`, rebuild and redeploy the platform, and run `php8.3 artisan optimize` on the API.
+It must be **the same public key** as `VAPID_PUBLIC_KEY`. Delete `.next`, rebuild the platform and restart it (`pm2 restart omniconnect-platform`) or redeploy it, and run `php8.3 artisan optimize` on the API.
 
 ### Turn it on in the browser
 
@@ -113,10 +113,10 @@ FCM_CREDENTIALS=/var/www/omniconnect-api/shared/fcm-service-account.json
 ```bash title="/var/www/omniconnect-api/shared/.env (three fields)"
 FCM_PROJECT_ID=your-firebase-project-id
 FCM_CLIENT_EMAIL=firebase-adminsdk-xxxxx@your-firebase-project-id.iam.gserviceaccount.com
-FCM_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nMIIE...\n-----END PRIVATE KEY-----\n"
+FCM_PRIVATE_KEY="<the private_key value from the service-account JSON, copied as it is>"
 ```
 
-`FCM_CREDENTIALS` accepts a file path or the JSON itself on one line. The three individual fields override values from the JSON. In `FCM_PRIVATE_KEY`, write line breaks as `\n`; the API restores them. Invalid or unregistered tokens (`UNREGISTERED`, `SENDER_ID_MISMATCH`) are deactivated automatically.
+`FCM_CREDENTIALS` accepts a file path or the JSON itself on one line. The three individual fields override values from the JSON. In `FCM_PRIVATE_KEY`, paste the `private_key` value from the JSON file as it is, with its line breaks written as `\n`; the API restores them. Invalid or unregistered tokens (`UNREGISTERED`, `SENDER_ID_MISMATCH`) are deactivated automatically.
 
 ## 3. iOS: APNs token authentication
 
@@ -169,7 +169,7 @@ sudo systemctl restart omniconnect-queue
 | **Turn on for this device** missing | `NEXT_PUBLIC_VAPID_PUBLIC_KEY` not in the deployed build. Set it, delete `.next`, rebuild. |
 | Subscribing works but **Send a test** fails | The platform and API public keys differ, or `VAPID_PRIVATE_KEY` does not belong to that public key. |
 | *This browser is not subscribed to push notifications yet.* | Click **Turn on for this device** first on this browser. |
-| No pushes on Android/iOS, no errors | The transport is not configured, so it is skipped; check `storage/logs/laravel.log` with `LOG_LEVEL=debug` for *FCM push skipped* or *APNs push skipped*. |
+| No pushes on Android/iOS, no errors | The transport is not configured, so it is skipped; check `api/storage/logs/laravel.log` with `LOG_LEVEL=debug` for *FCM push skipped* or *APNs push skipped*. |
 | *FCM_CREDENTIALS is neither a readable file nor valid JSON.* | Wrong path, missing read permission for `www-data`, or JSON broken across lines. |
 
 ## Related

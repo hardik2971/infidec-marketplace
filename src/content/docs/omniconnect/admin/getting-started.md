@@ -55,7 +55,7 @@ The code needs working SMTP ([E-mail (SMTP)](doc:providers/email-smtp)). The pla
 
 ### Coming from the pricing page
 
-The website's pricing buttons open sign-up with the chosen plan, for example `/signup?plan=pro&cycle=yearly`. The form then shows *Your trial includes everything. The Pro Yearly plan will be ready when you subscribe.* The choice is remembered through the e-mail code and social sign-in, offered again at the end of onboarding, and preselected on **Billing → Switch plan** ([Billing, Plans & Limits](doc:admin/billing)). You still start on the free trial; nothing is charged until you subscribe.
+The website's pricing buttons open sign-up with the chosen plan, for example `/signup?plan=pro&cycle=yearly` (`plan` can be `starter`, `pro` or `enterprise`). The form then shows *Your trial includes everything. The Pro Yearly plan will be ready when you subscribe.* The choice is remembered through the e-mail code and social sign-in, offered again at the end of onboarding, and preselected on **Billing → Switch plan** ([Billing, Plans & Limits](doc:admin/billing)). You still start on the free trial; nothing is charged until you subscribe.
 
 ### Sign up with Google, Facebook or Apple
 
@@ -120,13 +120,14 @@ If you opened a deep link while signed out (for example a conversation link from
 
 When the platform is built with `NEXT_PUBLIC_DEMO_EMAIL` and `NEXT_PUBLIC_DEMO_PASSWORD` set, a dashed **Demo access** card appears under the sign-in form with the demo e-mail and password. Clicking it (**Click to fill**) fills both fields and shows *Demo credentials filled. Press Sign in.* Leave either variable empty to hide the card.
 
-The live demo uses `demo@omniconnect.app` / `Demo@12345`. On your own installation create or reset the demo workspace with:
+The live demo uses `demo@omniconnect.test` / `Demo@12345`. On your own installation create or reset a demo workspace, and fill it with sample data, with:
 
 ```bash
-php artisan omniconnect:demo-account --email=demo@yourdomain.com --password='Demo@12345' --business="Demo Store"
+php artisan omniconnect:demo-account --email=demo@example.com --password='Choose-A-Demo-Pass1' --business="Demo Store"
+php artisan omniconnect:demo-data --email=demo@example.com
 ```
 
-See [Demo Account](doc:installation/demo-account) and [Demo Instructions](doc:admin/demo-instructions).
+See [Demo Account](doc:installation/demo-account), [Sample Data & Demo Reset](doc:installation/sample-data) and [Demo Instructions](doc:admin/demo-instructions).
 
 ## Two-step verification
 
@@ -144,7 +145,7 @@ Click **Verify**. The verification session lasts 10 minutes; after that the scre
 
 One person can be a member of several businesses, for example an agency operator who works for two clients. When you belong to more than one, **Choose a workspace** (`/auth/accounts`) lists each business with its logo and your roles there. Click one to open it.
 
-You can switch at any time: open the account menu (your name, top right) and choose **Switch workspace**. Data never mixes between workspaces; each one has its own contacts, inbox, templates, plan and team.
+You can switch at any time: open the account menu (your name, top right) and choose **Switch or add workspace**. Data never mixes between workspaces; each one has its own contacts, inbox, templates, plan and team.
 
 ## Accept an invitation
 

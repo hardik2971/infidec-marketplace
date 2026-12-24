@@ -80,6 +80,10 @@ Pick the segment, tags, hand-picked contacts or everyone, then send now or sched
 
 Each recipient moves on to the next step only after the previous one has actually been sent, so delays stack: with steps at *0 minutes*, *1 day* and *3 days*, the third message goes out about four days after enrolment. Progress for every recipient is visible on the campaign's details page.
 
+### Drips on other channels
+
+When other channels are connected ([Channels](doc:admin/channels)), the drip campaign's **Send on** and **If someone can't be reached** settings apply to every step: *The channel tried first. WhatsApp sends each step's template; other channels send the template's text.* For example, a WhatsApp drip can fall back to SMS for contacts without a WhatsApp number. When one of the channels is a mailbox, the campaign asks for an **Email subject**. See [Channels and fallbacks](doc:admin/campaigns#channels-and-fallbacks).
+
 ![Campaign details](/docs/omniconnect/images/platform-campaign-details.webp "A drip campaign's delivery report")
 
 ## Create a sequence
@@ -132,7 +136,7 @@ WhatsApp only delivers free-form messages within 24 hours of the customer's last
 
 ## Requirements
 
-- A connected WhatsApp channel ([WhatsApp Channel](doc:admin/channel)).
+- A connected WhatsApp channel ([WhatsApp Channel](doc:admin/channel)). Drip campaigns can also send on other channels.
 - At least one **approved** template for drips and template steps ([Message Templates](doc:admin/message-templates)).
 - The queue worker and the scheduler running, since every step is a delayed job ([Queue, Scheduler & Realtime](doc:installation/queue-scheduler-realtime)).
 

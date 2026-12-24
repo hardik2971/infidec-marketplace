@@ -21,6 +21,8 @@ Check that the status shows the number as connected. Then send a WhatsApp messag
 
 Details: [WhatsApp Channel](doc:admin/channel), [Embedded Signup & Phone Numbers](doc:providers/embedded-signup).
 
+Other channels are optional and connected the same way from **Settings → Channels**: Messenger and Instagram, Telegram, SMS (Twilio or Exotel), an e-mail mailbox and website chat. Phone numbers for calls and voice bots are added under **Calls → Phone numbers**. See [Channels](doc:admin/channels) and [Phone Calls](doc:admin/phone-calls).
+
 ### 2. Complete the business profile
 In **Settings → WhatsApp channel**, fill in **About**, **Industry**, **Website**, **Contact email** and **Description**. Customers see these on your WhatsApp profile. In **Settings → Business hours** set your opening hours, which rules can use for out-of-hours replies.
 
@@ -88,7 +90,7 @@ Details: [Analytics & Reports](doc:admin/analytics), [Notification Preferences &
 - [ ] The plan in **Billing → Your plan** covers your team size and contact volume. See [Billing, Plans & Limits](doc:admin/billing).
 
 :::tip Use the AI assistant
-If an AI key is configured on the server, agents get reply suggestions and conversation summaries in the inbox, and the template editor gets an AI copywriter and compliance check. Add your FAQs to the **Knowledge base** so the assistant answers from your own content. See [AI Assistant & Copywriter](doc:admin/ai-assistant).
+If an AI key is configured on the server or under **Settings → AI providers**, agents get reply suggestions and conversation summaries in the inbox, and the template editor gets an AI copywriter and compliance check. Add your FAQs to the **Knowledge base** so the assistant answers from your own content. See [AI Assistant & Copywriter](doc:admin/ai-assistant).
 :::
 
 ## Related

@@ -117,18 +117,18 @@ Every call passes three checks in this order: token authentication (with audit l
 
 | Limit | How it works |
 |---|---|
-| Monthly quota | Calls per calendar month for the workspace. The seeded plans allow 20,000,000; a trial allows 1,000 |
+| Monthly quota | Calls per calendar month for the workspace: **Pro** 20,000,000, **Enterprise** 50,000,000, a trial 1,000. **Starter** has no developer API (no API keys and no calls) |
 | Rate limit | A fixed window (10 seconds by default) per token and per **group**: `contacts`, `messages_read`, `messages_send`, `conversations`, `templates`, `campaigns`, `analytics`, `media`, `operators`, `general` |
 | Overrides | A row in `connector_api_business_limits` can give one workspace a custom quota and custom limits for a period |
 
 Per-group limits on the seeded plans, per 10-second window:
 
-| Group | Paid plan | Trial |
+| Group | Pro and Enterprise | Trial |
 |---|---|---|
 | `contacts`, `messages_read`, `conversations` | 10 | 5 |
 | `messages_send`, `templates`, `campaigns`, `analytics`, `media`, `operators`, `general` | 100 | 10 |
 
-The values are stored on each plan in `subscription_plans` (`connector_*` columns), so you can change them per plan.
+The values are stored on each plan row in `subscription_plans` (`connector_*` columns), written by the plan seeder from `config/plans.php` (the `connector` entry of each tier) and `PlanCatalog`. Change them there and run the plan seeder again.
 
 ### Response headers
 

@@ -3,7 +3,7 @@ title: Lead Forms & Spam Protection
 description: How the contact-sales and book-a-demo forms validate leads, block spam with a honeypot, fill-time check, rate limit and Turnstile, and deliver them to your webhook.
 ---
 
-The Marketing Website has two lead forms: **Contact sales** (`/contact-sales`) and **Book a demo** (`/book-a-demo`). Both post JSON to a route handler on the website itself (`/api/contact-sales`, `/api/book-demo`), which checks the request for spam, validates it and then writes the lead to the server log or forwards it to a URL you choose. Leads are **not** stored in the OmniConnect API or the Customer Platform.
+The Marketing Website has two lead forms: **Contact sales** (`/contact-sales`) and **Book a demo** (`/book-a-demo`). Both post JSON to a route handler on the website itself (`/api/contact-sales`, `/api/book-demo`), which checks the request for spam, validates it and then writes the lead to the server log or forwards it to a URL you choose. Leads are **not** stored in the OmniConnect API or the Customer Platform, and they do not appear under **Contacts → Ad leads**, which holds leads from Meta Instant Forms ([Leads](doc:admin/leads)).
 
 This page is for the developer who installs the website and whoever decides where sales leads should land (a CRM, a Slack channel, an automation tool such as Make or n8n, or your own endpoint).
 
@@ -66,7 +66,7 @@ On success the route returns `201` with `{ ok: true, id }`, where `id` is a new 
 The limiter keeps its counters in memory. On Firebase Hosting each Cloud Functions instance (up to `maxInstances`) and on a Node.js server each process has its own counters, and a restart clears them. It blunts bursts from a single address; Turnstile is the stronger protection.
 :::
 
-The visitor's IP is read from `X-Forwarded-For` (first address), then `CF-Connecting-IP`, then `X-Real-IP`. Behind your own Nginx, pass `X-Forwarded-For` to the Node.js server, otherwise every visitor shares the same counter ([Build & Deploy](doc:web/deployment#run-it-on-a-nodejs-server)).
+The visitor's IP is read from `X-Forwarded-For` (first address), then `CF-Connecting-IP`, then `X-Real-IP`. Behind your own Nginx, pass `X-Forwarded-For` to the Node.js server, otherwise every visitor shares the same counter ([Build & Deploy](doc:web/deployment#run-it-on-your-own-server-pm2-and-nginx)).
 
 ## Turn on Cloudflare Turnstile
 
@@ -133,7 +133,7 @@ X-OmniConnect-Signature: sha256=<hex HMAC-SHA256 of the raw body>
   "source": "omniconnect-website",
   "lead": {
     "name": "Priya Sharma",
-    "email": "priya@company.com",
+    "email": "priya@example.com",
     "company": "Example Retail",
     "phone": "+91 98765 43210",
     "teamSize": "11-50",
@@ -203,4 +203,5 @@ When a form is sent successfully and the visitor accepted analytics cookies, the
 - [Branding, SEO, Consent & Analytics](doc:web/branding-seo) Consent banner, GA4 and Clarity.
 - [Editing Content](doc:web/content) Change the contact details shown next to the forms.
 - [Outgoing Webhooks](doc:admin/webhooks) Webhooks from the Customer Platform itself.
+- [Leads](doc:admin/leads) Leads from Meta ads inside the platform.
 :::

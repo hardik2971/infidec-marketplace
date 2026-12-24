@@ -3,7 +3,7 @@ title: WhatsApp Channel
 description: Connect a WhatsApp Business number to your OmniConnect workspace with Embedded Signup or a system-user token, check its status and quality, and edit the business profile.
 ---
 
-**Settings → WhatsApp channel** (`/settings/channel`) links one WhatsApp Business phone number to the workspace. Once connected, messages to that number arrive in the [Team Inbox](doc:admin/team-inbox), and campaigns, chatbots and automations send from it. The page also edits the **business profile** customers see in WhatsApp.
+**Settings → WhatsApp channel** (`/settings/channel`) links one WhatsApp Business phone number to the workspace. Once connected, messages to that number arrive in the [Team Inbox](doc:admin/team-inbox), and campaigns, chatbots and automations send from it. The page also edits the **business profile** customers see in WhatsApp. You also reach it from **Settings → Channels**, with **Set up** on the WhatsApp card; the other channels (website chat, Telegram, SMS, Messenger, Instagram and e-mail) are connected there ([Channels](doc:admin/channels)).
 
 The page opens for the **Owner** and **Administrator** roles. Connecting, disconnecting, syncing and editing the profile are limited to them on the API as well. Pages that need a number, such as Message Templates, Drips & Sequences and the Storefront, show a notice with a link here while no number is connected.
 
@@ -79,6 +79,10 @@ Issues reported by Meta appear in an amber box under the fields, for example:
 
 **Sync** refreshes the status, quality rating, messaging limit and business profile from Meta. The status is also refreshed every time the page loads.
 
+### Switch WhatsApp off for a while
+
+On **Settings → Channels**, the WhatsApp card has an on/off switch while a number is connected. Switching it off keeps the connection: messages still arrive in the inbox, but nothing is sent on WhatsApp (replies, campaigns and chatbots stop) and no automation answers until you switch it on again. Use **Disconnect** below only when you want to remove the number. See [Channels](doc:admin/channels#whatsapp).
+
 :::tip Protect your quality rating
 Send marketing templates only to contacts who opted in, keep them relevant and make opting out easy. A Red rating can lower your messaging limit. See [Message Templates](doc:admin/message-templates).
 :::
@@ -125,4 +129,5 @@ After disconnecting you no longer send or receive WhatsApp messages in this work
 - [Meta App & WhatsApp Cloud API](doc:providers/meta-app) Create and configure the Meta app.
 - [WhatsApp Webhook](doc:providers/whatsapp-webhook) How messages reach OmniConnect.
 - [Team Inbox](doc:admin/team-inbox) Answer the messages that arrive.
+- [Channels](doc:admin/channels) Connect your other channels to the same inbox.
 :::

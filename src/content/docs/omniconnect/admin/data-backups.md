@@ -45,7 +45,10 @@ In **Export a backup**, all five modules are selected: **Conversations**, **Cont
 Click **Download backup**. The file downloads as `omniconnect-backup-<date>.zip`. Keep it somewhere safe; it contains customer data.
 :::
 
-Segments, templates, chatbots, automation rules, drips and products are not part of a backup; the server backup covers them.
+Segments, templates, chatbots, automation rules, drips and products are not part of a backup; the server backup covers them. Also left out:
+
+- Chats that were hidden (removed) from the inbox.
+- Files attached to canned responses. A restored canned response keeps its file only when that file still exists in the same workspace.
 
 Large workspaces take a while to export because every conversation and message is written to the file.
 
@@ -86,7 +89,7 @@ In **Import a WhatsApp chat**, drop the `.txt` or `.zip` on the drop zone (maxim
 | Field | What to enter |
 |---|---|
 | **Find contact** | Type a name or number (*Name or number*) to narrow the list |
-| **Contact** (required) | The OmniConnect contact the chat belongs to. The chat is added to this contact's conversation. The contact needs a full number with country code. |
+| **Contact** (required) | The OmniConnect contact the chat belongs to. The chat is added to this contact's WhatsApp conversation (one is created if there is none; a hidden one is shown again). The contact needs a full number with country code. |
 | **Your name in the chat** (required) | The name your side has in the exported file. It starts as your workspace name. Lines from this name are imported as messages you sent; all other lines as messages from the customer. |
 | **Date format in the file** | **Detect automatically**, **Day / month / year** or **Month / day / year**. Pick one if the dates in the file are ambiguous. |
 | **From** / **To** (required) | The date range to import. It starts as the last 2 months, which is also the furthest back you can go. |

@@ -1,9 +1,13 @@
 ---
 title: E-mail (SMTP)
-description: Configure the MAIL_* settings so OmniConnect can send sign-in, sign-up and password reset codes, invitations and reports through Gmail or any SMTP provider.
+description: Configure the MAIL_* settings so OmniConnect can send sign-in, sign-up and password reset codes, invitations, reports, invoices and ticket answers through Gmail or any SMTP provider.
 ---
 
-OmniConnect sends e-mail for sign-in and sign-up codes, password reset codes, two-step verification, team invitations, scheduled reports and data exports. The API uses Laravel's mailer with the `MAIL_*` variables in its `.env`. You, the platform operator, set this up once for all workspaces.
+OmniConnect sends e-mail for sign-in and sign-up codes, password reset codes, two-step verification, team invitations, scheduled reports, data exports, invoices and support ticket answers. The API uses Laravel's mailer with the `MAIL_*` variables in its `.env`. You, the platform operator, set this up once for all workspaces.
+
+:::note Customer mailboxes are separate
+These settings are only for the platform's own mail. A workspace that wants customers' e-mails in its team inbox, and to answer or send campaigns from its own address, connects its own mailbox on **Settings → Channels** with its own SMTP and IMAP servers. See [Email Inbox](doc:admin/email-inbox).
+:::
 
 :::warning Required in production
 Out of the box `MAIL_MAILER=log`: e-mails are not sent but written to `storage/logs/laravel.log`. That is handy on localhost, but on a live server nobody would receive sign-in codes, two-step verification codes or invitations. Configure SMTP before you invite real users.
@@ -24,6 +28,9 @@ Out of the box `MAIL_MAILER=log`: e-mails are not sent but written to `storage/l
 | Scheduled reports | Account, inbox and WhatsApp calls reports | Schedules under **Settings → Scheduled reports** and analytics report schedules (sent by the scheduler) |
 | Chat export | *Your WhatsApp Chat Backup is Ready – (file name)* | A backup/export requested with an e-mail address under **Settings → Backups** |
 | Shopify data request | Export of the shop's data | Shopify's mandatory customer data request webhook |
+| Sign-in e-mail changed | *(APP_NAME) — Your sign-in email was changed* | Sent to the old address after a user changes their sign-in e-mail |
+| Invoice | *(APP_NAME) — Invoice (number)* | A paid subscription invoice is e-mailed to the workspace's billing e-mail |
+| Support ticket answer | *Ticket #(number): (subject)*, with an **Open the ticket** button | The support desk answers a ticket a member opened under **Help** |
 
 Codes are 6 digits, valid for **10 minutes**, limited to 5 attempts, and can be re-sent after 30 seconds. If sending fails, the user sees *We could not send the code. Please try again.* and the error is logged as *OTP mail failed*. The code e-mails use the `resources/views/mail/otp.blade.php` template; invitations and the other account notices are built in `app/Mail/InvitationMail.php`.
 
@@ -61,7 +68,7 @@ MAIL_HOST=smtp.example.com
 MAIL_PORT=587
 MAIL_USERNAME=your-smtp-username
 MAIL_PASSWORD=your-smtp-password
-MAIL_FROM_ADDRESS="no-reply@yourdomain.com"
+MAIL_FROM_ADDRESS="no-reply@example.com"
 MAIL_FROM_NAME="${APP_NAME}"
 ```
 
@@ -122,7 +129,7 @@ Exact hosts depend on your account's region; copy them from the provider's SMTP 
 
 :::steps
 ### Verify your sending domain
-In the provider's dashboard add `yourdomain.com` (or a subdomain such as `mail.yourdomain.com`) and publish the DNS records it shows: **SPF** (TXT), **DKIM** (TXT or CNAME) and, ideally, a **DMARC** policy such as `v=DMARC1; p=none; rua=mailto:dmarc@yourdomain.com`.
+In the provider's dashboard add `yourdomain.com` (or a subdomain such as `mail.yourdomain.com`) and publish the DNS records it shows: **SPF** (TXT), **DKIM** (TXT or CNAME) and, ideally, a **DMARC** policy such as `v=DMARC1; p=none; rua=mailto:dmarc@example.com`.
 
 ### Create SMTP credentials
 Create SMTP credentials or an API key with sending permission.

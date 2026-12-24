@@ -3,7 +3,7 @@ title: Import & Export Contacts
 description: Import contacts from a CSV or Excel (.xlsx) file: match columns, set a default country code and tags, review repeats and bad rows, then export as CSV.
 ---
 
-The importer (`/contacts/import`, **Contacts → Import**) turns a CSV or Excel file into WhatsApp contacts in four steps: **Upload**, **Match columns**, **Review** and **Done**. It checks every number before anything is saved, so you see invalid and repeated rows first. Export works the other way and downloads your contacts as a CSV.
+The importer (`/contacts/import`, **Contacts → Import**) turns a CSV or Excel file into contacts in four steps: **Upload**, **Match columns**, **Review** and **Done**. It checks every number before anything is saved, so you see invalid and repeated rows first. Export works the other way and downloads your contacts as a CSV.
 
 Importing and exporting need the **Owner**, **Administrator** or **Contact manager** role.
 
@@ -79,7 +79,7 @@ Four cards summarise the check:
 ### What else happens on import
 
 - Contacts without a **Source** column get the source **Import**.
-- Imported contacts are marked **Can receive campaigns**.
+- Imported contacts are marked **Can receive campaigns** and start at the **Lead** stage ([Contacts](doc:admin/contacts#lifecycle-stage)).
 - Tags that do not exist yet are created.
 - Each new contact fires the *contact created* event: [outgoing webhooks](doc:admin/webhooks) subscribed to it are called and, when HubSpot is connected, the contact is synced there ([Integrations](doc:admin/integrations)).
 
@@ -115,6 +115,8 @@ The CSV is UTF-8 (with a byte-order mark so Excel opens accented names correctly
 | Phone | National number |
 | WhatsApp Number | Full international number |
 | Email | E-mail |
+| Company | Company name |
+| Lifecycle Stage | `lead`, `opportunity` or `customer` |
 | Source | Contact source |
 | Tags | Tags |
 | Allow Campaign | Campaign consent |

@@ -79,12 +79,12 @@ Messages are sent by the queue worker, so it must be running ([Queue, Scheduler 
 
 ## Shopify stores
 
-Orders from a Shopify store have their own messages and templates (`shopify_order_confirmation`, `shopify_order_fulfilled` and others) on **Commerce → Shopify store**. See [Shopify & Abandoned Carts](doc:admin/shopify).
+Orders from a Shopify store have their own messages and templates (`shopify_order_confirmation`, `shopify_order_fulfilled` and others) on **Commerce → Shopify store**. See [Shopify Store & Orders](doc:admin/shopify).
 
 ## Related
 
 :::cards
 - [Orders & Checkout](doc:admin/orders-checkout) Change order statuses that trigger these messages.
 - [Message Templates](doc:admin/message-templates) Write your own order templates.
-- [Shopify & Abandoned Carts](doc:admin/shopify) Order updates for Shopify orders.
+- [Shopify Store & Orders](doc:admin/shopify) Order updates for Shopify orders.
 :::

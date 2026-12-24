@@ -1,9 +1,9 @@
 ---
 title: Ubuntu Server Deployment (API)
-description: Deploy the OmniConnect Laravel API on Ubuntu 22.04 or 24.04 with Nginx, PHP 8.3-FPM and MySQL 8, by hand or with the included release script.
+description: Deploy the OmniConnect Laravel API on Ubuntu 22.04 or 24.04 with Nginx, PHP 8.3-FPM and MySQL 8, with the Nginx, systemd and cron templates in the package's deployment/ folder.
 ---
 
-The **API** (`omniconnect-api`, Laravel 12) is the only part of OmniConnect that needs a real server. It serves the REST API under `/api/v1`, receives the WhatsApp, payment and connector webhooks, runs the **queue worker**, the **scheduler** and the **Reverb** websocket server that pushes live inbox updates to the Customer Platform.
+The **API** (`api`, Laravel 12) is the only part of OmniConnect that needs a real server. It serves the REST API under `/api/v1`, receives the WhatsApp, payment and connector webhooks, runs the **queue worker**, the **scheduler** and the **Reverb** websocket server that pushes live inbox updates to the Customer Platform.
 
 This page is for the developer or system administrator who installs OmniConnect. The two Next.js apps (Customer Platform and Marketing Website) are deployed separately, see [Deploy the Platform & Website](doc:installation/frontend-hosting).
 
@@ -24,7 +24,7 @@ The queue, Reverb and cron files are explained in [Queue, Scheduler & Realtime](
 
 - [ ] An Ubuntu **22.04** or **24.04** server with sudo access. See [Requirements](doc:installation/requirements).
 - [ ] A DNS **A record** for the API host (for example `api.yourdomain.com`) that points at the server, and ports **80** and **443** open. See [Domains, Nginx & SSL](doc:installation/domains-ssl).
-- [ ] The OmniConnect package on your computer, with `omniconnect-api/.env` already working locally. See [Localhost Setup](doc:installation/localhost-setup) and [Environment Configuration](doc:installation/environment-configuration).
+- [ ] The OmniConnect download (folders `api/`, `platform/`, `website/`, `deployment/`), ideally already tried locally. See [Localhost Setup](doc:installation/localhost-setup) and [Environment Configuration](doc:installation/environment-configuration).
 
 ## Server layout
 
@@ -49,7 +49,7 @@ Each release links `storage` and `.env` back to `shared/`, so uploads and settin
 ### Update the system
 ```bash title="Server"
 sudo apt update && sudo apt upgrade -y
-sudo apt install -y software-properties-common curl git unzip ca-certificates
+sudo apt install -y software-properties-common curl git unzip rsync ca-certificates
 ```
 
 ### Install PHP 8.3 with the required extensions
@@ -97,7 +97,7 @@ MySQL only needs to listen on `127.0.0.1`. Do not open port `3306` in the firewa
 
 ## Production `.env`
 
-Start from your local `omniconnect-api/.env` (or from `.env.example`) and change the values below. Every other key (Meta, AI, payments, SMTP, push) is described in [Environment Configuration](doc:installation/environment-configuration).
+Start from your local `api/.env` (or from `.env.example`) and change the values below. Every other key (Meta, AI, payments, SMTP, push) is described in [Environment Configuration](doc:installation/environment-configuration).
 
 ```ini title="/var/www/omniconnect-api/shared/.env"
 APP_NAME=OmniConnect
@@ -153,7 +153,7 @@ With `APP_ENV=production` the WhatsApp webhook **requires** `META_APP_SECRET` (t
 
 ## Manual first release
 
-These are the same commands the included deploy script runs. Use them if you prefer to control each step, or to understand what the script does.
+These steps install the first release by hand. Later versions repeat them into a new release folder; see [Updating to a New Version](doc:installation/updating).
 
 :::steps
 ### Create the folders
@@ -164,15 +164,15 @@ sudo mkdir -p /var/www/omniconnect-api/shared/storage/app/{public,private} \
 ```
 
 ### Upload the code into a new release folder
-Upload only the application folders (`app`, `bootstrap`, `config`, `database`, `public`, `resources`, `routes`, `artisan`, `composer.json`, `composer.lock`). Never upload `vendor/`, `node_modules/`, `storage/` or your local `.env`.
+Upload the package to the server, for example with `scp` or SFTP to `~/OmniConnect/`. The `api/` folder contains no `vendor/`, no `.env` and no database. Do not upload a local `vendor/`, `node_modules/`, `storage/` or `.env`.
 ```bash title="Server"
 REL=/var/www/omniconnect-api/releases/$(date +%Y%m%d%H%M%S)
 sudo mkdir -p $REL
-sudo tar -xzf ~/omniconnect-api.tgz -C $REL
+sudo rsync -a --exclude storage --exclude .env ~/OmniConnect/api/ $REL/
 ```
 
 ### Link the shared `.env` and storage
-Copy your production `.env` to `/var/www/omniconnect-api/shared/.env` first.
+Create the production `.env` first: copy `~/OmniConnect/api/.env.example` to `/var/www/omniconnect-api/shared/.env` and edit it as shown above. `APP_KEY` is generated in a later step.
 ```bash title="Server"
 sudo ln -sfn /var/www/omniconnect-api/shared/storage $REL/storage
 sudo ln -sfn /var/www/omniconnect-api/shared/.env $REL/.env
@@ -193,6 +193,7 @@ sudo chmod 640 /var/www/omniconnect-api/shared/.env
 
 ### Migrate, seed reference data, link storage and cache
 ```bash title="Server"
+sudo -u www-data -H php8.3 artisan key:generate --force   # first release only: never run it again
 sudo -u www-data -H php8.3 artisan migrate --force
 sudo -u www-data -H php8.3 artisan db:seed --force
 sudo ln -sfn ../storage/app/public $REL/public/storage
@@ -212,7 +213,7 @@ Then install the Nginx site (below), the systemd units and the cron line from [Q
 
 ## Nginx server block
 
-The package includes `deploy/nginx/omniconnect-api.conf`. Replace `__API_HOST__` with your API host name:
+The package includes `deployment/nginx/omniconnect-api.conf`. Replace `__API_HOST__` with your API host name:
 
 ```nginx title="/etc/nginx/sites-available/omniconnect-api"
 # OmniConnect API (Laravel 12 + Reverb). TLS terminates here.
@@ -294,7 +295,7 @@ server {
 }
 ```
 
-The certificate does not exist yet on a new server. Install the HTTP-only file `deploy/nginx/omniconnect-api.http.conf` first, request the certificate, then switch to the full file. The exact commands are in [Domains, Nginx & SSL](doc:installation/domains-ssl).
+The certificate does not exist yet on a new server. Install the HTTP-only file `deployment/nginx/omniconnect-api.http.conf` first, request the certificate, then switch to the full file. The exact commands are in [Domains, Nginx & SSL](doc:installation/domains-ssl).
 
 ```bash title="Server"
 sudo ln -sfn /etc/nginx/sites-available/omniconnect-api /etc/nginx/sites-enabled/omniconnect-api
@@ -303,52 +304,6 @@ sudo nginx -t && sudo systemctl reload nginx
 
 :::warning Shared servers: always run `nginx -t` first
 If the server already hosts other sites, a broken OmniConnect file would stop Nginx from reloading **for all of them**. Run `sudo nginx -t` before every `systemctl reload nginx`. If the test fails, remove the `sites-enabled/omniconnect-api` link, run `nginx -t` again and reload, then fix the file. `$realpath_root` is used on purpose: it resolves the `current` symlink, so PHP-FPM picks up a new release immediately.
-:::
-
-## The included deploy script
-
-`deploy/deploy-api.mjs` automates everything above from your own computer over SSH. It is a Node.js script; run `npm install` inside `omniconnect-api/` once so its `ssh2` dependency is available.
-
-```bash title="Your computer (project root)"
-node deploy/deploy-api.mjs --setup    # once: nginx site, TLS cert, systemd units (queue, reverb), cron
-node deploy/deploy-api.mjs            # each release: upload, composer, migrate, optimize, switch, restart
-node deploy/deploy-api.mjs --status   # services + /api/v1/health
-```
-
-### Configure it for your server
-
-| Setting | Where |
-|---|---|
-| API host name | Environment variable `OMNI_API_HOST=api.yourdomain.com` when you run the script (the same variable is read by `deploy/make-web-env.mjs`) |
-| Platform and website URLs | The `PLATFORM_URL` and `WEBSITE_URL` constants at the top of `deploy/deploy-api.mjs` and `deploy/make-web-env.mjs`. Set them to `https://app.yourdomain.com` and `https://www.yourdomain.com`. |
-| SSH and database credentials | A git-ignored credentials `.env` that the script reads (`SSH_HOST`, `SSH_PORT`, `SSH_USER`, `SSH_PASSWORD`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`). Its path is defined near the top of the script; keep it out of version control. |
-| App settings | Your local `omniconnect-api/.env`. The script rewrites it for production **in memory** and uploads the result as `shared/.env`. |
-
-The SSH user must be able to write to `/var/www`, `/etc/nginx`, `/etc/systemd/system` and `/etc/cron.d` (in practice `root` or a user with passwordless sudo).
-
-### What `--setup` does
-
-1. Creates `/var/www/omniconnect-api/{releases,shared/storage/logs}` and `/var/www/certbot`.
-2. Uploads `omniconnect-queue.service` and `omniconnect-reverb.service` to `/etc/systemd/system/` and `omniconnect.cron` to `/etc/cron.d/omniconnect`.
-3. If no certificate exists yet, installs the HTTP-only site, runs `certbot certonly --webroot -w /var/www/certbot -d <host>` and then installs the full site.
-4. Tests **every** Nginx change with `nginx -t`. If the test fails it removes the OmniConnect site again and reloads Nginx, so other sites on the server are never affected.
-5. Sets the owner to `www-data` and runs `systemctl daemon-reload`.
-
-### What a release does
-
-| Step | Details |
-|---|---|
-| Pack | Archives `app`, `bootstrap`, `config`, `database`, `public`, `resources`, `routes`, `artisan`, `composer.json`, `composer.lock` (no `vendor`, `storage` or `node_modules`) |
-| Production `.env` | Copies your local `.env`, replaces `localhost:8000` / `:3001` / `:3000` URLs with the API, platform and website URLs, and forces `APP_ENV=production`, `APP_DEBUG=false`, `LOG_CHANNEL=daily`, `LOG_LEVEL=warning`, `DB_HOST=127.0.0.1`, the `REVERB_*` values shown above, `QUEUE_CONNECTION=database`, `FRONTEND_URL`, `WEBSITE_URL`, `SANCTUM_STATEFUL_DOMAINS`, `SESSION_SECURE_COOKIE=true` and `FCM_CREDENTIALS`. It stops if `APP_KEY` is empty. |
-| Install | Unpacks into `releases/<timestamp>`, links `storage` and `.env`, runs `composer install --no-dev --optimize-autoloader` |
-| Database | `php8.3 artisan migrate --force` as `www-data` |
-| Switch | Links `public/storage`, runs `artisan optimize`, points `current` at the new release, reloads `php8.3-fpm` |
-| Restart | Enables and restarts `omniconnect-queue` and `omniconnect-reverb`, runs `artisan queue:restart` |
-| Clean up | Keeps the **3 newest** releases |
-| Status | Shows `systemctl is-active` for the queue, Reverb, PHP-FPM and Nginx, the active release, the `/api/v1/health` HTTP code and the last lines of today's log |
-
-:::note
-The release step does not run `db:seed`. On a brand-new database run `sudo -u www-data php8.3 artisan db:seed --force` once inside `/var/www/omniconnect-api/current` after the first release.
 :::
 
 ## Check the installation
@@ -376,5 +331,5 @@ More fixes are in [Troubleshooting](doc:installation/troubleshooting).
 - [Queue, Scheduler & Realtime](doc:installation/queue-scheduler-realtime) systemd units, cron line and Reverb behind Nginx.
 - [Deploy the Platform & Website](doc:installation/frontend-hosting) Firebase Hosting or a Node.js server for the two Next.js apps.
 - [Domains, Nginx & SSL](doc:installation/domains-ssl) DNS, Let's Encrypt and the URLs to update everywhere.
-- [Updates, Backups & Monitoring](doc:installation/backups) new releases, database backups and health checks.
+- [Updating to a New Version](doc:installation/updating) install a new release safely.
 :::

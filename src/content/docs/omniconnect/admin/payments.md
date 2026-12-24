@@ -80,6 +80,8 @@ The setup of both gateway accounts is covered in more detail in [Payments (Razor
 
 Connecting a different account closes the requests that are still open on the old one. If a webhook delivery failed, the card shows the last problem.
 
+Razorpay and Creem each count as one connected app towards your plan's integration limit. On a plan with a limit, connecting a new one when the limit is used up is refused with `PLAN_LIMIT_REACHED` ([Billing, Plans & Limits](doc:admin/billing)).
+
 ## Overview
 
 The **Overview** page shows the connection card, four figures for the selected gateway and the **Latest payment requests**:
@@ -118,12 +120,12 @@ For a link, use **Copy link** in the **Link** column. For a QR code, click **Sho
 :::
 
 :::tip Requests from chats, bots and rules
-You don't have to create every request by hand. Orders get their request from **Send payment link** or **Send payment QR code** ([Orders & Checkout](doc:admin/orders-checkout)), automation rules have **Send a Razorpay payment request** and **Send a Creem payment request** actions, and the **Collect Payment on WhatsApp** and **Creem Payment** chatbot templates ask for the amount and send a QR or link inside the conversation ([Chatbots & Chatbot Builder](doc:admin/chatbots)).
+You don't have to create every request by hand. Orders get their request from **Send payment link** or **Send payment QR code** ([Orders & Checkout](doc:admin/orders-checkout)), automation rules have **Send a Razorpay payment request** and **Send a Creem payment request** actions, and the **Collect Payment on WhatsApp** and **Creem Payment** chatbot templates ask for the amount and send a QR or link inside the conversation ([Chatbots & Chatbot Builder](doc:admin/chatbots)). The payment steps in the chatbot builder are not part of every plan ([Billing, Plans & Limits](doc:admin/billing)).
 :::
 
 ### Send a request in a chat
 
-Use **Send on WhatsApp** in a request's menu (open requests only). If the request already has a customer, it goes to that contact's latest chat; otherwise pick the **Customer** first. Add an optional **Message** and click **Send**. WhatsApp delivers it only if the customer messaged you in the last 24 hours.
+Use **Send on WhatsApp** in a request's menu (open requests only). If the request already has a customer, it goes to that contact's latest chat that you have access to; otherwise pick the **Customer** first. Add an optional **Message** and click **Send**. WhatsApp delivers it only if the customer messaged you in the last 24 hours.
 
 From the API, `POST /api/v1/payments/{razorpay|creem}/requests/{id}/send` takes either a `contact_id` (the contact's latest chat) or a `conversation_id` (a specific chat), plus an optional `message`.
 

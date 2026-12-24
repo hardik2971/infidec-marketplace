@@ -1,11 +1,12 @@
 ---
-title: Google Sign-In & Sheets
-description: Set up the Google Cloud project, consent screen and web OAuth client for the Sheets connector and Google sign-in, with origins, redirect URIs and publishing.
+title: Google Sign-In, Sheets & Calendar
+description: Set up the Google Cloud project, consent screen and web OAuth client for the Sheets and Calendar connectors and Google sign-in, with APIs, scopes, origins, redirect URIs and publishing.
 ---
 
-OmniConnect uses **one Google OAuth client** for two things:
+OmniConnect uses **one Google OAuth client** for three things:
 
-- **Google Sheets connector**: a workspace owner or administrator clicks **Connect Google** in **Connectors → Integrations**. The workspace can then add a row to a spreadsheet from an automation rule (the **Add a row to Google Sheets** action) or from a chatbot's **Google Sheet** step, and check and preview spreadsheets on the connector card. The API also exposes read, append and update (`/api/v1/connectors/google/sheets/metadata`, `/read`, `/append`, `/update`).
+- **Google Sheets connector**: a workspace owner or administrator clicks **Connect Google** in **Connectors → Integrations**. The workspace can then add a row to a spreadsheet from an automation rule (the **Add a row to Google Sheets** action) or from a chatbot's **Google Sheet** step, use a sheet as AI knowledge, and check and preview spreadsheets on the connector card. The API also exposes read, append and update (`/api/v1/connectors/google/sheets/metadata`, `/read`, `/append`, `/update`).
+- **Google Calendar connector**: an owner or administrator clicks **Connect Google Calendar** on the same page. Appointments are added to the calendar, and busy times there block bookings ([Calendar & Bookings](doc:admin/calendar-bookings#google-calendar)).
 - **Google sign-in**: when the Customer Platform has `NEXT_PUBLIC_GOOGLE_CLIENT_ID`, `/signin` and `/signup` show a Google button. It sends the Google ID token to `POST /api/v1/auth/google`, which signs the user in or creates their account and workspace. The same endpoint works for a mobile app you build.
 
 You, the platform operator, create the Google project once. Workspaces only click **Connect Google** and approve access.
@@ -30,6 +31,9 @@ In the Cloud Console click the project picker at the top, then **New project**. 
 
 ### Enable the Google Sheets API
 Go to **APIs & Services → Library**, search for **Google Sheets API** and click **Enable**.
+
+### Enable the Google Calendar API
+In the same library, search for **Google Calendar API** and click **Enable**. Without it, the Calendar connector cannot read or add events.
 :::
 
 ## 2. Configure the consent screen
@@ -55,6 +59,8 @@ Open **Data access → Add or remove scopes** and add the scopes OmniConnect req
 - `https://www.googleapis.com/auth/spreadsheets` (read and write spreadsheets, a *sensitive* scope)
 - `https://www.googleapis.com/auth/drive.file` (files the user opens or creates with the app)
 - `https://www.googleapis.com/auth/userinfo.email` (shows which account is connected)
+- `https://www.googleapis.com/auth/calendar.events` (add and change appointment events, Calendar connector)
+- `https://www.googleapis.com/auth/calendar.freebusy` (read busy times, Calendar connector)
 - `openid`, `email`, `profile` (only needed for Google sign-in)
 
 Click **Update**, then **Save**.
@@ -73,9 +79,9 @@ Set **Application type** to **Web application** and name it *OmniConnect web*.
 Add the Customer Platform's address, which shows the Google sign-in button: `https://app.yourdomain.com` (and `http://localhost:3001` for local development). Exact scheme, host and port, no path or trailing slash. The Sheets connector itself does not need any origin.
 
 ### Authorised redirect URIs
-Add the Sheets callback on the API:
-- `https://api.yourdomain.com/api/v1/connectors/google/callback`
-- for local development, `http://localhost:8000/api/v1/connectors/google/callback`
+Add both callbacks:
+- Sheets, on the API: `https://api.yourdomain.com/api/v1/connectors/google/callback` (locally `http://localhost:8000/api/v1/connectors/google/callback`)
+- Calendar, on the platform: `https://app.yourdomain.com/connect/google-calendar`, that is `{FRONTEND_URL}/connect/google-calendar` (locally `http://localhost:3001/connect/google-calendar`)
 
 ### Copy the credentials
 Click **Create**. Copy the **Client ID** (ends in `.apps.googleusercontent.com`) and the **Client secret**.
@@ -91,11 +97,13 @@ GOOGLE_SHEETS_REDIRECT_URI=https://api.yourdomain.com/api/v1/connectors/google/c
 
 | Variable | What it does |
 |---|---|
-| `GOOGLE_CLIENT_ID` | OAuth client for Sheets; also the expected audience (`aud`) of Google ID tokens on `POST /auth/google` |
-| `GOOGLE_CLIENT_SECRET` | Exchanges the Sheets authorisation code for tokens |
-| `GOOGLE_SHEETS_REDIRECT_URI` | Callback sent to Google. Empty = `{APP_URL}/api/v1/connectors/google/callback`. Must match a redirect URI on the client **exactly** |
+| `GOOGLE_CLIENT_ID` | OAuth client for Sheets and Calendar; also the expected audience (`aud`) of Google ID tokens on `POST /auth/google` |
+| `GOOGLE_CLIENT_SECRET` | Exchanges the Sheets and Calendar authorisation codes for tokens |
+| `GOOGLE_SHEETS_REDIRECT_URI` | Sheets callback sent to Google. Empty = `{APP_URL}/api/v1/connectors/google/callback`. Must match a redirect URI on the client **exactly** |
 
-Run `php8.3 artisan optimize` afterwards. The Sheets connector is available only when both the client ID and secret are set; without them the **Connect Google** button is disabled.
+The Calendar callback is always `{FRONTEND_URL}/connect/google-calendar`, so `FRONTEND_URL` in the API `.env` must be the platform's public address.
+
+Run `php8.3 artisan optimize` afterwards. The Sheets and Calendar connectors are available only when both the client ID and secret are set; without them their **Connect** buttons are disabled.
 
 To show the Google sign-in button, put the same client ID into the Customer Platform and rebuild it:
 
@@ -122,7 +130,20 @@ Paste a spreadsheet URL or ID into **Test a spreadsheet** and click **Check**. T
 Choose a tab in **Sheet** and click **Preview**. The card shows the first 10 rows (columns A to Z), with the first row as the header, so you can confirm the connected account can read it.
 :::
 
-**Disconnect** revokes the token at Google and removes it from OmniConnect. Connecting Google counts as an integration on the workspace's plan.
+**Disconnect** removes the token from OmniConnect. Sheets and Calendar are separate connections, but to Google they are one permission for your app, so the token is revoked at Google only when no other Sheets or Calendar connection of that Google account is left. Disconnecting one never signs out the other. Connecting Google Sheets counts as a **Connected app** on the workspace's plan; Google Calendar does not.
+
+## 5b. How a workspace connects Google Calendar
+
+:::steps
+### Connect
+An owner or administrator opens **Connectors → Integrations** and clicks **Connect Google Calendar**.
+
+### Approve
+Google's consent screen asks for access to calendar events and free/busy times. Google then returns to `{FRONTEND_URL}/connect/google-calendar`, which finishes the connection and opens the Integrations page again.
+
+### Choose whose calendar it is
+On the card, **Whose calendar is this?** links the calendar to a staff member. Staff members can also use calendars of their own that are shared with the connected account ([Calendar & Bookings](doc:admin/calendar-bookings#google-calendar)).
+:::
 
 ## 6. Add rows from rules and chatbots
 
@@ -151,7 +172,7 @@ Under **Audience → Test users** click **Add users** and add the Google account
 When ready, click **Publish app** under **Audience** and confirm.
 
 ### Verify the app
-Because `spreadsheets` is a sensitive scope, Google asks for verification: a verified domain (Search Console), the privacy policy, a short video showing the Sheets connect flow in OmniConnect and how the data is used, and a justification per scope. Submit under **Verification center**. Review usually takes a few days to a few weeks and varies by app.
+Because `spreadsheets` and the Calendar scopes are sensitive scopes, Google asks for verification: a verified domain (Search Console), the privacy policy, a short video showing the Sheets and Calendar connect flows in OmniConnect and how the data is used, and a justification per scope. Submit under **Verification center**. Review usually takes a few days to a few weeks and varies by app.
 :::
 
 ## Google sign-in
@@ -175,7 +196,8 @@ For a mobile app, create Android or iOS OAuth clients in the same project, but r
 
 | Symptom | Fix |
 |---|---|
-| Google shows `Error 400: redirect_uri_mismatch` | The redirect URI on the client differs from `GOOGLE_SHEETS_REDIRECT_URI` (or from `APP_URL` + `/api/v1/connectors/google/callback`). Check http vs https and trailing slashes. |
+| Google shows `Error 400: redirect_uri_mismatch` | For Sheets, the redirect URI on the client differs from `GOOGLE_SHEETS_REDIRECT_URI` (or from `APP_URL` + `/api/v1/connectors/google/callback`). For Calendar, `{FRONTEND_URL}/connect/google-calendar` is missing on the client. Check http vs https and trailing slashes. |
+| Google Calendar connects but no events appear | The Google Calendar API is not enabled, or a staff member's own calendar is not shared with the connected account with permission to make changes to events. |
 | `Error 403: access_denied` | The app is in Testing and the account is not a test user. |
 | Platform returns to `?google=error` | The code exchange failed: wrong client secret, or the Sheets API is not enabled. Check `storage/logs/laravel.log`. |
 | Connection stops working after a week | The consent screen is still in Testing. Publish the app. |
@@ -187,8 +209,8 @@ For a mobile app, create Android or iOS OAuth clients in the same project, but r
 ## Related
 
 :::cards
-- [Integrations (HubSpot, Google Sheets)](doc:admin/integrations) Using the Sheets connector in workspaces.
+- [Integrations (CRM, Google, WooCommerce)](doc:admin/integrations) Using the Sheets and Calendar connectors in workspaces.
+- [Calendar & Bookings](doc:admin/calendar-bookings) Appointments, staff and booking links.
 - [Providers Overview](doc:providers/overview) Every provider and where it is configured.
-- [API Access & Tokens](doc:admin/api-access) Automate the workspace from your own code.
-- [HubSpot & Shopify Apps](doc:providers/hubspot-shopify) The other OAuth connectors.
+- [HubSpot, Shopify, Salesforce & Zoho Apps](doc:providers/hubspot-shopify) The other OAuth connectors.
 :::

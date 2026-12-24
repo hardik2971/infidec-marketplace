@@ -75,7 +75,7 @@ Delete the `.next` folder, rebuild and redeploy the platform: `NEXT_PUBLIC_*` va
 
 :::steps
 ### Open the channel page
-The owner or an administrator signs in and goes to **Settings → WhatsApp channel** (or reaches the WhatsApp step of the onboarding wizard right after sign-up).
+The owner or an administrator signs in and goes to **Settings → WhatsApp channel** (also reached with **Set up** on the WhatsApp card of **Settings → Channels**), or reaches the WhatsApp step of the onboarding wizard right after sign-up.
 
 ### Click Connect with Meta
 The **Continue with Facebook** card shows *Pick or create your business account and number in Meta's guided popup.* Clicking **Connect with Meta** loads Facebook's SDK and opens the popup. Ad blockers can stop the SDK; the platform then shows *Couldn't load the Facebook SDK. Check your network or ad blocker.*

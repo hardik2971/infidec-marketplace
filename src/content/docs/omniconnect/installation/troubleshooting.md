@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-description: Fix the most common OmniConnect installation problems, from CORS and websocket errors to Firebase deploy failures, webhook verification and messages that do not send.
+description: Fix the most common OmniConnect installation problems, from CORS and websocket errors to deploy failures, webhook verification and messages that do not send.
 ---
 
 This page collects real problems seen when installing and running OmniConnect, with their cause and fix. Most of them come down to one of three things: a URL that still points at `localhost` or an old domain, a background service that is not running, or a value baked into a Next.js build before it was changed.
@@ -24,7 +24,7 @@ In the browser, open the developer tools on the platform: the **Console** shows 
 
 **Cause:** the API only allows the two origins in `FRONTEND_URL` and `WEBSITE_URL` (`config/cors.php`):
 
-```php title="omniconnect-api/config/cors.php"
+```php title="api/config/cors.php"
 'paths' => ['api/*', 'sanctum/csrf-cookie', 'broadcasting/auth'],
 'allowed_origins' => array_filter([env('FRONTEND_URL', 'http://localhost:3001'), env('WEBSITE_URL', 'http://localhost:3000')]),
 ```
@@ -85,8 +85,8 @@ In the browser, open the developer tools on the platform: the **Console** shows 
 
 **Fix:**
 
-1. Put the production values in **`.env.production.local`** in the app folder. It outranks `.env.local`. (`node deploy/make-web-env.mjs` writes it for both apps.)
-2. Delete the build cache: `rm -rf omniconnect-front/.next omniconnect-website/.next`.
+1. Put the production values in **`.env.production.local`** in the app folder. It outranks `.env.local`.
+2. Delete the build cache: `rm -rf platform/.next website/.next`.
 3. Build and deploy again.
 
 The platform falls back to `http://localhost:8000/api/v1` when `NEXT_PUBLIC_API_URL` is not set at all.
@@ -168,7 +168,7 @@ cd /var/www/omniconnect-api/current && sudo -u www-data php8.3 artisan queue:fai
 
 ## Scheduler not running
 
-**Symptoms:** scheduled campaigns never start, conversations are never marked expired or auto-solved, chatbot delays never resume, scheduled reports are not sent, payment statuses are not reconciled.
+**Symptoms:** scheduled campaigns, social posts and voice campaigns never start, e-mail channels are not read, conversations are never marked expired or auto-solved, chatbot delays never resume, scheduled reports are not sent, payment statuses are not reconciled.
 
 ```bash title="Server"
 cat /etc/cron.d/omniconnect
@@ -178,7 +178,7 @@ cd /var/www/omniconnect-api/current && sudo -u www-data php8.3 artisan schedule:
 
 | Cause | Fix |
 |---|---|
-| Cron file missing | Copy `deploy/omniconnect.cron` to `/etc/cron.d/omniconnect` |
+| Cron file missing | Copy `deployment/omniconnect.cron` to `/etc/cron.d/omniconnect` |
 | Wrong owner, mode or name | Owner `root`, mode `644`, and no dot in the file name (cron ignores `omniconnect.cron` inside `/etc/cron.d`) |
 | Missing newline at the end | Cron ignores a last line without a newline; add one |
 | Wrong PHP path | Check `which php8.3` and fix `/usr/bin/php8.3` in the cron line |
@@ -188,7 +188,7 @@ cd /var/www/omniconnect-api/current && sudo -u www-data php8.3 artisan schedule:
 
 **Symptoms:** the AI actions are missing: no reply suggestions or summary in the inbox, no AI copy or compliance check in the template editor and campaign wizard, no AI flow generation for chatbots.
 
-**Cause:** no AI key is set in the API `.env`. The platform asks the API which AI features work (`features.ai_enabled` on `GET /api/v1/auth/me` and `GET /api/v1/auth/config`, and `GET /api/v1/ai/status`) and hides the ones that would fail. A direct API call without a key answers `501` *AI is not configured on the server.*
+**Cause:** no AI key is set in the API `.env`, and the workspace has not added its own key under **Settings → AI providers**. The platform asks the API which AI features work (`features.ai_enabled` on `GET /api/v1/auth/me` and `GET /api/v1/auth/config`, and `GET /api/v1/ai/status`) and hides the ones that would fail. A direct API call without a key answers `501` *AI is not configured on the server.*
 
 **Fix:** set a provider and key, then run `artisan optimize`:
 
@@ -223,7 +223,7 @@ Plans and their limits come from the seeded subscription plans. If every workspa
 |---|---|
 | No e-mails (codes, invitations, reports) | `MAIL_MAILER=log` writes them to the log only. Configure SMTP; see [E-mail (SMTP)](doc:providers/email-smtp). Look for *OTP mail failed* in the log. |
 | Sign-up asks for a code that never arrives | The sign-up code step is on (`SIGNUP_EMAIL_OTP=true`, or empty with a real mailer) but mail is not delivered. Fix SMTP, or set `SIGNUP_EMAIL_OTP=false` and run `artisan optimize`. |
-| No Google, Facebook or Apple button on `/signin` | The platform's `NEXT_PUBLIC_GOOGLE_CLIENT_ID`, `NEXT_PUBLIC_FACEBOOK_APP_ID` or `NEXT_PUBLIC_APPLE_CLIENT_ID` is empty in the build. Set it and rebuild. See [Environment Configuration](doc:installation/environment-configuration#customer-platform-omniconnect-front). |
+| No Google, Facebook or Apple button on `/signin` | The platform's `NEXT_PUBLIC_GOOGLE_CLIENT_ID`, `NEXT_PUBLIC_FACEBOOK_APP_ID` or `NEXT_PUBLIC_APPLE_CLIENT_ID` is empty in the build. Set it and rebuild. See [Environment Configuration](doc:installation/environment-configuration#customer-platform-platform). |
 | Google sign-in popup says the origin is not allowed | Add the platform address (for example `https://app.yourdomain.com`) to **Authorised JavaScript origins** of the Google OAuth client. See [Google Sign-In & Sheets](doc:providers/google). |
 | Facebook sign-in shows *URL blocked* | Add `https://app.yourdomain.com/signin` to **Valid OAuth Redirect URIs** under Facebook Login in your Meta app. See [Meta App & WhatsApp Cloud API](doc:providers/meta-app). |
 | `500` after a deploy with *No application encryption key* | `APP_KEY` is empty. Restore the original key from your `.env` backup. Never generate a new one on a live installation. |
@@ -231,12 +231,19 @@ Plans and their limits come from the seeded subscription plans. If every workspa
 | `413 Request Entity Too Large` on uploads | Nginx allows `client_max_body_size 32m`. Raise it, and PHP's `upload_max_filesize` / `post_max_size`, for bigger files. |
 | Nginx will not reload after adding the site | Run `sudo nginx -t` to see the error. On a shared server, remove the OmniConnect link from `sites-enabled` first so the other sites keep working. |
 | Certificate request fails | The A record must point at the server and port `80` must be reachable; the `/.well-known/acme-challenge/` location must serve `/var/www/certbot`. |
+| A feature uses an odd value after you blanked a key in `.env` (for example phone numbers without a country code) | In Laravel an empty `KEY=` can replace a built-in default. Delete the whole line instead of leaving it empty, then run `artisan optimize`. See [Environment Configuration](doc:installation/environment-configuration#how-to-read-the-tables). |
+| Every page of the platform says *Network error* | `NEXT_PUBLIC_API_URL` must include `/api/v1` and the API must be reachable from the browser over HTTPS. Rebuild the platform after fixing it. |
+| The two Next.js apps are down after a reboot | Run `pm2 save` and the command printed by `pm2 startup` once. Check with `pm2 status`. |
+| Checkout says *This plan is not available for Razorpay checkout yet.* or that the plan is not on sale | The tier needs both a price (`PLAN_*`) and a gateway ID (`RAZORPAY_PLAN_*` or `CREEM_PRODUCT_*`), followed by `config:cache` and the plan seeder. See [Environment Configuration](doc:installation/environment-configuration#plan-prices-and-gateway-ids). |
+| E-mail channel receives nothing | The scheduler runs `email:poll` every 2 minutes and the queue worker reads each mailbox: both must run. Mail servers on private addresses are refused unless `EMAIL_CHANNEL_ALLOW_PRIVATE_HOSTS=true` (local testing only). |
+| `omniconnect:demo-data` stops with *already has contacts* | Sample data is only added to an empty workspace. Use `--reset` on a workspace the command filled before, or a new demo login. See [Sample Data & Demo Reset](doc:installation/sample-data). |
+| The demo dashboard is empty or the sample campaign shows *failed* | The sample data has aged. Run `php artisan omniconnect:demo-data --reset`, or set `DEMO_RESET_EMAIL` for a nightly reset. |
 
 ## Related
 
 :::cards
 - [Ubuntu Server Deployment (API)](doc:installation/ubuntu-server) server setup, `.env` and Nginx.
 - [Queue, Scheduler & Realtime](doc:installation/queue-scheduler-realtime) the background services.
-- [Deploy the Platform & Website](doc:installation/frontend-hosting) Firebase and Node.js deploys.
+- [Deploy the Platform & Website](doc:installation/frontend-hosting) PM2, Nginx and other Node.js hosts.
 - [Support](doc:support) how to get help from the OmniConnect team.
 :::

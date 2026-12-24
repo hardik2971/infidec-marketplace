@@ -5,7 +5,7 @@ description: Send OmniConnect events such as received messages, delivery statuse
 
 **Outgoing webhooks** push WhatsApp events from OmniConnect to your own server the moment they happen, so you do not have to poll the API. Each webhook is an HTTPS endpoint that subscribes to one or more events. They live under **Connectors → Webhooks** (`/connectors/webhooks`), with every delivery listed under **Connectors → Webhook logs**.
 
-Any member who can open Connectors can view webhooks and logs. Creating, editing and deleting webhooks needs **Owner**, **Administrator** or **Developer**.
+Webhooks and their logs open for the **Owner**, **Administrator** and **Developer** roles only, because the list shows each endpoint's signing secret and the logs show the delivered data.
 
 ![Webhooks](/docs/omniconnect/images/platform-webhooks.webp "Connectors → Webhooks: endpoints, their events and the Active switch")
 
@@ -48,7 +48,9 @@ Go to **Connectors → Webhooks** and click **New webhook** (or the button in th
 | **Active** | Only active webhooks receive deliveries |
 
 ### Create
-Click **Create**. The webhook appears in the list with its name, URL, events and an **Active** switch.
+Click **Create**. The webhook appears in the list with its name, URL, events, **Health** and an **Active** switch.
+
+**Health** is based on the last three delivery attempts: **Healthy** (the latest succeeded), **Unreliable** (the latest failed but an earlier one succeeded), **Failing** (none succeeded) or *No deliveries yet*.
 
 ### Send a test
 In the row's menu, click **Send test delivery**. OmniConnect immediately sends a signed `test` event to the URL and shows **Test delivered** or **Test delivery failed** with your server's HTTP status and response body. The test is also listed in **Webhook logs** as *Test delivery*.
@@ -69,7 +71,7 @@ The test request uses the same headers and signature as real deliveries, with th
 Through the API, the same test is `POST /api/v1/connectors/webhooks/{id}/test` (Owner, Administrator or Developer). The response holds the delivery log plus `success`.
 
 :::note Plan feature
-Creating webhooks uses the `webhook_endpoints` plan limit. The paid plan allows unlimited endpoints; after the trial without a subscription the API answers `402 SUBSCRIPTION_REQUIRED` ([Billing, Plans & Limits](doc:admin/billing)).
+Webhooks are part of **Pro** and **Enterprise** (and the trial), with unlimited endpoints. **Starter** does not include them: creating one is refused with `403 PLAN_UPGRADE_REQUIRED`. After the trial without a subscription the API answers `402 SUBSCRIPTION_REQUIRED` ([Billing, Plans & Limits](doc:admin/billing)).
 :::
 
 ## Edit, pause and delete
@@ -168,13 +170,13 @@ Return `200` as soon as you have stored the event and do the heavy work in the b
 | **Attempts** | How many attempts were made |
 | **When** | Date and time of the latest attempt |
 
-Filter by **All webhooks** (or one webhook) and **All events** (or one event, including **Test delivery**). Click a row to open **Delivery details** with the status, URL, the **Request body** that was sent and the **Response body** your server returned.
+Filter by **All webhooks** (or one webhook) and **All events** (or one event, including **Test delivery**). Click a row to open **Delivery details** with the status, URL, the **Request body** that was sent and the **Response body** your server returned. **Send again** queues the same event and body as a new delivery, for example after you fixed your server. A delivery of a deleted webhook cannot be sent again.
 
 ## Related
 
 :::cards
 - [API Access & Tokens](doc:admin/api-access) Call OmniConnect from your systems.
 - [Public Connector API](doc:api/public-api) Endpoints for contacts, messages and campaigns.
-- [Integrations (HubSpot, Google Sheets)](doc:admin/integrations) Ready-made connectors.
+- [Integrations (CRM, Google, WooCommerce)](doc:admin/integrations) Ready-made connectors.
 - [Queue, Scheduler & Realtime](doc:installation/queue-scheduler-realtime) Keep the queue worker running for deliveries.
 :::

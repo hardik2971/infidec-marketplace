@@ -45,7 +45,7 @@ Edit or delete an attribute from its row menu (**Edit**, **Delete**).
 - On each contact's **Attributes** section ([Contacts](doc:admin/contacts#attributes)).
 - As import targets: any CSV column can become an attribute ([Import & Export Contacts](doc:admin/contact-import)).
 - In segment rules (below).
-- As campaign template variables: **Insert contact field → Attribute: *name*** ([Broadcast Campaigns](doc:admin/campaigns)).
+- As campaign template variables and in written campaign messages: **Insert contact field → Attribute: *name*** ([Broadcast Campaigns](doc:admin/campaigns)).
 - In chatbots, which can save customer answers into attributes ([Chatbots & Chatbot Builder](doc:admin/chatbots)).
 
 ## Segments
@@ -84,7 +84,7 @@ Click **Create segment** (or **Save segment** when editing).
 | **Source** | **is**, **is not**, **contains**, **has any value**, **has no value** | Text |
 | **Campaign consent** | **is** | **Subscribed** or **Opted out** |
 | **Date added** | **after**, **before** | A date |
-| **Last message** | **after**, **before** | A date (the contact's latest WhatsApp message) |
+| **Last message** | **after**, **before** | A date (the contact's latest message on any channel) |
 | Any attribute (by name) | **is**, **is not**, **contains**, **has any value**, **has no value** | Text |
 
 Examples:

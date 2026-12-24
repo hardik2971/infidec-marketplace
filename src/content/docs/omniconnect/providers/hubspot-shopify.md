@@ -1,16 +1,18 @@
 ---
-title: HubSpot & Shopify Apps
-description: Create the HubSpot public app and the Shopify app behind the connectors: redirect URIs, scopes, webhooks, workflow action, compliance webhooks and API version.
+title: HubSpot, Shopify, Salesforce & Zoho Apps
+description: Create the HubSpot public app, the Shopify app, the Salesforce connected app and the Zoho client behind the connectors: redirect URIs, scopes, webhooks, workflow action, compliance webhooks and API version.
 ---
 
-OmniConnect's HubSpot and Shopify connectors use **your** developer apps. You, the platform operator, create one HubSpot app and one Shopify app and put their credentials in the API `.env`. Each workspace then connects its own HubSpot portal or Shopify store by OAuth; tokens are stored per workspace.
+OmniConnect's HubSpot, Shopify, Salesforce and Zoho CRM connectors use **your** developer apps. You, the platform operator, create one app per provider and put its credentials in the API `.env`. Each workspace then connects its own HubSpot portal, Shopify store, Salesforce org or Zoho CRM account by OAuth; tokens are stored per workspace.
 
 | Connector | What workspaces get | Where they connect |
 |---|---|---|
-| **HubSpot** | Two-way contact sync, a "Send WhatsApp template" action in HubSpot workflows, WhatsApp messages on the contact timeline | **Connectors → Integrations → Connect HubSpot** |
-| **Shopify** | Order confirmations, shipping updates, COD confirmation, abandoned cart recovery, Shopify orders in the platform | **Commerce → Shopify store**, or by installing your app from Shopify |
+| **HubSpot** | Two-way contact sync with field mapping, a "Send WhatsApp template" action in HubSpot workflows, WhatsApp messages on the contact timeline | **Connectors → Integrations → Connect HubSpot** |
+| **Shopify** | Order confirmations, shipping updates, COD confirmation, abandoned cart recovery, Shopify orders, products and discount codes in the platform | **Commerce → Shopify store**, or by installing your app from Shopify |
+| **Salesforce** | Two-way contact copy with field mapping | **Connectors → Integrations → Connect Salesforce** |
+| **Zoho CRM** | Two-way contact copy with field mapping | **Connectors → Integrations → Connect Zoho CRM** |
 
-Connecting either counts as an integration on the workspace's plan. Only owners and administrators can connect or disconnect.
+Only owners and administrators can connect or disconnect. HubSpot and Shopify count as **Connected apps** on the workspace's plan. HubSpot, Salesforce and Zoho need the plan's **HubSpot, Salesforce and Zoho** feature (Pro, Enterprise and the trial; not Starter). See [Integrations](doc:admin/integrations#plan-limits).
 
 :::note Developer consoles change
 HubSpot and Shopify both moved to new developer platforms in 2025 (HubSpot *projects*, Shopify's *Dev Dashboard*), while older accounts still show the classic screens. The settings below exist in both; the menu names vary by account.
@@ -31,7 +33,7 @@ Go to **Apps → Create app** (public app). Under **App info** set the name your
 Open the **Auth** tab. Add the **Redirect URL** `https://api.yourdomain.com/api/v1/connectors/hubspot/callback`.
 
 ### Scopes
-Add these **required scopes**: `oauth`, `crm.objects.contacts.read`, `crm.objects.contacts.write` and `automation`.
+Add these **required scopes**: `oauth`, `crm.objects.contacts.read` and `crm.objects.contacts.write`. Do not add the retired `automation` scope: HubSpot no longer offers it, and an app that asks for it cannot be connected.
 
 ### Copy the credentials
 Copy the **Client ID** and **Client secret** from the Auth tab.
@@ -96,9 +98,9 @@ Run `php8.3 artisan optimize` afterwards.
 
 ### 6. How a workspace connects HubSpot
 
-In **Connectors → Integrations** an owner or administrator clicks **Connect HubSpot**, picks the HubSpot account and approves the scopes. HubSpot returns to the API, which stores the tokens (refreshed automatically) and sends the browser back to `/connectors/integrations?hubspot=connected`. The card then offers **Sync contacts now** (a full backfill) and **Disconnect**.
+In **Connectors → Integrations** an owner or administrator clicks **Connect HubSpot**, picks the HubSpot account and approves the scopes. HubSpot returns to the API, which stores the tokens (refreshed automatically) and sends the browser back to `/connectors/integrations?hubspot=connected`. The card then offers **Sync contacts now** (a full backfill), **Map fields** (which contact fields are sent to which HubSpot properties) and **Disconnect**.
 
-![Integrations](/docs/omniconnect/images/platform-connectors.webp "Connectors → Integrations: HubSpot, Google Sheets, Shopify, Razorpay and Creem")
+![Integrations](/docs/omniconnect/images/platform-integrations.webp "Connectors → Integrations: the CRM, Google, store and payment cards")
 
 :::tip Listing on the HubSpot Marketplace
 Unlisted public apps can be installed by up to a limited number of portals. To offer the connector to every customer, submit the app for HubSpot Marketplace listing (requirements and limits vary; check HubSpot's current app listing rules).
@@ -132,7 +134,19 @@ These three are **mandatory** for every Shopify app. OmniConnect answers them: a
 
 ### 2. Scopes
 
-OmniConnect requests these scopes by default: `read_orders`, `read_fulfillments`, `read_checkouts`, `read_customers`, `write_orders`, `read_merchant_managed_fulfillment_orders`, `read_third_party_fulfillment_orders`. Override them with `SHOPIFY_SCOPES` (comma-separated) only if you know you need different ones. If your app configuration declares scopes, keep them identical.
+OmniConnect requests these scopes by default:
+
+| Scope | Used for |
+|---|---|
+| `read_orders`, `write_orders` | Orders, and the first copy of past orders |
+| `read_fulfillments`, `read_merchant_managed_fulfillment_orders`, `read_third_party_fulfillment_orders` | Shipping updates |
+| `read_checkouts` | Abandoned cart recovery |
+| `read_customers` | Customer names and phone numbers |
+| `read_products` | Shopify products in the catalog |
+| `write_merchant_managed_fulfillment_orders` | Marking orders as fulfilled from the orders view |
+| `write_discounts` | Copying discount codes into the store |
+
+Override them with `SHOPIFY_SCOPES` (comma-separated) only if you know you need different ones. If your app configuration declares scopes, keep them identical. A store connected with fewer scopes keeps working; the features that need a missing scope (importing past orders, products, fulfilling, discount codes) ask the merchant to reconnect the store and approve the new permission.
 
 ### 3. Webhooks
 
@@ -198,6 +212,59 @@ Stores can pay through their Shopify bill: OmniConnect supports plans billed as 
 
 Create a development store in the Partner Dashboard to test installs before review.
 
+## Part 3: Salesforce
+
+Workspaces sign in to Salesforce from the app, and Salesforce returns them to the platform (not the API) at `{FRONTEND_URL}/connect/salesforce`.
+
+:::steps
+### Create the app
+In Salesforce **Setup**, create an app with OAuth enabled (a **Connected App**, or an **External Client App** in newer orgs). Name it after your product.
+
+### Callback URL
+Set the **Callback URL** to `https://app.yourdomain.com/connect/salesforce`, that is `{FRONTEND_URL}/connect/salesforce`.
+
+### OAuth scopes
+Select **Manage user data via APIs (`api`)** and **Perform requests at any time (`refresh_token`, `offline_access`)**. OmniConnect signs in with PKCE, so PKCE can be required.
+
+### Copy the credentials
+Copy the **Consumer Key** and **Consumer Secret**.
+:::
+
+```bash title="/var/www/omniconnect-api/shared/.env"
+SALESFORCE_CLIENT_ID=your-consumer-key
+SALESFORCE_CLIENT_SECRET=your-consumer-secret
+# empty = https://login.salesforce.com; https://test.salesforce.com for a sandbox
+SALESFORCE_LOGIN_URL=
+```
+
+Contacts are read and written as Salesforce **Contact** records.
+
+## Part 4: Zoho CRM
+
+Zoho also returns to the platform, at `{FRONTEND_URL}/connect/zoho`.
+
+:::steps
+### Create the client
+In the [Zoho API Console](https://api-console.zoho.com), click **Add Client** and choose **Server-based Applications**.
+
+### URLs
+Set **Homepage URL** to your platform address and **Authorized Redirect URIs** to `https://app.yourdomain.com/connect/zoho`.
+
+### Copy the credentials
+Copy the **Client ID** and **Client Secret**.
+:::
+
+```bash title="/var/www/omniconnect-api/shared/.env"
+ZOHO_CLIENT_ID=your-client-id
+ZOHO_CLIENT_SECRET=your-client-secret
+# empty = https://accounts.zoho.com; the data centre where the client was registered, e.g. https://accounts.zoho.in
+ZOHO_ACCOUNTS_URL=
+```
+
+OmniConnect asks for these scopes: `ZohoCRM.modules.contacts.ALL`, `ZohoCRM.org.READ`, `ZohoSearch.securesearch.READ` (without it no contact could be found or sent) and `ZohoCRM.settings.fields.READ` (for field mapping). Contacts are read and written in the **Contacts** module. When a person's account is in another Zoho data centre, Zoho names that data centre on sign-in and OmniConnect uses it; the client must be allowed to work in that data centre in the API Console.
+
+Run `php8.3 artisan optimize` after setting the Salesforce or Zoho keys. Until both the ID and the secret are set, the card says *… isn't set up on this server yet.*
+
 ## Troubleshooting
 
 | Symptom | Fix |
@@ -209,12 +276,15 @@ Create a development store in the Partner Dashboard to test installs before revi
 | Orders do not arrive | The store connected before `SHOPIFY_WEBHOOK_URL` was correct. Click **Reconnect** to register the webhooks again. |
 | *To connect your store, install OmniConnect from your Shopify admin…* | **Install from Shopify App Store** was clicked while `SHOPIFY_APP_STORE_URL` is empty. Set it, or enter the `.myshopify.com` address and click **Connect store**. |
 | `/shopify/finish` says *We couldn't connect your store* | The approval was cancelled, the claim token expired (30 minutes), or the callback failed (check the API log for `[Shopify] OAuth callback failed`). Connect again. |
+| Salesforce or Zoho says the redirect URI does not match | The app's callback must be exactly `{FRONTEND_URL}/connect/salesforce` or `{FRONTEND_URL}/connect/zoho`, with the same scheme and host as `FRONTEND_URL` in the API `.env`. |
+| Zoho connects but no contact is sent | The connection lacks a permission such as `ZohoSearch.securesearch.READ`. Click **Connect again** on the card to grant it. |
+| Salesforce sign-in fails for a sandbox org | Set `SALESFORCE_LOGIN_URL=https://test.salesforce.com`. |
 
 ## Related
 
 :::cards
-- [Integrations (HubSpot, Google Sheets)](doc:admin/integrations) Using the connectors inside a workspace.
+- [Integrations (CRM, Google, WooCommerce)](doc:admin/integrations) Using the connectors inside a workspace.
 - [Shopify & Abandoned Carts](doc:admin/shopify) Order updates, COD and cart recovery.
-- [Google Sign-In & Sheets](doc:providers/google) The Google OAuth client.
+- [Google Sign-In, Sheets & Calendar](doc:providers/google) The Google OAuth client.
 - [Outgoing Webhooks](doc:admin/webhooks) Send OmniConnect events to your own systems.
 :::

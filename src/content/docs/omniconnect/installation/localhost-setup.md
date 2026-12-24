@@ -5,7 +5,7 @@ description: Run the complete OmniConnect stack on your own computer, step by st
 
 This page runs the whole of OmniConnect on your computer: the **API** with its queue worker, scheduler and Reverb, the **Customer Platform** and the **Marketing Website**. It is the quickest way to try your copy, make changes and check them before you deploy.
 
-You need PHP 8.2+ with the required extensions, Composer 2, MySQL 8 and Node.js 20.9+ (see [Requirements](doc:installation/requirements)). The commands work on Windows (PowerShell or Git Bash), macOS and Linux.
+You need PHP 8.2+ with the required extensions, Composer 2, MySQL 8 and Node.js 22 (see [Requirements](doc:installation/requirements)). The commands work on Windows (PowerShell or Git Bash), macOS and Linux.
 
 ## What you will have at the end
 
@@ -15,8 +15,8 @@ You need PHP 8.2+ with the required extensions, Composer 2, MySQL 8 and Node.js 
 | Queue worker | — | `php artisan queue:work` |
 | Scheduler | — | `php artisan schedule:work` |
 | Reverb websockets | `ws://localhost:8080` | `php artisan reverb:start` |
-| Customer Platform | `http://localhost:3001` | `npm run dev` in `omniconnect-front` |
-| Marketing Website | `http://localhost:3000` | `npm run dev` in `omniconnect-website` |
+| Customer Platform | `http://localhost:3001` | `npm run dev` in `platform` |
+| Marketing Website | `http://localhost:3000` | `npm run dev` in `website` |
 
 You will keep **six terminals** open, one per process.
 
@@ -37,12 +37,12 @@ More detail: [Database, Migrations & Seeders](doc:installation/database).
 
 ### Install the PHP dependencies
 ```bash title="Terminal"
-cd omniconnect-api
+cd api
 composer install
 ```
 
 ### Create the .env file
-```bash title="omniconnect-api"
+```bash title="api"
 cp .env.example .env
 php artisan key:generate
 ```
@@ -50,9 +50,9 @@ php artisan key:generate
 `key:generate` writes a random `APP_KEY` into `.env`. Keep it: it encrypts stored secrets such as connected payment keys, and changing it later makes them unreadable.
 
 ### Point .env at your database
-Open `omniconnect-api/.env` and set the database lines. The template already uses port **3306**; change the database name, user and password to the ones you just created:
+Open `api/.env` and set the database lines. The template already uses port **3306**; change the database name, user and password to the ones you just created:
 
-```ini title="omniconnect-api/.env"
+```ini title="api/.env"
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
@@ -64,13 +64,13 @@ DB_PASSWORD=choose-a-strong-password
 ### Give Reverb its keys
 Reverb needs an app ID, key and secret. Any random values work. Generate them with PHP:
 
-```bash title="omniconnect-api"
+```bash title="api"
 php -r "echo bin2hex(random_bytes(8)), PHP_EOL, bin2hex(random_bytes(16)), PHP_EOL, bin2hex(random_bytes(32)), PHP_EOL;"
 ```
 
 Put the three lines into `.env` as the ID, key and secret. Leave the host, port and scheme as they are for local use:
 
-```ini title="omniconnect-api/.env"
+```ini title="api/.env"
 REVERB_APP_ID=<first value>
 REVERB_APP_KEY=<second value>
 REVERB_APP_SECRET=<third value>
@@ -84,7 +84,7 @@ You will copy `REVERB_APP_KEY` into the platform's `.env.local` later.
 ### Check the URLs
 The defaults already match the local addresses, so you normally change nothing:
 
-```ini title="omniconnect-api/.env"
+```ini title="api/.env"
 APP_URL=http://localhost:8000
 FRONTEND_URL=http://localhost:3001
 WEBSITE_URL=http://localhost:3000
@@ -94,7 +94,7 @@ SANCTUM_STATEFUL_DOMAINS=localhost:3001
 `FRONTEND_URL` and `WEBSITE_URL` are the only browser origins the API accepts (CORS). If you open the platform on another address, change them to match.
 
 ### Migrate and seed
-```bash title="omniconnect-api"
+```bash title="api"
 php artisan migrate --seed
 php artisan storage:link
 ```
@@ -104,7 +104,7 @@ php artisan storage:link
 
 ## Start the API processes
 
-Open **four terminals** in `omniconnect-api` and run one command in each:
+Open **four terminals** in `api` and run one command in each:
 
 ```bash title="Terminal 1: API"
 php artisan serve --port=8000
@@ -139,7 +139,7 @@ You should see `{"success":true,"message":"OK","data":{"status":"ok"}}`.
 :::steps
 ### Install and create .env.local
 ```bash title="Terminal 5"
-cd omniconnect-front
+cd platform
 npm install
 cp .env.example .env.local
 ```
@@ -147,7 +147,7 @@ cp .env.example .env.local
 ### Fill in .env.local
 The defaults point at the local API. Add the Reverb key so realtime works:
 
-```ini title="omniconnect-front/.env.local"
+```ini title="platform/.env.local"
 NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
 NEXT_PUBLIC_REVERB_APP_KEY=<same value as REVERB_APP_KEY in the API .env>
 NEXT_PUBLIC_REVERB_HOST=localhost
@@ -169,7 +169,7 @@ Open `http://localhost:3001`. You are sent to the sign-in page.
 ## Start the Marketing Website
 
 ```bash title="Terminal 6"
-cd omniconnect-website
+cd website
 npm install
 cp .env.example .env.local
 npm run dev
@@ -193,11 +193,11 @@ Every module opens. Sending messages, campaigns and calls needs a connected What
 :::
 
 :::tip Reading e-mails locally
-With `MAIL_MAILER=log` (the default) nothing is sent. E-mails such as sign-in codes and invitations are written to `omniconnect-api/storage/logs/laravel.log`, so you can copy codes from there. Set real SMTP values to send them. See [E-mail (SMTP)](doc:providers/email-smtp).
+With `MAIL_MAILER=log` (the default) nothing is sent. E-mails such as sign-in codes and invitations are written to `api/storage/logs/laravel.log`, so you can copy codes from there. Set real SMTP values to send them. See [E-mail (SMTP)](doc:providers/email-smtp).
 :::
 
-:::tip A local demo login
-Run `php artisan omniconnect:demo-account` to create the `demo@omniconnect.app` / `Demo@12345` workspace, then set `NEXT_PUBLIC_DEMO_EMAIL` and `NEXT_PUBLIC_DEMO_PASSWORD` in the platform's `.env.local` and restart `npm run dev` to show the click-to-fill card. See [Demo Account](doc:installation/demo-account).
+:::tip A local demo with sample data
+Run `php artisan omniconnect:demo-account` to create the `demo@omniconnect.test` / `Demo@12345` login with the workspace **Lumen Living**, then `php artisan omniconnect:demo-data` to fill it with fictitious contacts, chats, campaigns, chatbots, deals, orders and bookings. To show the click-to-fill card, set `NEXT_PUBLIC_DEMO_EMAIL` and `NEXT_PUBLIC_DEMO_PASSWORD` in the platform's `.env.local` and restart `npm run dev`. See [Sample Data & Demo Reset](doc:installation/sample-data) and [Demo Account](doc:installation/demo-account).
 :::
 
 ## Common local problems

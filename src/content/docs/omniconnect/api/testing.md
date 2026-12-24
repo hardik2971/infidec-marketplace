@@ -1,27 +1,27 @@
 ---
 title: Testing & Quality
-description: Run the OmniConnect checks: the Laravel feature test suite, what it covers, its hermetic environment, and lint and build checks for both Next.js apps.
+description: Run the OmniConnect checks: the Laravel test suite, what it covers, its hermetic environment, and lint, type and build checks for both Next.js apps.
 ---
 
 OmniConnect ships with an automated test suite for the API and lint and build checks for the Customer Platform and the Marketing Website. Run them after any customisation and before every deployment.
 
 | Check | Where | Command |
 |---|---|---|
-| API tests | `omniconnect-api/` | `php artisan test` |
-| API code style | `omniconnect-api/` | `vendor/bin/pint --test` |
-| Platform lint | `omniconnect-front/` | `npm run lint` |
-| Platform build (includes the TypeScript check) | `omniconnect-front/` | `npm run build` |
-| Website lint, types, build | `omniconnect-website/` | `npm run lint`, `npm run typecheck`, `npm run build` |
+| API tests | `api/` | `php artisan test` |
+| API code style | `api/` | `vendor/bin/pint --test` |
+| Platform lint | `platform/` | `npm run lint` |
+| Platform build (includes the TypeScript check) | `platform/` | `npm run build` |
+| Website lint, types, build | `website/` | `npm run lint`, `npm run typecheck`, `npm run build` |
 
 ## API tests
 
 ```bash title="Terminal"
-cd omniconnect-api
+cd api
 composer install
 php artisan test
 ```
 
-The suite uses PHPUnit through Laravel's test runner: **260 tests in 50 files**, almost all of them feature tests that call the real HTTP endpoints. Useful variations:
+The suite uses PHPUnit through Laravel's test runner: **739 tests in 102 files**, almost all of them feature tests that call the real HTTP endpoints (some test methods run once per data set, for example the role-gate table). Useful variations:
 
 ```bash title="Terminal"
 php artisan test --filter=PublicApiTest          # one class
@@ -44,7 +44,7 @@ The suite never touches your real database, mail server, queue or providers. `ph
 | `BCRYPT_ROUNDS` | `4` | Fast password hashing |
 | `AI_PROVIDER`, `OPENAI_BASE_URL`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` | empty | See below |
 
-External APIs (Meta Graph, Razorpay, Creem, Shopify, HubSpot, Google, FCM, APNs, AI providers) are replaced with `Http::fake()` responses or stub services, so no keys are needed and nothing is sent.
+External APIs (Meta Graph, Telegram, Twilio, Exotel, IMAP and SMTP mailboxes, Razorpay, Creem, Shopify, WooCommerce, HubSpot, Salesforce, Zoho, Google, FCM, APNs, AI providers) are replaced with `Http::fake()` responses or stub services, so no keys are needed and nothing is sent. Tests that depend on push keys set or clear them themselves, so the suite gives the same result whether or not your own `.env` has push keys.
 
 :::note Why the AI variables are blanked
 The AI client picks its provider from `AI_PROVIDER` and whichever key is set. Without the blank values in `phpunit.xml`, an `OPENAI_API_KEY` or `AI_PROVIDER` in your own `.env` would leak into the tests and change which provider they expect. The AI tests set the keys they need themselves with `config([...])`, so keep these four lines when you edit `phpunit.xml`.
@@ -54,23 +54,23 @@ You only need PHP 8.2+ with the `pdo_sqlite` extension to run the suite; MySQL i
 
 ### What is covered
 
-Tests live in `tests/Feature/Core` (inbox and messaging core) and `tests/Feature/Growth` (growth, commerce and platform modules), with shared base classes `CoreTestCase` and `GrowthTestCase`.
+Tests live in `tests/Feature/Auth`, `tests/Feature/Core` (inbox, messaging, channels and calls), `tests/Feature/Growth` (growth, commerce and platform modules, in sub-folders by area) and `tests/Unit`, with shared base classes `CoreTestCase` and `GrowthTestCase`.
 
-| Area | Test files | Examples |
+| Folder | Example test files | What they check |
 |---|---|---|
-| Auth and members | `AuthInvitationTest`, `AuthFlowsTest`, `TwoFactorRecoveryAndProfileTest`, `OnboardingTest` | Invite and accept, owner role protection, social sign-in when not configured, login keys, account selection and 2FA aliases; forgot password, the sign-up e-mail code (on and off), the `ai_enabled` flag, invitation links, resend and existing or disabled accounts; 2FA recovery codes at sign-in and to turn 2FA off, admin-only code management, every role editing its own profile; completing onboarding |
-| Realtime | `BroadcastAuthTest` | `/broadcasting/auth` requires a token, own user and business channels allowed, foreign channels rejected |
-| Inbox and contacts | `ConversationMessagingTest`, `ContactsTest`, `EngagementContractTest` | Webhook verify handshake and bad signature, inbound message, reply and status flow, refusal outside the 24-hour window and when not connected, template status updates; contact CRUD, import and export, segment preview; the contact form, dropdown-only attribute options, segment operators, import checks and the row cap, blocking a number, template drafts submitted later, a new chat with a template, reactions, calls list search |
-| Calling | `CallingSdpTest`, `CallAvailabilityTest` | Inbound offer and browser answer, decline, outbound offer and Meta answer, permission request, failures, role and tenant scope, oversized SDP left out of the broadcast; call settings and ringing only available members |
-| Push | `MobilePushTest` | FCM with a service account, silent call pushes, APNs over HTTP, unconfigured transports skipped |
-| WhatsApp Flows | `WhatsAppFlowTest` | Create, publish, sync, delete, role checks |
-| AI | `AiProviderTest`, `AiTest`, `AiKnowledgeBaseTest`, `AiReplyLimitTest` | Provider switch (OpenAI-only key, explicit provider, OpenAI-compatible base URL), copywriter, unconfigured AI, compliance check, flow generation, knowledge and suggested replies; `/ai/status`, knowledge base screens, the agent answering from active entries only; the monthly AI reply limit |
-| Automation and chatbots | `RuleEngineTest`, `BotEngineTest`, `BotFlowApiTest`, `AutomationContractTest`, `BotBuilderContractTest`, `BotCatalogGraphShapeTest` | Keyword rules, monthly trigger limit, built-in rules, AI agent mode, unresponsive follow-ups; chatbot buttons, fallback, conditions, time delays resumed by the scheduler, webhook nodes; flow graph save, duplicate and import; every rule trigger and action, Google Sheet rows from a rule or a bot step, drips and sequences (enrol, pause); new chatbots as drafts, the go-live check, templates and AI flows imported as drafts, per-option branches |
-| Campaigns | `CampaignDispatchTest`, `TrackedLinkAndSequenceTest`, `CampaignWizardContractTest`, `CampaignAutoRetryTest` | Chunked sending, status sync to recipients, scheduled dispatch and role gate, drips stopped on reply; tracked link clicks, sequences, campaign simulation; every audience type, send now, schedule, unschedule and the list tabs; automatic retries of temporary failures |
-| Commerce | `CommerceTest`, `ShopifyIntegrationTest`, `CommerceFrontContractTest` | Products, order status messages, Razorpay payment requests and signed webhooks, catalog orders; Shopify HMAC webhooks, replay protection, abandoned carts, GDPR compliance, OAuth claim, add-on gating; sale price, stock and store currency, catalog sync, manual orders, payment requests sent in chat, the Creem connect form, storefront links and QR, the `/pay/complete` return |
-| Connectors | `ConnectorApiTokenTest`, `PublicApiTest`, `ConnectorWebhookTest`, `GoogleSheetsTest`, `HubspotTest`, `ConnectorDashboardContractTest`, `ConnectorIpAllowListTest` | Token hashing and prefix, scopes, revocation; public API auth errors, scopes, tenant isolation, rate limit and monthly quota, inactive subscription; signed outgoing webhooks; Google OAuth and token refresh; HubSpot signatures and sync; the token list and logs, webhook names, secrets and test deliveries; IP allow-lists on API tokens |
-| Billing and limits | `SubscriptionsTest`, `PlanLimitsTest`, `FeatureFlagsAndLandingTest`, `BillingScreensContractTest`, `CreemBillingTest` | Trial and expired access, entitlement middleware, Razorpay subscription webhooks and signatures; seat, campaign, contact, segment and knowledge base limits; feature flags and website push; plans with prices, cycles and currencies, plan switches at period end without proration, dated payments; Creem subscription checkout and webhooks |
-| Settings, analytics and backups | `DashboardTest`, `InboxAnalyticsTest`, `WhatsAppCallsAnalyticsTest`, `ReportSchedulesTest`, `BackupTest`, `SettingsAnalyticsContractTest`, `SettingsPagesContractTest` | Dashboard, inbox and call metrics, CSV export, role checks, scheduled reports mailed once; backup export and import, chat import, admin-only access; report send times, business-hours time zones, the default team with its owner, inbox rules (auto-assign, open-chat cap, auto-solve, signed replies), notification preferences, materials, member edits and resends |
+| `Feature/Auth`, `Feature/Core` (accounts) | `UnauthenticatedResponseTest`, `AuthFlowsTest`, `AuthInvitationTest`, `ChangeEmailTest`, `TwoFactorRecoveryAndProfileTest`, `OnboardingTest`, `RoleGatesTest` | JSON `401` without a token, sign-in, social sign-in, sign-up e-mail code, forgot password, invitations, e-mail change, 2FA recovery codes, onboarding, and a table of role gates for every module |
+| `Feature/Core` (inbox and channels) | `ConversationMessagingTest`, `ContactsTest`, `EngagementContractTest`, `ChannelsTest`, `WebChatAndDeletedChatsTest`, `LeadsFormsAndRepliesTest`, `BroadcastAuthTest`, `MobilePushTest`, `WhatsAppFlowTest` | Webhook verify and signature, inbound and outbound messages, the 24-hour window, contacts and import, Telegram, SMS, Messenger and Instagram channels, website chat and deleted chats, ad leads, channel auth for Reverb, FCM and APNs push, WhatsApp Flows |
+| `Feature/Core` (calls and demo) | `CallingSdpTest`, `CallAvailabilityTest`, `CallRecordingTest`, `PhoneTest`, `DemoDataTest`, `AiProviderTest` | WhatsApp call offers and answers, who is rung, call recordings, phone lines and calls, the `omniconnect:demo-data` command (fills only an empty workspace, `--reset` refreshes only a workspace it filled), the AI provider switch |
+| `Growth/AI`, `Growth/Automation`, `Growth/Bot` | `AiProvidersTest`, `CopilotActionsTest`, `AiChatbotsTest`, `AiKnowledgeBaseTest`, `AiReplyLimitTest`, `RuleEngineTest`, `FormBuilderTest`, `BotEngineTest`, `BotFlowApiTest`, `BotBuilderToolsTest`, `InboundRepliesTest` | Workspace AI keys and spending limits, copilot actions confirmed or cancelled, AI agents and knowledge sources, the monthly AI reply limit, automation rules, the chatbot engine, builder and go-live check |
+| `Growth/Campaigns` | `CampaignDispatchTest`, `CampaignWizardContractTest`, `CampaignAutoRetryTest`, `MultiChannelCampaignTest`, `WrittenCampaignTest`, `CarouselTemplateTest`, `TrackedLinkAndSequenceTest`, `AdsAndSocialPostsTest`, `AdGoalsTest` | Chunked sending, scheduling, automatic retries, campaigns on several channels with fallback, SMS and e-mail campaigns, carousel templates, tracked links and sequences, Meta ads and social posts |
+| `Growth/Channels` | `EmailChannelTest`, `EmailFixesTest`, `ExotelSmsTest` | The e-mail channel (IMAP and SMTP), Exotel SMS |
+| `Growth/Commerce`, `Growth/Shopify` | `CommerceTest`, `CommerceFrontContractTest`, `DiscountCodesTest`, `WooCommerceTest`, `ShopifyIntegrationTest`, `ShopifyOrdersMediumTest` | Products, orders, checkout, payment links and signed webhooks, discount codes, WooCommerce, Shopify webhooks, abandoned carts and GDPR endpoints |
+| `Growth/Connectors` | `PublicApiTest`, `ConnectorApiTokenTest`, `ConnectorIpAllowListTest`, `ConnectorWebhookTest`, `ConnectedAccountsTest`, `CrmFieldMappingTest`, `GoogleSheetsTest`, `HubspotTest`, `StaffCalendarTest` | Public API tokens, scopes, quotas and IP allow-lists, signed outgoing webhooks, Meta, Google Calendar, Salesforce and Zoho accounts, CRM field mapping, Google Sheets, HubSpot |
+| `Growth/Crm`, `Growth/Phone` | `PipelineTest`, `SchedulingTest`, `WorkspaceToolsTest`, `VoiceFlowTest` | Pipelines and deals, booking links and appointments, contact notes and activity, support tickets and the support desk, workspace settings, voice bots and voice flows |
+| `Growth/Billing`, `Growth/Subscriptions`, `Growth` | `SubscriptionsTest`, `CreemBillingTest`, `BillingScreensContractTest`, `FeatureFlagsAndLandingTest`, `PlanTiersTest`, `PlanLimitsTest` | Trial and expired access, Razorpay and Creem subscriptions, invoices, the three plan tiers (prices from config, unpriced tiers not sold, upgrades and refused downgrades), plan limits, feature flags and website push |
+| `Growth/Analytics`, `Growth/Settings` | `DashboardTest`, `InboxAnalyticsTest`, `WhatsAppCallsAnalyticsTest`, `ReportSchedulesTest`, `BackupTest`, `SettingsPagesContractTest`, `CopilotAndWorkspacesTest` | Dashboard and analytics, scheduled reports, backups and chat import, settings pages, the AI copilot (answers limited to the member's roles) and extra workspaces |
+| `Growth` (cross-module) | `ChannelAccessTest`, `ChannelAccessLeaksTest`, `CommentToDmTest`, `InboxBillingUnsubscribeTest` and others | Teammates limited to some channels never see other chats (lists, threads, realtime, calls), Comment to DM, e-mail unsubscribe with fallback to the next channel, invoice PDFs |
+| `Unit` | `EnvExampleDefaultsTest` | Fails if a key left empty in `.env.example` would override a default in `config/*.php` (an empty value in `.env` reaches `env()` as `''`, not as missing) |
 
 ### Writing new tests
 
@@ -88,7 +88,7 @@ public function test_tags_are_tenant_scoped(): void
 }
 ```
 
-Always add a test for the role gate and for tenant isolation when you add an endpoint.
+Always add a test for the role gate and for tenant isolation when you add an endpoint. When you add a config key with a default, read it as `env('KEY') ?: 'default'` if `.env.example` leaves it empty; `EnvExampleDefaultsTest` reminds you.
 
 ## Code style
 
@@ -104,12 +104,12 @@ vendor/bin/pint          # fix
 Both apps use ESLint and TypeScript in strict mode. `next build` fails on type errors, so a successful build is also the type check.
 
 ```bash title="Terminal"
-cd omniconnect-front
+cd platform
 npm ci
 npm run lint
 npm run build
 
-cd ../omniconnect-website
+cd ../website
 npm ci
 npm run lint
 npm run typecheck
@@ -127,7 +127,7 @@ npm run build
 `php artisan test` must be green, and `vendor/bin/pint --test` clean.
 
 ### Lint and build both apps
-`npm run lint` and `npm run build` in `omniconnect-front` and `omniconnect-website`.
+`npm run lint` and `npm run build` in `platform/` and `website/`.
 
 ### Migrate a copy first
 Run `php artisan migrate` against a copy of the production database to catch migration problems before they reach live data.

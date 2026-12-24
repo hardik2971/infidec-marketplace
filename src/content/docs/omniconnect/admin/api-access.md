@@ -7,7 +7,11 @@ description: Create scoped API tokens for the OmniConnect public API, limit them
 
 ![API access](/docs/omniconnect/images/platform-api-tokens.webp "API access: usage cards, base URL and the list of tokens with their scopes")
 
-The Connectors area has five tabs: **API access**, **API logs**, **Webhooks**, **Webhook logs** and **Integrations**.
+The Connectors area has six tabs: **API access**, **API logs**, **Webhooks**, **Webhook logs**, **API reference** and **Integrations**.
+
+:::note Plans
+The developer API is part of **Pro** and **Enterprise** (and the trial). On **Starter**, creating a token is refused with `403 PLAN_UPGRADE_REQUIRED`. The number of active tokens is counted against the plan's **API keys** limit ([Billing, Plans & Limits](doc:admin/billing#limits-per-plan)).
+:::
 
 ## The API access page
 
@@ -131,7 +135,8 @@ Each workspace has a **monthly API call quota** and **rate limits per endpoint g
 
 | Source | Monthly calls | Per 10-second window |
 |---|---|---|
-| Paid plan (Pro) | 20,000,000 | 10 for contacts, messages read and conversations; 100 for everything else (sending, templates, campaigns, analytics, media, operators) |
+| Enterprise plan | 50,000,000 | 10 for contacts, messages read and conversations; 100 for everything else (sending, templates, campaigns, analytics, media, operators) |
+| Pro plan | 20,000,000 | The same as Enterprise |
 | Trial | 1,000 | 5 for contacts, messages read and conversations; 10 for everything else |
 | No subscription and trial ended | 0 | API access refused |
 
@@ -160,7 +165,11 @@ Batch your reads, cache contact lookups and back off on `429` responses. Calls t
 | **IP** | Caller's IP address |
 | **When** | Date and time |
 
-Use **Search by path** and the result filter (**All results**, **Successful**, **Failed**) to find a request. Sensitive values are removed from stored logs.
+Use **Search by path**, the token filter (**All tokens** or one token) and the result filter (**All results**, **Successful**, **Failed**) to find a request. Click a row to see the request's details. Sensitive values are removed from stored logs.
+
+## API reference
+
+**Connectors → API reference** (`/connectors/reference`) lists every endpoint your tokens can call, read from the OpenAPI document below. It shows the **Base URL** (with **Copy URL**) and a **Search endpoints** box. Open an endpoint to see its fields (where each goes, its type, whether it is **Required**) and ready-to-copy code in **cURL**, **JavaScript**, **Python** and **PHP**.
 
 ## The OpenAPI document
 
@@ -177,6 +186,6 @@ Import it into Postman, Insomnia or an OpenAPI code generator to get a ready-mad
 :::cards
 - [Public Connector API](doc:api/public-api) Every public endpoint, request and response.
 - [Outgoing Webhooks](doc:admin/webhooks) Get events pushed to your server instead of polling.
-- [Integrations (HubSpot, Google Sheets)](doc:admin/integrations) Ready-made connectors.
+- [Integrations (CRM, Google, WooCommerce)](doc:admin/integrations) Ready-made connectors.
 - [Billing, Plans & Limits](doc:admin/billing) Plans, quotas and what happens after the trial.
 :::

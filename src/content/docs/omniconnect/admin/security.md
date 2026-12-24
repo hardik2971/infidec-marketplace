@@ -1,12 +1,12 @@
 ---
 title: Profile & Security (2FA)
-description: Edit your OmniConnect profile, photo and password, and protect every sign-in to the workspace with two-step verification by authenticator app or e-mail code.
+description: Edit your OmniConnect profile, photo, sign-in email, language and password, protect every sign-in with two-step verification, and sign out devices you don't recognise.
 ---
 
 Two pages under **Settings → Your account** cover the signed-in person:
 
-- **Profile** (`/settings/profile`): your name, photo, phone and password.
-- **Security** (`/settings/security`): two-step verification (2FA) for signing in to the workspace.
+- **Profile** (`/settings/profile`): your name, photo, sign-in email, phone, interface language and password.
+- **Security** (`/settings/security`): two-step verification (2FA) for signing in to the workspace, and the devices where you are signed in.
 
 Both pages are visible to every member, whatever their role. The profile behind them (`GET` / `PATCH /users/me`) works for every role too, so an operator or a contact manager can update their own name, phone, photo and password.
 
@@ -14,7 +14,7 @@ Both pages are visible to every member, whatever their role. The profile behind 
 
 ## Profile
 
-The top card shows your photo, name and e-mail.
+The top card shows your photo, name, e-mail and your roles in this workspace.
 
 ### Photo
 
@@ -26,10 +26,29 @@ The top card shows your photo, name and e-mail.
 | Field | Notes |
 |---|---|
 | **Full name** | Shown to teammates and, when replies are signed, to customers |
-| **Email** | Your sign-in e-mail. *Contact an administrator to change your sign-in email.* |
+| **Email** | Your sign-in e-mail. Click **Change** to use another address (below). |
 | **Phone** | Optional |
 
 Click **Save changes**.
+
+### Change your sign-in email
+
+:::steps
+### Start
+Next to **Email**, click **Change**. The **Change sign-in email** dialog opens.
+
+### Enter the new address
+Type the **New email** and your **Current password**, then continue. OmniConnect sends a 6-digit code to the new address. The code works for 10 minutes.
+
+### Confirm with the code
+Enter the **Code**. The toast says *Sign-in email changed*, and your old address gets a notice about the change.
+:::
+
+You stay signed in on your other devices. Next time, sign in with the new address. If you signed up with Google, Facebook or Apple and have no password yet, set one first with **Forgot password** on the sign-in page. The code is sent by e-mail, so the server needs working SMTP ([E-mail (SMTP)](doc:providers/email-smtp)).
+
+### Language
+
+The **Language** card has **Interface language**: the language of menus, buttons and headings for you. The choice is kept on this device and saved to your account, so a device where you have not picked a language yet opens in it too. Some longer texts stay in English. See [Languages & Translations](doc:admin/languages).
 
 ### Change your password
 
@@ -122,12 +141,13 @@ Click **Turn off**. Sign-in is then protected by passwords only.
 
 ## Sessions
 
-OmniConnect signs you in with a personal access token per device.
+OmniConnect signs you in with a personal access token per device. The **Where you're signed in** card on **Settings → Security** lists each one: the browser and system (for example *Chrome on Windows*), the IP address, the workspace and when it was last active. Your current device has the badge **This device**.
 
 | To do this | Use |
 |---|---|
 | Sign out of the current device | **Sign out** in the account menu at the top right |
-| Sign out all your other devices | Change your password (see above) |
+| Sign out one device you don't recognise | **Sign out** on its row in **Where you're signed in** |
+| Sign out all your other devices | **Sign out everywhere else** in **Where you're signed in**, or change your password (see above) |
 | Sign a teammate out of every device | **Sign out everywhere** on **Settings → Members** (Owner and Administrator) |
 | Lock out a teammate with a new password | **Send password reset** on **Settings → Members** |
 

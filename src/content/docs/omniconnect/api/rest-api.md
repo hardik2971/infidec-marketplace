@@ -207,6 +207,14 @@ The status is `422`. A chatbot that is already live can still be edited or turne
 | Uploads | 60 |
 | AI conversation summary | 20 (regenerate: 10) |
 | Template, flow and group sync, Embedded Signup, profile sync | 10 |
+| Copilot question `POST /copilot/messages` | 15 (confirm an action: 20) |
+| New support ticket / ticket reply | 10 / 20 |
+| Phone: start a test call / call export | 5 / 20 |
+| Public booking page: read and slots / book | 60 / 10 |
+| Chat widget `/widget/{key}`: config / read messages / send / upload / session and profile | 240 / 600 / 120 / 30 / 20 |
+| Exotel channel webhook / Exotel phone webhook | 600 / 240 |
+
+For signed-in users each route has its own counter, so a busy screen does not use up the limit of another route.
 
 ## Endpoint groups
 
@@ -227,27 +235,43 @@ All paths are relative to `/api/v1`. Unless noted, they need a bearer token and 
 | `/message-templates`, `/template-catalog` | Templates: create, import, sync with Meta; ready-made catalog |
 | `/campaigns`, `/campaign-simulation` | Broadcast campaigns, audience counts, schedule, unschedule, send now, recipients, resend failed, export; dry-run simulations |
 | `/drips`, `/sequences` | Drip campaigns and sequences, enrolling contacts by hand |
+| `/ai/chatbots` | AI chatbots: settings, usage, logs; their knowledge sources (`/knowledge-bases/{id}/sources`, chunks, reindex) and test questions (`/knowledge-bases/{id}/query`) |
+| `/ai-providers` | The workspace's own AI provider keys: settings, test, models, usage and spend limits |
+| `/copilot` | Copilot threads and questions; suggested changes are confirmed or cancelled with `/copilot/actions/{id}/confirm` and `/cancel` |
 | `/bot`, `/chatbot-templates` | Chatbot flows (create as Draft, save graph, go live, duplicate, import, media, trigger), chatbot settings, webhook test; templates |
 | `/rules` | Automation rules: toggle, duplicate |
 | `/whatsapp-flows` | WhatsApp Flows: create, sync, publish |
 | `/ai` | Status, copywriter, compliance check, flow generation, image generation, AI agent knowledge, ask, suggest reply |
 | `/knowledge-bases` | Knowledge bases, categories and entries (including from messages); entries switch on and off |
 | `/inbox-settings`, `/team-inbox-settings`, `/business-hours`, `/canned-responses`, `/text-materials`, `/media-materials`, `/contact-attribute-materials`, `/user-assignment-materials`, `/team-assignment-materials`, `/notification-materials` | Workspace inbox rules, personal inbox settings, business hours and reusable materials |
+| `/channels`, `/connected-accounts` | Extra channels (Telegram, SMS through Twilio or Exotel, Messenger, Instagram, e-mail), the main WhatsApp number on or off; connected Meta, Google Calendar, Salesforce and Zoho accounts, CRM field mapping and sync |
+| `/chat-widgets`, `/widget/{key}` | Website chat widgets (Administrator); the widget's own public routes for config, session, profile, messages and uploads |
+| `/email-templates`, `/channels/email/test`, `/email/unsubscribe` | E-mail templates, merge tags, preview and test send; mailbox test and sync; the public unsubscribe page |
+| `/ads`, `/leads`, `/social-posts`, `/comment-automations` | Meta ad accounts, campaigns, ad sets, ads, analytics, estimates, targeting, audiences, lead forms and drafts; collected leads and export; scheduled social posts; comment reply rules and activity |
+| `/pipelines`, `/pipeline-stages`, `/deals` | Sales pipelines, stages, a board view and stats; deals, moving them between stages and closing them |
+| `/staff`, `/scheduling-links`, `/appointments`, `/booking/{slug}` | Staff and their Google Calendar, booking links, appointments; the public booking page (read, free slots, book) |
+| `/phone` | Phone lines, voice bots and voices, calls (list, live, export, recordings, voicemail, test call, end), voice campaigns and usage |
 | `/products`, `/orders`, `/checkout`, `/order-automations` | Catalog products and WhatsApp catalog sync, orders (manual orders, status, payment request, refund, COD collected), checkout settings, storefront and address flow, order notifications |
 | `/payments/razorpay`, `/payments/creem` | Payment links and QR codes, sending them in chat, transactions, refunds |
 | `/connectors/razorpay`, `/connectors/creem` | Connect the merchant's own payment accounts; their webhooks and the buyer's payment status (public) |
 | `/connectors/shopify` | Install/OAuth, orders, abandoned checkouts, settings, templates, add-on billing, webhooks and GDPR compliance endpoints (public, HMAC-signed) |
+| `/orders/all`, `/discount-codes` | One read-only list of own, Shopify and WooCommerce orders; discount codes and a code check |
+| `/connectors/woocommerce` | Connect a WooCommerce store, settings, orders, sync, disconnect and its signed webhook |
 | `/connectors/google`, `/connectors/hubspot` | OAuth connections, Google Sheets operations, HubSpot sync, webhook and workflow action |
 | `/connectors/api` | Public API tokens (paginated, filtered by status), scopes, logs, usage, limits |
 | `/connectors/webhooks` | Outgoing webhooks, events, numbers, test delivery, delivery logs |
 | `/analytics/inbox`, `/analytics/whatsapp-calls`, `/account-report-schedules` | Analytics, CSV export and scheduled e-mail reports |
 | `/settings/whatsapp-business-account` | WhatsApp channel: Embedded Signup, manual connect, status, profile and picture, catalog connection, disconnect |
+| `/settings/workspace` | Workspace details (Administrator to change) |
+| `/support-tickets`, `/support-desk/tickets` | Tickets to the product's support team: open, reply, close, attachments; the support desk for the team's agents (`SUPPORT_AGENTS`) |
 | `/subscriptions`, `/billing` | Plans (public), current plan, entitlements, usage, subscribe, change, cancel, invoices, provider webhooks (public); billing details and Meta charge estimates |
 | `/backups` | Workspace export and import, chat import |
 | `/uploads` | File uploads (single and batch) |
 | `/feature-flags` | Feature flags (administrators) |
 | `/landing-notifications` | Marketing Website push subscriptions (public, rate-limited) |
-| `/webhooks/whatsapp` | Meta webhook verify (`GET`) and receive (`POST`), public and signed |
+| `/webhooks/whatsapp`, `/webhooks/meta` | Meta webhook verify (`GET`) and receive (`POST`) for WhatsApp, and for Messenger and Instagram on `/webhooks/meta`; public and signed |
+| `/webhooks/channels/{id}` | Inbound messages for an extra channel (Telegram, Twilio SMS), checked with the provider's signature or secret; Exotel uses `/webhooks/channels/{id}/exotel/{token}` |
+| `/webhooks/phone/{line}`, `/webhooks/exotel/{line}/{token}/{step}` | Call events from Twilio (signed) and Exotel (token in the URL) for phone lines and voice bots |
 | `/r/{code}` | Tracked short-link redirect (public) |
 | `/public/*` | Public connector API with scoped tokens |
 | `/broadcasting/auth` | Private channel authorisation for Reverb |

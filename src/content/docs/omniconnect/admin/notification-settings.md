@@ -56,6 +56,8 @@ The table is greyed out while **Push notifications** is off, and an event's **So
 - Appointments
 - Account and system
 
+**WhatsApp calls** also covers incoming phone calls and voicemails on your phone lines. New leads, support ticket answers and AI notices belong to **Account and system**. Chat alerts cover chats on every channel, not only WhatsApp.
+
 A muted type is filtered out on the server: it does not appear in your bell or Notifications centre, including alerts sent to the whole workspace, and it is not pushed to your devices.
 
 :::tip Keep it quiet

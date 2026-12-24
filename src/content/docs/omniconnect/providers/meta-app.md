@@ -1,9 +1,11 @@
 ---
 title: Meta App & WhatsApp Cloud API
-description: Create the Meta app behind OmniConnect, copy the App ID and App Secret, verify your business, pass app review, go live and add optional Facebook sign-in.
+description: Create the Meta app behind OmniConnect, copy the App ID and App Secret, verify your business, pass app review, go live, and set up the Facebook sign-in for Messenger, Instagram, ads and social posts.
 ---
 
 Every WhatsApp feature in OmniConnect (inbox, templates, campaigns, chatbots, flows, groups, calling) goes through **Meta's WhatsApp Cloud API**. To use it, you, the platform operator, create **one Meta app**. Each workspace then connects its own WhatsApp Business Account (WABA) and phone number to that app, usually with [Embedded Signup](doc:providers/embedded-signup).
+
+The same app (`META_APP_ID` and `META_APP_SECRET`) also powers the **Sign in with Facebook** card on **Settings → Channels**, which workspaces use for Messenger, Instagram, Comment to DM, Meta ads, lead forms and social posts ([section 9](#9-messenger-instagram-ads-and-social-posts)).
 
 The app is configured once, in the server `.env`. Workspace owners never see it.
 
@@ -67,8 +69,8 @@ Then run `php8.3 artisan optimize` and restart the queue worker (see [Providers 
 
 | Variable | What it does |
 |---|---|
-| `META_APP_ID` | Exchanges the Embedded Signup code for a token, starts media uploads for template headers (`/{app-id}/uploads`), verifies Facebook sign-in tokens |
-| `META_APP_SECRET` | Exchanges the signup code and checks the `X-Hub-Signature-256` signature on every WhatsApp webhook |
+| `META_APP_ID` | Exchanges the Embedded Signup code for a token, starts media uploads for template headers (`/{app-id}/uploads`), runs the **Sign in with Facebook** for Messenger, Instagram, ads and posts, and verifies Facebook sign-in tokens when `FACEBOOK_APP_ID` is empty |
+| `META_APP_SECRET` | Exchanges the signup and sign-in codes and checks the `X-Hub-Signature-256` signature on every WhatsApp, Messenger and Instagram webhook |
 | `META_GRAPH_VERSION` | Graph API version for every call, default `v23.0`. Use a version Meta still supports |
 | `META_CONFIG_ID` | The Embedded Signup configuration ID (kept for reference on the server; the platform reads `NEXT_PUBLIC_META_CONFIG_ID`) |
 | `META_FLOW_JSON_VERSION` | Flow JSON version stamped on WhatsApp Flows built in the platform, default `7.3` |
@@ -209,6 +211,38 @@ The API checks the Facebook token against `FACEBOOK_APP_ID` and `FACEBOOK_APP_SE
 
 The platform sends the Facebook access token to `POST /api/v1/auth/facebook`. The API verifies that it was issued to your app, reads the name and e-mail, and signs in the matching account or creates a new account and workspace. The person must allow access to their e-mail address; otherwise sign-in stops with *Allow access to your email address to sign in with Facebook.* While the app is in Development mode only people with a role on the app can sign in.
 
+## 9. Messenger, Instagram, ads and social posts
+
+Workspaces connect their Facebook Pages and Instagram accounts with the **Sign in with Facebook** card on **Settings → Channels** ([Channels](doc:admin/channels#sign-in-to-facebook)). The same sign-in is used for Comment to DM, Meta ads, lead forms and social posts. It runs on your Meta app: `META_APP_ID` and `META_APP_SECRET`. `FACEBOOK_APP_ID` is not used here; it is only for the sign-in button in section 8. While either Meta value is empty, the card's button and the Messenger and Instagram cards are greyed out.
+
+:::steps
+### Add the products
+In the app dashboard add **Facebook Login for Business** (or **Facebook Login**), **Messenger** and **Instagram** (on newer dashboards, the matching use cases for Pages, Messenger and Instagram messaging). For ads, add **Marketing API**.
+
+### Add the redirect address
+Under the login product's **Settings**, add `https://app.your-domain.com/connect/meta` to **Valid OAuth Redirect URIs**. The address is your platform's `FRONTEND_URL` followed by `/connect/meta`, and it must match exactly.
+
+### Set up the webhook
+Register `https://api.your-domain.com/api/v1/webhooks/meta` for the **Page** and **Instagram** objects, with the same verify token as WhatsApp. See [WhatsApp Webhook](doc:providers/whatsapp-webhook#messenger-and-instagram-webhook).
+
+### Request the permissions
+Request advanced access to the permissions below in **App Review → Permissions and features**, with a screencast of each feature.
+:::
+
+The sign-in asks for these permissions. Workspaces only see a feature work once the permission behind it is approved (or, in Development mode, for people with a role on the app):
+
+| Permission | Used for |
+|---|---|
+| `pages_show_list`, `pages_messaging`, `pages_manage_metadata` | Listing the Pages, Messenger chats, linking the Page to the app's webhook |
+| `instagram_basic`, `instagram_manage_messages` | Instagram direct messages |
+| `pages_read_engagement`, `pages_read_user_content`, `pages_manage_engagement`, `instagram_manage_comments` | Comment to DM: reading and answering comments |
+| `pages_manage_posts`, `instagram_content_publish` | Social posts |
+| `ads_read`, `ads_management`, `pages_manage_ads` | Meta ads |
+| `leads_retrieval` | Leads from Instant Forms of lead ads |
+| `business_management` | The business assets behind the Pages and ad accounts |
+
+OmniConnect keeps a long-lived token from the sign-in. The card shows when it expires (*Sign in again before …*), and **Sign in again** renews it or adds Pages. Connected Messenger and Instagram channels use their Page's own token and keep working when the workspace disconnects Facebook.
+
 ## Troubleshooting
 
 | Symptom | Cause and fix |
@@ -221,6 +255,9 @@ The platform sends the Facebook access token to `POST /api/v1/auth/facebook`. Th
 | *Facebook sign-in could not be verified.* | `NEXT_PUBLIC_FACEBOOK_APP_ID` and the API's `FACEBOOK_APP_ID` (or `META_APP_ID`) belong to different apps, or the secret is wrong. |
 | **Sync to WhatsApp** fails with a permissions error | The workspace's token lacks `catalog_management` for that catalog. Add the permission and reconnect, or regenerate the system user token with it. |
 | Channel shows *disconnected* with an invalid-token message | The token was revoked, expired or the user removed your app. Reconnect from **Settings → WhatsApp channel**. |
+| **Sign in with Facebook** on **Settings → Channels** is greyed out | `META_APP_ID` or `META_APP_SECRET` is empty on the server, or config is cached. |
+| Facebook says the redirect URI is not allowed after **Sign in with Facebook** | Add `https://app.your-domain.com/connect/meta` (your `FRONTEND_URL` + `/connect/meta`) to **Valid OAuth Redirect URIs**. |
+| No Pages to choose when connecting Messenger | The person did not tick the Page in Meta's dialog, or `pages_show_list` is not approved. Sign in again and tick the Page. |
 
 ## Related
 
@@ -228,5 +265,6 @@ The platform sends the Facebook access token to `POST /api/v1/auth/facebook`. Th
 - [Embedded Signup & Phone Numbers](doc:providers/embedded-signup) Let workspaces connect their number in one click.
 - [WhatsApp Webhook](doc:providers/whatsapp-webhook) Receive messages, statuses and template updates.
 - [WhatsApp Channel](doc:admin/channel) What workspace owners see after connecting.
+- [Channels](doc:admin/channels) Messenger, Instagram and the other channels.
 - [WhatsApp Business Calling](doc:providers/calling) Voice calls on the same number.
 :::

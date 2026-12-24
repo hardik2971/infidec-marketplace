@@ -1,6 +1,6 @@
 ---
 title: Inbox Settings & Materials
-description: Configure OmniConnect auto-assignment, auto-solve, the welcome message, chatbot defaults, canned responses, business hours, tags, blocked numbers and materials.
+description: Configure OmniConnect auto-assignment, auto-solve, the welcome message, chatbot defaults, canned responses and their automatic replies, business hours, tags, contact sources, blocked numbers and materials.
 ---
 
 These settings shape how your team works in the [Team Inbox](doc:admin/team-inbox): how chats are assigned, the saved replies agents insert, when you are open, how conversations are labelled and which numbers are blocked. **Materials** are reusable building blocks (texts, media, alerts and assignment presets) used by replies, chatbots and rules.
@@ -69,7 +69,9 @@ See [Chatbots & Chatbot Builder](doc:admin/chatbots) for building flows.
 
 ## Canned responses
 
-Canned responses are saved replies. In the inbox composer, type `/` followed by the shortcut to insert one.
+Canned responses are saved replies. *Type / followed by the shortcut in the inbox to insert one, or let it answer customers by itself.*
+
+![Canned responses](/docs/omniconnect/images/platform-canned-responses.webp "Settings → Canned responses: saved replies with their shortcuts")
 
 :::steps
 ### Create a response
@@ -79,22 +81,38 @@ Open **Settings → Canned responses** and click **New response**.
 | Field | Rules |
 |---|---|
 | **Title** | Required, unique in the workspace, up to 100 characters |
-| **Shortcut** | Optional; letters, numbers, dashes and underscores, for example `thanks` |
-| **Message** | Required, up to 4,096 characters. Use `{{name}}` to insert the contact's name. |
+| **Shortcut** | Optional; letters, numbers, dashes and underscores, up to 50 characters, for example `thanks` |
+| **Message** | Required, up to 4,096 characters. Fill in details with `{{name}}`, `{{first_name}}`, `{{phone}}`, `{{email}}` or `{{business_name}}`. |
+| **File** | Optional. Sent with the message: an image (JPG or PNG, up to 5 MB), a video (MP4, up to 16 MB) or a document such as a PDF. |
+| **Channels** | *Offered in chats on these channels only. Pick none to use it everywhere.* |
+| **Active** | Paused responses are not offered and don't reply automatically |
 
 ### Use it
-In a conversation, type `/thanks` in the composer and pick the response.
+In a conversation, type `/thanks` in the composer (or click the lightning button) and pick the response. The variables are filled in for the contact before you send.
 :::
 
-The list shows **Title**, **Shortcut** (as `/thanks`) and **Message**; edit or delete from the row menu.
+The list shows **Title**, **Shortcut** (as `/thanks`) and **Message**, with a status filter (**Any status**, **Active**, **Paused**); edit or delete from the row menu. The inbox lists the most-used responses first.
+
+### Automatic replies
+
+A canned response can also answer customers by itself. Switch on **Reply automatically** (*Only when no person, chatbot, AI agent or rule is handling the chat.*) and fill in:
+
+| Field | What it does |
+|---|---|
+| **Words that trigger it** | Up to 20 words or phrases, for example `opening hours`, `timings`. At least one is required. |
+| **Match** | **The message contains the words**, **The whole message is the words** or **Close enough, spelling mistakes allowed** |
+
+When a customer's text message matches, the first matching active response (oldest first) is sent, if the chat is not assigned to anyone and the AI agent is not on for it. It is the last step after chatbots and automation rules, and it counts as an automation run against the plan's monthly allowance. It works on every channel the response is kept for.
 
 :::note 24-hour window
-A canned response is a free-form message, so it can only be sent while the customer service window is open (24 hours after the customer's last message). Outside it, send an approved [template](doc:admin/message-templates).
+A canned response is a free-form message. On WhatsApp it can only be sent while the customer service window is open (24 hours after the customer's last message); outside it, send an approved [template](doc:admin/message-templates). Messenger and Instagram have the same 24-hour rule.
 :::
 
 ## Business hours and away message
 
-**Settings → Business hours** sets when your team is available. Outside these hours, customers get the away message.
+**Settings → Business hours** sets when your team is available. Outside these hours, customers get the away message, and the [website chat](doc:admin/website-chat) tells visitors that you're away.
+
+![Business hours](/docs/omniconnect/images/platform-business-hours.webp "Settings → Business hours: the weekly schedule and the away message")
 
 :::steps
 ### Turn it on
@@ -127,6 +145,10 @@ Tags are applied in the inbox, on contacts and by automation rules and chatbots.
 
 **Contact sources** track where contacts came from, such as your website, a store or an event. Create one with **New source** (just a **Name**), then choose it in the **Source** field when you add or edit a contact. The source is shown in the contact's details.
 
+OmniConnect also adds sources by itself when a new person writes on a channel: **Telegram**, **SMS**, **Messenger**, **Instagram**, **Email** and **Website chat** ([Channels](doc:admin/channels#how-chats-arrive-in-the-inbox)).
+
+![Contact sources](/docs/omniconnect/images/platform-contact-sources.webp "Settings → Contact sources")
+
 ## Blocked contacts
 
 Blocked numbers cannot message you and are skipped by campaigns.
@@ -138,6 +160,8 @@ Blocked numbers cannot message you and are skipped by campaigns.
 ## Materials
 
 **Settings → Materials** stores reusable building blocks. Each tab is a separate list.
+
+![Materials](/docs/omniconnect/images/platform-materials.webp "Settings → Materials: text, media, notification and assignment presets")
 
 | Tab | What it holds | Fields |
 |---|---|---|
@@ -169,6 +193,7 @@ WhatsApp limits media sizes per type. Keep images and documents small so they se
 
 :::cards
 - [Team Inbox](doc:admin/team-inbox) Where canned responses, tags and assignment are used.
+- [Channels](doc:admin/channels) Connect the channels these settings apply to.
 - [Team, Teams & Roles](doc:admin/team-roles) Create teams for team assignment.
 - [Automation Rules](doc:admin/automation-rules) Use materials and tags in rules.
 - [Chatbots & Chatbot Builder](doc:admin/chatbots) Use materials in chatbot steps.

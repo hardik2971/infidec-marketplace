@@ -1,6 +1,6 @@
 ---
 title: WhatsApp Webhook
-description: Register OmniConnect's WhatsApp webhook in the Meta app, set the verify token, subscribe the right fields, test the signature check and fix delivery problems.
+description: Register the OmniConnect webhooks in the Meta app (WhatsApp, plus the Page and Instagram webhook for Messenger, Instagram, Comment to DM and lead ads), set the verify token, subscribe the right fields, test the signature check and fix delivery problems.
 ---
 
 Meta tells OmniConnect about everything that happens on a connected number through **one webhook** on your Meta app: incoming messages, sent/delivered/read receipts, template approvals, quality and account alerts, calls and group events. Without it the inbox stays empty and campaigns never show delivery status.
@@ -82,6 +82,34 @@ Unknown fields are logged as *Unhandled WhatsApp webhook field* and otherwise ig
 Registering the callback URL is an **app-level** setting. In addition, each WABA must be subscribed to your app. The API does that itself (`POST /{waba-id}/subscribed_apps`) whenever a workspace connects, and undoes it on disconnect. You do not need to do anything per workspace.
 :::
 
+## Messenger and Instagram webhook
+
+Messenger, Instagram, Comment to DM and lead ads use a **second callback URL** on the same Meta app:
+
+```text
+https://api.your-domain.com/api/v1/webhooks/meta
+```
+
+| Method | Check |
+|---|---|
+| `GET` | The same handshake as WhatsApp: `hub.verify_token` must equal `WHATSAPP_WEBHOOK_VERIFY_TOKEN` |
+| `POST` | `X-Hub-Signature-256` must match `META_APP_SECRET`. Without the secret the API answers `503`; there is no local exception here. |
+
+:::steps
+### Page webhook
+In the app dashboard open the **Webhooks** product (or the Messenger settings), choose the **Page** object, enter the callback URL above and your verify token, and click **Verify and save**. Subscribe to `messages`, `messaging_postbacks`, `message_deliveries` and `message_reads`; add `feed` for Comment to DM on Facebook and `leadgen` for lead ads.
+
+### Instagram webhook
+Choose the **Instagram** object, enter the same callback URL and verify token, and subscribe to `messages`, plus `comments` for Comment to DM on Instagram.
+
+### Nothing per Page
+When a workspace connects a Messenger or Instagram channel, OmniConnect links the Page to your app (`POST /{page-id}/subscribed_apps`) with the fields it needs, and unlinks it on disconnect when no other channel uses that Page.
+:::
+
+The API finds the connected channel by the Page or Instagram account ID in each event and processes it on the queue (`ProcessChannelEvent`). Events for Pages that are not connected to any workspace are ignored. Real customers' events arrive only while the app is **Live**.
+
+Telegram and SMS have their own webhook addresses, one per connection, which OmniConnect registers (or shows) itself. See [Telegram & SMS Providers](doc:providers/telegram-sms).
+
 ## 4. Test it
 
 ### Handshake
@@ -125,6 +153,7 @@ In **WhatsApp → Configuration → Webhook fields**, click **Test** next to `me
 | `200` but nothing in the inbox | The queue worker is stopped (`sudo systemctl status omniconnect-queue`), or the event is for a number not connected to any workspace (logged as *WhatsApp webhook for unknown phone number*). Check `storage/logs/laravel.log`. |
 | Only your own test messages arrive | The app is still in Development mode. Switch it to Live after app review. |
 | Template status never updates | `message_template_status_update` is not subscribed. Click **Sync** on the templates page meanwhile. |
+| Messenger or Instagram messages never arrive | The Page or Instagram object is not registered on `/api/v1/webhooks/meta`, `messages` is not subscribed, or the app is still in Development mode. |
 
 Stored events live in the `whatsapp_webhook_events` table with a `status` column, which is useful when debugging a single delivery.
 

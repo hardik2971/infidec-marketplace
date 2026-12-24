@@ -1,13 +1,15 @@
 ---
 title: WhatsApp Business Calling
-description: Enable WhatsApp Business Calling on a connected number, understand call permissions and browser WebRTC audio, add a TURN relay and know Meta's calling limits.
+description: Enable WhatsApp Business Calling on a connected number, understand call permissions and browser WebRTC audio, add a TURN relay, set up written-out calls and know Meta's calling limits.
 ---
 
 **WhatsApp Business Calling** lets customers call your business number from WhatsApp, and lets your agents call customers back, with the audio running **in the agent's browser** (WebRTC). No phone, SIP trunk or extra telephony provider is involved: Meta carries the call and OmniConnect relays the call setup between Meta and the browser.
 
+Ordinary phone calls on the normal phone network (AI voice bots, voice campaigns, click-to-call) are a separate feature that uses your own Twilio or Exotel account. See [Twilio & Exotel](doc:providers/twilio-exotel).
+
 Owners and administrators turn calling on and choose its settings. Operators place and answer calls. Dashboard viewers can see the call log. The day-to-day screens are described in [WhatsApp Calling](doc:admin/calling); this page covers the provider side.
 
-![Calls page](/docs/omniconnect/images/platform-calling.webp "Calls: the call log, Calling readiness and Calling settings")
+![Calls page](/docs/omniconnect/images/platform-calling.webp "Calls → WhatsApp calls: the call log, Calling readiness and Calling settings")
 
 ## Requirements
 
@@ -28,7 +30,7 @@ Meta rolls WhatsApp Business Calling out by country and account. If enabling cal
 
 :::steps
 ### Open Calls
-In the platform sidebar open **Conversations → Calls**.
+In the platform sidebar open **Conversations → Calls → WhatsApp calls**.
 
 ### Check readiness
 The **Calling readiness** card lists three checks: **WhatsApp number connected**, **Calling enabled on the number** and **Messaging limit tier allows calling**, each with a hint when it fails.
@@ -88,6 +90,25 @@ All three must be set for the TURN server to be used. You can run your own (for 
 `NEXT_PUBLIC_*` values are shipped to every browser. Use a TURN account dedicated to OmniConnect, ideally with bandwidth limits, and rotate the password if it is abused.
 :::
 
+## Written-out calls
+
+Owners and administrators can switch on **Write out calls** in **Calling settings**. The browser of the agent on the call then records each side while the call is answered, and sends both sound files to the API when it ends. A queued job sends them to OpenAI's transcription endpoint, stores the text on the call and deletes the files, also when the transcription fails. The text appears under **What was said** in the call details. See [Written-out calls](doc:admin/calling#written-out-calls) for what agents see.
+
+The setting only appears when the API has a key for transcription:
+
+```bash title="omniconnect-api/.env"
+# Empty = OPENAI_API_KEY, unless OPENAI_BASE_URL points to another provider.
+OPENAI_TRANSCRIPTION_KEY=
+OPENAI_TRANSCRIPTION_MODEL=whisper-1
+```
+
+| Your AI setup | What to set |
+|---|---|
+| `OPENAI_API_KEY` is an OpenAI key and `OPENAI_BASE_URL` is empty | Nothing: that key is used |
+| `OPENAI_BASE_URL` points to another provider (for example Gemini), or you use only Anthropic | Set `OPENAI_TRANSCRIPTION_KEY` to an OpenAI key |
+
+Transcription always goes to OpenAI and is billed by OpenAI per audio minute. The queue worker must run. Run `php artisan config:cache` after changing `.env`.
+
 ## Limits and error messages
 
 These come from Meta and are shown to agents in plain language:
@@ -104,7 +125,7 @@ These come from Meta and are shown to agents in plain language:
 
 Other limits:
 
-- Calls are **audio only**; there is no recording, transfer or conference.
+- Calls are **audio only**; there is no audio recording, transfer or conference. A call can be turned into text after it ends (see [Written-out calls](#written-out-calls)), but its sound is not kept.
 - An agent must keep the platform tab open to receive calls (browser push notifications help them notice; see [Push Notifications](doc:providers/push)).
 - Meta charges for business-initiated calls by duration and country; user-initiated calls are currently free. Check Meta's pricing page, as it changes.
 
@@ -119,4 +140,5 @@ Call volumes, answer rates and durations are reported under **Analytics → What
 - [WhatsApp Webhook](doc:providers/whatsapp-webhook) Subscribe the `calls` field.
 - [Analytics & Reports](doc:admin/analytics) Call analytics and scheduled call reports.
 - [Third-Party Service Costs](doc:admin/third-party-costs) What Meta charges for calls.
+- [Twilio & Exotel](doc:providers/twilio-exotel) Ordinary phone calls, voice bots and click-to-call.
 :::

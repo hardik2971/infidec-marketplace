@@ -5,7 +5,7 @@ description: Create "when this happens, do that" rules that reply, route, start 
 
 **Automation rules** react to what customers do. Each rule has a **When** (a trigger, optionally narrowed by conditions) and a **Then** (one action): for example *when a customer sends a message containing "price", assign the chat to the Sales team*. Rules run on the server the moment the event happens, day and night.
 
-Rules live under **Automations → Rules** (`/automations`). The Automations module opens for the **Owner**, **Administrator** and **Automation manager** roles.
+Rules live under **Automations → Rules** (`/automations`). Viewing and editing rules needs the **Automation manager** role (or Owner/Administrator).
 
 ![Automation rules](/docs/omniconnect/images/platform-automations.webp "Automation rules: on/off switch, trigger, action, run count and last run for every rule")
 
@@ -88,8 +88,8 @@ The message conditions apply to **A customer sends a message**; for the other tr
 |---|---|
 | **Send a message** | **Text** (personalise with `{{name}}`, `{{phone}}` or a contact attribute), or an **Image**, **Video** or **Document** from your materials |
 | **Send a template** | One of your approved [message templates](doc:admin/message-templates), with a value for each variable |
-| **Start a chatbot** | One of your [chatbots](doc:admin/chatbots) |
-| **Hand over to the AI agent** | The [AI agent](doc:admin/ai-assistant) replies from your knowledge base and hands the chat to your team when it can't help |
+| **Start a chatbot** | One of your [chatbots](doc:admin/chatbots). Phone call bots are not listed. |
+| **Hand over to the AI agent** | Which [AI agent](doc:admin/ai-agents) answers: leave the default (the main agent, or the standard agent that reads all knowledge when you have no main agent) or pick one agent. Agents that are switched off can't be picked. The agent replies and hands the chat to your team when it can't help. |
 | **Assign the chat** | A teammate or a team, with **Reassign chats that are already assigned** (on by default; it stops a running chatbot) |
 | **Update a contact attribute** | The attribute and its new value |
 | **Start a sequence** | An active [sequence](doc:admin/drips-sequences) |
@@ -97,6 +97,8 @@ The message conditions apply to **A customer sends a message**; for the other tr
 | **Send a library template's text** | A template from the template library, sent as a normal message inside the 24-hour window |
 | **Send a Razorpay payment request** / **Send a Creem payment request** | **Amount**, **Request type** (Payment link or QR code), **Description**, an optional **Message** and **Expires after (minutes)** ([Payments](doc:admin/payments)) |
 | **Add a row to Google Sheets** | See below |
+
+In a chat on another channel (for example Messenger or Telegram), **Send a message** replies on that same channel.
 
 For **A payment is received**, texts can also use `{{amount}}`, `{{currency}}` and `{{payment_id}}`.
 
@@ -158,6 +160,7 @@ Rules are processed by the queue worker, so it must be running ([Queue, Schedule
 
 :::cards
 - [Chatbots & Chatbot Builder](doc:admin/chatbots) Build the flows that rules start.
+- [AI Agents](doc:admin/ai-agents) The agents a rule can hand a chat to.
 - [Drips & Sequences](doc:admin/drips-sequences) Timed follow-ups after a trigger.
 - [Inbox Settings & Materials](doc:admin/inbox-settings) Working hours, assignment and reusable materials.
 - [Team Inbox](doc:admin/team-inbox) Where routed conversations land.
