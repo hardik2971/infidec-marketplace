@@ -15,6 +15,7 @@ export const omniconnectProduct: Product = {
   category: "business-service",
   featured: true,
   isNew: true,
+  upcoming: true,
   price: 1999,
   oldPrice: 8999,
   theme: { from: "#052B26", to: "#10A37F", ink: "light" },
