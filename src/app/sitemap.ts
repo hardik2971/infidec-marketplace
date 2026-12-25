@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { products } from "@/data/products";
+import { listedProducts as products } from "@/data/products";
 import { infoPages } from "@/data/pages";
 import { absUrl } from "@/lib/site";
 import { docHref, docsProducts, flatPages } from "@/lib/docs/products";

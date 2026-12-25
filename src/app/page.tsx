@@ -26,7 +26,7 @@ import { Icon3D } from "@/components/Icon3D";
 import { SectionHeading, CenterHeading } from "@/components/SectionHeading";
 import { Testimonials } from "@/components/Testimonials";
 import { Faq } from "@/components/Faq";
-import { featuredApps, productKits, products } from "@/data/products";
+import { featuredApps, listedProducts as products, productKits } from "@/data/products";
 import { homeFaqs, testimonials } from "@/data/content";
 import { site } from "@/lib/site";
 

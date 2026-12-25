@@ -100,8 +100,14 @@ export const getProduct = (slug: string) => products.find((p) => p.slug === slug
 export const discountOf = (p: Product) =>
   p.oldPrice && p.oldPrice > p.price ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
 
-export const featuredApps = products.filter((p) => p.featured && p.type === "app").slice(0, 8);
+/**
+ * Products shown in lists (products page, home, related, sitemap). Upcoming products are hidden
+ * for now; their pages still open by direct link as a coming-soon page.
+ */
+export const listedProducts = products.filter((p) => !p.upcoming);
+
+export const featuredApps = listedProducts.filter((p) => p.featured && p.type === "app").slice(0, 8);
 /** Home "Our Kits" row: ready-made app kits that aren't already in Featured Products. */
-export const productKits = products.filter((p) => !p.featured && p.type === "app").slice(0, 4);
+export const productKits = listedProducts.filter((p) => !p.featured && p.type === "app").slice(0, 4);
 
 export const categoryLabel = (key: CategoryKey) => categories.find((c) => c.key === key)?.label ?? key;

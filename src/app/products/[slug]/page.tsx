@@ -31,7 +31,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { ProductShowcase } from "@/components/ProductShowcase";
 import { customDetails } from "@/components/products/custom-details";
 import { ComingSoon } from "@/components/products/ComingSoon";
-import { categoryLabel, getProduct, products } from "@/data/products";
+import { categoryLabel, getProduct, listedProducts, products } from "@/data/products";
 import { licenseRows, productContent } from "@/data/product-content";
 import { testimonials } from "@/data/content";
 import { absUrl, inr, site } from "@/lib/site";
@@ -77,7 +77,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
   if (p.upcoming) return <ComingSoon product={p} content={c} />;
   const CustomDetails = customDetails[p.slug];
   const extendedPrice = extendedPriceOf(p);
-  const related = products.filter((x) => x.slug !== p.slug && x.type === p.type).slice(0, 3);
+  const related = listedProducts.filter((x) => x.slug !== p.slug && x.type === p.type).slice(0, 3);
   const reviews = testimonials.slice(0, 3);
   const url = absUrl(`/products/${p.slug}`);
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { ProductsExplorer } from "@/components/ProductsExplorer";
 import { JsonLd } from "@/components/JsonLd";
-import { products } from "@/data/products";
+import { listedProducts as products } from "@/data/products";
 import { absUrl } from "@/lib/site";
 import { thumbDataUri } from "@/lib/thumbs";
 
