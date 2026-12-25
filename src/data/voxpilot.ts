@@ -15,6 +15,7 @@ export const voxpilotProduct: Product = {
   category: "business-service",
   featured: true,
   isNew: true,
+  upcoming: true,
   price: 1999,
   oldPrice: 8999,
   theme: { from: "#120A2E", to: "#7C3AED", ink: "light" },

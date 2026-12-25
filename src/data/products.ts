@@ -71,6 +71,8 @@ export type Product = {
   image?: string;
   /** `image` is a finished 923×470 marketing banner (shown uncropped, without the name/chip overlay). */
   bannerArt?: boolean;
+  /** Not on sale yet: the card shows "Upcoming Release" and the product page is a coming-soon page (no purchase). */
+  upcoming?: boolean;
 };
 
 export const categories: { key: CategoryKey; label: string }[] = [

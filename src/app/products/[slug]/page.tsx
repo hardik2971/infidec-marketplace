@@ -30,6 +30,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductShowcase } from "@/components/ProductShowcase";
 import { customDetails } from "@/components/products/custom-details";
+import { ComingSoon } from "@/components/products/ComingSoon";
 import { categoryLabel, getProduct, products } from "@/data/products";
 import { licenseRows, productContent } from "@/data/product-content";
 import { testimonials } from "@/data/content";
@@ -47,8 +48,8 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   const { slug } = await params;
   const p = getProduct(slug);
   if (!p) return {};
-  const title = p.title.length > 60 ? `${p.name} – ${p.tagline}` : p.title;
-  const description = `${p.summary} Price ${inr(p.price)}. Lifetime updates & support.`.slice(0, 160);
+  const title = p.upcoming ? `${p.name} – Coming Soon` : p.title.length > 60 ? `${p.name} – ${p.tagline}` : p.title;
+  const description = (p.upcoming ? `${p.name} (${p.tagline}) is launching soon. ${p.summary}` : `${p.summary} Price ${inr(p.price)}. Lifetime updates & support.`).slice(0, 160);
   return {
     title,
     description,
@@ -72,6 +73,8 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
   if (!p) notFound();
 
   const c = productContent(p);
+  // Not on sale yet: show the coming-soon teaser instead of the purchase page.
+  if (p.upcoming) return <ComingSoon product={p} content={c} />;
   const CustomDetails = customDetails[p.slug];
   const extendedPrice = extendedPriceOf(p);
   const related = products.filter((x) => x.slug !== p.slug && x.type === p.type).slice(0, 3);

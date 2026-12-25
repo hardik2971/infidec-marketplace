@@ -15,6 +15,7 @@ export const eventoProduct: Product = {
   category: "business-service",
   featured: true,
   isNew: true,
+  upcoming: true,
   price: 1799,
   oldPrice: 8299,
   theme: { from: "#1E1A2E", to: "#7B5CFA", ink: "light" },

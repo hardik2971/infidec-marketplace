@@ -1,0 +1,67 @@
+/* Coming-soon page for upcoming products (ComingSoon.tsx). Every rule is scoped to .cs-page. */
+.cs-page { position: relative; isolation: isolate; overflow: hidden; color: #fff; }
+
+/* Drifting colour glows behind everything */
+.cs-page .cs-aurora { position: absolute; inset: -20%; z-index: -2; pointer-events: none; filter: blur(70px); opacity: .75; }
+.cs-page .cs-aurora span { position: absolute; border-radius: 50%; mix-blend-mode: screen; }
+.cs-page .cs-aurora span:nth-child(1) { width: 46vw; height: 46vw; left: 4%; top: 6%; background: var(--cs-to); animation: cs-drift-a 18s ease-in-out infinite alternate; }
+.cs-page .cs-aurora span:nth-child(2) { width: 38vw; height: 38vw; right: 2%; top: 22%; background: #ec4899; opacity: .55; animation: cs-drift-b 22s ease-in-out infinite alternate; }
+.cs-page .cs-aurora span:nth-child(3) { width: 34vw; height: 34vw; left: 34%; bottom: -4%; background: #22d3ee; opacity: .35; animation: cs-drift-a 26s ease-in-out infinite alternate-reverse; }
+
+/* Fine grid that fades out towards the edges */
+.cs-page .cs-grid {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+  animation: cs-grid 30s linear infinite;
+}
+
+/* Twinkling stars */
+.cs-page .cs-star { position: absolute; z-index: -1; width: 3px; height: 3px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 2px rgba(255,255,255,.6); animation: cs-twinkle 3.2s ease-in-out infinite; }
+
+/* Headline shimmer */
+.cs-page .cs-shine {
+  background: linear-gradient(100deg, #fff 0%, #fde68a 25%, #f0abfc 50%, #a5f3fc 75%, #fff 100%);
+  background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: cs-shine 7s linear infinite;
+}
+
+/* Banner: floats, tilted, with a glow and orbit rings */
+.cs-page .cs-stage { position: relative; perspective: 1400px; }
+.cs-page .cs-orbit { position: absolute; left: 50%; top: 50%; border: 1px dashed rgba(255,255,255,.22); border-radius: 50%; translate: -50% -50%; pointer-events: none; }
+.cs-page .cs-orbit--1 { width: 112%; aspect-ratio: 1.9; animation: cs-spin 40s linear infinite; }
+.cs-page .cs-orbit--2 { width: 132%; aspect-ratio: 2.2; border-color: rgba(253,230,138,.22); animation: cs-spin 60s linear infinite reverse; }
+.cs-page .cs-orbit i { position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; border-radius: 50%; background: #fde68a; box-shadow: 0 0 14px 4px rgba(253,230,138,.7); }
+.cs-page .cs-banner {
+  position: relative; border-radius: 22px; padding: 8px; background: linear-gradient(135deg, rgba(255,255,255,.35), rgba(255,255,255,.06));
+  box-shadow: 0 40px 90px -30px rgba(0,0,0,.8), 0 0 80px -10px var(--cs-to);
+  transform: rotateX(8deg) rotateY(-10deg); animation: cs-float 7s ease-in-out infinite;
+}
+.cs-page .cs-banner img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.cs-page .cs-banner::after {
+  content: ""; position: absolute; inset: 8px; border-radius: 16px; pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.28) 50%, transparent 65%); background-size: 250% 100%;
+  animation: cs-sweep 5.5s ease-in-out infinite;
+}
+
+/* Glass cards */
+.cs-page .cs-glass { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(10px); }
+.cs-page .cs-rise { animation: cs-rise .8s cubic-bezier(.2,.7,.2,1) both; }
+
+@keyframes cs-drift-a { to { transform: translate(8vw, 6vh) scale(1.15); } }
+@keyframes cs-drift-b { to { transform: translate(-10vw, 8vh) scale(.9); } }
+@keyframes cs-grid { to { background-position: 56px 56px, 56px 56px; } }
+@keyframes cs-twinkle { 0%, 100% { opacity: .15; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.2); } }
+@keyframes cs-shine { to { background-position: -250% 0; } }
+@keyframes cs-spin { to { rotate: 360deg; } }
+@keyframes cs-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14px; } }
+@keyframes cs-sweep { 0%, 30% { background-position: 150% 0; } 70%, 100% { background-position: -100% 0; } }
+@keyframes cs-rise { from { opacity: 0; transform: translateY(24px); } }
+
+@media (max-width: 1023px) {
+  .cs-page .cs-banner { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-page *, .cs-page *::before, .cs-page *::after { animation: none !important; }
+}

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ShoppingCart, Star } from "lucide-react";
+import { Rocket, ShoppingCart, Sparkles, Star } from "lucide-react";
 import { type Product } from "@/data/products";
 import { Price } from "./Price";
 
@@ -59,6 +59,15 @@ export function ProductCard({ product: p, headingLevel = "h3", eager = false, sr
             decoding={eager ? "sync" : "async"}
           />
         )}
+        {p.upcoming && (
+          <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-3 py-1 text-xs font-bold tracking-wide text-ink uppercase shadow-md">
+            <span aria-hidden="true" className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-ink/60" />
+              <span className="relative inline-flex size-2 rounded-full bg-ink" />
+            </span>
+            Upcoming Release
+          </span>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col px-4 pt-4 pb-3">
@@ -83,6 +92,18 @@ export function ProductCard({ product: p, headingLevel = "h3", eager = false, sr
         )}
       </div>
 
+      {p.upcoming ? (
+        <div className="flex items-center justify-between gap-3 border-t border-line px-4 py-4">
+          <p className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-amber-600">
+            <Sparkles aria-hidden="true" className="size-4" />
+            Launching soon
+          </p>
+          <Link href={href} prefetch={false} className="btn-dark relative z-10 px-3.5 py-2 text-[15px]">
+            <Rocket aria-hidden="true" className="size-[18px]" />
+            Coming Soon<span className="sr-only">: {p.name}</span>
+          </Link>
+        </div>
+      ) : (
       <div className="flex items-center justify-between gap-3 border-t border-line px-4 py-4">
         <p className="flex items-baseline gap-2">
           <span className="text-xl font-semibold text-brand-600">
@@ -105,6 +126,7 @@ export function ProductCard({ product: p, headingLevel = "h3", eager = false, sr
           Buy Now<span className="sr-only">: {p.name}</span>
         </Link>
       </div>
+      )}
     </article>
   );
 }
