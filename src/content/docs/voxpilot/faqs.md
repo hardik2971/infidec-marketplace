@@ -24,7 +24,7 @@ In production the API checks that `SESSION_SECRET`, `JWT_ACCESS_SECRET` and `JWT
 A path containing `&` breaks the `.cmd` shims on Windows. The npm scripts already avoid this through `scripts/bin.mjs`. For Flutter and Gradle, map a drive letter first, for example `subst V: "<project folder>"`, and work from `V:\apps\mobile` ([Run the App](doc:app/run-the-app)).
 
 ### How do I show or hide the demo login buttons?
-With the `DEMO_MODE` setting in `.env`. It is on by default for local installs and off when `NODE_ENV=production`. Set `DEMO_MODE=true` only on a public demo server (and run `npm run db:seed -- --workspace-only` there once); leave it empty or `false` on a real platform. Restart the API after changing it. The Super Admin login is never shown in production ([Demo Mode & Demo Logins](doc:installation/demo-mode)).
+With the `DEMO_MODE` setting in `.env`. It is off by default. Set `DEMO_MODE=true` on your own computer or on a public demo server (and run `npm run db:seed -- --workspace-only` there once); leave it empty or `false` on a real platform. Restart the API after changing it. The Super Admin login is never shown in production ([Demo Mode & Demo Logins](doc:installation/demo-mode)).
 
 ### The site shows "VoxPilot web app is not built on this server"
 The server has no readable `apps/web/dist/index.html`. As the same user that runs PM2 (not `root`), run `source ~/.voxpilot/env`, `npm run build` and `pm2 restart all` in the project folder. If the files belong to `root`, run `sudo chown -R "$USER":"$USER" ~/voxpilot` first ([Troubleshooting](doc:installation/troubleshooting#web-app-is-not-built-503)).

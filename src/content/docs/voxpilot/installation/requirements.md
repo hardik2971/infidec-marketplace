@@ -9,7 +9,7 @@ VoxPilot runs on **Node.js** and **PostgreSQL**. For a local test you need nothi
 
 | Tool | Version | Used for | Check with |
 |---|---|---|---|
-| **Node.js** | 22 LTS recommended (minimum `>=20.11` in `package.json`) | API, worker, web build, npm scripts | `node -v` |
+| **Node.js** | 22 LTS (minimum `>=22` in `package.json`) | API, worker, web build, npm scripts | `node -v` |
 | **npm** | Comes with Node.js | Installing the workspaces (`apps/*`, `packages/*`) | `npm -v` |
 | **Git** | Any | Version control and `git pull` updates | `git --version` |
 | **Flutter SDK** | Stable with Dart `^3.11.1` | Mobile App only | `flutter --version` |

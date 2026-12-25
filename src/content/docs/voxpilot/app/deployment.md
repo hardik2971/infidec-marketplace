@@ -66,8 +66,8 @@ keytool -genkeypair -v -keystore ~/keys/upload-keystore.jks \
 On Windows, `keytool` ships with Android Studio's bundled JDK (`jbr`):
 
 ```powershell title="PowerShell"
-& "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -genkeypair -v `
-  -keystore "C:\Users\<you>\keys\upload-keystore.jks" `
+& "$env:ProgramFiles\Android\Android Studio\jbr\bin\keytool.exe" -genkeypair -v `
+  -keystore "<path-to-your-keystore>\upload-keystore.jks" `
   -alias upload -keyalg RSA -keysize 2048 -validity 10000
 ```
 
@@ -88,7 +88,7 @@ keyAlias=upload
 storeFile=<absolute-path-to>/upload-keystore.jks
 ```
 
-- `storeFile` is resolved from `android/app/`, so an **absolute path** is simplest. Use forward slashes on Windows too, for example `C:/Users/<you>/keys/upload-keystore.jks`.
+- `storeFile` is resolved from `android/app/`, so an **absolute path** is simplest. Use forward slashes on Windows too, for example `<path-to-your-keystore>/upload-keystore.jks` (the same placeholder as in `android/key.properties.example`).
 - `keyAlias` must match the `-alias` you used with `keytool`.
 - `android/.gitignore` already ignores `key.properties`, `**/*.jks` and `**/*.keystore`. Keep it that way.
 
@@ -160,7 +160,7 @@ The bundle and APK are then in `C:\build\voxpilot_mobile\build\app\outputs\…`.
 Check that the APK carries **your** certificate, not the debug one. `apksigner` is in the Android SDK build tools and needs Java; point `JAVA_HOME` at Android Studio's bundled JDK (`jbr`) if Java is not installed separately.
 
 ```powershell title="PowerShell"
-$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
+$env:JAVA_HOME = "$env:ProgramFiles\Android\Android Studio\jbr"
 & "$env:LOCALAPPDATA\Android\Sdk\build-tools\<version>\apksigner.bat" verify --print-certs `
   build\app\outputs\flutter-apk\app-release.apk
 ```

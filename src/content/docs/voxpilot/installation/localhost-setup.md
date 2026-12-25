@@ -40,7 +40,7 @@ npm run dev
 The API starts on `http://localhost:4000` and the web app on `http://localhost:5173`. You should see `VoxPilot API listening on http://localhost:4000 (db: embedded PGlite, simulator: on)`. Keep the terminal open; <kbd>Ctrl</kbd> + <kbd>C</kbd> stops both.
 :::
 
-Open `http://localhost:5173/login`. Under **Demo accounts**, click a button: it fills in the e-mail and password. Then click **Sign in**. You can also type the logins by hand:
+Open `http://localhost:5173/login` and sign in with one of these logins:
 
 | Account | E-mail | Password |
 |---|---|---|
@@ -49,9 +49,9 @@ Open `http://localhost:5173/login`. Under **Demo accounts**, click a button: it 
 
 More team accounts are listed in [Demo Instructions](doc:admin/demo-instructions#local-demo-accounts).
 
-The **Demo accounts** buttons are controlled by `DEMO_MODE`. Locally it is on by default because `NODE_ENV=development`; add `DEMO_MODE=false` to `.env` to hide them. The mobile app shows the same workspace-owner button when it is connected to this server. See [Demo Mode & Demo Logins](doc:installation/demo-mode).
+One-click **Demo accounts** buttons are controlled by `DEMO_MODE`, which is off by default. To show them, set `DEMO_MODE=true` in `.env` and restart `npm run dev`. The mobile app shows the same workspace-owner button when it is connected to this server. See [Demo Mode & Demo Logins](doc:installation/demo-mode).
 
-![Local sign-in page](/docs/voxpilot/images/public-login.webp "http://localhost:5173/login with the one-click demo accounts")
+![Local sign-in page](/docs/voxpilot/images/public-login.webp "http://localhost:5173/login with DEMO_MODE=true: the one-click demo accounts")
 
 ## Useful local URLs
 

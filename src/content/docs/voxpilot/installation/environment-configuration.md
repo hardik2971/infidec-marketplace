@@ -45,7 +45,7 @@ Provider credentials (Twilio, Plivo, ElevenLabs, OpenAI, Google, WhatsApp, Strip
 
 | Variable | Required? | Default | Purpose |
 |---|---|---|---|
-| `NODE_ENV` | Required in production | `development` | `development`, `production` or `test`. In `production` the API refuses to start with weak or missing secrets, turns demo logins and sandbox payments off by default, and refuses `db:reset`. |
+| `NODE_ENV` | Required in production | `development` | `development`, `production` or `test`. In `production` the API refuses to start with weak or missing secrets, turns sandbox payments off by default, never shows the Super Admin demo login, and refuses `db:reset`. |
 | `APP_URL` | Required in production | `http://localhost:5173` | Public address of the web app, for example `https://your-domain.com`. Used in e-mail links and as the default CORS origin. |
 | `API_URL` | Required in production | `http://localhost:4000` | Public address of the API. With `SERVE_WEB=true` it is the same as `APP_URL`. Also the base of the default Google OAuth redirect URI. |
 | `PUBLIC_WEBHOOK_BASE_URL` | Required for real providers | Falls back to `API_URL` | Public **HTTPS** origin that Twilio, Plivo, payment gateways and Meta call back, for example `https://your-domain.com` (no trailing slash). Webhook signatures are checked against it, and the `wss://` media-stream address for realtime voice is built from it. |
@@ -60,7 +60,7 @@ Provider credentials (Twilio, Plivo, ElevenLabs, OpenAI, Google, WhatsApp, Strip
 
 | Variable | Required? | Default | Purpose |
 |---|---|---|---|
-| `DEMO_MODE` | Optional | On outside production, **off** when `NODE_ENV=production` | Shows the **Demo accounts** buttons on the web sign-in page and the mobile app sign-in screen. Tapping a button fills in the demo e-mail and password. |
+| `DEMO_MODE` | Optional | **Off** (`false` in `.env.example`) | Shows the **Demo accounts** buttons on the web sign-in page and the mobile app sign-in screen. Tapping a button fills in the demo e-mail and password. |
 
 What is shown:
 
@@ -133,7 +133,7 @@ Bucket, access key and secret key are **all required** to switch to the bucket. 
 | `MAIL_PORT` | Optional | `587` | SMTP port. Port `465` uses implicit TLS. |
 | `MAIL_USERNAME` | With `MAIL_HOST` | Empty | SMTP user name. |
 | `MAIL_PASSWORD` | With `MAIL_HOST` | Empty | SMTP password, or an app password for Gmail. |
-| `MAIL_FROM_ADDRESS` | Recommended | `no-reply@voxpilot.local` | Sender address. Use an address on your own domain. |
+| `MAIL_FROM_ADDRESS` | Recommended | `no-reply@example.com` | Sender address. Use an address on your own domain. |
 | `MAIL_FROM_NAME` | Optional | `VoxPilot` | Sender name. Not in the template; add it to use your brand name. |
 | `MAIL_SCHEME` | Not used | – | Present in the template; the API does not read it. |
 
@@ -261,6 +261,6 @@ MAIL_FROM_NAME=Your Brand
 # Provider keys: here or in Super Admin → Providers & Keys
 ```
 
-The Ubuntu script writes every line above for you except `DEMO_MODE` and the `MAIL_*` lines. A missing `DEMO_MODE` also means off in production; writing `DEMO_MODE=false` just makes it explicit. See [Ubuntu Server Deployment](doc:installation/ubuntu-server).
+The Ubuntu script writes every line above for you except `DEMO_MODE` and the `MAIL_*` lines. A missing `DEMO_MODE` means off; writing `DEMO_MODE=false` just makes it explicit. See [Ubuntu Server Deployment](doc:installation/ubuntu-server).
 
 **Next:** [Database & Migrations →](doc:installation/database)

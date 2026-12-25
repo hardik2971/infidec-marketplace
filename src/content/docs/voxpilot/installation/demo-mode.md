@@ -9,11 +9,11 @@ VoxPilot can show **Demo accounts** buttons on the sign-in page of the website a
 
 | `.env` | Web sign-in page (`/login`) | Mobile app sign-in screen |
 |---|---|---|
-| `NODE_ENV=development` and `DEMO_MODE` empty (a local install) | **Workspace owner** and **Super Admin** | Workspace owner |
-| `NODE_ENV=production` and `DEMO_MODE=true` (a public demo site) | **Workspace owner** only | Workspace owner |
-| `NODE_ENV=production` and `DEMO_MODE` empty or `false` (a real platform) | No demo buttons | No demo buttons |
+| `DEMO_MODE` empty or `false` (the default, on a local install too) | No demo buttons | No demo buttons |
+| `DEMO_MODE=true` and `NODE_ENV=development` (your own computer) | **Workspace owner** and **Super Admin** | Workspace owner |
+| `DEMO_MODE=true` and `NODE_ENV=production` (a public demo site) | **Workspace owner** only | Workspace owner |
 
-- The default is **on** outside production and **off** in production.
+- The default is **off**, on your own computer too: `npm run setup` copies `.env.example`, which has `DEMO_MODE=false`.
 - The **Super Admin** login is never shown when `NODE_ENV=production`, even with `DEMO_MODE=true`.
 - The mobile app has no Super Admin area, so it only ever shows the workspace owner.
 - The buttons show the accounts from `SEED_DEMO_EMAIL` / `SEED_DEMO_PASSWORD` (default `demo@voxpilot.test` / `Demo@1234`) and, outside production, `SEED_SUPERADMIN_EMAIL` / `SEED_SUPERADMIN_PASSWORD`.
@@ -21,11 +21,11 @@ VoxPilot can show **Demo accounts** buttons on the sign-in page of the website a
 
 ![Sign-in page with demo accounts](/docs/voxpilot/images/public-login.webp "The sign-in page with the Demo accounts buttons")
 
-## Local install: nothing to do
+## Local install
 
-On your own computer `NODE_ENV=development`, so the buttons are on. Run `npm run db:seed` once so the demo accounts exist, then open `http://localhost:5173/login`. See [Localhost Setup](doc:installation/localhost-setup).
+To show the buttons on your own computer, set `DEMO_MODE=true` in `.env` and restart `npm run dev`. Run `npm run db:seed` once so the demo accounts exist, then open `http://localhost:5173/login`. See [Localhost Setup](doc:installation/localhost-setup).
 
-To hide the buttons locally, add `DEMO_MODE=false` to `.env` and restart `npm run dev`.
+Without it, type the demo logins by hand; they work the same way.
 
 ## Run a public demo site
 

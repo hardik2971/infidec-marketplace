@@ -38,7 +38,7 @@ All headlines and texts are written directly in the components. Edit them in `La
 The figures and names in the mockups are sample data. Change them if they do not fit your market, and remove the phone mockup (`<HeroPhone />` in `DashboardMockup.tsx`) if you do not publish the [mobile app](doc:app/prerequisites).
 
 :::warning Remove the demo login before launch
-The hero's *Try the live demo* link shows the demo credentials `demo@voxpilot.test / Demo@1234`, and the final call to action has **Open live demo**. On a production server without the demo workspace these mislead visitors. Delete the link in `Hero()` and change the button in `FinalCta()` before you go live. These are written into the page and are **not** controlled by `DEMO_MODE`.
+The hero's *Try the live demo* link (with the demo e-mail and password) and the final call to action's **Open live demo** button follow `DEMO_MODE` too: with demo mode off the link is hidden and the button says **Sign in**, so a real platform shows no demo wording. Both read the demo account from the server (`GET /api/v1/public/config`).
 :::
 
 ## Pricing (`/pricing`)
@@ -82,7 +82,7 @@ On submit, the form posts to `POST /api/v1/public/contact`. The API e-mails the 
 ![Sign in](/docs/voxpilot/images/public-login.webp "Sign in")
 ![Register](/docs/voxpilot/images/public-register.webp "Start your free trial")
 
-- **`/login`** shows *Sign in to <app name>*. When demo mode is on it also shows **Demo accounts** buttons that fill in a demo login. They come from the server setting `DEMO_MODE`: on by default in development (demo owner and Super Admin), off by default with `NODE_ENV=production`, and with `DEMO_MODE=true` in production only the demo owner is shown. See [Demo Mode & Demo Logins](doc:installation/demo-mode).
+- **`/login`** shows *Sign in to <app name>*. When demo mode is on it also shows **Demo accounts** buttons that fill in a demo login. They come from the server setting `DEMO_MODE`, which is off by default. With `DEMO_MODE=true` the demo owner and, outside production, the Super Admin are shown; in production only the demo owner. See [Demo Mode & Demo Logins](doc:installation/demo-mode).
 - **`/register`** asks for **Full name**, **Work email**, **Password**, **Company name**, **Country** and **Timezone**, and shows the trial credits from platform settings. When sign-ups are disabled in Super Admin, it shows *Registrations are closed*.
 
 The purple side panel (`pages/auth/AuthShell.tsx`) uses the `auth.shell.*` translation keys for its headline, bullet points and quote.

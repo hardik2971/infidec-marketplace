@@ -13,8 +13,8 @@ Prepaid plans with Razorpay, and Mobile App 1.0.5.
 - Billing shows **Paid until** and **Renew**. Renewing early adds the new period after the current end, so no days are lost.
 - Owners are reminded in the app and by e-mail 7 days and 1 day before a prepaid plan ends; if it is not renewed the workspace moves to the free plan with a notice.
 - The Billing page no longer keeps checking a payment that belongs to another workspace; it tells you once.
-- The home page shows the demo login only when `DEMO_MODE` is on, with the account the server really has.
-- Documentation: corrected the Windows release-build steps for the mobile app and the Android SDK levels (`compileSdk` and `targetSdk` 36).
+- The home page shows the demo login and the *Open live demo* button only when `DEMO_MODE` is on, with the account the server really has; otherwise the button says **Sign in**.
+- Documentation corrections: demo logins are **off by default** (also on a local install, since 1.4.1; set `DEMO_MODE=true` to show them), Node.js **22** is the minimum, the Windows release-build steps for the mobile app, the Android SDK levels (`compileSdk` and `targetSdk` 36) and the default `MAIL_FROM_ADDRESS`.
 {cc:- The download now includes this complete guide offline, in `documentation/guide/`.}
 - `.env.example` no longer lists `STRIPE_CURRENCY`, `PAYPAL_CURRENCY` and `RAZORPAY_CURRENCY`, which were never read: the currency comes from each plan and credit pack.
 - The demo flow seed books on a weekday, so the tests pass on every day of the week. 307 automated tests (6 new prepaid-plan tests).

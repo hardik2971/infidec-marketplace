@@ -15,7 +15,7 @@ VoxPilot reads `SMTP_*` variables and accepts the Laravel-style `MAIL_*` names a
 | `MAIL_PORT` | `SMTP_PORT` | `465` uses TLS from the start; other ports use STARTTLS when the server offers it | `587` |
 | `MAIL_USERNAME` | `SMTP_USER` | SMTP login. Empty = no authentication | empty |
 | `MAIL_PASSWORD` | `SMTP_PASSWORD` | SMTP password or app password | empty |
-| `MAIL_FROM_ADDRESS` | `SMTP_EMAIL_FROM` | The From address | `no-reply@voxpilot.local` |
+| `MAIL_FROM_ADDRESS` | `SMTP_EMAIL_FROM` | The From address | `no-reply@example.com` |
 | `MAIL_FROM_NAME` | `SMTP_FROM_NAME` | The From name. Not in `.env.example`; add it yourself | `VoxPilot` |
 
 `MAIL_SCHEME=smtp` also appears in `.env.example`, but the API does not read it.

@@ -37,7 +37,7 @@ VoxPilot is a **monorepo** with one API, one web app and one mobile app:
 - A separate **worker process** runs the job queue: campaign scheduling, dialling, post-call analysis, knowledge indexing, webhook deliveries and maintenance. With the embedded PGlite database the worker runs inside the API process instead.
 - **Providers sit behind adapters**: Twilio or Plivo (and SIP trunks) for telephony, ElevenLabs for voices, OpenAI for the LLM, embeddings and realtime voice, and Stripe, PayPal or Razorpay for payments. Keys are stored encrypted in **Super Admin → Providers & Keys** or read from `.env`.
 - Without provider keys VoxPilot still works end to end: a **call simulator**, a demo voice catalogue, offline reasoning with local embeddings and a **sandbox payment gateway** take over. See [Call Simulator & Offline Mode](doc:providers/call-simulator).
-- **Demo logins** on the web and mobile sign-in screens are switched by the `DEMO_MODE` setting: on for local installs, off in production unless you turn it on for a public demo site. See [Demo Mode & Demo Logins](doc:installation/demo-mode).
+- **Demo logins** on the web and mobile sign-in screens are switched by the `DEMO_MODE` setting: off by default; turn it on for a local test or a public demo site. See [Demo Mode & Demo Logins](doc:installation/demo-mode).
 - **Nginx** terminates HTTPS in front of the API. Optionally, the web assets can be served from **Firebase Hosting** with a small proxy function that forwards everything else to your server. See [Firebase Hosting (Optional)](doc:installation/firebase-hosting).
 
 ![VoxPilot workspace dashboard](/docs/voxpilot/images/platform-dashboard.webp "The workspace dashboard: KPIs against the previous period, call performance and lead status")

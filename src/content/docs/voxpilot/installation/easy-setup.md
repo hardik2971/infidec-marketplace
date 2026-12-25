@@ -29,9 +29,9 @@ npm -v
 **You should see** `v22.` followed by numbers, and an npm version. **If it fails** (*command not found*), close the terminal, open a new one, and try again. If it still fails, reinstall Node.js.
 
 ### A2. Unzip the package and open the folder
-Unzip the VoxPilot package. In the terminal, go into the folder that contains `package.json` and `ecosystem.config.cjs`. Put the path in quotes, because the folder name contains spaces and `&`:
+Unzip the VoxPilot package. In the terminal, go into the folder that contains `package.json` and `ecosystem.config.cjs`{cc: (the `platform` folder of the download)}. Put the path in quotes{mp:, because the folder name contains spaces and `&`}{cc: if it contains spaces}:
 ```bash title="Terminal"
-cd "C:\path\to\VoxPilot"
+cd "C:\path\to\VoxPilot{cc:\platform}"
 ```
 **You should see** `package.json` when you list the folder (`dir` on Windows, `ls` on macOS/Linux).
 
@@ -39,7 +39,7 @@ cd "C:\path\to\VoxPilot"
 ```bash title="Terminal"
 npm install
 ```
-**You should see** `added ... packages` after a few minutes. **If it fails**, check that `node -v` shows version 20.11 or newer (22 recommended), delete the `node_modules` folder and run `npm install` again.
+**You should see** `added ... packages` after a few minutes. **If it fails**, check that `node -v` shows version 22 or newer, delete the `node_modules` folder and run `npm install` again.
 
 ### A4. Create the settings file
 ```bash title="Terminal"
@@ -66,9 +66,11 @@ npm run dev
 **You should see** a line `VoxPilot API listening on http://localhost:4000 (db: embedded PGlite, simulator: on)` and a Vite line with `http://localhost:5173/`. Leave this terminal open. **If you see** an error that port 5173 or 4000 is in use, close the other program (or other VoxPilot terminal) and try again.
 
 ### A8. Sign in
-Open `http://localhost:5173/login` in your browser. Under **Demo accounts**, click the workspace owner (or the Super Admin), then click **Sign in**.
+Open `http://localhost:5173/login` in your browser, type one of these logins and click **Sign in**:
 - Workspace owner: `demo@voxpilot.test` / `Demo@1234`
 - Super Admin: `superadmin@voxpilot.test` / `SuperAdmin@123`
+
+For one-click **Demo accounts** buttons on the sign-in page, set `DEMO_MODE=true` in `.env` and restart `npm run dev` ([Demo Mode & Demo Logins](doc:installation/demo-mode)).
 
 ### A9. Stop it
 Go back to the terminal and press <kbd>Ctrl</kbd> + <kbd>C</kbd>. Start it again later with `npm run dev`.

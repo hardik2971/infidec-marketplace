@@ -132,7 +132,7 @@ See [Troubleshooting](doc:installation/troubleshooting) if something goes wrong.
 
 ## Demo logins on a server
 
-Production servers hide the **Demo accounts** buttons by default, because the script sets `NODE_ENV=production` and does not set `DEMO_MODE`. Keep it that way for a real platform. For a public demo server, see [Demo Mode & Demo Logins](doc:installation/demo-mode).
+Production servers hide the **Demo accounts** buttons, because `DEMO_MODE` is off unless you set it. Keep it that way for a real platform. For a public demo server, see [Demo Mode & Demo Logins](doc:installation/demo-mode).
 
 ## Manual install
 
