@@ -78,7 +78,7 @@ In **Super Admin → Providers & Keys**, encrypted at rest with `ENCRYPTION_KEY`
 No. Providers bill their own accounts directly. Credits are what your platform charges its workspaces; the provider cost shown in Billing and Analytics is an estimate for reconciliation ([Third-Party Service Costs](doc:admin/third-party-costs)).
 
 ### Which payment gateways are supported?
-Stripe, PayPal, Razorpay and a built-in sandbox. Stripe and the sandbox handle plan subscriptions and credit packs; PayPal and Razorpay handle credit packs. PayPal charges USD, EUR, GBP, CAD, AUD, MXN, BRL or JPY, and Razorpay INR or USD ([Payment Gateways](doc:superadmin/payment-gateways)).
+Stripe, PayPal, Razorpay and a built-in sandbox. All of them sell plans and credit packs: Stripe and the sandbox renew plans automatically, PayPal and Razorpay sell them prepaid (one payment per month or year, renewed by paying again). PayPal charges USD, EUR, GBP, CAD, AUD, MXN, BRL or JPY, and Razorpay INR or USD ([Payment Gateways](doc:superadmin/payment-gateways)).
 
 ### A payment succeeded but the plan or credits did not update
 Changes apply only after the gateway's verified webhook. Point the gateway's webhook to `https://your-domain.com/api/v1/webhooks/payments/<provider>` (`stripe`, `paypal` or `razorpay`) and set the webhook secret or ID in the provider settings.

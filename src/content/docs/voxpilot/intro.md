@@ -8,7 +8,7 @@ Welcome to the **VoxPilot** documentation. VoxPilot is a ready-to-run SaaS platf
 This guide takes you from the downloaded package to a live platform. You run it on your own computer first (no database or API keys needed), deploy it to an Ubuntu server with the included script, connect telephony and AI providers, then re-brand and publish the Mobile App.
 
 :::note Version
-These docs cover **VoxPilot v1.4.2** (Mobile App build `1.0.4+5`). See the [Changelog](doc:changelog).
+These docs cover **VoxPilot v1.4.3** (Mobile App build `1.0.5+6`). See the [Changelog](doc:changelog).
 :::
 
 ## What is included

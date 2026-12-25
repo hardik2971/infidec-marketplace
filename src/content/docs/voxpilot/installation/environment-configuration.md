@@ -205,7 +205,7 @@ See [WhatsApp Messaging](doc:admin/whatsapp).
 | `RAZORPAY_WEBHOOK_SECRET` | For Razorpay | Empty | Secret you set on the Razorpay webhook. |
 | `SANDBOX_PAYMENTS` | Optional | On outside production, off in production | Built-in test gateway (no real money). The Ubuntu script sets `false`. Never offer it to real customers. |
 
-`STRIPE_PUBLISHABLE_KEY`, `STRIPE_CURRENCY`, `PAYPAL_CURRENCY` and `RAZORPAY_CURRENCY` appear in the template but are **not read** by the API: checkout uses the currency of the plan or credit package, and each gateway is offered only for currencies it supports. See [Payment Gateways](doc:superadmin/payment-gateways).
+`STRIPE_PUBLISHABLE_KEY` appears in the template but is **not read** by the API (the unused `*_CURRENCY` settings were removed in v1.4.3): checkout uses the currency of the plan or credit package, and each gateway is offered only for currencies it supports. See [Payment Gateways](doc:superadmin/payment-gateways).
 
 ## Seed accounts
 

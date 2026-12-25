@@ -67,7 +67,7 @@ A platform user who is also a member of a workspace sees a **Super Admin** link 
 
 ## The Mobile App
 
-The Flutter app (package `com.infidec.voxpilot`, version `1.0.4+5`) is for **workspace users only**. It uses the same REST API as the web app and shows only the actions the user's role allows. It covers:
+The Flutter app (package `com.infidec.voxpilot`, version `1.0.5+6`) is for **workspace users only**. It uses the same REST API as the web app and shows only the actions the user's role allows. It covers:
 
 - **Home**: credits and plan, live calls, KPIs, call trend, campaigns, appointments and recent calls.
 - **Calls**: search, filters, call detail with AI insights, transcript, recording player, live transcript and ending a live call.

@@ -57,7 +57,7 @@ New self-service workspaces get the plan chosen in **Platform Settings → Sign-
 :::
 
 :::note Which gateways can sell a plan
-Plan subscriptions need a gateway that supports recurring billing: **Stripe**, or the **sandbox** gateway in test installs. PayPal and Razorpay are offered for credit packages only. See [Payment Gateways](doc:superadmin/payment-gateways).
+Plans renew automatically with **Stripe** (or the **sandbox** gateway in test installs). With **PayPal** or **Razorpay** they are sold prepaid: one payment for one month or one year, renewed by paying again, with reminders before the end. Set each plan's currency to one your gateways can charge (Razorpay: INR or USD). See [Payment Gateways](doc:superadmin/payment-gateways).
 :::
 
 ## Credit Packages
@@ -96,7 +96,7 @@ Read the estimated provider cost per minute in [Usage & Costs](doc:superadmin/us
 Make sure the price per credit leaves a margin over your provider cost.
 
 ### Connect a gateway
-Add Stripe (for subscriptions) and optionally PayPal or Razorpay in [Payment Gateways](doc:superadmin/payment-gateways).
+Add Stripe (automatic renewal) and/or PayPal or Razorpay (prepaid plans) in [Payment Gateways](doc:superadmin/payment-gateways).
 :::
 
 ## Related

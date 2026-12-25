@@ -24,9 +24,9 @@ export const voxpilotProduct: Product = {
   chips: ["Workspace Platform", "Super Admin", "Mobile App", "Website", "Voice Widget", "REST API"],
   summary:
     "Launch your own AI calling SaaS: build human-sounding voice agents and visual call flows, run compliant outbound campaigns and inbound lines, qualify leads automatically, book appointments and manage everything in a built-in CRM — with analytics, credits billing, a Super Admin console and a Flutter app for Android and iOS.",
-  version: "1.4.2",
+  version: "1.4.3",
   releaseDate: "24-11-2026",
-  lastUpdate: "17-12-2026",
+  lastUpdate: "25-12-2026",
   platform: "Node.js 22+",
   techStack: ["React 19", "Node.js", "Express 5", "PostgreSQL + pgvector", "Drizzle ORM", "Flutter"],
   integrations: [

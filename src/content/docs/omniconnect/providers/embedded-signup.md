@@ -67,7 +67,7 @@ NEXT_PUBLIC_META_GRAPH_VERSION=v23.0
 |---|---|
 | `NEXT_PUBLIC_META_APP_ID` | Initialises the Facebook JavaScript SDK in the browser. Must equal `META_APP_ID` |
 | `NEXT_PUBLIC_META_CONFIG_ID` | The configuration the popup opens. The button only appears when both this and the App ID are set |
-| `NEXT_PUBLIC_META_GRAPH_VERSION` | SDK version, default `v21.0` in the example file. Use the same version as `META_GRAPH_VERSION` |
+| `NEXT_PUBLIC_META_GRAPH_VERSION` | SDK version, default `v23.0` in the example file. Use the same version as `META_GRAPH_VERSION` |
 
 Delete the `.next` folder, rebuild and redeploy the platform: `NEXT_PUBLIC_*` values are compiled into the build. Then run `php8.3 artisan optimize` on the API.
 

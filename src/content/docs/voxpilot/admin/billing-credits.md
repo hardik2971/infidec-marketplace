@@ -57,7 +57,7 @@ New sign-ups start on the default plan (Starter) with trial credits.
 Choose **Monthly** or **Annual · save ~17%**.
 
 ### Pick the gateway
-Select the payment gateway for subscriptions (only gateways that support recurring payments are listed).
+Select the payment gateway. Stripe renews the plan automatically. **Razorpay (prepaid)** and **PayPal (prepaid)** charge once for one month or one year and do not renew on their own; see [Prepaid plans](#prepaid-plans).
 
 ### Upgrade or downgrade
 Click **Upgrade**, **Downgrade** or **Switch to free** on a plan. For a paid plan you are sent to the gateway's checkout.
@@ -67,6 +67,16 @@ After payment you come back to Billing, which shows **Confirming your payment…
 :::
 
 **Cancel subscription** keeps the plan active until the end of the current period, then moves the workspace to the free plan. Unused plan credits stay in your balance.
+
+### Prepaid plans
+
+A plan bought through Razorpay or PayPal is **prepaid**:
+
+- The **Current plan** card shows **Paid until** and a **Renew** button instead of *Renews on* and *Cancel subscription*.
+- **Renew** pays for another month or year. Renewing early adds the new period after the current end, so no days are lost, and the plan's credits are added again.
+- You get a reminder in the app and by e-mail **7 days** and **1 day** before the end.
+- If you do not renew, the workspace moves to the free plan when the paid period ends, and you get a notification. Buy the plan again any time to get its limits back.
+- Buying a **different** plan starts a new paid period from the day of payment.
 
 ### Plan changes and team seats
 

@@ -31,13 +31,17 @@ In the browser, open the developer tools on the platform: the **Console** shows 
 
 **Fix:**
 
-1. Set the exact origins, with `https://`, no trailing slash and no path:
-   ```ini title="shared/.env"
-   FRONTEND_URL=https://app.yourdomain.com
-   WEBSITE_URL=https://www.yourdomain.com
-   ```
-2. Refresh the cached configuration: `sudo -u www-data php8.3 artisan optimize` in `/var/www/omniconnect-api/current`.
-3. If you serve the platform from two addresses (for example the `.web.app` address and a custom domain), only the one in `FRONTEND_URL` works. Use the custom domain everywhere.
+Set the exact origins, with `https://`, no trailing slash and no path:
+
+```ini title="shared/.env"
+FRONTEND_URL=https://app.yourdomain.com
+WEBSITE_URL=https://www.yourdomain.com
+```
+
+Then:
+
+1. Refresh the cached configuration: `sudo -u www-data php8.3 artisan optimize` in `/var/www/omniconnect-api/current`.
+2. If you serve the platform from two addresses (for example the `.web.app` address and a custom domain), only the one in `FRONTEND_URL` works. Use the custom domain everywhere.
 4. A CORS error can also hide a server error: a `500` page has no CORS headers. Check the Laravel log.
 
 ## Websocket not connecting

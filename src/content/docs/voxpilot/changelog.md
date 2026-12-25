@@ -3,6 +3,27 @@ title: Changelog
 description: Release history of VoxPilot, from the first multi-tenant release to the flow builder, the Flutter mobile app, the optional Firebase Hosting layout, demo mode, server-enforced team seat limits and self-service account deletion, with upgrade steps.
 ---
 
+## v1.4.3 — 25 Dec 2026
+
+Prepaid plans with Razorpay, and Mobile App 1.0.5.
+
+**Platform**
+
+- **Plans can be bought with Razorpay or PayPal.** They are prepaid: one payment covers one month or one year and does not renew on its own ([Prepaid plans](doc:admin/billing-credits#prepaid-plans)). Stripe plans still renew automatically.
+- Billing shows **Paid until** and **Renew**. Renewing early adds the new period after the current end, so no days are lost.
+- Owners are reminded in the app and by e-mail 7 days and 1 day before a prepaid plan ends; if it is not renewed the workspace moves to the free plan with a notice.
+- The Billing page no longer keeps checking a payment that belongs to another workspace; it tells you once.
+- `.env.example` no longer lists `STRIPE_CURRENCY`, `PAYPAL_CURRENCY` and `RAZORPAY_CURRENCY`, which were never read: the currency comes from each plan and credit pack.
+- The demo flow seed books on a weekday, so the tests pass on every day of the week. 307 automated tests (6 new prepaid-plan tests).
+
+**Mobile App 1.0.5 (build `1.0.5+6`)**
+
+- Billing shows **Paid until** for prepaid plans.
+
+**Upgrade notes**
+
+- No database migration and no new `.env` values. Run the usual update.
+- To sell plans with Razorpay, set each plan's currency to INR (or USD with international payments enabled in Razorpay) and register the Razorpay webhook with `payment_link.paid`.
 ## v1.4.2 — 17 Dec 2026
 
 Self-service account deletion on the web and in the app, and Mobile App 1.0.4.
@@ -156,6 +177,7 @@ First release of VoxPilot.
 | 04 December 2026 | v1.4.0: `DEMO_MODE` demo logins, scrolling popups, 503 for a missing web build, Mobile App 1.0.2 (`com.infidec.voxpilot`), Play Store listing pack |
 | 09 December 2026 | v1.4.1: server-enforced team seat limits, seat usage on the Team page, Mobile App 1.0.3 |
 | 17 December 2026 | v1.4.2: delete my account (web and app), closed workspaces erased after 30 days, `/delete-account` page, Mobile App 1.0.4 |
+| 25 December 2026 | v1.4.3: prepaid plans with Razorpay and PayPal (Paid until, Renew, reminders), Mobile App 1.0.5 |
 
 ## Updating an existing installation
 

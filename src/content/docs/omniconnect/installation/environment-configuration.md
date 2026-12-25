@@ -312,7 +312,7 @@ The platform's **Help** page shows `NEXT_PUBLIC_SUPPORT_EMAIL` from its own envi
 | `NEXT_PUBLIC_WEBSITE_URL` | `http://localhost:3000` | Marketing Website address, for links to pricing, terms and privacy. |
 | `NEXT_PUBLIC_META_APP_ID` | — | Meta app ID for Embedded Signup (connecting a WhatsApp number). Same app as `META_APP_ID`. |
 | `NEXT_PUBLIC_META_CONFIG_ID` | — | Embedded Signup configuration ID. |
-| `NEXT_PUBLIC_META_GRAPH_VERSION` | `v21.0` | Graph version for the Facebook JavaScript SDK used by Embedded Signup. |
+| `NEXT_PUBLIC_META_GRAPH_VERSION` | `v23.0` | Graph version for the Facebook JavaScript SDK used by Embedded Signup and Facebook sign-in. Keep it the same as `META_GRAPH_VERSION`. |
 | `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | — | Optional. Google OAuth **Web** client ID; shows the Google button on `/signin` and `/signup`. Use the same client as the API's `GOOGLE_CLIENT_ID` and add the platform address to its **Authorised JavaScript origins**. |
 | `NEXT_PUBLIC_FACEBOOK_APP_ID` | — | Optional. Facebook app ID; shows the Facebook button. Add `https://app.your-domain.com/signin` to the app's **Valid OAuth Redirect URIs**. The API needs the matching `FACEBOOK_APP_ID`/`FACEBOOK_APP_SECRET` (or `META_APP_ID`/`META_APP_SECRET`). |
 | `NEXT_PUBLIC_APPLE_CLIENT_ID` | — | Optional. Apple Services ID; shows the Apple button. The API needs the same value in `APPLE_CLIENT_ID`. |

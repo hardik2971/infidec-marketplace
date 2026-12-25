@@ -1,11 +1,11 @@
 ---
 title: App Features Tour
-description: A screen-by-screen tour of the VoxPilot mobile app 1.0.4: sign-in with demo logins, Home, Calls, Leads, Campaigns (including new campaigns), AI agents, voice library, forms, knowledge uploads, business verification and every other More screen.
+description: A screen-by-screen tour of the VoxPilot mobile app 1.0.5: sign-in with demo logins, Home, Calls, Leads, Campaigns (including new campaigns), AI agents, voice library, forms, knowledge uploads, business verification and every other More screen.
 ---
 
 The mobile app puts the daily work of a VoxPilot workspace in your pocket: watching calls, following up hot leads, running campaigns, and handling the quick admin jobs such as publishing an agent or uploading a verification document. It reads and writes the same data as the [web workspace](doc:admin/overview), so changes appear on both straight away.
 
-This page describes version **1.0.4** (`version: 1.0.4+5`, package `com.infidec.voxpilot`). Screens and buttons only appear when the user's role allows them ([Sign-in & Sessions](doc:app/authentication#roles-and-permissions)); the server enforces the same permissions.
+This page describes version **1.0.5** (`version: 1.0.5+6`, package `com.infidec.voxpilot`). Screens and buttons only appear when the user's role allows them ([Sign-in & Sessions](doc:app/authentication#roles-and-permissions)); the server enforces the same permissions.
 
 ## Start-up and sign-in
 
@@ -144,7 +144,7 @@ The profile card at the top shows your name, e-mail, workspace and role, and ope
 | Workspace | **Integrations** | `integrations.view` | Explainer with **Open on website** |
 | Workspace | **Workspace settings** | `tenant.manage` | Explainer with **Open on website** |
 
-The bottom of the screen has **Sign out** and the installed version (*VoxPilot for mobile · v1.0.4 (5)*), read from the build.
+The bottom of the screen has **Sign out** and the installed version (*VoxPilot for mobile · v1.0.5 (6)*), read from the build.
 
 ### AI Agents
 

@@ -7,12 +7,14 @@ Customers pay you for plans and credit packages from their **Billing** page. Vox
 
 | Gateway | Subscriptions (plans) | Credit packages | Currencies |
 |---|---|---|---|
-| **Stripe** | Yes | Yes | Any |
-| **PayPal** | No | Yes | USD, EUR, GBP, CAD, AUD, MXN, BRL, JPY |
-| **Razorpay** | No | Yes | INR, USD |
+| **Stripe** | Yes, renews automatically | Yes | Any |
+| **PayPal** | Prepaid | Yes | USD, EUR, GBP, CAD, AUD, MXN, BRL, JPY |
+| **Razorpay** | Prepaid | Yes | INR, USD (USD needs international payments enabled in Razorpay) |
 | **Sandbox (test mode)** | Yes | Yes | Any. No real money |
 
-A gateway is offered to a customer only when it is configured **and** can charge the currency of the plan or package. If a customer picks one that cannot, the API answers "<Gateway> cannot charge <currency>; choose another payment method" or "<Gateway> does not support subscriptions here; choose another gateway".
+A gateway is offered to a customer only when it is configured **and** can charge the currency of the plan or package. If a customer picks one that cannot, the API answers "<Gateway> cannot charge <currency>; choose another payment method".
+
+**Prepaid plans.** Razorpay and PayPal have no recurring billing here, so a plan bought through them is paid in advance for one month or one year and does not renew on its own. The workspace sees **Paid until** and **Renew** on Billing; renewing early adds the new period after the current end. Owners are reminded in the app and by e-mail 7 days and 1 day before the end, and an unrenewed plan moves the workspace to the free plan with a notice. Stripe plans renew automatically.
 
 ## Where the keys come from
 
@@ -70,7 +72,7 @@ SANDBOX_PAYMENTS=           # empty = on outside production, off in production
 Restart the API after editing `.env`. See [Environment Configuration](doc:installation/environment-configuration).
 
 :::note Unused variables
-`.env.example` also lists `STRIPE_PUBLISHABLE_KEY`, `STRIPE_CURRENCY`, `PAYPAL_CURRENCY` and `RAZORPAY_CURRENCY`. The API does not read them: the charge currency always comes from the plan or package.
+`.env.example` also lists `STRIPE_PUBLISHABLE_KEY`, which the API does not read. The charge currency always comes from the plan or package (the unused `*_CURRENCY` settings were removed in v1.4.3).
 :::
 
 ## Register the payment webhooks
