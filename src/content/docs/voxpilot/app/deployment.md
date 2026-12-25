@@ -102,8 +102,8 @@ version: 1.0.5+6     # versionName 1.0.5, versionCode 6
 
 | Part | Becomes | Rule |
 |---|---|---|
-| Before `+` (`1.0.5`) | Android `versionName`, iOS `CFBundleShortVersionString` | What users see. Raise it as you like. |
-| After `+` (`4`) | Android `versionCode`, iOS `CFBundleVersion` | Must **increase for every upload** to Google Play, even to a testing track. Play refuses a version code it has already seen. |
+| Before `+` (`1.0.5`) | Android `versionName`{ios:, iOS `CFBundleShortVersionString`} | What users see. Raise it as you like. |
+| After `+` (`6`) | Android `versionCode`{ios:, iOS `CFBundleVersion`} | Must **increase for every upload** to Google Play, even to a testing track. Play refuses a version code it has already seen. |
 
 For the next release use, for example, `1.0.6+7`. You can also override both at build time with `--build-name=1.0.6 --build-number=7`.
 
@@ -139,21 +139,21 @@ flutter build apk --release --dart-define=API_BASE_URL=https://your-domain.com
 
 Leave out `--dart-define` if you changed the default in `api.dart`. Add `--split-per-abi` to the APK command for smaller per-architecture APKs (`app-arm64-v8a-release.apk`, `app-armeabi-v7a-release.apk`, `app-x86_64-release.apk`).
 
+:::mp
 ### Windows: paths with `&` or spaces
 
-Gradle's `gradlew.bat` fails when the project path contains `&` (the VoxPilot folder name does) and can also trip over spaces. Map a drive letter straight to the app folder, build from it, then remove the mapping:
+Gradle's `gradlew.bat` fails when the project path contains `&` (the VoxPilot folder name does). A drive letter mapped with `subst` is fine for `flutter run` and `flutter analyze`, but **release builds** from a mapped drive can fail in Gradle with *"parent is null"*. Build from a copy of the app folder in a path without `&` instead:
 
 ```powershell title="PowerShell"
-subst X: "C:\path\to\VoxPilot - AI Voice Calling Agents, Lead Generation & CRM SaaS Platform\apps\mobile"
-X:
+robocopy "C:\path\to\VoxPilot - AI Voice Calling Agents, Lead Generation & CRM SaaS Platform\apps\mobile" C:\build\voxpilot_mobile /MIR /XD build .dart_tool
+cd C:\build\voxpilot_mobile
 flutter pub get
 flutter build appbundle --release
 flutter build apk --release
-C:
-subst X: /D
 ```
 
-`X:\build\app\outputs\…` is the same folder as `apps\mobile\build\app\outputs\…`, so the files are still there after `subst X: /D`. Renaming the unpacked folder to a path without `&` works too ([App Prerequisites](doc:app/prerequisites#windows-the-in-the-folder-name)).
+The bundle and APK are then in `C:\build\voxpilot_mobile\build\app\outputs\…`. Renaming the unpacked folder to a path without `&` works too ([App Prerequisites](doc:app/prerequisites#windows-the-in-the-folder-name)).
+:::
 
 ## 6. Verify the signature
 

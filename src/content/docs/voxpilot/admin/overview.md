@@ -9,7 +9,7 @@ VoxPilot has three places where people work. They all run on the same API and th
 |---|---|---|---|
 | **Workspace Platform** | `https://your-domain.com/app` | Your customers: workspace owners and their team | Building AI agents, running campaigns, working leads and reviewing calls |
 | **Super Admin console** | `https://your-domain.com/admin` | You, the platform owner (Super Admin and Support users) | Running VoxPilot as a SaaS: tenants, plans, payments, providers and settings |
-| **Mobile App** | Google Play and the App Store | Workspace users on the go | The workspace on a phone. Super Admins use the web console. |
+| **Mobile App** | Google Play{ios: and the App Store} | Workspace users on the go | The workspace on a phone. Super Admins use the web console. |
 
 The **Marketing Website** (`/`, `/pricing`, `/contact`, legal pages), **sign-in** (`/login`) and **registration** (`/register`) are served from the same domain. See [Website Overview](doc:web/overview).
 

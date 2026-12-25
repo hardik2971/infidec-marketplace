@@ -18,7 +18,7 @@ Start with [Easy Setup (Step by Step)](doc:installation/easy-setup). It lists ev
 | **Web app** (Marketing Website, Workspace Platform, Super Admin) | Static files in `apps/web/dist`, served by the API | `apps/web/` |
 | **Database** | PostgreSQL 14+ with the `vector` extension (embedded PGlite locally) | Migrations in `apps/api/drizzle/` |
 | **Reverse proxy** | Nginx with a Let's Encrypt certificate | `infrastructure/nginx/` |
-| **Mobile App** | Google Play and the App Store | `apps/mobile/` |
+| **Mobile App** | Google Play{ios: and the App Store} | `apps/mobile/` |
 
 `npm run build` builds the web app first and then the API. Both PM2 processes are defined in `ecosystem.config.cjs` at the project root.
 

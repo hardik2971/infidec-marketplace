@@ -98,10 +98,10 @@ The app does **not** collect location, the phone's address book, audio (recordin
 | Android | `android.permission.INTERNET` | Talking to your VoxPilot server |
 | Android | `<queries>` for `android.media.action.IMAGE_CAPTURE` | Opening the camera app to photograph a verification document (no `CAMERA` permission is requested; the system camera app takes the picture) |
 | Android | `<queries>` for `VIEW` with `https` | **Open on website**, **Buy credits or change plan** and opening uploaded documents in the browser |
-| iOS | `NSCameraUsageDescription` | "VoxPilot uses the camera to photograph business verification documents." |
-| iOS | `NSPhotoLibraryUsageDescription` | "VoxPilot lets you choose a photo of a business verification document." |
+{ios:| iOS | `NSCameraUsageDescription` | "VoxPilot uses the camera to photograph business verification documents." |}
+{ios:| iOS | `NSPhotoLibraryUsageDescription` | "VoxPilot lets you choose a photo of a business verification document." |}
 
-Photos are picked with the system photo picker and files with the system document picker, so no storage permission is declared in `AndroidManifest.xml`. Plugins can merge extra entries into the final manifest; check **Merged Manifest** in Android Studio (or the **App bundle explorer** in Play Console) before you answer the permission questions, and adjust the iOS texts in `ios/Runner/Info.plist` to your brand.
+Photos are picked with the system photo picker and files with the system document picker, so no storage permission is declared in `AndroidManifest.xml`. Plugins can merge extra entries into the final manifest; check **Merged Manifest** in Android Studio (or the **App bundle explorer** in Play Console) before you answer the permission questions{ios:, and adjust the iOS texts in `ios/Runner/Info.plist` to your brand}.
 
 ## 5. Testing tracks and release
 
@@ -129,7 +129,7 @@ Production → **Create new release** → *Add from library* → select the test
 In `pubspec.yaml` raise both parts, for example `1.0.5+6` → `1.0.6+7`. The number after `+` (version code) must be higher than any bundle you have uploaded, on any track. The app shows the new version automatically ([Release Build & Keystore](doc:app/deployment#3-set-the-version)).
 
 ### Build the bundle
-`flutter build appbundle --release`. On Windows, build from a `subst` drive if the path contains `&` ([Release Build & Keystore](doc:app/deployment#windows-paths-with-or-spaces)).
+`flutter build appbundle --release`.{mp: On Windows, if the path contains `&`, build from a copy of the app folder in a path without `&` ([Release Build & Keystore](doc:app/deployment#windows-paths-with-or-spaces)).}
 
 ### Upload
 Upload `build/app/outputs/bundle/release/app-release.aab` as a new release on the same track, then promote it.
@@ -146,4 +146,4 @@ If the app now uses the camera, photos or files for the first time compared with
 - [x] Data safety lists photos and files for verification documents
 - [x] App content completed; closed test finished (new personal accounts)
 
-**Next:** [iOS Build & App Store →](doc:app/ios)
+{ios:**Next:** [iOS Build & App Store →](doc:app/ios)}

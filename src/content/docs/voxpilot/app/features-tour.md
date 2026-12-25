@@ -261,7 +261,7 @@ Owners and admins (`compliance.manage`) can edit; other roles see *Only workspac
 **Business details**: **Legal business name**, **Business type** (Sole proprietor, Partnership, LLC / private limited, Corporation, Non-profit, Government), **Registration number**, **Tax ID / GST / VAT** and **Website**. **Registered address**: address lines, **City**, **State / region**, **Postal code** and **Country code**. **Contact person**: **Full name**, **Email** and **Phone**. Tap **Save details**.
 
 ### Add documents
-Tap **Add document**, choose *What kind of document?* (Business registration, Proof of address, Tax certificate, ID document or Other), then **Take a photo**, **Choose from photos** or **Choose a file** (PDF, PNG or JPG, up to 10 MB each). The first two ask for camera or photo access on iOS. Remove a document with its delete button.
+Tap **Add document**, choose *What kind of document?* (Business registration, Proof of address, Tax certificate, ID document or Other), then **Take a photo**, **Choose from photos** or **Choose a file** (PDF, PNG or JPG, up to 10 MB each).{ios: The first two ask for camera or photo access on iOS.} Remove a document with its delete button.
 
 ### Submit
 **Submit for review** (or **Submit again** after *Changes needed*) asks *Submit for review?* and sends the details and documents to the platform team. You get a notification when the review is done.

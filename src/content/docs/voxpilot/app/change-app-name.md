@@ -16,6 +16,7 @@ The name **VoxPilot** appears in three kinds of places: the label under the laun
     android:icon="@mipmap/ic_launcher">
 ```
 
+:::ios
 ### iOS
 
 ```xml title="apps/mobile/ios/Runner/Info.plist"
@@ -24,6 +25,7 @@ The name **VoxPilot** appears in three kinds of places: the label under the laun
 ```
 
 `CFBundleDisplayName` is the name under the icon. `CFBundleName` (`voxpilot_mobile`) is an internal short name; you can set it to your brand too, but keep it under 16 characters.
+:::
 
 Keep the home-screen name short: around 12 characters fit under an icon on most phones without being cut off.
 
@@ -48,7 +50,7 @@ Android uses this title in the recent-apps screen.
 | More tab footer | `lib/features/more/more_screen.dart` | `'VoxPilot for mobile · v…'` (the version is filled in automatically) |
 | Billing screen | `lib/features/more/modules.dart` | `'Opens secure checkout on the VoxPilot website…'` |
 | Business verification | `lib/features/verification/verification_screen.dart` | `'…sent to the VoxPilot team…'` and `'The VoxPilot team is checking your details.'` |
-| iOS permission texts | `ios/Runner/Info.plist` | `NSCameraUsageDescription` and `NSPhotoLibraryUsageDescription` ("VoxPilot uses the camera…", "VoxPilot lets you choose a photo…") |
+{ios:| iOS permission texts | `ios/Runner/Info.plist` | `NSCameraUsageDescription` and `NSPhotoLibraryUsageDescription` ("VoxPilot uses the camera…", "VoxPilot lets you choose a photo…") |}
 | Sign-out dialog | `lib/features/more/profile_screen.dart` | `'You’ll need to sign in again to use VoxPilot on this device.'` |
 | Network errors | `lib/core/api.dart` | `'Can’t reach VoxPilot…'` and `'VoxPilot is temporarily unavailable…'` |
 
@@ -80,7 +82,7 @@ Launcher labels are cached by some Android launchers. If the old name still show
 
 ## Checklist
 
-- [x] `android:label` and `CFBundleDisplayName` changed
+- [x] `android:label`{ios: and `CFBundleDisplayName`} changed
 - [x] `MaterialApp` title changed
 - [x] Splash, onboarding, sign-in, More and error texts updated
 - [x] `grep -rn "VoxPilot" lib/` shows only class names

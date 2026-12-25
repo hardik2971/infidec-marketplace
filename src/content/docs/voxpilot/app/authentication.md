@@ -36,7 +36,7 @@ The screen always uses the light theme, whatever the device setting. Too many fa
 | Token | Lifetime | Where the app keeps it |
 |---|---|---|
 | Access token (JWT) | `ACCESS_TOKEN_TTL_MIN`, default 15 minutes | Memory only. Sent as `Authorization: Bearer …` |
-| Refresh token | `REFRESH_TOKEN_TTL_DAYS`, default 30 days | The platform keystore through `flutter_secure_storage` (Android Keystore, iOS Keychain) |
+| Refresh token | `REFRESH_TOKEN_TTL_DAYS`, default 30 days | The platform keystore through `flutter_secure_storage` (Android Keystore{ios:, iOS Keychain}) |
 
 On login the server sets the refresh token as an HttpOnly cookie, named `vp_rt`, or `__session` when the server runs behind Firebase Hosting. The browser would store it automatically; the app reads it from the response and saves it in secure storage. It then:
 

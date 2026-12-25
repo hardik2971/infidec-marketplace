@@ -1,6 +1,6 @@
 ---
 title: Run the App
-description: Install the packages, point the VoxPilot mobile app at your server with API_BASE_URL and run it on an Android emulator, a real phone or an iPhone in debug mode.
+description: Install the packages, point the VoxPilot mobile app at your server with API_BASE_URL and run it on an Android emulator{ios:,}{cc: or} a real phone{ios: or an iPhone} in debug mode.
 ---
 
 This page gets the app running on an emulator or phone against your own VoxPilot server. Complete the [App Prerequisites](doc:app/prerequisites) first.
@@ -22,7 +22,7 @@ cd apps/mobile
 flutter pub get
 ```
 
-On Windows, run this from a drive letter mapped with `subst` to `appsmobile`, for example `X:` ([App Prerequisites](doc:app/prerequisites#windows-the-in-the-folder-name)).
+{mp:On Windows, run this from a drive letter mapped with `subst` to `apps\mobile`, for example `X:` ([App Prerequisites](doc:app/prerequisites#windows-the-in-the-folder-name)).}
 
 ## 3. Choose the server and run
 
@@ -31,7 +31,7 @@ The server address is a build-time setting called `API_BASE_URL`. Without it, th
 | Where the app runs | Command |
 |---|---|
 | Android emulator, API on your PC | `flutter run --dart-define=API_BASE_URL=http://10.0.2.2:4000` |
-| iOS simulator, API on your Mac | `flutter run --dart-define=API_BASE_URL=http://localhost:4000` |
+{ios:| iOS simulator, API on your Mac | `flutter run --dart-define=API_BASE_URL=http://localhost:4000` |}
 | Real phone on the same Wi-Fi | `flutter run --dart-define=API_BASE_URL=http://<your-pc-lan-ip>:4000` |
 | Any device, deployed server | `flutter run --dart-define=API_BASE_URL=https://your-domain.com` |
 

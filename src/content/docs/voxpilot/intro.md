@@ -20,9 +20,13 @@ These docs cover **VoxPilot v1.4.3** (Mobile App build `1.0.5+6`). See the [Chan
 | **Workspace Platform** | React 19, Vite, Tailwind CSS 4, TanStack Query | `apps/web/` (route `/app`) | Agents, Flow Builder, voices, knowledge, campaigns, contacts, leads, calls, WhatsApp, analytics, numbers, billing, team and settings |
 | **Super Admin console** | Same React app | `apps/web/` (route `/admin`) | Tenants, users, plans, credit packages, providers and keys, phone inventory, SIP trunks, queue, webhooks, plugins, languages and platform settings |
 | **Marketing Website** | Same React app | `apps/web/src/pages/public/` | Landing, pricing, legal and contact pages, plus sign-in and registration |
-| **Mobile App** | Flutter (Android and iOS) | `apps/mobile/` (package / bundle ID `com.infidec.voxpilot`) | The workspace on a phone: dashboard, calls, leads, campaigns, agents, contacts, voices, knowledge, forms, business verification, WhatsApp and more |
+| **Mobile App** | Flutter (Android{ios: and iOS}) | `apps/mobile/` (package{ios: / bundle ID} `com.infidec.voxpilot`) | The workspace on a phone: dashboard, calls, leads, campaigns, agents, contacts, voices, knowledge, forms, business verification, WhatsApp and more |
 | **Shared package** | TypeScript | `packages/shared/` | Roles and permissions, Zod schemas and constants used by both the API and the web app |
 | **Infrastructure** | Bash, Nginx, Docker, Firebase | `infrastructure/` | Ubuntu install and update scripts, Nginx site, Docker Compose stack and an optional Firebase Hosting proxy |
+
+:::cc note Where things are in the CodeCanyon download
+The download has three folders: `documentation/` (this guide), `platform/` (the web platform: API, worker, web app, deployment kit) and `mobile_app/` (the Android app). Paths in this guide such as `apps/api/…`, `infrastructure/…` or `.env.example` are inside `platform/`, and every `npm` command runs in `platform/`. The mobile app is provided for **Android only**; iOS is not included.
+:::
 
 ## How VoxPilot is put together
 

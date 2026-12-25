@@ -11,7 +11,7 @@ There are two ways to see VoxPilot in action: the **live demo website** that Inf
 |---|---|
 | **Marketing Website** | [voxpilot-infidec.web.app](https://voxpilot-infidec.web.app) |
 | **Sign in** (Workspace Platform and Super Admin) | [voxpilot-infidec.web.app/login](https://voxpilot-infidec.web.app/login) |
-| **Product page** | [VoxPilot on the Infidec Marketplace](/products/voxpilot-ai-voice-calling-agents-crm-saas) |
+{mp:| **Product page** | [VoxPilot on the Infidec Marketplace](/products/voxpilot-ai-voice-calling-agents-crm-saas) |}
 
 If the live sign-in page shows a **Demo accounts** card, click it to fill in the workspace login. Otherwise demo logins are **shared on request**, so the workspace stays usable for everyone. E-mail [contact@infidec.com](mailto:contact@infidec.com) or message us on WhatsApp at **+91 81289 74378** and we will send a workspace login and, if you want, a Super Admin login.
 
@@ -98,7 +98,7 @@ The Mobile App connects to the live demo server by default. Tap the **Workspace 
 
 - E-mail: [contact@infidec.com](mailto:contact@infidec.com)
 - WhatsApp: +91 81289 74378
-- [Contact form](/contact-us?product=voxpilot)
+{mp:- [Contact form](/contact-us?product=voxpilot)}
 - [Support](doc:support) · [FAQs](doc:faqs)
 
 **Next:** [Third-Party Service Costs →](doc:admin/third-party-costs)

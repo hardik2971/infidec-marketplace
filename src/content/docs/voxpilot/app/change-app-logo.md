@@ -16,7 +16,7 @@ The native launch screen uses a third image, `assets/brand/splash.png` ([Splash 
 
 | File | Size | Notes |
 |---|---|---|
-| `assets/brand/icon.png` | 1024 × 1024 PNG | Full icon with its background. Used for iOS and for Android versions without adaptive icons |
+| `assets/brand/icon.png` | 1024 × 1024 PNG | Full icon with its background. Used for {ios:iOS and for }Android versions without adaptive icons |
 | `assets/brand/icon_fg.png` | 1024 × 1024 PNG, transparent | Foreground of the Android adaptive icon. Keep the artwork inside the central 66% |
 | `assets/brand/splash.png` | Square PNG, transparent | Native splash image |
 
@@ -26,6 +26,7 @@ Android launchers crop adaptive icons into circles, squircles or rounded squares
 
 The configuration is in `pubspec.yaml`:
 
+:::mp
 ```yaml title="apps/mobile/pubspec.yaml"
 flutter_launcher_icons:
   android: true
@@ -36,11 +37,24 @@ flutter_launcher_icons:
   adaptive_icon_foreground: assets/brand/icon_fg.png
   min_sdk_android: 24
 ```
+:::
+
+:::cc
+```yaml title="apps/mobile/pubspec.yaml"
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/brand/icon.png
+  adaptive_icon_background: "#6D28D9"
+  adaptive_icon_foreground: assets/brand/icon_fg.png
+  min_sdk_android: 24
+```
+:::
 
 | Key | What it does |
 |---|---|
-| `image_path` | Source for the iOS icon set and the classic Android mipmaps |
-| `remove_alpha_ios` | Flattens transparency. **Keep it `true`**: App Store Connect rejects icons with an alpha channel |
+| `image_path` | Source for the {ios:iOS icon set and the }classic Android mipmaps |
+{ios:| `remove_alpha_ios` | Flattens transparency. **Keep it `true`**: App Store Connect rejects icons with an alpha channel |}
 | `adaptive_icon_background` | Background colour of the Android adaptive icon. Use your brand colour |
 | `adaptive_icon_foreground` | Foreground layer of the adaptive icon |
 | `min_sdk_android` | Matches `minSdk = 24` in Gradle |
@@ -52,7 +66,7 @@ cd apps/mobile
 dart run flutter_launcher_icons
 ```
 
-This rewrites the Android `mipmap-*` folders, `mipmap-anydpi-v26/ic_launcher.xml`, the `ic_launcher_background` colour in `res/values/colors.xml` and the iOS `AppIcon.appiconset`. Run it again every time you change the images.
+This rewrites the Android `mipmap-*` folders, `mipmap-anydpi-v26/ic_launcher.xml`, the `ic_launcher_background` colour in `res/values/colors.xml`{ios: and the iOS `AppIcon.appiconset`}. Run it again every time you change the images.
 
 Then rebuild. Launchers cache icons, so uninstall the old build first if the new icon does not appear.
 

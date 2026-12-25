@@ -53,8 +53,36 @@ function splitRow(line: string): string[] {
   return t.split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, "|"));
 }
 
-export function parseMarkdown(src: string): ParsedDoc {
-  let text = src.replace(/\r\n?/g, "\n");
+/**
+ * Edition markers, for content that differs between the website docs and an offline edition shipped in a
+ * product package (e.g. the CodeCanyon download):
+ *   {ios:…} {mp:…}            inline, website only      :::ios / :::mp … :::   block, website only
+ *   {cc:…}                    inline, offline only      :::cc … :::            block, offline only
+ * A line that is left empty by a removed marker (list item, table row, paragraph) is dropped entirely.
+ */
+export type DocEdition = "marketplace" | "codecanyon";
+const EDITION_MARKER = /\{(ios|mp|cc):([^{}]*)\}/g;
+const keepsKind = (kind: string, edition: DocEdition) => (kind === "cc") === (edition === "codecanyon");
+export function applyEdition(s: string, edition: DocEdition = "marketplace"): string {
+  return s.replace(EDITION_MARKER, (_m, kind: string, body: string) => (keepsKind(kind, edition) ? body : ""));
+}
+function applyEditionToLines(text: string, edition: DocEdition): string {
+  const out: string[] = [];
+  for (const line of text.split("\n")) {
+    if (!line.includes("{ios:") && !line.includes("{mp:") && !line.includes("{cc:")) {
+      out.push(line);
+      continue;
+    }
+    const r = applyEdition(line, edition);
+    const t = r.trim();
+    if (!t || /^([-*]|\d+\.)$/.test(t) || /^\|[\s|]*\|$/.test(t)) continue;
+    out.push(r);
+  }
+  return out.join("\n");
+}
+
+export function parseMarkdown(src: string, edition: DocEdition = "marketplace"): ParsedDoc {
+  let text = applyEditionToLines(src.replace(/\r\n?/g, "\n"), edition);
   const meta: Record<string, string> = {};
   const fm = /^---\n([\s\S]*?)\n---\n?/.exec(text);
   if (fm) {
@@ -71,10 +99,10 @@ export function parseMarkdown(src: string): ParsedDoc {
     ids.set(base, n + 1);
     return n ? `${base}-${n}` : base;
   };
-  return { meta, blocks: parseBlocks(text.split("\n"), uniqueId) };
+  return { meta, blocks: parseBlocks(text.split("\n"), uniqueId, edition) };
 }
 
-function parseBlocks(lines: string[], uniqueId: (s: string) => string): DocBlock[] {
+function parseBlocks(lines: string[], uniqueId: (s: string) => string, edition: DocEdition = "marketplace"): DocBlock[] {
   const out: DocBlock[] = [];
   let i = 0;
   const para: string[] = [];
@@ -124,8 +152,11 @@ function parseBlocks(lines: string[], uniqueId: (s: string) => string): DocBlock
         i++;
       }
       i++;
-      if (TONES.has(kind)) {
-        out.push({ type: "callout", tone: kind as CalloutTone, title: box[2] || undefined, blocks: parseBlocks(body, uniqueId) });
+      if (kind === "ios" || kind === "mp" || kind === "cc") {
+        // Edition block: its content is kept inline for the edition it belongs to, dropped otherwise.
+        if (keepsKind(kind, edition)) out.push(...parseBlocks(body, uniqueId, edition));
+      } else if (TONES.has(kind)) {
+        out.push({ type: "callout", tone: kind as CalloutTone, title: box[2] || undefined, blocks: parseBlocks(body, uniqueId, edition) });
       } else if (kind === "steps") {
         const steps: { title: string; body: string[] }[] = [];
         for (const l of body) {
@@ -133,7 +164,7 @@ function parseBlocks(lines: string[], uniqueId: (s: string) => string): DocBlock
           if (h) steps.push({ title: h[1], body: [] });
           else if (steps.length) steps[steps.length - 1].body.push(l);
         }
-        out.push({ type: "steps", steps: steps.map((s) => ({ title: s.title, blocks: parseBlocks(s.body, uniqueId) })) });
+        out.push({ type: "steps", steps: steps.map((s) => ({ title: s.title, blocks: parseBlocks(s.body, uniqueId, edition) })) });
       } else if (kind === "cards") {
         const cards = body
           .map((l) => /^\s*-\s+\[([^\]]+)\]\(([^)]+)\)\s*(.*)$/.exec(l))

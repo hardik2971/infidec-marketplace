@@ -13,7 +13,7 @@ VoxPilot runs on **Node.js** and **PostgreSQL**. For a local test you need nothi
 | **npm** | Comes with Node.js | Installing the workspaces (`apps/*`, `packages/*`) | `npm -v` |
 | **Git** | Any | Version control and `git pull` updates | `git --version` |
 | **Flutter SDK** | Stable with Dart `^3.11.1` | Mobile App only | `flutter --version` |
-| **Android Studio / Xcode** | Latest | Mobile App builds (Xcode needs a Mac) | – |
+| **Android Studio{ios: / Xcode}** | Latest | Mobile App builds{ios: (Xcode needs a Mac)} | – |
 | **Firebase CLI** | Latest (run with `npx firebase-tools`) | Only for the optional Firebase Hosting layout | `npx firebase-tools --version` |
 
 No local PostgreSQL is needed: with an empty `DATABASE_URL`, VoxPilot uses **PGlite**, an embedded PostgreSQL with `pgvector`, stored in `./data/pglite`.
@@ -59,6 +59,7 @@ See [Third-Party Service Costs](doc:admin/third-party-costs) for what each one c
 
 ## Package contents
 
+:::mp
 ```text title="VoxPilot/"
 apps/api/                 Express API + worker (src/index.ts, src/worker.ts)
   src/db/                 Drizzle schema, migrations runner, seeders
@@ -80,6 +81,34 @@ scripts/                  setup.mjs, bin.mjs, e2e-smoke.mjs, build-brand.mjs
 ecosystem.config.cjs      PM2 processes (voxpilot-api, voxpilot-worker)
 firebase.json             optional Firebase Hosting configuration
 ```
+:::
+
+:::cc
+```text title="VoxPilot/ (CodeCanyon download)"
+README.md                 quick start
+documentation/            this guide (index.html, guide/), screenshots, videos, THIRD-PARTY-LICENSES.md
+platform/                 the web platform: run every npm command in this folder
+  apps/api/               Express API + worker (src/index.ts, src/worker.ts)
+    src/db/               Drizzle schema, migrations runner, seeders
+    src/engine/           dialler, call state machine, insights, simulator, RAG, workflows, webhooks
+    src/providers/        telephony / voice / llm / payments / messaging adapters
+    src/modules/          REST routes (/api/v1)
+    drizzle/              SQL migrations
+  apps/web/               React app: marketing site, workspace app (/app), Super Admin (/admin)
+  packages/shared/        roles and permissions, Zod schemas, constants
+  infrastructure/
+    deployment/           deploy-ubuntu.sh, update-ubuntu.sh
+    nginx/                voxpilot.conf, voxpilot-proxy.conf
+    docker/               Dockerfile, docker-compose.yml
+    firebase/functions/   optional Firebase Hosting proxy (voxpilotProxy)
+  docs/                   API.md, WEBHOOKS.md, SECURITY.md, RUNBOOK.md
+  scripts/                setup.mjs, bin.mjs, e2e-smoke.mjs, build-brand.mjs
+  .env.example            environment template
+  ecosystem.config.cjs    PM2 processes (voxpilot-api, voxpilot-worker)
+  firebase.json           optional Firebase Hosting configuration
+mobile_app/               Flutter app for Android (applicationId com.example.voxpilot)
+```
+:::
 
 :::danger Do not ship secrets
 Never commit `.env`, `infrastructure/firebase/functions/.env`, keystores or any file with real keys. `npm run setup` creates `.env` with file mode `600`; keep a copy of it, especially `ENCRYPTION_KEY`, in a password manager.

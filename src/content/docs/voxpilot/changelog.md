@@ -13,6 +13,9 @@ Prepaid plans with Razorpay, and Mobile App 1.0.5.
 - Billing shows **Paid until** and **Renew**. Renewing early adds the new period after the current end, so no days are lost.
 - Owners are reminded in the app and by e-mail 7 days and 1 day before a prepaid plan ends; if it is not renewed the workspace moves to the free plan with a notice.
 - The Billing page no longer keeps checking a payment that belongs to another workspace; it tells you once.
+- The home page shows the demo login only when `DEMO_MODE` is on, with the account the server really has.
+- Documentation: corrected the Windows release-build steps for the mobile app and the Android SDK levels (`compileSdk` and `targetSdk` 36).
+{cc:- The download now includes this complete guide offline, in `documentation/guide/`.}
 - `.env.example` no longer lists `STRIPE_CURRENCY`, `PAYPAL_CURRENCY` and `RAZORPAY_CURRENCY`, which were never read: the currency comes from each plan and credit pack.
 - The demo flow seed books on a weekday, so the tests pass on every day of the week. 307 automated tests (6 new prepaid-plan tests).
 
@@ -80,7 +83,7 @@ Demo logins, better popups, a clearer error when the web app is missing, and Mob
 - **Demo logins controlled by `DEMO_MODE`**: the web sign-in page and the mobile app sign-in screen show **Demo accounts** buttons that fill in a demo login with one tap. On by default outside production, off in production. The Super Admin login is never shown in production. `npm run db:seed -- --workspace-only` adds only the demo workspace to a live demo server ([Demo Mode & Demo Logins](doc:installation/demo-mode)).
 - **Popups fit the screen**: every popup keeps its header (and footer) visible, has a fixed maximum height (85% of the window height, 90% on phones) and scrolls its body with a visible scrollbar. Dropdown menus and the notifications list are also capped to the window.
 - **Clear error when the web app is not built**: if `apps/web/dist/index.html` is missing or unreadable, the server now answers **503** *VoxPilot web app is not built on this server* instead of a generic 500 error. Fix: run `npm run build` as the PM2 user and restart ([Troubleshooting](doc:installation/troubleshooting#web-app-is-not-built-503)).
-- The home page phone mockup no longer shows the *Now on iOS & Android* badge.
+{ios:- The home page phone mockup no longer shows the *Now on iOS & Android* badge.}
 
 **Mobile App 1.0.2 (build `1.0.2+3`)**
 
@@ -93,7 +96,7 @@ Demo logins, better popups, a clearer error when the web app is missing, and Mob
 - **Buy credits** and **Change plan** open checkout on the website billing page.
 - **Flow builder**, **Integrations** and **Workspace settings** are explained in the app, with an **Open on website** button.
 - New splash and onboarding artwork.
-- A Google Play **store listing pack** ships in `VoxPilot-PlayStore/`: the listing guide `PLAY-STORE-LISTING.md`, a 512×512 app icon, a 1024×500 feature graphic and eight phone screenshots. Your upload key, reviewer login and release builds stay out of version control ([Google Play Listing & Review](doc:app/play-console)).
+{mp:- A Google Play **store listing pack** ships in `VoxPilot-PlayStore/`: the listing guide `PLAY-STORE-LISTING.md`, a 512×512 app icon, a 1024×500 feature graphic and eight phone screenshots. Your upload key, reviewer login and release builds stay out of version control ([Google Play Listing & Review](doc:app/play-console)).}
 
 **Upgrade notes**
 
@@ -120,7 +123,7 @@ The visual Flow Builder, then the Flutter mobile app, production hosting options
 
 **Mobile app and website (27 November)**
 
-- **VoxPilot mobile app** (Flutter, Android and iOS), package `io.voxpilot.voxpilot_mobile`, version `1.0.0+1`, for workspace users: splash and onboarding, sign-in with password reset, Home, Calls with live transcripts, Leads & CRM, Campaigns and a More menu with agents, contacts, WhatsApp, analytics, knowledge base, widgets, numbers, billing, team and profile ([App Features Tour](doc:app/features-tour)).
+- **VoxPilot mobile app** (Flutter, Android{ios: and iOS}), package `io.voxpilot.voxpilot_mobile`, version `1.0.0+1`, for workspace users: splash and onboarding, sign-in with password reset, Home, Calls with live transcripts, Leads & CRM, Campaigns and a More menu with agents, contacts, WhatsApp, analytics, knowledge base, widgets, numbers, billing, team and profile ([App Features Tour](doc:app/features-tour)).
 - The server address is set at build time with `--dart-define=API_BASE_URL=…` or changed on the device by long-pressing the logo on the sign-in screen ([Connect to Your Server](doc:app/server-address)).
 - **New widget** opens as its own page with a **Back** button instead of a modal ([Website Voice Widget](doc:admin/website-widget)).
 - The home page hero shows a phone mockup of the mobile app with an animated live-call card ([Public Pages & Content](doc:web/public-pages)).
@@ -173,8 +176,8 @@ First release of VoxPilot.
 | 25 November 2026 | v1.2.0: conflict-free scheduling, custom roles, voice cloning, S3 storage, website crawl |
 | 25 November 2026 | v1.3.0: Flow Builder |
 | 26 November 2026 | Optional Firebase Hosting layout; Ubuntu install safe on shared servers |
-| 27 November 2026 | Flutter mobile app for Android and iOS; widget page; home page hero; this documentation |
-| 04 December 2026 | v1.4.0: `DEMO_MODE` demo logins, scrolling popups, 503 for a missing web build, Mobile App 1.0.2 (`com.infidec.voxpilot`), Play Store listing pack |
+| 27 November 2026 | Flutter mobile app for Android{ios: and iOS}; widget page; home page hero; this documentation |
+| 04 December 2026 | v1.4.0: `DEMO_MODE` demo logins, scrolling popups, 503 for a missing web build, Mobile App 1.0.2 (`com.infidec.voxpilot`){mp:, Play Store listing pack} |
 | 09 December 2026 | v1.4.1: server-enforced team seat limits, seat usage on the Team page, Mobile App 1.0.3 |
 | 17 December 2026 | v1.4.2: delete my account (web and app), closed workspaces erased after 30 days, `/delete-account` page, Mobile App 1.0.4 |
 | 25 December 2026 | v1.4.3: prepaid plans with Razorpay and PayPal (Paid until, Renew, reminders), Mobile App 1.0.5 |
